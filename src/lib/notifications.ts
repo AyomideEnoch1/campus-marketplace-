@@ -1,5 +1,6 @@
 import { prisma } from "@/lib/prisma";
 import { sendPushNotificationToUser } from "@/lib/web-push";
+import { notificationService } from "@/lib/email/notification-service";
 
 export interface CreateNotificationParams {
   userId: string;
@@ -36,4 +37,94 @@ export async function createNotification(params: CreateNotificationParams) {
     console.error("Failed to create notification:", error);
     return null;
   }
+}
+
+export interface SuperAdminNotificationParams {
+  title: string;
+  message: string;
+  link?: string;
+}
+
+/**
+ * Sends in-app and web-push notifications to all SUPERADMIN and ADMIN users.
+ */
+export async function notifyAllSuperAdmins(params: SuperAdminNotificationParams) {
+  try {
+    const superAdmins = await prisma.user.findMany({
+      where: {
+        role: { in: ["SUPERADMIN", "ADMIN"] },
+      },
+      select: { id: true, email: true, fullName: true },
+    });
+
+    if (superAdmins.length === 0) return [];
+
+    const notifications = await Promise.all(
+      superAdmins.map((admin) =>
+        createNotification({
+          userId: admin.id,
+          type: "SYSTEM",
+          title: params.title,
+          message: params.message,
+          link: params.link || "/admin/vendors",
+        })
+      )
+    );
+
+    return notifications.filter(Boolean);
+  } catch (error) {
+    console.error("Failed to notify superadmins in-app:", error);
+    return [];
+  }
+}
+
+export interface NewVendorNotificationParams {
+  storeName: string;
+  applicantName: string;
+  sellerType: string;
+  campusName?: string;
+  hasKyc?: boolean;
+  documentType?: string;
+}
+
+/**
+ * Dispatches multi-channel alerts (In-App, Web Push, and Email) to EVERY superadmin
+ * whenever a new vendor registers on the website.
+ */
+export async function notifySuperAdminsOfNewVendor(params: NewVendorNotificationParams) {
+  const sellerTypeLabel = params.sellerType === "guest" ? "Guest Seller" : "Student Seller";
+  const campusLabel = params.campusName ? ` on ${params.campusName}` : "";
+
+  // 1. In-App Notification & Native Web-Push to all Superadmins & Admins
+  const inAppPromise = notifyAllSuperAdmins({
+    title: `New Vendor Registered: ${params.storeName}`,
+    message: `${params.applicantName} just registered a new ${sellerTypeLabel} store "${params.storeName}"${campusLabel}. Review and approve in admin portal.`,
+    link: "/admin/vendors",
+  }).catch((err) => {
+    console.error("[SuperAdmin In-App Alert Error]:", err);
+  });
+
+  // 2. Email Notifications to all Superadmins & Admins
+  const emailPromise = notificationService.notifyAdminNewVendor({
+    storeName: params.storeName,
+    applicantName: params.applicantName,
+    sellerType: params.sellerType,
+    campusName: params.campusName,
+  }).catch((err) => {
+    console.error("[SuperAdmin Email Dispatch Error]:", err);
+  });
+
+  // 3. KYC review alert if documents submitted
+  let kycPromise = Promise.resolve() as Promise<any>;
+  if (params.hasKyc) {
+    kycPromise = notificationService.notifyAdminKycSubmitted({
+      storeName: params.storeName,
+      vendorName: params.applicantName,
+      documentType: params.documentType || "Verification Document",
+    }).catch((err) => {
+      console.error("[SuperAdmin KYC Alert Error]:", err);
+    });
+  }
+
+  await Promise.allSettled([inAppPromise, emailPromise, kycPromise]);
 }

@@ -9,6 +9,7 @@ import { slugify, cleanPhoneNumber } from "@/lib/utils";
 import { attributeReferral } from "@/lib/referral";
 import { createAndSendVerificationEmail } from "@/lib/email-service";
 import { notificationService } from "@/lib/email/notification-service";
+import { notifySuperAdminsOfNewVendor } from "@/lib/notifications";
 
 const registerSchema = z.object({
   fullName: z.string().min(2, "Full name must be at least 2 characters"),
@@ -261,6 +262,7 @@ export async function POST(request: Request) {
     const payoutDelayHours = sellerType === "guest" ? 72 : 48;
 
     let finalCampusId: string | null = null;
+    let finalCampusName = "";
     let finalStoreName = "";
     let uniqueSlug = "";
     let finalWhatsapp = "";
@@ -270,6 +272,7 @@ export async function POST(request: Request) {
       const targetCampus = await prisma.campus.findUnique({ where: { id: campusId } });
       if (targetCampus) {
         finalCampusId = targetCampus.id;
+        finalCampusName = targetCampus.name;
       }
     }
 
@@ -298,6 +301,7 @@ export async function POST(request: Request) {
           );
         }
         finalCampusId = targetCampus.id;
+        finalCampusName = targetCampus.name;
       }
 
       // Compute unique slug in one fast query before transaction
@@ -485,33 +489,33 @@ export async function POST(request: Request) {
           fullName: newUser.fullName,
           origin,
         });
-
-        // If vendor registration, dispatch vendor acknowledgement & super admin alert
-        if (newUser.role === "VENDOR") {
-          const vStore = storeName || businessName || `${newUser.fullName}'s Store`;
-          notificationService.notifyVendorRegistrationReceived({
-            email: newUser.email,
-            storeName: vStore,
-            vendorName: newUser.fullName,
-          }).catch(() => {});
-
-          notificationService.notifyAdminNewVendor({
-            storeName: vStore,
-            applicantName: newUser.fullName,
-            sellerType: sellerType || "student",
-          }).catch(() => {});
-
-          if (cacNumber || cacDocumentPath || idDocumentPath) {
-            notificationService.notifyAdminKycSubmitted({
-              storeName: vStore,
-              vendorName: newUser.fullName,
-              documentType: cacNumber ? "CAC Business Registration" : "Government ID Document",
-            }).catch(() => {});
-          }
-        }
       } catch (emailErr) {
         console.error("Failed to dispatch email verification on registration:", emailErr);
       }
+    }
+
+    // Unconditionally notify all Superadmins & vendor whenever a vendor account is created or onboarded
+    if (newUser.role === "VENDOR") {
+      const vStore = storeName || businessName || finalStoreName || `${newUser.fullName}'s Store`;
+
+      // 1. Dispatch acknowledgement to the newly registered vendor
+      if (newUser.email && !newUser.email.endsWith("@guest.campustrade.ng")) {
+        notificationService.notifyVendorRegistrationReceived({
+          email: newUser.email,
+          storeName: vStore,
+          vendorName: newUser.fullName,
+        }).catch((err) => console.error("Vendor welcome email error:", err));
+      }
+
+      // 2. Alert EVERY superadmin via In-App Notification, Web-Push & Email
+      await notifySuperAdminsOfNewVendor({
+        storeName: vStore,
+        applicantName: newUser.fullName,
+        sellerType: sellerType || "student",
+        campusName: finalCampusName || undefined,
+        hasKyc: Boolean(cacNumber || cacDocumentPath || idDocumentPath),
+        documentType: cacNumber ? "CAC Business Registration" : (idDocumentPath ? "Government ID Document" : "Verification Document"),
+      }).catch((err) => console.error("Failed notifying superadmins of new vendor:", err));
     }
 
     const token = signToken({

@@ -32,6 +32,40 @@ export async function getSuperAdminEmail(): Promise<string> {
   return adminUser?.email?.toLowerCase() || "admin@xn--j-sfa590u.com";
 }
 
+/**
+ * Get all Super Admin and Admin recipient email addresses
+ */
+export async function getAllSuperAdminEmails(): Promise<string[]> {
+  try {
+    const adminUsers = await prisma.user.findMany({
+      where: { role: { in: ["SUPERADMIN", "ADMIN"] } },
+      select: { email: true },
+    });
+
+    const emails = new Set<string>();
+
+    const envAdmin = process.env.ADMIN_EMAIL;
+    if (envAdmin && envAdmin.includes("@")) {
+      emails.add(envAdmin.trim().toLowerCase());
+    }
+
+    adminUsers.forEach((admin) => {
+      if (admin.email && admin.email.includes("@")) {
+        emails.add(admin.email.trim().toLowerCase());
+      }
+    });
+
+    if (emails.size === 0) {
+      emails.add("admin@xn--j-sfa590u.com");
+    }
+
+    return Array.from(emails);
+  } catch (err) {
+    console.error("[getAllSuperAdminEmails Error]:", err);
+    return ["admin@xn--j-sfa590u.com"];
+  }
+}
+
 class NotificationService {
   /**
    * Enqueue an email into the database outbox with priority and optional immediate dispatch.
@@ -99,13 +133,18 @@ class NotificationService {
     sellerType: string;
     campusName?: string;
   }) {
-    const adminEmail = await getSuperAdminEmail();
-    return this.enqueue({
-      recipient: adminEmail,
-      templateId: "admin_new_vendor_pending",
-      priority: "HIGH",
-      payload: data,
-    });
+    const adminEmails = await getAllSuperAdminEmails();
+    const results = await Promise.all(
+      adminEmails.map((recipient) =>
+        this.enqueue({
+          recipient,
+          templateId: "admin_new_vendor_pending",
+          priority: "HIGH",
+          payload: data,
+        })
+      )
+    );
+    return results[0] || { success: true };
   }
 
   async notifyAdminKycSubmitted(data: {
@@ -113,13 +152,18 @@ class NotificationService {
     vendorName: string;
     documentType: string;
   }) {
-    const adminEmail = await getSuperAdminEmail();
-    return this.enqueue({
-      recipient: adminEmail,
-      templateId: "admin_kyc_submission",
-      priority: "HIGH",
-      payload: data,
-    });
+    const adminEmails = await getAllSuperAdminEmails();
+    const results = await Promise.all(
+      adminEmails.map((recipient) =>
+        this.enqueue({
+          recipient,
+          templateId: "admin_kyc_submission",
+          priority: "HIGH",
+          payload: data,
+        })
+      )
+    );
+    return results[0] || { success: true };
   }
 
   async notifyAdminNewDispute(data: {
@@ -130,13 +174,18 @@ class NotificationService {
     storeName: string;
     orderTotal: number;
   }) {
-    const adminEmail = await getSuperAdminEmail();
-    return this.enqueue({
-      recipient: adminEmail,
-      templateId: "admin_new_dispute",
-      priority: "HIGH",
-      payload: data,
-    });
+    const adminEmails = await getAllSuperAdminEmails();
+    const results = await Promise.all(
+      adminEmails.map((recipient) =>
+        this.enqueue({
+          recipient,
+          templateId: "admin_new_dispute",
+          priority: "HIGH",
+          payload: data,
+        })
+      )
+    );
+    return results[0] || { success: true };
   }
 
   async notifyAdminPayoutFailed(data: {
@@ -145,13 +194,18 @@ class NotificationService {
     amount: number;
     failureReason: string;
   }) {
-    const adminEmail = await getSuperAdminEmail();
-    return this.enqueue({
-      recipient: adminEmail,
-      templateId: "admin_payout_failed",
-      priority: "HIGH",
-      payload: data,
-    });
+    const adminEmails = await getAllSuperAdminEmails();
+    const results = await Promise.all(
+      adminEmails.map((recipient) =>
+        this.enqueue({
+          recipient,
+          templateId: "admin_payout_failed",
+          priority: "HIGH",
+          payload: data,
+        })
+      )
+    );
+    return results[0] || { success: true };
   }
 
   async notifyAdminSecurityAlert(data: {
@@ -160,13 +214,18 @@ class NotificationService {
     actorEmail?: string;
     targetEmail?: string;
   }) {
-    const adminEmail = await getSuperAdminEmail();
-    return this.enqueue({
-      recipient: adminEmail,
-      templateId: "admin_security_alert",
-      priority: "HIGH",
-      payload: data,
-    });
+    const adminEmails = await getAllSuperAdminEmails();
+    const results = await Promise.all(
+      adminEmails.map((recipient) =>
+        this.enqueue({
+          recipient,
+          templateId: "admin_security_alert",
+          priority: "HIGH",
+          payload: data,
+        })
+      )
+    );
+    return results[0] || { success: true };
   }
 
   // --------------------------------------------------------------------------
