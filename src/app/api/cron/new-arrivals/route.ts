@@ -4,6 +4,7 @@ import { NextRequest, NextResponse } from "next/server";
 import { prisma } from "@/lib/prisma";
 import { getSession } from "@/lib/auth";
 import { notificationService } from "@/lib/email/notification-service";
+import { processEmailQueueBatch } from "@/lib/email/queue-processor";
 import { APP_BASE_URL } from "@/lib/email/templates/base";
 
 async function isAuthorizedCaller(req: NextRequest): Promise<{ ok: boolean; isManualAdmin: boolean }> {
@@ -100,10 +101,12 @@ async function handleNewArrivalsDigest(req: NextRequest) {
     }
 
     if (newProducts.length === 0) {
+      const queueSummary = await processEmailQueueBatch(25).catch(() => null);
       return NextResponse.json({
         success: true,
         message: "No newly uploaded products found for this period. Digest skipped.",
         sentCount: 0,
+        queueSummary,
       });
     }
 
@@ -235,12 +238,16 @@ async function handleNewArrivalsDigest(req: NextRequest) {
       }
     }
 
+    // Flush any pending/retryable items in the email outbox
+    const queueSummary = await processEmailQueueBatch(25).catch(() => null);
+
     return NextResponse.json({
       success: true,
       message: `New arrivals digest dispatched to ${sentCount} user(s).`,
       sentCount,
       failedCount,
       newProductsCount: newProducts.length,
+      queueSummary,
     });
   } catch (error: any) {
     console.error("[New Arrivals Digest Error]:", error);
