@@ -9,6 +9,7 @@ export async function POST(request: Request) {
   try {
     const body = await request.json();
     const email = body?.email ? String(body.email).trim().toLowerCase() : "";
+    const portal = body?.portal === "admin" ? "admin" : "public";
 
     if (!email || !email.includes("@")) {
       return NextResponse.json(
@@ -17,8 +18,8 @@ export async function POST(request: Request) {
       );
     }
 
-    // Lookup user by email (case-insensitive)
-    const user = await prisma.user.findFirst({
+    // Lookup matching users by email (case-insensitive)
+    const users = await prisma.user.findMany({
       where: {
         email: {
           equals: email,
@@ -29,8 +30,15 @@ export async function POST(request: Request) {
         id: true,
         email: true,
         fullName: true,
+        role: true,
       },
+      orderBy: { createdAt: "desc" },
     });
+
+    const user =
+      portal === "admin"
+        ? users.find((u) => u.role === "SUPERADMIN" || u.role === "ADMIN") || users[0]
+        : users.find((u) => u.role !== "SUPERADMIN" && u.role !== "ADMIN") || users[0];
 
     // If user exists, generate reset token and dispatch email
     if (user) {

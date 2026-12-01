@@ -80,7 +80,17 @@ function LoginForm() {
         }),
       });
 
-      const data = await res.json();
+      const rawText = await res.text();
+      let data: any = {};
+      try {
+        data = rawText ? JSON.parse(rawText) : {};
+      } catch {
+        throw new Error(
+          res.ok
+            ? "Unexpected response from server. Please try again."
+            : `Server error (${res.status}). Please try again in a moment.`
+        );
+      }
 
       // If account requires email verification, immediately redirect to verification screen
       if (data?.requiresVerification) {

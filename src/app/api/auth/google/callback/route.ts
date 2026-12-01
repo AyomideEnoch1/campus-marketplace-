@@ -101,9 +101,14 @@ export async function GET(request: Request) {
 
     const normalizedEmail = profile.email.toLowerCase().trim();
 
-    // 6. Check existing user(s) in Prisma database
+    // 6. Check existing user(s) in Prisma database (case-insensitive)
     const existingUsers = await prisma.user.findMany({
-      where: { email: normalizedEmail },
+      where: {
+        email: {
+          equals: normalizedEmail,
+          mode: "insensitive",
+        },
+      },
       include: {
         vendorProfile: {
           select: {
@@ -202,9 +207,10 @@ export async function GET(request: Request) {
     const response = NextResponse.redirect(new URL(destination, appBaseUrl).toString());
 
     // 9. Set secure HTTP-only session cookie (identical to existing login/register)
+    const isLocalHost = host.includes("localhost") || host.includes("127.0.0.1");
     response.cookies.set(AUTH_COOKIE_NAME, token, {
       httpOnly: true,
-      secure: process.env.NODE_ENV === "production" || proto === "https",
+      secure: !isLocalHost && (process.env.NODE_ENV === "production" || proto === "https"),
       sameSite: "lax",
       path: "/",
       maxAge: AUTH_COOKIE_MAX_AGE, // 30 days

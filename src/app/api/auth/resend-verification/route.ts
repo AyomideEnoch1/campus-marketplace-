@@ -18,12 +18,13 @@ export async function POST(request: Request) {
     }
 
     const normalizedEmail = rawEmail.toLowerCase();
-    const user = await prisma.user.findFirst({
-      where: { email: normalizedEmail },
-      select: { id: true, email: true, fullName: true, emailVerified: true },
+    const users = await prisma.user.findMany({
+      where: { email: { equals: normalizedEmail, mode: "insensitive" } },
+      select: { id: true, email: true, fullName: true, emailVerified: true, role: true },
+      orderBy: { createdAt: "desc" },
     });
 
-    if (!user) {
+    if (users.length === 0) {
       // Return success anyway for security so attackers cannot probe registered emails
       return NextResponse.json({
         success: true,
@@ -31,13 +32,18 @@ export async function POST(request: Request) {
       });
     }
 
-    if (user.emailVerified) {
+    // Find an unverified account (prioritizing VENDOR/BUYER if any role is still unverified)
+    const unverifiedUser = users.find((u) => !u.emailVerified);
+
+    if (!unverifiedUser) {
       return NextResponse.json({
         success: true,
         alreadyVerified: true,
         message: "Your email address is already verified.",
       });
     }
+
+    const user = unverifiedUser;
 
     // Rate limiting: Check if an OTP was sent in the last 45 seconds
     const existingOtpSetting = await prisma.siteSetting.findUnique({

@@ -36,7 +36,7 @@ export async function POST(request: Request) {
     // Verify user exists
     const user = await prisma.user.findUnique({
       where: { id: payload.userId },
-      select: { id: true, email: true },
+      select: { id: true, email: true, role: true },
     });
 
     if (!user) {
@@ -48,13 +48,23 @@ export async function POST(request: Request) {
 
     // Hash and update the password
     const newPasswordHash = await hashPassword(password);
+    const isAdminAccount = user.role === "ADMIN" || user.role === "SUPERADMIN";
 
-    await prisma.user.update({
-      where: { id: user.id },
-      data: {
-        passwordHash: newPasswordHash,
-      },
-    });
+    if (isAdminAccount) {
+      await prisma.user.update({
+        where: { id: user.id },
+        data: { passwordHash: newPasswordHash },
+      });
+    } else {
+      // Sync new password across all non-admin roles (e.g. BUYER & VENDOR) sharing this email
+      await prisma.user.updateMany({
+        where: {
+          email: { equals: user.email, mode: "insensitive" },
+          role: { notIn: ["ADMIN", "SUPERADMIN"] },
+        },
+        data: { passwordHash: newPasswordHash },
+      });
+    }
 
     // Log the security activity & dispatch security alert
     try {

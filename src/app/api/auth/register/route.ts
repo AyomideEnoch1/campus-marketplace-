@@ -155,7 +155,7 @@ export async function POST(request: Request) {
     let pendingUserId: string | null = null;
     const existingEmail = await prisma.user.findFirst({
       where: {
-        email: userEmail,
+        email: { equals: userEmail, mode: "insensitive" },
         role,
         ...(sessionUser ? { id: { not: sessionUser.userId } } : {}),
       },

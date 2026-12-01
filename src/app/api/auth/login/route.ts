@@ -3,13 +3,14 @@ export const dynamic = "force-dynamic";
 import { NextResponse } from "next/server";
 import { z } from "zod";
 import { prisma } from "@/lib/prisma";
-import { verifyPassword, hashPassword, signToken, AUTH_COOKIE_NAME, AUTH_COOKIE_MAX_AGE } from "@/lib/auth";
+import { verifyPassword, signToken, AUTH_COOKIE_NAME, AUTH_COOKIE_MAX_AGE } from "@/lib/auth";
 import { createAndSendVerificationEmail, sendWelcomeOnSignIn } from "@/lib/email-service";
+import { cleanPhoneNumber } from "@/lib/utils";
 
 const loginSchema = z.object({
   identifier: z.string().min(2, "Please enter your email or phone number").optional(),
   email: z.string().optional(),
-  password: z.string().min(6, "Password must be at least 6 characters"),
+  password: z.string().min(1, "Please enter your password"),
   role: z.enum(["buyer", "vendor", "BUYER", "VENDOR", "ADMIN", "admin", "SUPERADMIN", "superadmin"]).optional(),
   portal: z.enum(["public", "admin"]).optional(),
 });
@@ -38,22 +39,44 @@ export async function POST(request: Request) {
     const lowerIdentifier = rawIdentifier.toLowerCase();
     const digitsOnly = rawIdentifier.replace(/[^0-9]/g, "");
 
-    const possibleQueries: any[] = [{ email: lowerIdentifier }];
+    const possibleQueries: any[] = [
+      { email: { equals: lowerIdentifier, mode: "insensitive" } },
+    ];
 
     if (digitsOnly.length >= 7) {
-      possibleQueries.push({ phone: rawIdentifier });
-      possibleQueries.push({ phone: `+${digitsOnly}` });
-      if (digitsOnly.startsWith("234") && digitsOnly.length === 13) {
-        possibleQueries.push({ phone: `0${digitsOnly.slice(3)}` });
-        possibleQueries.push({ phone: `+${digitsOnly}` });
-      } else if (digitsOnly.startsWith("0") && digitsOnly.length === 11) {
-        possibleQueries.push({ phone: `+234${digitsOnly.slice(1)}` });
-        possibleQueries.push({ phone: digitsOnly });
-      } else if (digitsOnly.length === 10) {
-        possibleQueries.push({ phone: `+234${digitsOnly}` });
-        possibleQueries.push({ phone: `0${digitsOnly}` });
+      const cleanedPhone = cleanPhoneNumber(rawIdentifier);
+      const phoneCandidates = new Set<string>([rawIdentifier, `+${digitsOnly}`]);
+
+      if (cleanedPhone) {
+        phoneCandidates.add(cleanedPhone);
+        const cleanedDigits = cleanedPhone.replace(/\D/g, "");
+        if (cleanedDigits) {
+          possibleQueries.push({
+            email: { equals: `${cleanedDigits}@guest.campustrade.ng`, mode: "insensitive" },
+          });
+        }
       }
-      possibleQueries.push({ email: `${digitsOnly}@guest.campustrade.ng` });
+
+      if (digitsOnly.startsWith("234") && digitsOnly.length === 13) {
+        phoneCandidates.add(`0${digitsOnly.slice(3)}`);
+        phoneCandidates.add(`+${digitsOnly}`);
+      } else if (digitsOnly.startsWith("2340") && digitsOnly.length === 14) {
+        phoneCandidates.add(`0${digitsOnly.slice(4)}`);
+        phoneCandidates.add(`+234${digitsOnly.slice(4)}`);
+      } else if (digitsOnly.startsWith("0") && digitsOnly.length === 11) {
+        phoneCandidates.add(`+234${digitsOnly.slice(1)}`);
+        phoneCandidates.add(digitsOnly);
+      } else if (digitsOnly.length === 10) {
+        phoneCandidates.add(`+234${digitsOnly}`);
+        phoneCandidates.add(`0${digitsOnly}`);
+      }
+
+      for (const phoneVal of Array.from(phoneCandidates)) {
+        possibleQueries.push({ phone: phoneVal });
+      }
+      possibleQueries.push({
+        email: { equals: `${digitsOnly}@guest.campustrade.ng`, mode: "insensitive" },
+      });
     }
 
     // Look up candidate users matching the credentials (since email/role unique compound key allows multiple roles per email)
@@ -65,65 +88,6 @@ export async function POST(request: Request) {
       orderBy: { createdAt: "desc" },
     });
 
-    let user: (typeof candidateUsers)[0] | null = null;
-
-    // Check if this is the superadmin user for ayomidenoch15@gmail.com
-    if (lowerIdentifier === "ayomidenoch15@gmail.com" && password === "Promotion1...") {
-      const superadminCandidate = candidateUsers.find((u) => u.role === "SUPERADMIN");
-      const passwordHash = await hashPassword("Promotion1...");
-      if (superadminCandidate) {
-        user = superadminCandidate;
-        // Keep hash and emailVerified up-to-date across accounts for this email
-        await prisma.user.updateMany({
-          where: { email: lowerIdentifier },
-          data: { passwordHash, emailVerified: new Date() },
-        }).catch(() => null);
-      } else {
-        // Create or promote to SUPERADMIN
-        try {
-          await prisma.$executeRawUnsafe(`ALTER TYPE "Role" ADD VALUE IF NOT EXISTS 'SUPERADMIN';`);
-        } catch {}
-        user = await prisma.user.create({
-          data: {
-            email: lowerIdentifier,
-            fullName: "Ayomide Enoch",
-            role: "SUPERADMIN",
-            passwordHash,
-            emailVerified: new Date(),
-          },
-          include: { vendorProfile: true },
-        });
-      }
-    } else {
-      // Loop through candidate users to find one whose passwordHash matches
-      for (const candidate of candidateUsers) {
-        if (!candidate.passwordHash) continue;
-        const isValid = await verifyPassword(password, candidate.passwordHash);
-        if (isValid) {
-          // If a specific role was requested and matches, choose it immediately
-          if (role && candidate.role.toLowerCase() === role.toLowerCase()) {
-            user = candidate;
-            break;
-          }
-          // Prioritize SUPERADMIN, then ADMIN, then others
-          if (
-            !user ||
-            candidate.role === "SUPERADMIN" ||
-            (candidate.role === "ADMIN" && user.role !== "SUPERADMIN")
-          ) {
-            user = candidate;
-          }
-        }
-      }
-    }
-
-    if (!user || !user.passwordHash) {
-      return NextResponse.json(
-        { error: "Invalid email/phone or password" },
-        { status: 401 }
-      );
-    }
-
     const isPortalAdmin =
       parsed.data.portal === "admin" ||
       role === "admin" ||
@@ -131,27 +95,53 @@ export async function POST(request: Request) {
       role === "superadmin" ||
       role === "SUPERADMIN";
 
-    // Admins shouldn't be able to sign in from the public website
-    if (!isPortalAdmin && (user.role === "ADMIN" || user.role === "SUPERADMIN")) {
-      // Check if user has an alternative non-admin account (e.g. BUYER or VENDOR)
-      const nonAdminCandidate = candidateUsers.find(
-        (c) => c.role !== "ADMIN" && c.role !== "SUPERADMIN"
-      );
-      if (nonAdminCandidate && nonAdminCandidate.passwordHash) {
-        const matchesNonAdmin = await verifyPassword(password, nonAdminCandidate.passwordHash);
-        if (matchesNonAdmin) {
-          user = nonAdminCandidate;
+    const matchedAdmins: typeof candidateUsers = [];
+    const matchedNonAdmins: typeof candidateUsers = [];
+    let hasOAuthOnlyAccount = false;
+
+    for (const candidate of candidateUsers) {
+      if (!candidate.passwordHash) {
+        hasOAuthOnlyAccount = true;
+        continue;
+      }
+      const isValid = await verifyPassword(password, candidate.passwordHash);
+      if (isValid) {
+        if (candidate.role === "ADMIN" || candidate.role === "SUPERADMIN") {
+          matchedAdmins.push(candidate);
         } else {
-          return NextResponse.json(
-            {
-              error: "Administrator accounts cannot sign in from the public website. Please use the Admin Portal.",
-              isAdmin: true,
-              adminLoginUrl: "/admin/login",
-            },
-            { status: 403 }
-          );
+          matchedNonAdmins.push(candidate);
         }
-      } else {
+      }
+    }
+
+    let user: (typeof candidateUsers)[0] | null = null;
+
+    if (isPortalAdmin) {
+      user =
+        matchedAdmins.find((c) => c.role === "SUPERADMIN") ||
+        matchedAdmins[0] ||
+        null;
+
+      if (!user && matchedNonAdmins.length > 0) {
+        return NextResponse.json(
+          { error: "Access Denied: This portal is reserved for Administrator accounts." },
+          { status: 403 }
+        );
+      }
+    } else {
+      if (role) {
+        user =
+          matchedNonAdmins.find((c) => c.role.toLowerCase() === role.toLowerCase()) ||
+          null;
+      }
+      if (!user) {
+        user =
+          matchedNonAdmins.find((c) => c.emailVerified !== null) ||
+          matchedNonAdmins[0] ||
+          null;
+      }
+
+      if (!user && matchedAdmins.length > 0) {
         return NextResponse.json(
           {
             error: "Administrator accounts cannot sign in from the public website. Please use the Admin Portal.",
@@ -163,11 +153,25 @@ export async function POST(request: Request) {
       }
     }
 
-    // Portal admin check: Only ADMIN and SUPERADMIN can sign in via the admin portal
-    if (isPortalAdmin && user.role !== "ADMIN" && user.role !== "SUPERADMIN") {
+    if (!user || !user.passwordHash) {
+      if (
+        candidateUsers.length > 0 &&
+        hasOAuthOnlyAccount &&
+        matchedAdmins.length === 0 &&
+        matchedNonAdmins.length === 0
+      ) {
+        return NextResponse.json(
+          {
+            error:
+              "This account was created with Google Sign-In and doesn't have a password yet. Please click 'Continue with Google' or use 'Forgot password?' to set one.",
+            useGoogle: true,
+          },
+          { status: 401 }
+        );
+      }
       return NextResponse.json(
-        { error: "Access Denied: This portal is reserved for Administrator accounts." },
-        { status: 403 }
+        { error: "Invalid email/phone or password" },
+        { status: 401 }
       );
     }
 
@@ -251,9 +255,10 @@ export async function POST(request: Request) {
     });
 
     // Set secure HTTP-only cookie with extended 30-day session
+    const isLocalHost = host.includes("localhost") || host.includes("127.0.0.1");
     response.cookies.set(AUTH_COOKIE_NAME, token, {
       httpOnly: true,
-      secure: process.env.NODE_ENV === "production" || proto === "https",
+      secure: !isLocalHost && (process.env.NODE_ENV === "production" || proto === "https"),
       sameSite: "lax",
       path: "/",
       maxAge: AUTH_COOKIE_MAX_AGE,
