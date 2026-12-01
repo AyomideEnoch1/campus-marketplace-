@@ -1,35 +1,12 @@
 import { NextRequest, NextResponse } from "next/server";
 import { prisma } from "@/lib/prisma";
+import { verifyCronOrAdminAuth } from "@/lib/auth";
 import { calculateEffectivePayoutEligibility } from "@/lib/escrow";
 import { sendPayout, getMerchantBalance } from "@/lib/payments/flutterwave";
 import { createNotification } from "@/lib/notifications";
 import { notificationService } from "@/lib/email/notification-service";
 
 export const dynamic = "force-dynamic";
-
-/**
- * Validates the CRON_SECRET from Authorization header or x-cron-secret header.
- */
-function verifyCronAuth(req: NextRequest): boolean {
-  const cronSecret = process.env.CRON_SECRET;
-  if (!cronSecret) {
-    return process.env.NODE_ENV !== "production";
-  }
-
-  const authHeader = req.headers.get("authorization");
-  const xCronSecret = req.headers.get("x-cron-secret");
-
-  if (authHeader && authHeader.startsWith("Bearer ")) {
-    const token = authHeader.substring(7).trim();
-    if (token === cronSecret) return true;
-  }
-
-  if (xCronSecret && xCronSecret.trim() === cronSecret) {
-    return true;
-  }
-
-  return false;
-}
 
 export async function GET(req: NextRequest) {
   return handleCronRelease(req);
@@ -41,10 +18,11 @@ export async function POST(req: NextRequest) {
 
 async function handleCronRelease(req: NextRequest) {
   try {
-    // 1. Authenticate Caller
-    if (!verifyCronAuth(req)) {
+    // 1. Authenticate Caller (CRON_SECRET or authenticated Admin)
+    const auth = await verifyCronOrAdminAuth(req);
+    if (!auth.authorized) {
       return NextResponse.json(
-        { error: "Unauthorized: Valid CRON_SECRET required" },
+        { error: "Unauthorized: Valid CRON_SECRET or admin session required" },
         { status: 401 }
       );
     }

@@ -1,19 +1,14 @@
 import { NextRequest, NextResponse } from "next/server";
 import { prisma } from "@/lib/prisma";
+import { verifyCronOrAdminAuth } from "@/lib/auth";
 import { getTransferStatus, getMerchantBalance } from "@/lib/payments/flutterwave";
 
 export const dynamic = "force-dynamic";
 
 export async function POST(req: NextRequest) {
   try {
-    const authHeader = req.headers.get("authorization");
-    const cronSecret = process.env.CRON_SECRET || process.env.SUPABASE_SERVICE_ROLE_KEY;
-
-    if (!cronSecret && process.env.NODE_ENV === "production") {
-      return NextResponse.json({ error: "CRON_SECRET is not configured" }, { status: 500 });
-    }
-
-    if (cronSecret && authHeader !== `Bearer ${cronSecret}`) {
+    const auth = await verifyCronOrAdminAuth(req, { allowServiceRoleFallback: true });
+    if (!auth.authorized) {
       return NextResponse.json({ error: "Unauthorized cron caller" }, { status: 401 });
     }
 

@@ -198,3 +198,39 @@ export async function requireVendor(): Promise<SessionUser> {
   }
   return user;
 }
+
+/**
+ * Authorizes cron jobs triggered by Vercel Cron (CRON_SECRET), service role key,
+ * or manually from the Admin Dashboard by an authenticated ADMIN/SUPERADMIN.
+ */
+export async function verifyCronOrAdminAuth(
+  req: Request,
+  options?: { allowServiceRoleFallback?: boolean }
+): Promise<{ authorized: boolean; isManualAdmin: boolean }> {
+  const cronSecret =
+    process.env.CRON_SECRET ||
+    (options?.allowServiceRoleFallback ? process.env.SUPABASE_SERVICE_ROLE_KEY : undefined);
+
+  if (cronSecret) {
+    const authHeader = req.headers.get("authorization");
+    const xCronSecret = req.headers.get("x-cron-secret");
+    const urlSecret = new URL(req.url).searchParams.get("secret");
+
+    if (
+      authHeader === `Bearer ${cronSecret}` ||
+      xCronSecret?.trim() === cronSecret ||
+      urlSecret === cronSecret
+    ) {
+      return { authorized: true, isManualAdmin: false };
+    }
+  } else if (process.env.NODE_ENV !== "production") {
+    return { authorized: true, isManualAdmin: false };
+  }
+
+  const session = await getSession();
+  if (session && (session.role === "ADMIN" || session.role === "SUPERADMIN")) {
+    return { authorized: true, isManualAdmin: true };
+  }
+
+  return { authorized: false, isManualAdmin: false };
+}

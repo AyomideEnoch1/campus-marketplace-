@@ -2,34 +2,10 @@ export const dynamic = "force-dynamic";
 
 import { NextRequest, NextResponse } from "next/server";
 import { prisma } from "@/lib/prisma";
-import { getSession } from "@/lib/auth";
+import { verifyCronOrAdminAuth } from "@/lib/auth";
 import { notificationService } from "@/lib/email/notification-service";
 import { processEmailQueueBatch } from "@/lib/email/queue-processor";
 import { APP_BASE_URL } from "@/lib/email/templates/base";
-
-async function isAuthorizedCaller(req: NextRequest): Promise<{ ok: boolean; isManualAdmin: boolean }> {
-  const authHeader = req.headers.get("authorization");
-  const cronSecret = process.env.CRON_SECRET;
-
-  if (cronSecret) {
-    if (
-      authHeader === `Bearer ${cronSecret}` ||
-      req.nextUrl.searchParams.get("secret") === cronSecret
-    ) {
-      return { ok: true, isManualAdmin: false };
-    }
-  } else if (process.env.NODE_ENV !== "production") {
-    return { ok: true, isManualAdmin: false };
-  }
-
-  // Fallback: allow authenticated ADMIN / SUPERADMIN manual trigger from dashboard
-  const session = await getSession();
-  if (session && (session.role === "ADMIN" || session.role === "SUPERADMIN")) {
-    return { ok: true, isManualAdmin: true };
-  }
-
-  return { ok: false, isManualAdmin: false };
-}
 
 export async function GET(req: NextRequest) {
   return handleNewArrivalsDigest(req);
@@ -41,8 +17,8 @@ export async function POST(req: NextRequest) {
 
 async function handleNewArrivalsDigest(req: NextRequest) {
   try {
-    const auth = await isAuthorizedCaller(req);
-    if (!auth.ok) {
+    const auth = await verifyCronOrAdminAuth(req);
+    if (!auth.authorized) {
       return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
     }
 

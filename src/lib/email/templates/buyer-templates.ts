@@ -605,8 +605,10 @@ export function renderBuyerNewArrivals(
   props: BuyerNewArrivalsProps
 ): RenderedEmail {
   const shopUrl = props.shopUrl || `${APP_BASE_URL}/shop?sort=newest`;
-  const campusText = props.campusName ? ` on ${props.campusName}` : "";
-  const subject = `Fresh New Arrivals${campusText} on ọjà! ✨`;
+  const campusText = props.campusName ? ` at ${props.campusName}` : "";
+  const subject = props.campusName
+    ? `Fresh New Arrivals at ${props.campusName} — ọjà! ✨`
+    : `Fresh New Arrivals on ọjà! ✨`;
   const preheader = `${props.items.length} newly uploaded campus listings just landed. Check out what's new!`;
 
   const itemsHtml = props.items
