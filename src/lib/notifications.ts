@@ -133,3 +133,75 @@ export async function notifySuperAdminsOfNewVendor(params: NewVendorNotification
 
   await Promise.allSettled([inAppPromise, emailDispatchPromise]);
 }
+
+const CHAT_EMAIL_COOLDOWN_MS = 10 * 60 * 1000; // 10 minutes per conversation+recipient
+
+export interface DispatchChatMessageParams {
+  conversationId: string;
+  recipientUserId: string;
+  senderName: string;
+  messageContent: string;
+  productTitle?: string | null;
+  link: string;
+}
+
+/**
+ * Sends in-app + web push notification and an email alert telling the recipient
+ * to check their chat (with a 10-minute per-conversation cooldown to avoid flooding).
+ */
+export async function dispatchChatMessageNotification(params: DispatchChatMessageParams) {
+  const cleanPreview = params.messageContent.trim().slice(0, 160);
+
+  const inAppPromise = createNotification({
+    userId: params.recipientUserId,
+    type: "CHAT_MESSAGE",
+    title: `Message from ${params.senderName}`,
+    message: cleanPreview.slice(0, 100),
+    link: params.link,
+  }).catch((err) => {
+    console.error("Chat in-app notification error:", err);
+  });
+
+  const emailPromise = (async () => {
+    try {
+      const recipient = await prisma.user.findUnique({
+        where: { id: params.recipientUserId },
+        select: { email: true, fullName: true },
+      });
+
+      const recipientEmail = recipient?.email?.trim().toLowerCase();
+      if (!recipientEmail || !recipientEmail.includes("@") || recipientEmail.endsWith("@guest.campustrade.ng")) {
+        return;
+      }
+
+      const cooldownKey = `chat_email_cooldown:${params.conversationId}:${params.recipientUserId}`;
+      const existing = await prisma.siteSetting.findUnique({
+        where: { key: cooldownKey },
+      });
+
+      const lastSentMs = existing ? Number(existing.value || 0) : 0;
+      if (lastSentMs && Date.now() - lastSentMs < CHAT_EMAIL_COOLDOWN_MS) {
+        return;
+      }
+
+      await prisma.siteSetting.upsert({
+        where: { key: cooldownKey },
+        create: { key: cooldownKey, value: String(Date.now()) },
+        update: { value: String(Date.now()) },
+      });
+
+      await notificationService.notifyChatMessage({
+        email: recipientEmail,
+        recipientName: recipient?.fullName || "Campus Member",
+        senderName: params.senderName,
+        messagePreview: cleanPreview,
+        productTitle: params.productTitle || undefined,
+        chatUrl: params.link,
+      });
+    } catch (err) {
+      console.error("Chat email notification error:", err);
+    }
+  })();
+
+  await Promise.allSettled([inAppPromise, emailPromise]);
+}

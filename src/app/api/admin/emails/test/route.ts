@@ -192,6 +192,33 @@ export async function POST(req: NextRequest) {
         ],
         totalAmount: 14700,
       },
+      buyer_new_arrivals: {
+        recipientName: "Femi",
+        campusName: "University of Lagos",
+        items: [
+          {
+            id: "sample_1",
+            title: "Casio fx-991EX Scientific Calculator",
+            price: 14500,
+            storeName: "Campus Gadgets UNILAG",
+            campusName: "UNILAG",
+          },
+          {
+            id: "sample_2",
+            title: "Oversized Vintage Tee (M/L)",
+            price: 7500,
+            storeName: "Ace Campus Wears",
+            campusName: "UNILAG",
+          },
+        ],
+      },
+      chat_message_alert: {
+        recipientName: "Femi",
+        senderName: "Campus Gadgets UNILAG",
+        messagePreview: "Hello! Yes, the calculator is still available. Can we meet at Faculty of Science around 2pm?",
+        productTitle: "Casio fx-991EX Scientific Calculator",
+        chatUrl: "/messages",
+      },
     };
 
     const payload = samplePayloads[template] || samplePayloads.buyer_welcome;

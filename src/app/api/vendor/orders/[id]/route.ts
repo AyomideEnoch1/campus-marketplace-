@@ -2,6 +2,7 @@ import { NextResponse } from "next/server";
 import { prisma } from "@/lib/prisma";
 import { requireVendor } from "@/lib/auth";
 import { notificationService } from "@/lib/email/notification-service";
+import { createNotification } from "@/lib/notifications";
 
 export const dynamic = "force-dynamic";
 
@@ -31,6 +32,7 @@ export async function PATCH(
         escrow_status: true,
         status: true,
         orderNumber: true,
+        buyerId: true,
         buyerEmail: true,
         buyerName: true,
         deliveryAddress: true,
@@ -58,10 +60,20 @@ export async function PATCH(
       data: { status: status as any },
     });
 
-    // Notify buyer on status transitions
-    if (existingOrder.buyerEmail) {
-      if (status === "SHIPPED" || status === "READY_FOR_PICKUP") {
-        notificationService.notifyBuyerOrderShipped({
+    // Notify buyer on status transitions (Email + In-App)
+    if (status === "SHIPPED" || status === "READY_FOR_PICKUP") {
+      if (existingOrder.buyerId) {
+        await createNotification({
+          userId: existingOrder.buyerId,
+          type: "ORDER_STATUS",
+          title: `Order #${existingOrder.orderNumber} Ready for Pickup`,
+          message: `${vendor.storeName} marked your order as ready for pickup at ${existingOrder.deliveryAddress || "your campus meetup point"}.`,
+          link: `/orders/${existingOrder.id}`,
+        }).catch(() => {});
+      }
+
+      if (existingOrder.buyerEmail) {
+        await notificationService.notifyBuyerOrderShipped({
           email: existingOrder.buyerEmail,
           orderNumber: existingOrder.orderNumber,
           buyerName: existingOrder.buyerName || "Student",
@@ -69,8 +81,20 @@ export async function PATCH(
           deliveryCode: "Check dashboard",
           meetupPoint: existingOrder.deliveryAddress || "Campus Meetup Zone",
         }).catch(() => {});
-      } else if (status === "CANCELLED") {
-        notificationService.notifyBuyerOrderCancelled({
+      }
+    } else if (status === "CANCELLED") {
+      if (existingOrder.buyerId) {
+        await createNotification({
+          userId: existingOrder.buyerId,
+          type: "ORDER_STATUS",
+          title: `Order #${existingOrder.orderNumber} Cancelled`,
+          message: `${vendor.storeName} cancelled Order #${existingOrder.orderNumber}. ${body.reason || ""}`.trim(),
+          link: `/orders/${existingOrder.id}`,
+        }).catch(() => {});
+      }
+
+      if (existingOrder.buyerEmail) {
+        await notificationService.notifyBuyerOrderCancelled({
           email: existingOrder.buyerEmail,
           orderNumber: existingOrder.orderNumber,
           buyerName: existingOrder.buyerName || "Student",

@@ -3,6 +3,7 @@ import { prisma } from "@/lib/prisma";
 import { calculateEffectivePayoutEligibility } from "@/lib/escrow";
 import { sendPayout, getMerchantBalance } from "@/lib/payments/flutterwave";
 import { createNotification } from "@/lib/notifications";
+import { notificationService } from "@/lib/email/notification-service";
 
 export const dynamic = "force-dynamic";
 
@@ -60,6 +61,7 @@ async function handleCronRelease(req: NextRequest) {
         vendor: {
           include: {
             sellerBankAccount: true,
+            user: { select: { email: true } },
           },
         },
         dispute: true,
@@ -223,6 +225,28 @@ async function handleCronRelease(req: NextRequest) {
             message: `Payout of ₦${sellerAmount.toLocaleString()} for Order #${order.orderNumber} has been released to your verified bank account.`,
             link: "/dashboard/wallet",
           }).catch(() => {});
+
+          if (seller.user?.email) {
+            await notificationService.notifyVendorPayoutStatus({
+              email: seller.user.email,
+              orderNumber: order.orderNumber,
+              storeName: seller.storeName,
+              amount: sellerAmount,
+              status: "PAID",
+              bankName: bankAccount?.bankName || seller.bankName || undefined,
+              accountNumberMasked: accountNumber ? `******${accountNumber.slice(-4)}` : undefined,
+            }).catch(() => {});
+          }
+
+          if (order.buyerId) {
+            await createNotification({
+              userId: order.buyerId,
+              type: "ORDER_STATUS",
+              title: `Order #${order.orderNumber} Completed`,
+              message: `Your inspection window closed with no disputes. Payment for Order #${order.orderNumber} has been released to ${seller.storeName}.`,
+              link: `/orders/${order.id}`,
+            }).catch(() => {});
+          }
         } else {
           // Queued on banking rails
           await prisma.payout.update({

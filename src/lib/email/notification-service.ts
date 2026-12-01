@@ -511,6 +511,48 @@ class NotificationService {
       payload: data,
     });
   }
+
+  async notifyBuyerNewArrivals(data: {
+    email: string;
+    recipientName: string;
+    campusName?: string;
+    items: Array<{
+      id: string;
+      title: string;
+      price: number;
+      storeName: string;
+      campusName?: string;
+      imageUrl?: string;
+    }>;
+    shopUrl?: string;
+    unsubscribeUrl?: string;
+    awaitDispatch?: boolean;
+  }) {
+    return this.enqueue({
+      recipient: data.email,
+      templateId: "buyer_new_arrivals",
+      priority: "NORMAL",
+      awaitDispatch: data.awaitDispatch ?? true,
+      payload: data,
+    });
+  }
+
+  async notifyChatMessage(data: {
+    email: string;
+    recipientName: string;
+    senderName: string;
+    messagePreview: string;
+    productTitle?: string;
+    chatUrl?: string;
+  }) {
+    return this.enqueue({
+      recipient: data.email,
+      templateId: "chat_message_alert",
+      priority: "HIGH",
+      awaitDispatch: true,
+      payload: data,
+    });
+  }
 }
 
 export const notificationService = new NotificationService();

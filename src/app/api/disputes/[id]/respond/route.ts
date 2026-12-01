@@ -1,7 +1,8 @@
 import { NextRequest, NextResponse } from "next/server";
 import { prisma } from "@/lib/prisma";
 import { getSession } from "@/lib/auth";
-import { createNotification } from "@/lib/notifications";
+import { createNotification, notifyAllSuperAdmins } from "@/lib/notifications";
+import { notificationService } from "@/lib/email/notification-service";
 
 export const dynamic = "force-dynamic";
 
@@ -31,7 +32,11 @@ export async function POST(
       include: {
         order: {
           include: {
-            vendor: true,
+            vendor: {
+              include: {
+                user: { select: { email: true } },
+              },
+            },
           },
         },
       },
@@ -109,7 +114,7 @@ export async function POST(
       },
     });
 
-    // Notify the other party
+    // Notify the other party & admins
     if (isSeller && dispute.buyerId) {
       await createNotification({
         userId: dispute.buyerId,
@@ -118,6 +123,16 @@ export async function POST(
         message: `The seller responded to your dispute on Order #${dispute.order.orderNumber}. Platform mediators are reviewing both submissions.`,
         link: `/orders/${dispute.order.id}`,
       }).catch(() => {});
+
+      if (dispute.order.buyerEmail) {
+        await notificationService.notifyBuyerDisputeUpdate({
+          email: dispute.order.buyerEmail,
+          orderNumber: dispute.order.orderNumber,
+          buyerName: dispute.order.buyerName || "Student",
+          status: "OPENED",
+          reason: `Seller responded: ${responseText ? responseText.slice(0, 120) : "New evidence submitted"}`,
+        }).catch(() => {});
+      }
     } else if (isBuyer && dispute.order.vendor?.userId) {
       await createNotification({
         userId: dispute.order.vendor.userId,
@@ -125,6 +140,25 @@ export async function POST(
         title: "Buyer Added Dispute Information",
         message: `The buyer submitted additional evidence for Order #${dispute.order.orderNumber}.`,
         link: `/dashboard/orders`,
+      }).catch(() => {});
+
+      if (dispute.order.vendor.user?.email) {
+        await notificationService.notifyVendorDisputeOpened({
+          email: dispute.order.vendor.user.email,
+          orderNumber: dispute.order.orderNumber,
+          storeName: dispute.order.vendor.storeName,
+          reason: `Buyer update: ${responseText ? responseText.slice(0, 120) : "New evidence uploaded"}`,
+          buyerName: dispute.order.buyerName || "Buyer",
+          amount: dispute.order.totalAmount,
+        }).catch(() => {});
+      }
+    }
+
+    if (!isAdmin) {
+      await notifyAllSuperAdmins({
+        title: `Dispute Update: Order #${dispute.order.orderNumber}`,
+        message: `${isSeller ? "Seller" : "Buyer"} submitted a response on dispute #${dispute.order.orderNumber}.`,
+        link: "/admin/disputes",
       }).catch(() => {});
     }
 

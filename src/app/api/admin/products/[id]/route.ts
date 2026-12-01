@@ -4,6 +4,7 @@ import { NextResponse } from "next/server";
 import { prisma } from "@/lib/prisma";
 import { requireAdmin } from "@/lib/auth";
 import { notificationService } from "@/lib/email/notification-service";
+import { createNotification } from "@/lib/notifications";
 
 export async function PATCH(
   request: Request,
@@ -21,12 +22,25 @@ export async function PATCH(
         ...(isFeatured !== undefined ? { isFeatured } : {}),
       },
       include: {
-        vendor: { select: { storeName: true, user: { select: { email: true } } } },
+        vendor: { select: { userId: true, storeName: true, user: { select: { email: true } } } },
       },
     });
 
+    if (status && updated.vendor?.userId) {
+      await createNotification({
+        userId: updated.vendor.userId,
+        type: "SYSTEM",
+        title: `Listing ${updated.status}: ${updated.title}`,
+        message:
+          updated.status === "PUBLISHED"
+            ? `Your product "${updated.title}" is now live on the marketplace.`
+            : `Your listing "${updated.title}" status changed to ${updated.status}.${body.rejectionReason ? ` Reason: ${body.rejectionReason}` : ""}`,
+        link: "/dashboard/products",
+      }).catch(() => {});
+    }
+
     if (status && updated.vendor?.user?.email) {
-      notificationService.notifyVendorProductModeration({
+      await notificationService.notifyVendorProductModeration({
         email: updated.vendor.user.email,
         productTitle: updated.title,
         storeName: updated.vendor.storeName,

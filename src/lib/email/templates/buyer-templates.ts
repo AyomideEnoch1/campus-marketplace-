@@ -576,3 +576,183 @@ export function renderBuyerAbandonedCart(
   const text = `${subject}\n\nHello ${props.buyerName},\nYour cart is waiting: ${cartUrl}\nTotal: ${formatNaira(props.totalAmount)}`;
   return { subject, html, text };
 }
+
+function escapeHtmlText(value: string): string {
+  return String(value || "")
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;")
+    .replace(/'/g, "&#39;");
+}
+
+export interface BuyerNewArrivalsProps {
+  recipientName: string;
+  campusName?: string;
+  items: Array<{
+    id: string;
+    title: string;
+    price: number;
+    storeName: string;
+    campusName?: string;
+    imageUrl?: string;
+  }>;
+  shopUrl?: string;
+  unsubscribeUrl?: string;
+}
+
+export function renderBuyerNewArrivals(
+  props: BuyerNewArrivalsProps
+): RenderedEmail {
+  const shopUrl = props.shopUrl || `${APP_BASE_URL}/shop?sort=newest`;
+  const campusText = props.campusName ? ` on ${props.campusName}` : "";
+  const subject = `Fresh New Arrivals${campusText} on ọjà! ✨`;
+  const preheader = `${props.items.length} newly uploaded campus listings just landed. Check out what's new!`;
+
+  const itemsHtml = props.items
+    .slice(0, 6)
+    .map((item) => {
+      const productUrl = `${APP_BASE_URL}/product/${item.id}`;
+      const safeTitle = escapeHtmlText(item.title);
+      const safeStore = escapeHtmlText(item.storeName);
+      const safeCampus = item.campusName ? ` • ${escapeHtmlText(item.campusName)}` : "";
+      const imgTag = item.imageUrl
+        ? `<img src="${escapeHtmlText(item.imageUrl)}" alt="${safeTitle}" width="56" height="56" style="width: 56px; height: 56px; object-fit: cover; border-radius: 8px; display: block; border: 1px solid #e2e8f0;" />`
+        : `<div style="width: 56px; height: 56px; border-radius: 8px; background-color: #ecfdf5; text-align: center; line-height: 56px; font-size: 22px;">🛍️</div>`;
+
+      return `
+      <tr>
+        <td style="padding: 12px 0; border-bottom: 1px solid #f1f5f9;">
+          <table width="100%" cellpadding="0" cellspacing="0">
+            <tr>
+              <td width="68" valign="top" style="padding-right: 12px;">
+                <a href="${productUrl}" style="text-decoration: none;">${imgTag}</a>
+              </td>
+              <td valign="middle">
+                <a href="${productUrl}" style="font-size: 14px; font-weight: 700; color: #0f172a; text-decoration: none; display: block; margin-bottom: 4px;">
+                  ${safeTitle}
+                </a>
+                <span style="font-size: 12px; color: #64748b; display: block;">
+                  Sold by ${safeStore}${safeCampus}
+                </span>
+              </td>
+              <td align="right" valign="middle" style="white-space: nowrap; padding-left: 12px;">
+                <div style="font-size: 14px; font-weight: 800; color: #10b981;">
+                  ${formatNaira(item.price)}
+                </div>
+                <a href="${productUrl}" style="font-size: 11px; font-weight: 700; color: #0f172a; text-decoration: underline;">
+                  View
+                </a>
+              </td>
+            </tr>
+          </table>
+        </td>
+      </tr>
+    `;
+    })
+    .join("");
+
+  const contentHtml = `
+    <div style="background-color: #ecfdf5; border: 1px solid #a7f3d0; border-radius: 8px; padding: 10px 14px; margin-bottom: 20px;">
+      <span style="color: #065f46; font-size: 12px; font-weight: 700; text-transform: uppercase;">New Arrivals Digest</span>
+    </div>
+
+    <h1 style="margin: 0 0 14px 0; font-size: 20px; font-weight: 800; color: #0f172a;">
+      New Products Just Uploaded${escapeHtmlText(campusText)}! 🛍️
+    </h1>
+
+    <p style="margin: 0 0 16px 0; font-size: 14px; line-height: 22px; color: #334155;">
+      Hello <strong>${escapeHtmlText(props.recipientName)}</strong>,
+    </p>
+
+    <p style="margin: 0 0 20px 0; font-size: 14px; line-height: 22px; color: #334155;">
+      Student vendors have uploaded fresh items on ${BRAND_NAME}. Take a quick look before the best campus deals sell out — every purchase is protected by campus escrow.
+    </p>
+
+    <div style="background-color: #f8fafc; border: 1px solid #e2e8f0; border-radius: 10px; padding: 8px 16px; margin-bottom: 24px;">
+      <table width="100%" cellpadding="0" cellspacing="0">
+        ${itemsHtml}
+      </table>
+    </div>
+
+    <div style="text-align: center; margin: 28px 0;">
+      <a href="${shopUrl}" style="display: inline-block; background-color: #10b981; color: #ffffff; text-decoration: none; padding: 12px 28px; border-radius: 8px; font-size: 14px; font-weight: 700;">
+        Browse All New Arrivals &rarr;
+      </a>
+    </div>
+  `;
+
+  const html = baseEmailWrapper({
+    title: subject,
+    preheader,
+    contentHtml,
+    isMarketing: true,
+    unsubscribeUrl: props.unsubscribeUrl,
+  });
+
+  const textList = props.items
+    .slice(0, 6)
+    .map((i) => `- ${i.title} (${formatNaira(i.price)}) by ${i.storeName}: ${APP_BASE_URL}/product/${i.id}`)
+    .join("\n");
+  const text = `${subject}\n\nHello ${props.recipientName},\nFresh products just landed on ${BRAND_NAME}:\n\n${textList}\n\nBrowse all: ${shopUrl}${props.unsubscribeUrl ? `\n\nUnsubscribe: ${props.unsubscribeUrl}` : ""}`;
+
+  return { subject, html, text };
+}
+
+export interface ChatMessageAlertProps {
+  recipientName: string;
+  senderName: string;
+  messagePreview: string;
+  productTitle?: string;
+  chatUrl?: string;
+}
+
+export function renderChatMessageAlert(
+  props: ChatMessageAlertProps
+): RenderedEmail {
+  const chatPath = props.chatUrl && props.chatUrl.startsWith("http")
+    ? props.chatUrl
+    : `${APP_BASE_URL}${props.chatUrl || "/messages"}`;
+  const safeSender = escapeHtmlText(props.senderName);
+  const safeRecipient = escapeHtmlText(props.recipientName);
+  const safePreview = escapeHtmlText(props.messagePreview);
+  const subject = `New message from ${props.senderName} on ọjà 💬`;
+  const preheader = `${props.senderName} sent you a message: "${props.messagePreview.slice(0, 80)}"`;
+
+  const contentHtml = `
+    <div style="background-color: #eff6ff; border: 1px solid #bfdbfe; border-radius: 8px; padding: 10px 14px; margin-bottom: 20px;">
+      <span style="color: #1e40af; font-size: 12px; font-weight: 700; text-transform: uppercase;">In-App Chat Notification</span>
+    </div>
+
+    <h1 style="margin: 0 0 14px 0; font-size: 20px; font-weight: 800; color: #0f172a;">
+      You Have a New Chat Message 💬
+    </h1>
+
+    <p style="margin: 0 0 14px 0; font-size: 14px; line-height: 22px; color: #334155;">
+      Hello <strong>${safeRecipient}</strong>,
+    </p>
+
+    <p style="margin: 0 0 16px 0; font-size: 14px; line-height: 22px; color: #334155;">
+      <strong>${safeSender}</strong> sent you a message on ${BRAND_NAME}${props.productTitle ? ` regarding <strong>${escapeHtmlText(props.productTitle)}</strong>` : ""}. Check your chat to reply:
+    </p>
+
+    <div style="background-color: #f8fafc; border-left: 4px solid #10b981; border-radius: 6px; padding: 14px 16px; margin-bottom: 24px; font-size: 14px; color: #0f172a; line-height: 21px;">
+      "${safePreview}"
+    </div>
+
+    <div style="text-align: center; margin: 28px 0;">
+      <a href="${chatPath}" style="display: inline-block; background-color: #10b981; color: #ffffff; text-decoration: none; padding: 12px 28px; border-radius: 8px; font-size: 14px; font-weight: 700;">
+        Open Chat &amp; Reply &rarr;
+      </a>
+    </div>
+  `;
+
+  const html = baseEmailWrapper({
+    title: subject,
+    preheader,
+    contentHtml,
+  });
+
+  const text = `${subject}\n\nHello ${props.recipientName},\n${props.senderName} sent you a message${props.productTitle ? ` regarding ${props.productTitle}` : ""}:\n"${props.messagePreview}"\n\nOpen chat to reply: ${chatPath}`;
+  return { subject, html, text };
+}

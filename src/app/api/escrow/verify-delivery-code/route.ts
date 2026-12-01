@@ -158,9 +158,20 @@ export async function POST(req: NextRequest) {
         }).catch(() => {});
       }
 
+      // In-app Notification for Vendor
+      if (order.vendor?.userId) {
+        await createNotification({
+          userId: order.vendor.userId,
+          type: "ORDER_STATUS",
+          title: `Handover Verified (#${order.orderNumber})`,
+          message: `Delivery code verified for Order #${order.orderNumber}. Payout releases as soon as the buyer confirms satisfaction or when the 24h inspection timer ends.`,
+          link: `/dashboard/orders`,
+        }).catch(() => {});
+      }
+
       // Email Notification to Buyer
       if (order.buyerEmail) {
-        notificationService.notifyBuyerOrderDelivered({
+        await notificationService.notifyBuyerOrderDelivered({
           email: order.buyerEmail,
           orderNumber: order.orderNumber,
           buyerName: order.buyerName || "Student",

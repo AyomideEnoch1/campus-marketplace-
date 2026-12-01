@@ -253,43 +253,75 @@ export async function verifyOrderPayment(
   // Dispatch confirmation notifications with the 6-digit delivery code
   try {
     const { notificationService } = await import("@/lib/email/notification-service");
+    const { createNotification } = await import("@/lib/notifications");
+    const notifyTasks: Promise<any>[] = [];
+
+    if (order.buyerId) {
+      notifyTasks.push(
+        createNotification({
+          userId: order.buyerId,
+          type: "ORDER_STATUS",
+          title: `Payment Secured (#${order.orderNumber})`,
+          message: `Your payment is held in escrow. Your 6-digit delivery handover code is ${rawDeliveryCode}. Share it ONLY in person after checking your item.`,
+          link: `/orders/${order.id}`,
+        }).catch(() => {})
+      );
+    }
+
+    if ((order.vendor as any)?.userId) {
+      notifyTasks.push(
+        createNotification({
+          userId: (order.vendor as any).userId,
+          type: "ORDER_CREATED",
+          title: `New Paid Escrow Order #${order.orderNumber}!`,
+          message: `${order.buyerName || "A buyer"} paid ₦${Number(order.totalAmount || order.subtotal).toLocaleString()} into escrow. Coordinate meetup for handover.`,
+          link: "/dashboard/orders",
+        }).catch(() => {})
+      );
+    }
 
     if (order.buyerEmail) {
-      notificationService
-        .notifyBuyerOrderConfirmed({
-          email: order.buyerEmail,
-          orderNumber: order.orderNumber,
-          buyerName: order.buyerName || "Student",
-          items: order.items.map((it: any) => ({
-            title: it.product?.title || it.variantDetails || "Campus Item",
-            quantity: it.quantity,
-            price: Number(it.unitPrice),
-          })),
-          totalAmount: Number(order.totalAmount || order.subtotal),
-          deliveryCode: rawDeliveryCode,
-          meetupPoint: order.deliveryAddress || "Campus Meetup Zone",
-        })
-        .catch((e) => console.warn("[VerifyOrderPayment] Buyer confirmation email error:", e));
+      notifyTasks.push(
+        notificationService
+          .notifyBuyerOrderConfirmed({
+            email: order.buyerEmail,
+            orderNumber: order.orderNumber,
+            buyerName: order.buyerName || "Student",
+            items: order.items.map((it: any) => ({
+              title: it.product?.title || it.variantDetails || "Campus Item",
+              quantity: it.quantity,
+              price: Number(it.unitPrice),
+            })),
+            totalAmount: Number(order.totalAmount || order.subtotal),
+            deliveryCode: rawDeliveryCode,
+            meetupPoint: order.deliveryAddress || "Campus Meetup Zone",
+          })
+          .catch((e) => console.warn("[VerifyOrderPayment] Buyer confirmation email error:", e))
+      );
     }
 
     const vendorEmail = (order.vendor as any)?.user?.email;
     if (vendorEmail) {
-      notificationService
-        .notifyVendorNewOrder({
-          email: vendorEmail,
-          orderNumber: order.orderNumber,
-          storeName: order.vendor.storeName,
-          buyerName: order.buyerName || "Student",
-          items: order.items.map((it: any) => ({
-            title: it.product?.title || it.variantDetails || "Campus Item",
-            quantity: it.quantity,
-            price: Number(it.unitPrice),
-          })),
-          payoutAmount: Number(order.seller_amount || order.subtotal),
-          meetupPoint: order.deliveryAddress || "Campus Meetup Zone",
-        })
-        .catch((e) => console.warn("[VerifyOrderPayment] Vendor new order email error:", e));
+      notifyTasks.push(
+        notificationService
+          .notifyVendorNewOrder({
+            email: vendorEmail,
+            orderNumber: order.orderNumber,
+            storeName: order.vendor.storeName,
+            buyerName: order.buyerName || "Student",
+            items: order.items.map((it: any) => ({
+              title: it.product?.title || it.variantDetails || "Campus Item",
+              quantity: it.quantity,
+              price: Number(it.unitPrice),
+            })),
+            payoutAmount: Number(order.seller_amount || order.subtotal),
+            meetupPoint: order.deliveryAddress || "Campus Meetup Zone",
+          })
+          .catch((e) => console.warn("[VerifyOrderPayment] Vendor new order email error:", e))
+      );
     }
+
+    await Promise.allSettled(notifyTasks);
   } catch (emailErr) {
     console.warn("[VerifyOrderPayment] Notification dispatch error:", emailErr);
   }

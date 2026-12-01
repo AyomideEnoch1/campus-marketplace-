@@ -82,6 +82,8 @@ const TEMPLATE_OPTIONS = [
   { id: "buyer_order_delivered", label: "Buyer: Order Delivered & Escrow Released" },
   { id: "buyer_dispute_update", label: "Buyer: Dispute Update & Refund Issued" },
   { id: "buyer_abandoned_cart", label: "Buyer: Abandoned Bag Reminder" },
+  { id: "buyer_new_arrivals", label: "Buyer: Newly Uploaded Products / New Arrivals" },
+  { id: "chat_message_alert", label: "Chat: New In-App Message Alert" },
 ];
 
 export function AdminEmailsClient({
@@ -104,6 +106,7 @@ export function AdminEmailsClient({
   const [testEmail, setTestEmail] = React.useState(adminEmail);
   const [sendingTest, setSendingTest] = React.useState(false);
   const [processingQueue, setProcessingQueue] = React.useState(false);
+  const [sendingNewArrivals, setSendingNewArrivals] = React.useState(false);
 
   // Fetch / refresh email logs
   const fetchLogs = async () => {
@@ -143,6 +146,27 @@ export function AdminEmailsClient({
       toast.error(err.message || "Failed to trigger queue processing");
     } finally {
       setProcessingQueue(false);
+    }
+  };
+
+  // Trigger New Arrivals Digest manually
+  const handleSendNewArrivals = async () => {
+    setSendingNewArrivals(true);
+    try {
+      const res = await fetch("/api/cron/new-arrivals", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ days: 7, cooldownHours: 72 }),
+      });
+      const data = await res.json();
+      if (!res.ok) throw new Error(data.error || "Failed to dispatch new arrivals digest");
+
+      toast.success(data.message || `Sent new arrivals digest to ${data.sentCount || 0} user(s).`);
+      fetchLogs();
+    } catch (err: any) {
+      toast.error(err.message || "Failed to send new arrivals digest");
+    } finally {
+      setSendingNewArrivals(false);
     }
   };
 
@@ -215,7 +239,16 @@ export function AdminEmailsClient({
           </p>
         </div>
 
-        <div className="flex items-center gap-2">
+        <div className="flex flex-wrap items-center gap-2">
+          <Button
+            onClick={handleSendNewArrivals}
+            disabled={sendingNewArrivals}
+            className="bg-amber-600 hover:bg-amber-500 text-white rounded-xl text-xs font-bold gap-2 shadow-sm"
+          >
+            <Sparkles className={`w-3.5 h-3.5 ${sendingNewArrivals ? "animate-pulse" : ""}`} />
+            <span>{sendingNewArrivals ? "Sending..." : "Send New Arrivals"}</span>
+          </Button>
+
           <Button
             onClick={handleProcessQueue}
             disabled={processingQueue}

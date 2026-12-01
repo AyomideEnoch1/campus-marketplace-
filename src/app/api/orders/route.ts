@@ -352,59 +352,71 @@ export async function POST(request: Request) {
     const buyerCampus = session?.id ? await getUserCampus(session.id) : null;
     const campusDisplayName = buyerCampus?.name || vendor.campus?.name || "Campus";
 
+    const emailPromises: Promise<any>[] = [];
+
     if (buyerEmail) {
-      sendOrderConfirmationEmail(buyerEmail, {
-        buyerName,
-        orderNumber: newOrder.orderNumber,
-        items: items.map((i) => ({
-          title: `Item #${i.productId.slice(-5)}`,
-          quantity: i.quantity,
-          price: i.unitPrice,
-        })),
-        totalAmount,
-        campusName: campusDisplayName,
-        meetupPoint: finalDeliveryAddress,
-      }).catch((err) => console.error("Buyer confirmation email error:", err));
+      emailPromises.push(
+        sendOrderConfirmationEmail(buyerEmail, {
+          buyerName,
+          orderNumber: newOrder.orderNumber,
+          items: items.map((i) => ({
+            title: `Item #${i.productId.slice(-5)}`,
+            quantity: i.quantity,
+            price: i.unitPrice,
+          })),
+          totalAmount,
+          campusName: campusDisplayName,
+          meetupPoint: finalDeliveryAddress,
+        }).catch((err) => console.error("Buyer confirmation email error:", err))
+      );
     }
 
     if (vendor.user?.email) {
-      sendVendorOrderNotificationEmail(vendor.user.email, {
-        storeName: vendor.storeName,
-        orderNumber: newOrder.orderNumber,
-        buyerName,
-        buyerPhone,
-        items: items.map((i) => ({
-          title: `Item #${i.productId.slice(-5)}`,
-          quantity: i.quantity,
-          price: i.unitPrice,
-        })),
-        payoutAmount: totalAmount,
-        campusName: campusDisplayName,
-        meetupPoint: finalDeliveryAddress,
-      }).catch((err) => console.error("Vendor order notification email error:", err));
+      emailPromises.push(
+        sendVendorOrderNotificationEmail(vendor.user.email, {
+          storeName: vendor.storeName,
+          orderNumber: newOrder.orderNumber,
+          buyerName,
+          buyerPhone,
+          items: items.map((i) => ({
+            title: `Item #${i.productId.slice(-5)}`,
+            quantity: i.quantity,
+            price: i.unitPrice,
+          })),
+          payoutAmount: totalAmount,
+          campusName: campusDisplayName,
+          meetupPoint: finalDeliveryAddress,
+        }).catch((err) => console.error("Vendor order notification email error:", err))
+      );
     }
 
     // In-App Real-Time Notification for Vendor
     if (vendor.user?.id) {
-      createNotification({
-        userId: vendor.user.id,
-        type: "ORDER_CREATED",
-        title: `New Order #${newOrder.orderNumber}! 🛍️`,
-        message: `${buyerName} placed an order (${items.length} items • ₦${totalAmount.toLocaleString()})`,
-        link: "/dashboard/orders",
-      }).catch((e) => console.error("Vendor order notification error:", e));
+      emailPromises.push(
+        createNotification({
+          userId: vendor.user.id,
+          type: "ORDER_CREATED",
+          title: `New Order #${newOrder.orderNumber}! 🛍️`,
+          message: `${buyerName} placed an order (${items.length} items • ₦${totalAmount.toLocaleString()})`,
+          link: "/dashboard/orders",
+        }).catch((e) => console.error("Vendor order notification error:", e))
+      );
     }
 
     // In-App Real-Time Notification for Buyer
     if (session?.id) {
-      createNotification({
-        userId: session.id,
-        type: "ORDER_STATUS",
-        title: `Order #${newOrder.orderNumber} Confirmed 🎉`,
-        message: `Your payment is secured in escrow. Awaiting campus pickup.`,
-        link: "/orders",
-      }).catch((e) => console.error("Buyer order notification error:", e));
+      emailPromises.push(
+        createNotification({
+          userId: session.id,
+          type: "ORDER_STATUS",
+          title: `Order #${newOrder.orderNumber} Confirmed 🎉`,
+          message: `Your payment is secured in escrow. Awaiting campus pickup.`,
+          link: "/orders",
+        }).catch((e) => console.error("Buyer order notification error:", e))
+      );
     }
+
+    await Promise.allSettled(emailPromises);
 
     return NextResponse.json({
       success: true,

@@ -34,7 +34,9 @@ export type EmailTemplateId =
   | "buyer_order_cancelled"
   | "buyer_dispute_update"
   | "buyer_refund_issued"
-  | "buyer_abandoned_cart";
+  | "buyer_abandoned_cart"
+  | "buyer_new_arrivals"
+  | "chat_message_alert";
 
 export interface BaseTemplateProps {
   recipientName?: string;

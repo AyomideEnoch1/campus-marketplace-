@@ -1,7 +1,7 @@
 import { NextResponse } from "next/server";
 import { prisma } from "@/lib/prisma";
 import { getSession } from "@/lib/auth";
-import { createNotification } from "@/lib/notifications";
+import { dispatchChatMessageNotification } from "@/lib/notifications";
 
 export const dynamic = "force-dynamic";
 
@@ -114,6 +114,7 @@ export async function POST(
       include: {
         vendor: { select: { userId: true, storeName: true } },
         buyer: { select: { id: true, fullName: true } },
+        product: { select: { title: true } },
       },
     });
 
@@ -155,16 +156,17 @@ export async function POST(
       },
     });
 
-    // Dispatch real-time notification to the recipient
+    // Dispatch real-time in-app, push, and email notifications to the recipient
     const isSenderBuyer = session.id === conversation.buyerId;
     const recipientUserId = isSenderBuyer ? conversation.vendor.userId : conversation.buyerId;
     const senderName = isSenderBuyer ? (conversation.buyer.fullName || "Student Buyer") : conversation.vendor.storeName;
 
-    createNotification({
-      userId: recipientUserId,
-      type: "CHAT_MESSAGE",
-      title: `Message from ${senderName}`,
-      message: content.trim().slice(0, 100),
+    await dispatchChatMessageNotification({
+      conversationId: conversation.id,
+      recipientUserId,
+      senderName,
+      messageContent: content.trim(),
+      productTitle: conversation.product?.title,
       link: isSenderBuyer ? "/dashboard/messages" : "/messages",
     }).catch((e) => console.error("Chat notification error:", e));
 

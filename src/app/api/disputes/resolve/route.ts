@@ -3,6 +3,7 @@ import { prisma } from "@/lib/prisma";
 import { getSession } from "@/lib/auth";
 import { refund, sendPayout } from "@/lib/payments/flutterwave";
 import { notificationService } from "@/lib/email/notification-service";
+import { createNotification } from "@/lib/notifications";
 
 export const dynamic = "force-dynamic";
 
@@ -37,6 +38,7 @@ export async function POST(req: NextRequest) {
             vendor: {
               include: {
                 sellerBankAccount: true,
+                user: { select: { email: true } },
               },
             },
             payments: true,
@@ -122,13 +124,42 @@ export async function POST(req: NextRequest) {
       ]);
 
       if (order.buyerEmail) {
-        notificationService.notifyBuyerDisputeUpdate({
+        await notificationService.notifyBuyerDisputeUpdate({
           email: order.buyerEmail,
           orderNumber: order.orderNumber,
           buyerName: order.buyerName || "Student",
           status: "RESOLVED_REFUNDED",
           refundAmount: totalOrderAmount,
           notes: resolutionNotes || "Full refund credited to buyer.",
+        }).catch(() => {});
+      }
+
+      if (order.buyerId) {
+        await createNotification({
+          userId: order.buyerId,
+          type: "ORDER_STATUS",
+          title: `Dispute Resolved: Full Refund (#${order.orderNumber})`,
+          message: `Your dispute on Order #${order.orderNumber} was resolved in your favor. A refund of ₦${totalOrderAmount.toLocaleString()} has been issued.`,
+          link: `/orders/${order.id}`,
+        }).catch(() => {});
+      }
+
+      if (seller.userId) {
+        await createNotification({
+          userId: seller.userId,
+          type: "ORDER_STATUS",
+          title: `Dispute Resolved: Refunded (#${order.orderNumber})`,
+          message: `Admin resolved the dispute on Order #${order.orderNumber} with a buyer refund. ${resolutionNotes || ""}`.trim(),
+          link: `/dashboard/orders`,
+        }).catch(() => {});
+      }
+
+      if (seller.user?.email) {
+        await notificationService.notifyVendorOrderCancelled({
+          email: seller.user.email,
+          orderNumber: order.orderNumber,
+          storeName: seller.storeName,
+          reason: resolutionNotes || "Dispute resolved in buyer's favor (full refund issued).",
         }).catch(() => {});
       }
 
@@ -198,6 +229,46 @@ export async function POST(req: NextRequest) {
           },
         }),
       ]);
+
+      if (order.buyerEmail) {
+        await notificationService.notifyBuyerDisputeUpdate({
+          email: order.buyerEmail,
+          orderNumber: order.orderNumber,
+          buyerName: order.buyerName || "Student",
+          status: "REJECTED",
+          notes: resolutionNotes || "Dispute reviewed and escrow funds released to seller.",
+        }).catch(() => {});
+      }
+
+      if (order.buyerId) {
+        await createNotification({
+          userId: order.buyerId,
+          type: "ORDER_STATUS",
+          title: `Dispute Closed (#${order.orderNumber})`,
+          message: `Admin reviewed Order #${order.orderNumber} and released escrow funds to ${seller.storeName}.`,
+          link: `/orders/${order.id}`,
+        }).catch(() => {});
+      }
+
+      if (seller.userId) {
+        await createNotification({
+          userId: seller.userId,
+          type: "ESCROW_RELEASED",
+          title: `Dispute Resolved: Payout Released (#${order.orderNumber})`,
+          message: `Dispute on Order #${order.orderNumber} was resolved in your favor. ₦${sellerAmount.toLocaleString()} has been released.`,
+          link: `/dashboard/wallet`,
+        }).catch(() => {});
+      }
+
+      if (seller.user?.email) {
+        await notificationService.notifyVendorPayoutStatus({
+          email: seller.user.email,
+          orderNumber: order.orderNumber,
+          storeName: seller.storeName,
+          amount: sellerAmount,
+          status: "PAID",
+        }).catch(() => {});
+      }
 
       return NextResponse.json({
         success: true,
@@ -288,6 +359,47 @@ export async function POST(req: NextRequest) {
           },
         }),
       ]);
+
+      if (order.buyerEmail) {
+        await notificationService.notifyBuyerDisputeUpdate({
+          email: order.buyerEmail,
+          orderNumber: order.orderNumber,
+          buyerName: order.buyerName || "Student",
+          status: "RESOLVED_REFUNDED",
+          refundAmount: splitRefund,
+          notes: resolutionNotes || `Split resolution: ₦${splitRefund.toLocaleString()} refunded to you.`,
+        }).catch(() => {});
+      }
+
+      if (order.buyerId) {
+        await createNotification({
+          userId: order.buyerId,
+          type: "ORDER_STATUS",
+          title: `Dispute Resolved: Partial Refund (#${order.orderNumber})`,
+          message: `Split resolution on Order #${order.orderNumber}: ₦${splitRefund.toLocaleString()} refunded to you.`,
+          link: `/orders/${order.id}`,
+        }).catch(() => {});
+      }
+
+      if (seller.userId) {
+        await createNotification({
+          userId: seller.userId,
+          type: "ESCROW_RELEASED",
+          title: `Dispute Split Resolved (#${order.orderNumber})`,
+          message: `Split resolution on Order #${order.orderNumber}: ₦${splitRelease.toLocaleString()} released to your payout account.`,
+          link: `/dashboard/wallet`,
+        }).catch(() => {});
+      }
+
+      if (seller.user?.email) {
+        await notificationService.notifyVendorPayoutStatus({
+          email: seller.user.email,
+          orderNumber: order.orderNumber,
+          storeName: seller.storeName,
+          amount: splitRelease,
+          status: "PAID",
+        }).catch(() => {});
+      }
 
       return NextResponse.json({
         success: true,

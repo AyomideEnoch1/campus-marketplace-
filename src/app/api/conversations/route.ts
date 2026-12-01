@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
 import { prisma } from "@/lib/prisma";
 import { getSession } from "@/lib/auth";
+import { dispatchChatMessageNotification } from "@/lib/notifications";
 
 export const dynamic = "force-dynamic";
 
@@ -208,6 +209,17 @@ export async function POST(request: Request) {
           lastMessageAt: new Date(),
         },
       });
+    }
+
+    if (initialMessage && initialMessage.trim()) {
+      await dispatchChatMessageNotification({
+        conversationId: conversation.id,
+        recipientUserId: vendor.userId,
+        senderName: session.fullName || "Student Buyer",
+        messageContent: initialMessage.trim(),
+        productTitle: conversation.product?.title,
+        link: "/dashboard/messages",
+      }).catch((e) => console.error("Initial chat notification error:", e));
     }
 
     return NextResponse.json({ success: true, conversation });

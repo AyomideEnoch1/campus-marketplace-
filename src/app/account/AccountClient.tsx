@@ -32,6 +32,7 @@ import { useUpdateAccountMutation } from "@/hooks/use-account-query";
 import { useLogout } from "@/hooks/use-auth-query";
 import { SignoutModal } from "@/components/ui/SignoutModal";
 import { DeviceNotificationPrompt } from "@/components/notifications/DeviceNotificationPrompt";
+import { EmailPreferencesCard } from "@/components/notifications/EmailPreferencesCard";
 
 interface AccountUser {
   id: string;
@@ -660,6 +661,9 @@ export function AccountClient({ initialUser, availableCampuses = [] }: AccountCl
                 )}
               </div>
             )}
+
+            {/* Email Notification Preferences */}
+            <EmailPreferencesCard />
           </div>
         </div>
       </div>

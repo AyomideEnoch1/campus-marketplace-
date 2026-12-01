@@ -8,6 +8,8 @@ import {
   recalculateProductRatingAggregates,
   recalculateSellerRatingAggregates,
 } from "@/lib/reviews-anti-abuse";
+import { createNotification } from "@/lib/notifications";
+import { notificationService } from "@/lib/email/notification-service";
 
 export async function POST(request: Request) {
   try {
@@ -50,7 +52,11 @@ export async function POST(request: Request) {
       include: {
         order: {
           include: {
-            vendor: true,
+            vendor: {
+              include: {
+                user: { select: { id: true, email: true } },
+              },
+            },
           },
         },
         product: true,
@@ -183,6 +189,29 @@ export async function POST(request: Request) {
 
     // Recalculate product aggregates
     await recalculateProductRatingAggregates(orderItem.productId);
+
+    // Notify vendor of new review (In-app + Email)
+    if (!validation.flaggedReason && orderItem.order.vendor?.userId) {
+      const reviewerName = newReview.buyer?.fullName || "A Verified Buyer";
+      await createNotification({
+        userId: orderItem.order.vendor.userId,
+        type: "SYSTEM",
+        title: `New ${Math.round(numRating)}★ Review on ${orderItem.product.title}`,
+        message: `${reviewerName} left a ${Math.round(numRating)}-star review${comment ? `: "${comment.trim().slice(0, 80)}"` : "."}`,
+        link: `/product/${orderItem.productId}`,
+      }).catch(() => {});
+
+      if (orderItem.order.vendor.user?.email) {
+        await notificationService.notifyVendorNewReview({
+          email: orderItem.order.vendor.user.email,
+          storeName: orderItem.order.vendor.storeName,
+          reviewerName,
+          rating: Math.round(numRating),
+          comment: comment ? comment.trim() : undefined,
+          productTitle: orderItem.product.title,
+        }).catch(() => {});
+      }
+    }
 
     // Suggest dispute if rating is low and tagged with issues
     const suggestDispute =

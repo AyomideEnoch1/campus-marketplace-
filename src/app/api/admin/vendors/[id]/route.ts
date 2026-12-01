@@ -6,6 +6,7 @@ import { requireAdmin } from "@/lib/auth";
 import { propagateVoucherStrike } from "@/lib/vouches";
 import { sendVendorStatusEmail } from "@/lib/email";
 import { releaseCouponSlot } from "@/lib/coupons";
+import { createNotification } from "@/lib/notifications";
 
 export async function PATCH(
   request: Request,
@@ -102,15 +103,42 @@ export async function PATCH(
       },
     });
 
-    // Send email notification to vendor asynchronously
-    if (updated.user?.email && (status || action)) {
-      sendVendorStatusEmail(updated.user.email, {
-        storeName: updated.storeName,
-        applicantName: updated.user.fullName || updated.storeName,
-        status: (action === "REQUEST_INFO" ? "INFO_REQUESTED" : updated.status) as any,
-        rejectionReason,
-        tier: updated.verificationTier || 1,
-      }).catch((e) => console.error("Vendor status email error:", e));
+    // Send in-app + email notification to vendor
+    if (status || action) {
+      const effectiveStatus = action === "REQUEST_INFO" ? "INFO_REQUESTED" : updated.status;
+
+      if (updated.userId) {
+        const titleMap: Record<string, string> = {
+          APPROVED: `Store Approved: ${updated.storeName} 🎉`,
+          REJECTED: `Vendor Application Update: ${updated.storeName}`,
+          SUSPENDED: `Store Suspended: ${updated.storeName}`,
+          INFO_REQUESTED: `More Info Needed: ${updated.storeName}`,
+        };
+        const msgMap: Record<string, string> = {
+          APPROVED: "Your vendor application has been approved! You can now publish products and sell on campus.",
+          REJECTED: rejectionReason || "Your vendor application was not approved. Please check your email for details.",
+          SUSPENDED: adminNotes || "Your storefront has been temporarily suspended. Please review your email or contact support.",
+          INFO_REQUESTED: rejectionReason || "Admin requested additional verification documents before approving your store.",
+        };
+
+        await createNotification({
+          userId: updated.userId,
+          type: "SYSTEM",
+          title: titleMap[effectiveStatus] || `Store Status Updated: ${effectiveStatus}`,
+          message: msgMap[effectiveStatus] || `Your store status was updated to ${effectiveStatus}.`,
+          link: "/dashboard",
+        }).catch(() => {});
+      }
+
+      if (updated.user?.email) {
+        await sendVendorStatusEmail(updated.user.email, {
+          storeName: updated.storeName,
+          applicantName: updated.user.fullName || updated.storeName,
+          status: effectiveStatus as any,
+          rejectionReason,
+          tier: updated.verificationTier || 1,
+        }).catch((e) => console.error("Vendor status email error:", e));
+      }
     }
 
     return NextResponse.json({ success: true, vendor: updated });

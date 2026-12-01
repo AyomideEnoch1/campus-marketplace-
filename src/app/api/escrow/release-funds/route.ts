@@ -4,6 +4,7 @@ import { getSession } from "@/lib/auth";
 import { sendPayout, getMerchantBalance } from "@/lib/payments/flutterwave";
 import { calculateEffectivePayoutEligibility } from "@/lib/escrow";
 import { createNotification } from "@/lib/notifications";
+import { notificationService } from "@/lib/email/notification-service";
 
 export const dynamic = "force-dynamic";
 
@@ -26,6 +27,7 @@ export async function POST(req: NextRequest) {
         vendor: {
           include: {
             sellerBankAccount: true,
+            user: { select: { email: true } },
           },
         },
         dispute: true,
@@ -277,6 +279,30 @@ export async function POST(req: NextRequest) {
             : `Payout of ₦${sellerAmount.toLocaleString()} for Order #${order.orderNumber} has been transferred to your bank account.`,
           link: "/dashboard/wallet",
         }).catch(() => {});
+
+        // Email payout confirmation to seller
+        if (seller.user?.email) {
+          await notificationService.notifyVendorPayoutStatus({
+            email: seller.user.email,
+            orderNumber: order.orderNumber,
+            storeName: seller.storeName,
+            amount: sellerAmount,
+            status: "PAID",
+            bankName: bankAccount?.bankName || seller.bankName || undefined,
+            accountNumberMasked: accountNumber ? `******${accountNumber.slice(-4)}` : undefined,
+          }).catch(() => {});
+        }
+
+        // Notify buyer when payout was released by admin/system
+        if (!isBuyer && order.buyerId) {
+          await createNotification({
+            userId: order.buyerId,
+            type: "ORDER_STATUS",
+            title: `Order #${order.orderNumber} Completed`,
+            message: `Escrow for Order #${order.orderNumber} has been finalized and released to ${seller.storeName}.`,
+            link: `/orders/${order.id}`,
+          }).catch(() => {});
+        }
 
         // Audit log
         await prisma.activityLog.create({

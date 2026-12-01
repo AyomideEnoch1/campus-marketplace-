@@ -28,6 +28,8 @@ import {
   renderBuyerOrderDelivered,
   renderBuyerDisputeRefund,
   renderBuyerAbandonedCart,
+  renderBuyerNewArrivals,
+  renderChatMessageAlert,
 } from "./buyer-templates";
 
 export * from "./types";
@@ -111,6 +113,10 @@ export function renderEmailTemplate(
       return renderBuyerDisputeRefund(payload);
     case "buyer_abandoned_cart":
       return renderBuyerAbandonedCart(payload);
+    case "buyer_new_arrivals":
+      return renderBuyerNewArrivals(payload);
+    case "chat_message_alert":
+      return renderChatMessageAlert(payload);
 
     default:
       throw new Error(`[Email Template Error] Unknown template ID: ${templateId}`);

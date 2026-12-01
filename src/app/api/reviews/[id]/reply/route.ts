@@ -4,6 +4,7 @@ import { NextResponse } from "next/server";
 import { prisma } from "@/lib/prisma";
 import { getSession } from "@/lib/auth";
 import { validateReviewContent } from "@/lib/reviews-anti-abuse";
+import { createNotification } from "@/lib/notifications";
 
 const TWENTY_FOUR_HOURS_MS = 24 * 60 * 60 * 1000;
 
@@ -81,6 +82,16 @@ export async function POST(
         body: replyBody.trim(),
       },
     });
+
+    if (review.buyerId) {
+      await createNotification({
+        userId: review.buyerId,
+        type: "SYSTEM",
+        title: `${review.seller.storeName} Replied to Your Review`,
+        message: replyBody.trim().slice(0, 120),
+        link: `/product/${review.productId}`,
+      }).catch(() => {});
+    }
 
     return NextResponse.json({ success: true, reply: created });
   } catch (error: any) {
