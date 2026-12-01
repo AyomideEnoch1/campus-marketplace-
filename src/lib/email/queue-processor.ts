@@ -186,6 +186,19 @@ export async function processEmailQueueBatch(
   };
 
   const now = new Date();
+  const staleProcessingThreshold = new Date(now.getTime() - 2 * 60 * 1000);
+
+  // Recover stale PROCESSING items (e.g. from frozen serverless invocations)
+  await prisma.emailQueue.updateMany({
+    where: {
+      status: "PROCESSING",
+      updatedAt: { lte: staleProcessingThreshold },
+    },
+    data: {
+      status: "PENDING",
+      nextRetryAt: now,
+    },
+  });
 
   // Find items ready for sending
   const items = await prisma.emailQueue.findMany({

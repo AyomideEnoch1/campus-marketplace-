@@ -498,12 +498,13 @@ export async function POST(request: Request) {
     if (newUser.role === "VENDOR") {
       const vStore = storeName || businessName || finalStoreName || `${newUser.fullName}'s Store`;
 
-      // 1. Dispatch acknowledgement to the newly registered vendor
+      // 1. Dispatch acknowledgement to the newly registered vendor (awaited so Vercel doesn't freeze before Resend completes)
       if (newUser.email && !newUser.email.endsWith("@guest.campustrade.ng")) {
-        notificationService.notifyVendorRegistrationReceived({
+        await notificationService.notifyVendorRegistrationReceived({
           email: newUser.email,
           storeName: vStore,
           vendorName: newUser.fullName,
+          campusName: finalCampusName || undefined,
         }).catch((err) => console.error("Vendor welcome email error:", err));
       }
 

@@ -104,27 +104,32 @@ export async function notifySuperAdminsOfNewVendor(params: NewVendorNotification
     console.error("[SuperAdmin In-App Alert Error]:", err);
   });
 
-  // 2. Email Notifications to all Superadmins & Admins
-  const emailPromise = notificationService.notifyAdminNewVendor({
-    storeName: params.storeName,
-    applicantName: params.applicantName,
-    sellerType: params.sellerType,
-    campusName: params.campusName,
-  }).catch((err) => {
-    console.error("[SuperAdmin Email Dispatch Error]:", err);
-  });
+  // 2 & 3. Email Notifications to all Superadmins & Admins (sequential to stay within Resend's 2 req/s rate limit)
+  const emailDispatchPromise = (async () => {
+    try {
+      await notificationService.notifyAdminNewVendor({
+        storeName: params.storeName,
+        applicantName: params.applicantName,
+        sellerType: params.sellerType,
+        campusName: params.campusName,
+      });
+    } catch (err) {
+      console.error("[SuperAdmin Email Dispatch Error]:", err);
+    }
 
-  // 3. KYC review alert if documents submitted
-  let kycPromise = Promise.resolve() as Promise<any>;
-  if (params.hasKyc) {
-    kycPromise = notificationService.notifyAdminKycSubmitted({
-      storeName: params.storeName,
-      vendorName: params.applicantName,
-      documentType: params.documentType || "Verification Document",
-    }).catch((err) => {
-      console.error("[SuperAdmin KYC Alert Error]:", err);
-    });
-  }
+    if (params.hasKyc) {
+      try {
+        await new Promise((r) => setTimeout(r, 550));
+        await notificationService.notifyAdminKycSubmitted({
+          storeName: params.storeName,
+          vendorName: params.applicantName,
+          documentType: params.documentType || "Verification Document",
+        });
+      } catch (err) {
+        console.error("[SuperAdmin KYC Alert Error]:", err);
+      }
+    }
+  })();
 
-  await Promise.allSettled([inAppPromise, emailPromise, kycPromise]);
+  await Promise.allSettled([inAppPromise, emailDispatchPromise]);
 }

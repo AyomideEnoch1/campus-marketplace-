@@ -60,9 +60,9 @@ export async function sendEmailDirect(
     ...payload.headers,
   };
 
-  try {
-    const res = await resend.emails.send({
-      from: primaryFromEmail,
+  const sendWithFrom = async (fromAddress: string) => {
+    return resend.emails.send({
+      from: fromAddress,
       to: payload.to,
       replyTo: payload.replyTo || replyToEmail,
       subject: payload.subject,
@@ -70,20 +70,27 @@ export async function sendEmailDirect(
       text: payload.text,
       headers: customHeaders,
     });
+  };
+
+  const isRateLimitError = (errObj: any) => {
+    const msg = String(errObj?.message || "").toLowerCase();
+    return errObj?.statusCode === 429 || msg.includes("rate") || msg.includes("too many");
+  };
+
+  try {
+    let res = await sendWithFrom(primaryFromEmail);
+
+    // If Resend rate-limits (2 req/sec on free/standard plans), wait 750ms and retry primary sender
+    if (res.error && isRateLimitError(res.error)) {
+      await new Promise((r) => setTimeout(r, 750));
+      res = await sendWithFrom(primaryFromEmail);
+    }
 
     if (res.error) {
       console.warn(`[Resend Primary Error] Attempting plain from-fallback:`, res.error);
 
       // Attempt fallback with unquoted plain sender address
-      const fallbackRes = await resend.emails.send({
-        from: fallbackFromEmail,
-        to: payload.to,
-        replyTo: payload.replyTo || replyToEmail,
-        subject: payload.subject,
-        html: payload.html,
-        text: payload.text,
-        headers: customHeaders,
-      });
+      const fallbackRes = await sendWithFrom(fallbackFromEmail);
 
       if (fallbackRes.error) {
         return {
@@ -105,15 +112,10 @@ export async function sendEmailDirect(
   } catch (err: any) {
     console.error("[Email Exception Error]:", err?.message || err);
     try {
-      const fallbackRes = await resend.emails.send({
-        from: fallbackFromEmail,
-        to: payload.to,
-        replyTo: payload.replyTo || replyToEmail,
-        subject: payload.subject,
-        html: payload.html,
-        text: payload.text,
-        headers: customHeaders,
-      });
+      if (isRateLimitError(err)) {
+        await new Promise((r) => setTimeout(r, 750));
+      }
+      const fallbackRes = await sendWithFrom(fallbackFromEmail);
       if (fallbackRes.error) {
         return { success: false, error: fallbackRes.error.message };
       }
