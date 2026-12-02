@@ -5,8 +5,9 @@ import { prisma } from "@/lib/prisma";
 import { requireAdmin, getSession } from "@/lib/auth";
 import { getCachedCampuses } from "@/lib/db/queries";
 import {
+  AMBASSADOR_PAYOUT_CYCLE_MS,
   getReferralRewardConfig,
-  getAmbassadorPayoutLockStatus,
+  getAmbassadorPayoutSchedule,
   getAmbassadorDashboardBanner,
 } from "@/lib/referral";
 
@@ -88,14 +89,16 @@ export async function GET() {
     });
 
     const rewardConfig = await getReferralRewardConfig();
-    const payoutRequestsLocked = await getAmbassadorPayoutLockStatus();
+    const payoutSchedule = await getAmbassadorPayoutSchedule();
     const bannerConfig = await getAmbassadorDashboardBanner();
 
     return NextResponse.json({
       ambassadors: formatted,
       campuses,
       rewardConfig,
-      payoutRequestsLocked,
+      payoutRequestsLocked: payoutSchedule.isLocked,
+      payoutUnlockAt: payoutSchedule.unlockAt,
+      payoutSchedule,
       bannerConfig,
     });
   } catch (err: any) {
@@ -196,7 +199,14 @@ export async function PATCH(request: Request) {
   try {
     const admin = await requireAdmin();
     const body = await request.json();
-    const { vendorBonus, buyerBonus, qualifiedVendorBonus, payoutRequestsLocked, banner } = body;
+    const {
+      vendorBonus,
+      buyerBonus,
+      qualifiedVendorBonus,
+      payoutRequestsLocked,
+      resetCountdown,
+      banner,
+    } = body;
 
     const updates = [];
 
@@ -233,16 +243,9 @@ export async function PATCH(request: Request) {
       );
     }
 
-    // Super Admin privilege check for locking/unlocking ambassador earning requests
-    if (payoutRequestsLocked !== undefined) {
-      if (admin.role !== "SUPERADMIN") {
-        return NextResponse.json(
-          { error: "Forbidden: Only Super Administrators have authority to lock or unlock ambassador earning requests." },
-          { status: 403 }
-        );
-      }
-
-      const isLocked = Boolean(payoutRequestsLocked);
+    // Admin control for locking (starting 7-day countdown) or unlocking ambassador earning requests at any time
+    if (payoutRequestsLocked !== undefined || resetCountdown) {
+      const isLocked = resetCountdown ? true : Boolean(payoutRequestsLocked);
       updates.push(
         prisma.siteSetting.upsert({
           where: { key: "ambassador_payout_requests_locked" },
@@ -254,6 +257,21 @@ export async function PATCH(request: Request) {
           },
         })
       );
+
+      if (isLocked) {
+        const nextUnlockIso = new Date(Date.now() + AMBASSADOR_PAYOUT_CYCLE_MS).toISOString();
+        updates.push(
+          prisma.siteSetting.upsert({
+            where: { key: "ambassador_payout_unlock_at" },
+            update: { value: nextUnlockIso },
+            create: {
+              key: "ambassador_payout_unlock_at",
+              value: nextUnlockIso,
+              description: "UTC timestamp when the 7-day ambassador payout countdown ends",
+            },
+          })
+        );
+      }
     }
 
     if (vendorBonus !== undefined) {
@@ -348,7 +366,8 @@ export async function PATCH(request: Request) {
     }
 
     const newConfig = await getReferralRewardConfig();
-    const currentLockStatus = await getAmbassadorPayoutLockStatus();
+    const payoutSchedule = await getAmbassadorPayoutSchedule();
+    const currentLockStatus = payoutSchedule.isLocked;
     const currentBannerConfig = await getAmbassadorDashboardBanner();
 
     let successMessage = "Ambassador referral settings updated successfully";
@@ -356,8 +375,12 @@ export async function PATCH(request: Request) {
       successMessage = banner.enabled
         ? "Ambassador announcement banner updated and activated"
         : "Ambassador announcement banner updated (currently disabled)";
+    } else if (resetCountdown) {
+      successMessage = "7-day ambassador payout countdown started!";
     } else if (payoutRequestsLocked !== undefined) {
-      successMessage = `Ambassador earning requests are now ${currentLockStatus ? "locked" : "unlocked"}`;
+      successMessage = currentLockStatus
+        ? "Ambassador earning requests locked with a 7-day countdown"
+        : "Ambassador earning requests are now unlocked";
     }
 
     return NextResponse.json({
@@ -365,6 +388,8 @@ export async function PATCH(request: Request) {
       message: successMessage,
       rewardConfig: newConfig,
       payoutRequestsLocked: currentLockStatus,
+      payoutUnlockAt: payoutSchedule.unlockAt,
+      payoutSchedule,
       bannerConfig: currentBannerConfig,
     });
   } catch (err: any) {

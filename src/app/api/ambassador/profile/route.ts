@@ -1,7 +1,10 @@
 import { NextResponse } from "next/server";
 import { prisma } from "@/lib/prisma";
 import { getSession } from "@/lib/auth";
-import { getAmbassadorPayoutLockStatus, getAmbassadorDashboardBanner } from "@/lib/referral";
+import {
+  getAmbassadorPayoutSchedule,
+  getAmbassadorDashboardBanner,
+} from "@/lib/referral";
 
 export const dynamic = "force-dynamic";
 
@@ -35,7 +38,7 @@ export async function GET() {
       totalVendors,
       qualifiedVendors,
       totalBuyers,
-      payoutRequestsLocked,
+      payoutSchedule,
       activePayoutRequest,
       bannerConfig,
     ] = await Promise.all([
@@ -48,7 +51,7 @@ export async function GET() {
       prisma.referral.count({
         where: { ambassadorId: ambassador.id, roleAtSignup: "BUYER" },
       }),
-      getAmbassadorPayoutLockStatus(),
+      getAmbassadorPayoutSchedule(),
       prisma.ambassadorPayout.findFirst({
         where: { ambassadorId: ambassador.id, status: "PENDING" },
         orderBy: { createdAt: "desc" },
@@ -59,7 +62,9 @@ export async function GET() {
     return NextResponse.json({
       ambassador: {
         ...ambassador,
-        payoutRequestsLocked,
+        payoutRequestsLocked: payoutSchedule.isLocked,
+        payoutUnlockAt: payoutSchedule.unlockAt,
+        payoutSchedule,
         bannerConfig,
         activePayoutRequest: activePayoutRequest
           ? {

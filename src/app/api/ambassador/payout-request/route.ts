@@ -3,7 +3,7 @@ export const dynamic = "force-dynamic";
 import { NextResponse } from "next/server";
 import { prisma } from "@/lib/prisma";
 import { getSession } from "@/lib/auth";
-import { getAmbassadorPayoutLockStatus } from "@/lib/referral";
+import { getAmbassadorPayoutSchedule } from "@/lib/referral";
 
 export async function POST(request: Request) {
   try {
@@ -30,11 +30,23 @@ export async function POST(request: Request) {
       );
     }
 
-    // 1. Super Admin lock enforcement
-    const isLocked = await getAmbassadorPayoutLockStatus();
-    if (isLocked) {
+    // 1. Weekly countdown & admin lock enforcement
+    const schedule = await getAmbassadorPayoutSchedule();
+    if (schedule.isLocked) {
+      const unlockLabel = schedule.unlockAt
+        ? new Date(schedule.unlockAt).toLocaleString("en-NG", {
+            timeZone: "Africa/Lagos",
+            month: "short",
+            day: "numeric",
+            hour: "numeric",
+            minute: "2-digit",
+          })
+        : "the end of the weekly cycle";
       return NextResponse.json(
-        { error: "Earnings payout requests are currently paused by platform administrators. Please check back later." },
+        {
+          error: `Earnings payout requests are currently locked until ${unlockLabel} (unless unlocked early by an admin).`,
+          unlockAt: schedule.unlockAt,
+        },
         { status: 403 }
       );
     }

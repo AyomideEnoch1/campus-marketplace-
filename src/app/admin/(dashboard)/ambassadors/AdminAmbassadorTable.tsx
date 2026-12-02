@@ -32,6 +32,7 @@ import {
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { toast } from "sonner";
+import { usePayoutCountdown } from "@/hooks/use-payout-countdown";
 import type { AmbassadorBannerConfig } from "@/lib/referral";
 
 interface AmbassadorItem {
@@ -75,6 +76,7 @@ export function AdminAmbassadorTable({
   campuses,
   initialRewardConfig,
   initialPayoutRequestsLocked,
+  initialPayoutUnlockAt,
   initialBannerConfig,
   currentAdminRole,
 }: {
@@ -82,6 +84,7 @@ export function AdminAmbassadorTable({
   campuses: CampusItem[];
   initialRewardConfig?: ReferralRewardRates;
   initialPayoutRequestsLocked?: boolean;
+  initialPayoutUnlockAt?: string | null;
   initialBannerConfig?: AmbassadorBannerConfig;
   currentAdminRole?: string;
 }) {
@@ -95,8 +98,21 @@ export function AdminAmbassadorTable({
   const [payoutRequestsLocked, setPayoutRequestsLocked] = React.useState<boolean>(
     Boolean(initialPayoutRequestsLocked)
   );
+  const [payoutUnlockAt, setPayoutUnlockAt] = React.useState<string | null>(
+    initialPayoutUnlockAt || null
+  );
   const [togglingLock, setTogglingLock] = React.useState(false);
   const isSuperAdmin = currentAdminRole === "SUPERADMIN";
+  const isAdmin = currentAdminRole === "ADMIN" || currentAdminRole === "SUPERADMIN";
+
+  const countdown = usePayoutCountdown(
+    payoutUnlockAt,
+    payoutRequestsLocked,
+    React.useCallback(() => {
+      setPayoutRequestsLocked(false);
+    }, [])
+  );
+  const effectivelyLocked = payoutRequestsLocked && !countdown.isExpired;
 
   // Ambassador Hub Announcement Banner State (Superadmin Managed)
   const [bannerConfig, setBannerConfig] = React.useState<AmbassadorBannerConfig>(
@@ -182,16 +198,18 @@ export function AdminAmbassadorTable({
     await handleSaveBanner(undefined, nextState);
   }
 
-  async function handleTogglePayoutLock() {
-    if (!isSuperAdmin) {
-      toast.error("Forbidden: Only Super Administrators can lock or unlock earning requests.");
+  async function handleTogglePayoutLock(forceReset = false) {
+    if (!isAdmin) {
+      toast.error("Forbidden: Administrator privileges required to lock or unlock earning requests.");
       return;
     }
 
-    const nextState = !payoutRequestsLocked;
-    const confirmPrompt = nextState
-      ? "Are you sure you want to pause ambassador payout requests?\n\nAmbassadors accumulate earnings throughout the week and cash out weekly."
-      : "Are you sure you want to open ambassador payout requests?\n\nAmbassadors with verified Nigerian bank accounts will be able to request their pending referral earnings.";
+    const nextState = forceReset ? true : !effectivelyLocked;
+    const confirmPrompt = forceReset
+      ? "Start a fresh 7-day cashout countdown?\n\nAmbassador Claim Earnings requests will lock for the next 7 days and unlock automatically when the countdown reaches zero."
+      : nextState
+      ? "Are you sure you want to lock ambassador payout requests and start a 7-day countdown?\n\nAmbassadors will see the live 7-day countdown until the Claim Earnings button unlocks."
+      : "Unlock the Claim Earnings request button immediately?\n\nAmbassadors with verified bank accounts will be able to claim their pending referral earnings right away.";
 
     if (!window.confirm(confirmPrompt)) return;
 
@@ -200,16 +218,20 @@ export function AdminAmbassadorTable({
       const res = await fetch("/api/admin/ambassadors", {
         method: "PATCH",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ payoutRequestsLocked: nextState }),
+        body: JSON.stringify(
+          forceReset ? { resetCountdown: true } : { payoutRequestsLocked: nextState }
+        ),
       });
       const data = await res.json();
       if (!res.ok) throw new Error(data.error || "Failed to update lock status");
 
       setPayoutRequestsLocked(Boolean(data.payoutRequestsLocked));
+      setPayoutUnlockAt(data.payoutUnlockAt || null);
       toast.success(
-        nextState
-          ? "Ambassador earning request button has been LOCKED."
-          : "Ambassador earning request button has been UNLOCKED."
+        data.message ||
+          (nextState
+            ? "Ambassador Claim Earnings locked with a 7-day countdown."
+            : "Ambassador Claim Earnings button has been UNLOCKED.")
       );
     } catch (err: any) {
       toast.error(err.message || "Failed to update payout request lock");
@@ -385,74 +407,90 @@ export function AdminAmbassadorTable({
         </div>
       </div>
 
-      {/* Super Admin Control: Ambassador Earning Requests Lock */}
+      {/* Admin Control: Ambassador Earning Requests Lock & 7-Day Countdown */}
       <div className="bg-neutral-900 border border-neutral-800 rounded-2xl p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div className="flex items-center gap-3">
           <div
             className={`w-10 h-10 rounded-xl flex items-center justify-center shrink-0 border ${
-              payoutRequestsLocked
+              effectivelyLocked
                 ? "bg-amber-950/80 border-amber-800/80 text-amber-400"
                 : "bg-emerald-950/80 border-emerald-800/80 text-emerald-400"
             }`}
           >
-            {payoutRequestsLocked ? <Lock className="w-5 h-5" /> : <Unlock className="w-5 h-5" />}
+            {effectivelyLocked ? <Lock className="w-5 h-5" /> : <Unlock className="w-5 h-5" />}
           </div>
           <div>
             <div className="flex flex-wrap items-center gap-2">
               <h2 className="text-sm sm:text-base font-bold text-white">
-                Ambassador Earning Request Button:
+                Ambassador Claim Earnings Button:
               </h2>
               <span
                 className={`text-[10px] uppercase font-black px-2.5 py-0.5 rounded-full border ${
-                  payoutRequestsLocked
+                  effectivelyLocked
                     ? "bg-amber-950/80 text-amber-300 border-amber-800"
                     : "bg-emerald-950/80 text-emerald-300 border-emerald-800"
                 }`}
               >
-                {payoutRequestsLocked ? "Locked (Requests Disabled)" : "Unlocked (Requests Allowed)"}
+                {effectivelyLocked
+                  ? `Locked • ${countdown.compactLabel} left`
+                  : "Unlocked (Claim Allowed)"}
               </span>
             </div>
             <p className="text-xs text-neutral-400 mt-0.5">
-              {payoutRequestsLocked
-                ? "Ambassador payout requests are paused for weekly accumulation. Earnings cash out weekly."
-                : "Ambassadors with verified Nigerian bank accounts can request their pending referral earnings directly from their dashboard."}
+              {effectivelyLocked
+                ? `7-day countdown active${countdown.unlockDateLabel ? ` (auto-unlocks ${countdown.unlockDateLabel})` : ""}. You can unlock early at any time.`
+                : "Ambassadors with verified Nigerian bank accounts can claim their pending referral earnings right now."}
             </p>
           </div>
         </div>
 
-        <div className="shrink-0">
-          {isSuperAdmin ? (
-            <Button
-              type="button"
-              disabled={togglingLock}
-              onClick={handleTogglePayoutLock}
-              className={`text-xs font-bold gap-1.5 px-4 h-10 rounded-xl transition-colors ${
-                payoutRequestsLocked
-                  ? "bg-emerald-600 hover:bg-emerald-700 text-white"
-                  : "bg-amber-600 hover:bg-amber-700 text-white"
-              }`}
-            >
-              {togglingLock ? (
-                <Loader2 className="w-4 h-4 animate-spin" />
-              ) : payoutRequestsLocked ? (
-                <>
-                  <Unlock className="w-4 h-4" />
-                  <span>Unlock Request Button</span>
-                </>
-              ) : (
-                <>
-                  <Lock className="w-4 h-4" />
-                  <span>Lock Request Button</span>
-                </>
+        <div className="flex flex-wrap items-center gap-2 shrink-0">
+          {isAdmin ? (
+            <>
+              {effectivelyLocked && (
+                <Button
+                  type="button"
+                  disabled={togglingLock}
+                  onClick={() => handleTogglePayoutLock(true)}
+                  variant="outline"
+                  className="text-xs font-bold gap-1.5 px-3.5 h-10 rounded-xl border-neutral-700 bg-neutral-950 hover:bg-neutral-800 text-neutral-200"
+                >
+                  <RotateCcw className="w-3.5 h-3.5" />
+                  <span>Reset 7d Timer</span>
+                </Button>
               )}
-            </Button>
+              <Button
+                type="button"
+                disabled={togglingLock}
+                onClick={() => handleTogglePayoutLock(false)}
+                className={`text-xs font-bold gap-1.5 px-4 h-10 rounded-xl transition-colors ${
+                  effectivelyLocked
+                    ? "bg-emerald-600 hover:bg-emerald-700 text-white"
+                    : "bg-amber-600 hover:bg-amber-700 text-white"
+                }`}
+              >
+                {togglingLock ? (
+                  <Loader2 className="w-4 h-4 animate-spin" />
+                ) : effectivelyLocked ? (
+                  <>
+                    <Unlock className="w-4 h-4" />
+                    <span>Unlock Request Button Now</span>
+                  </>
+                ) : (
+                  <>
+                    <Lock className="w-4 h-4" />
+                    <span>Lock &amp; Start 7-Day Countdown</span>
+                  </>
+                )}
+              </Button>
+            </>
           ) : (
             <div
               className="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-neutral-950 border border-neutral-800 text-neutral-500 text-xs cursor-not-allowed"
-              title="Super Administrator privilege required"
+              title="Administrator privilege required"
             >
               <ShieldAlert className="w-3.5 h-3.5 text-neutral-600" />
-              <span>Superadmin Control Only</span>
+              <span>Admin Control Only</span>
             </div>
           )}
         </div>

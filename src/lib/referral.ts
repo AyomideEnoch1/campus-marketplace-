@@ -60,20 +60,112 @@ export async function getReferralRewardConfig(): Promise<ReferralRewardConfig> {
   }
 }
 
+export const AMBASSADOR_PAYOUT_CYCLE_MS = 7 * 24 * 60 * 60 * 1000; // 7 days
+
+export interface AmbassadorPayoutSchedule {
+  isLocked: boolean;
+  unlockAt: string | null;
+  manuallyUnlocked: boolean;
+  remainingMs: number;
+}
+
 /**
- * Fetch ambassador payout request lock status regulated by Super Admin in SiteSetting.
- * Returns true if locked (requests disabled), false if unlocked (requests allowed).
+ * Fetch ambassador payout schedule & lock status regulated by Admins in SiteSetting.
+ * - Default / locked mode runs a 7-day countdown (`ambassador_payout_unlock_at`).
+ * - Once the 7-day countdown expires, the claim/request button automatically unlocks.
+ * - Admins can manually unlock at any time (`ambassador_payout_requests_locked = "false"`)
+ *   or lock & start a fresh 7-day countdown (`ambassador_payout_requests_locked = "true"`).
+ */
+export async function getAmbassadorPayoutSchedule(): Promise<AmbassadorPayoutSchedule> {
+  try {
+    const settings = await prisma.siteSetting.findMany({
+      where: {
+        key: {
+          in: ["ambassador_payout_requests_locked", "ambassador_payout_unlock_at"],
+        },
+      },
+    });
+
+    const lockSetting = settings.find((s) => s.key === "ambassador_payout_requests_locked");
+    const unlockSetting = settings.find((s) => s.key === "ambassador_payout_unlock_at");
+
+    // Explicitly unlocked by admin at any time
+    if (lockSetting?.value === "false") {
+      return {
+        isLocked: false,
+        unlockAt: null,
+        manuallyUnlocked: true,
+        remainingMs: 0,
+      };
+    }
+
+    const now = Date.now();
+    let unlockTimeMs: number | null = null;
+
+    if (unlockSetting?.value) {
+      const parsed = new Date(unlockSetting.value).getTime();
+      if (!isNaN(parsed)) {
+        unlockTimeMs = parsed;
+      }
+    }
+
+    // Initialize 7-day countdown if uninitialized or if legacy lock has no unlock timestamp
+    if (unlockTimeMs === null) {
+      const baseTime = lockSetting ? lockSetting.updatedAt.getTime() : now;
+      unlockTimeMs = baseTime + AMBASSADOR_PAYOUT_CYCLE_MS;
+      const unlockIso = new Date(unlockTimeMs).toISOString();
+
+      await Promise.all([
+        !lockSetting
+          ? prisma.siteSetting.upsert({
+              where: { key: "ambassador_payout_requests_locked" },
+              update: {},
+              create: {
+                key: "ambassador_payout_requests_locked",
+                value: "true",
+                description: "Controls whether ambassador payout requests are in weekly countdown lock",
+              },
+            })
+          : Promise.resolve(),
+        prisma.siteSetting.upsert({
+          where: { key: "ambassador_payout_unlock_at" },
+          update: { value: unlockIso },
+          create: {
+            key: "ambassador_payout_unlock_at",
+            value: unlockIso,
+            description: "UTC timestamp when the 7-day ambassador payout countdown ends",
+          },
+        }),
+      ]).catch(() => {});
+    }
+
+    const remainingMs = Math.max(0, unlockTimeMs - now);
+    const unlockIso = new Date(unlockTimeMs).toISOString();
+
+    return {
+      isLocked: remainingMs > 0,
+      unlockAt: unlockIso,
+      manuallyUnlocked: false,
+      remainingMs,
+    };
+  } catch (err) {
+    console.error("Error reading ambassador payout schedule:", err);
+    return {
+      isLocked: false,
+      unlockAt: null,
+      manuallyUnlocked: false,
+      remainingMs: 0,
+    };
+  }
+}
+
+/**
+ * Fetch ambassador payout request lock status regulated by Admin in SiteSetting.
+ * Returns true if locked (countdown active), false if unlocked (requests allowed).
  */
 export async function getAmbassadorPayoutLockStatus(): Promise<boolean> {
-  try {
-    const setting = await prisma.siteSetting.findUnique({
-      where: { key: "ambassador_payout_requests_locked" },
-    });
-    return setting?.value === "true";
-  } catch (err) {
-    console.error("Error reading ambassador payout lock status:", err);
-    return false;
-  }
+  const schedule = await getAmbassadorPayoutSchedule();
+  return schedule.isLocked;
 }
 
 export interface AmbassadorBannerConfig {

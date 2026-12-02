@@ -35,6 +35,7 @@ import {
 import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
+import { usePayoutCountdown } from "@/hooks/use-payout-countdown";
 import type { AmbassadorBannerConfig } from "@/lib/referral";
 
 interface AmbassadorData {
@@ -49,6 +50,7 @@ interface AmbassadorData {
   bankName?: string | null;
   bankVerified?: boolean;
   payoutRequestsLocked?: boolean;
+  payoutUnlockAt?: string | null;
   bannerConfig?: AmbassadorBannerConfig;
   activePayoutRequest?: {
     id: string;
@@ -249,9 +251,12 @@ export function AmbassadorDashboardClient({
     };
   }, [accountNumber, selectedBankCode, ambassador.bankAccountNumber, ambassador.bankCode, ambassador.bankAccountName, ambassador.bankVerified]);
 
-  // Earning Payout Request State (Super Admin Lockable)
+  // Earning Payout Request State (7-day weekly countdown + Admin unlockable)
   const [payoutRequestsLocked, setPayoutRequestsLocked] = React.useState<boolean>(
     Boolean(initialAmbassador.payoutRequestsLocked)
+  );
+  const [payoutUnlockAt, setPayoutUnlockAt] = React.useState<string | null>(
+    initialAmbassador.payoutUnlockAt || null
   );
   const [activePayoutRequest, setActivePayoutRequest] = React.useState<any>(
     initialAmbassador.activePayoutRequest || null
@@ -362,7 +367,7 @@ export function AmbassadorDashboardClient({
   }
 
   // Refresh Ambassador Profile & Lock Status
-  async function fetchProfile() {
+  const fetchProfile = React.useCallback(async () => {
     try {
       const res = await fetch("/api/ambassador/profile");
       if (res.ok) {
@@ -370,20 +375,33 @@ export function AmbassadorDashboardClient({
         if (data.ambassador) {
           setAmbassador(data.ambassador);
           setPayoutRequestsLocked(Boolean(data.ambassador.payoutRequestsLocked));
+          setPayoutUnlockAt(data.ambassador.payoutUnlockAt || null);
           setActivePayoutRequest(data.ambassador.activePayoutRequest || null);
         }
       }
     } catch (err) {
       console.error("Failed to refresh ambassador profile:", err);
     }
-  }
+  }, []);
+
+  const handleCountdownExpire = React.useCallback(() => {
+    setPayoutRequestsLocked(false);
+    fetchProfile();
+  }, [fetchProfile]);
+
+  const countdown = usePayoutCountdown(payoutUnlockAt, payoutRequestsLocked, handleCountdownExpire);
+  const effectivelyLocked = payoutRequestsLocked && !countdown.isExpired;
 
   // Submit Earning Payout Request
   async function handleSubmitPayoutRequest(e: React.FormEvent) {
     e.preventDefault();
 
-    if (payoutRequestsLocked) {
-      toast.error("Earnings accumulate throughout the week and cash out weekly.");
+    if (effectivelyLocked) {
+      toast.error(
+        countdown.unlockDateLabel
+          ? `Cashout unlocks on ${countdown.unlockDateLabel}.`
+          : "Earnings accumulate throughout the week and cash out weekly."
+      );
       return;
     }
 
@@ -700,15 +718,19 @@ export function AmbassadorDashboardClient({
             </div>
 
             <div className="mt-3 pt-2.5 border-t border-neutral-100">
-              {payoutRequestsLocked ? (
+              {effectivelyLocked ? (
                 <button
                   type="button"
                   disabled
-                  title="Earnings accumulate throughout the week and cash out weekly"
-                  className="w-full text-[11px] font-bold py-1.5 px-2 bg-neutral-100 text-neutral-500 border border-neutral-200 rounded-lg cursor-not-allowed flex items-center justify-center gap-1.5"
+                  title={
+                    countdown.unlockDateLabel
+                      ? `Claim button unlocks on ${countdown.unlockDateLabel}`
+                      : "Weekly 7-day cashout countdown active"
+                  }
+                  className="w-full text-[11px] font-bold py-1.5 px-2 bg-amber-50 text-amber-800 border border-amber-200 rounded-lg cursor-not-allowed flex items-center justify-center gap-1.5 font-mono"
                 >
-                  <Clock className="w-3 h-3 text-neutral-400" />
-                  <span>Weekly Cashout</span>
+                  <Clock className="w-3 h-3 text-amber-600 shrink-0" />
+                  <span>Unlocks in {countdown.compactLabel}</span>
                 </button>
               ) : activePayoutRequest ? (
                 <div className="w-full py-1.5 px-2 bg-blue-50 border border-blue-200 text-blue-700 text-center text-[11px] font-bold rounded-lg flex items-center justify-center gap-1">
@@ -742,10 +764,10 @@ export function AmbassadorDashboardClient({
                     setCustomPayoutAmount(String(ambassador.stats.pendingEarnings));
                     setShowRequestPayoutModal(true);
                   }}
-                  className="w-full text-[11px] font-bold py-1.5 px-2 bg-emerald-600 hover:bg-emerald-700 text-white rounded-lg transition-colors shadow-xs flex items-center justify-center gap-1"
+                  className="w-full text-[11px] font-bold py-1.5 px-2 bg-emerald-600 hover:bg-emerald-700 text-white rounded-lg transition-colors shadow-xs flex items-center justify-center gap-1 cursor-pointer"
                 >
                   <Send className="w-3 h-3" />
-                  <span>Request Earnings</span>
+                  <span>Claim Earnings</span>
                 </button>
               )}
             </div>
@@ -761,25 +783,50 @@ export function AmbassadorDashboardClient({
           </div>
         </div>
 
-        {/* Weekly Payout Schedule Banner */}
-        {payoutRequestsLocked && (
-          <div className="p-3.5 sm:p-4 rounded-2xl bg-amber-50 border border-amber-200/90 flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-amber-950 shadow-xs">
-            <div className="flex items-center gap-3">
-              <div className="w-9 h-9 rounded-xl bg-amber-200/80 border border-amber-300 text-amber-800 flex items-center justify-center shrink-0">
-                <Clock className="w-4 h-4" />
+        {/* Weekly Payout Schedule Countdown Banner */}
+        {effectivelyLocked && (
+          <div className="p-4 sm:p-5 rounded-2xl bg-gradient-to-br from-amber-50 via-white to-orange-50 border-2 border-amber-300 flex flex-col lg:flex-row lg:items-center justify-between gap-4 text-amber-950 shadow-xs">
+            <div className="flex items-start sm:items-center gap-3.5">
+              <div className="w-10 h-10 rounded-xl bg-amber-100 border border-amber-300 text-amber-700 flex items-center justify-center shrink-0">
+                <Clock className="w-5 h-5" />
               </div>
               <div>
-                <p className="font-bold text-xs sm:text-sm text-amber-950">
-                  Weekly Payout Schedule
-                </p>
-                <p className="text-[11px] sm:text-xs text-amber-800/90 mt-0.5">
-                  Earnings accumulate throughout the week and are cashed out weekly.
+                <div className="flex flex-wrap items-center gap-2">
+                  <p className="font-extrabold text-sm text-amber-950">
+                    Next Cashout Countdown (7-Day Cycle)
+                  </p>
+                  <span className="text-[10px] uppercase font-bold px-2 py-0.5 bg-amber-200/70 border border-amber-300 rounded-full text-amber-900">
+                    Accumulating
+                  </span>
+                </div>
+                <p className="text-xs text-amber-900/80 mt-0.5 leading-relaxed">
+                  Referrals accumulate for 7 days. Once the timer reaches zero
+                  {countdown.unlockDateLabel ? ` (${countdown.unlockDateLabel})` : ""}, the{" "}
+                  <strong>Claim Earnings</strong> button unlocks automatically.
                 </p>
               </div>
             </div>
-            <span className="self-start sm:self-auto text-[10px] uppercase font-mono font-bold px-2.5 py-1 bg-amber-200/60 border border-amber-300 rounded-full text-amber-900 shrink-0">
-              Weekly Cashout
-            </span>
+
+            <div className="grid grid-cols-4 gap-2 shrink-0">
+              {[
+                { label: "Days", value: countdown.days },
+                { label: "Hours", value: countdown.hours },
+                { label: "Mins", value: countdown.minutes },
+                { label: "Secs", value: countdown.seconds },
+              ].map((unit) => (
+                <div
+                  key={unit.label}
+                  className="bg-white border border-amber-200 rounded-xl px-2.5 py-2 text-center min-w-[58px] shadow-2xs"
+                >
+                  <span className="text-base sm:text-lg font-black font-mono text-amber-950 block leading-none">
+                    {String(unit.value).padStart(2, "0")}
+                  </span>
+                  <span className="text-[9px] uppercase tracking-wider font-bold text-amber-700 mt-1 block">
+                    {unit.label}
+                  </span>
+                </div>
+              ))}
+            </div>
           </div>
         )}
 
@@ -822,15 +869,19 @@ export function AmbassadorDashboardClient({
               </span>
             </div>
 
-            {payoutRequestsLocked ? (
+            {effectivelyLocked ? (
               <Button
                 type="button"
                 disabled
-                className="bg-neutral-100 text-neutral-400 border border-neutral-200 cursor-not-allowed font-bold text-xs h-11 px-5 rounded-xl gap-2"
-                title="Earnings accumulate throughout the week and cash out weekly"
+                className="bg-amber-50 text-amber-800 border border-amber-200 cursor-not-allowed font-bold text-xs h-11 px-5 rounded-xl gap-2 font-mono"
+                title={
+                  countdown.unlockDateLabel
+                    ? `Claim Earnings unlocks on ${countdown.unlockDateLabel}`
+                    : "Weekly 7-day cashout countdown active"
+                }
               >
-                <Clock className="w-4 h-4 text-neutral-400" />
-                <span>Weekly Cashout</span>
+                <Lock className="w-4 h-4 text-amber-600" />
+                <span>Claim Unlocks in {countdown.compactLabel}</span>
               </Button>
             ) : activePayoutRequest ? (
               <div className="px-4 py-2.5 rounded-xl bg-blue-50 border border-blue-200 text-blue-700 text-xs font-bold flex items-center gap-2">
@@ -850,7 +901,7 @@ export function AmbassadorDashboardClient({
                 className="bg-amber-600 hover:bg-amber-700 text-white font-bold text-xs h-11 px-5 rounded-xl gap-2 shadow-xs"
               >
                 <Building className="w-4 h-4" />
-                <span>Verify Bank to Request</span>
+                <span>Verify Bank to Claim</span>
               </Button>
             ) : ambassador.stats.pendingEarnings <= 0 ? (
               <Button
@@ -867,10 +918,10 @@ export function AmbassadorDashboardClient({
                   setCustomPayoutAmount(String(ambassador.stats.pendingEarnings));
                   setShowRequestPayoutModal(true);
                 }}
-                className="bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold text-xs h-11 px-6 rounded-xl shadow-md gap-2"
+                className="bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold text-xs h-11 px-6 rounded-xl shadow-md gap-2 cursor-pointer"
               >
                 <Send className="w-4 h-4" />
-                <span>Request Earnings (₦{ambassador.stats.pendingEarnings.toLocaleString()})</span>
+                <span>Claim Earnings (₦{ambassador.stats.pendingEarnings.toLocaleString()})</span>
               </Button>
             )}
           </div>

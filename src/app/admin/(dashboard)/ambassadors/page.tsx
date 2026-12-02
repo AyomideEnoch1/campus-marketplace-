@@ -6,13 +6,13 @@ import { getSession } from "@/lib/auth";
 import { getCachedCampuses } from "@/lib/db/queries";
 import {
   getReferralRewardConfig,
-  getAmbassadorPayoutLockStatus,
+  getAmbassadorPayoutSchedule,
   getAmbassadorDashboardBanner,
 } from "@/lib/referral";
 import { AdminAmbassadorTable } from "./AdminAmbassadorTable";
 
 export default async function AdminAmbassadorsPage() {
-  const [session, ambassadors, campuses, rewardConfig, payoutRequestsLocked, bannerConfig] =
+  const [session, ambassadors, campuses, rewardConfig, payoutSchedule, bannerConfig] =
     await Promise.all([
       getSession(),
       prisma.ambassadorProfile.findMany({
@@ -49,7 +49,7 @@ export default async function AdminAmbassadorsPage() {
       }),
       getCachedCampuses(),
       getReferralRewardConfig(),
-      getAmbassadorPayoutLockStatus(),
+      getAmbassadorPayoutSchedule(),
       getAmbassadorDashboardBanner(),
     ]);
 
@@ -101,7 +101,8 @@ export default async function AdminAmbassadorsPage() {
         initialAmbassadors={formatted}
         campuses={campuses}
         initialRewardConfig={rewardConfig}
-        initialPayoutRequestsLocked={payoutRequestsLocked}
+        initialPayoutRequestsLocked={payoutSchedule.isLocked}
+        initialPayoutUnlockAt={payoutSchedule.unlockAt}
         initialBannerConfig={bannerConfig}
         currentAdminRole={session?.role}
       />

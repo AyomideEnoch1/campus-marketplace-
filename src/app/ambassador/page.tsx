@@ -3,7 +3,7 @@ import { getSession } from "@/lib/auth";
 import { prisma } from "@/lib/prisma";
 import {
   getReferralRewardConfig,
-  getAmbassadorPayoutLockStatus,
+  getAmbassadorPayoutSchedule,
   getAmbassadorDashboardBanner,
 } from "@/lib/referral";
 import { AmbassadorDashboardClient } from "./AmbassadorDashboardClient";
@@ -53,7 +53,7 @@ export default async function AmbassadorPage() {
     qualifiedVendors,
     totalBuyers,
     rewardConfig,
-    payoutRequestsLocked,
+    payoutSchedule,
     activePayoutRequest,
     bannerConfig,
   ] = await Promise.all([
@@ -67,7 +67,7 @@ export default async function AmbassadorPage() {
       where: { ambassadorId: ambassador.id, roleAtSignup: "BUYER" },
     }),
     getReferralRewardConfig(),
-    getAmbassadorPayoutLockStatus(),
+    getAmbassadorPayoutSchedule(),
     prisma.ambassadorPayout.findFirst({
       where: { ambassadorId: ambassador.id, status: "PENDING" },
       orderBy: { createdAt: "desc" },
@@ -87,7 +87,8 @@ export default async function AmbassadorPage() {
     bankName: ambassador.bankName,
     bankVerified: ambassador.bankVerified,
     campus: ambassador.campus,
-    payoutRequestsLocked,
+    payoutRequestsLocked: payoutSchedule.isLocked,
+    payoutUnlockAt: payoutSchedule.unlockAt,
     bannerConfig,
     activePayoutRequest: activePayoutRequest
       ? {
