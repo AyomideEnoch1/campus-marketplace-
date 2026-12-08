@@ -1,2505 +1,2253 @@
-<?xml version="1.0" encoding="UTF-8"?>
-
+<?xml version="1.0" encoding="utf-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
-
   <url>
-       <loc>https://xn--j-sfa590u.com/</loc>
-       <lastmod>2026-12-08T20:13:34+00:00</lastmod>
-       <priority>1.0000</priority>
+    <loc>https://xn--j-sfa590u.com/</loc>
+    <lastmod>2026-12-08T20:13:34+00:00</lastmod>
+    <priority>1.0000</priority>
   </url>
   <url>
-       <loc>https://xn--j-sfa590u.com/auth/register?role=vendor</loc>
-       <lastmod>2026-12-08T20:13:34+00:00</lastmod>
-       <priority>0.8000</priority>
+    <loc>https://xn--j-sfa590u.com/shop</loc>
+    <lastmod>2026-12-08T20:13:34+00:00</lastmod>
+    <priority>0.8000</priority>
   </url>
   <url>
-       <loc>https://xn--j-sfa590u.com/shop</loc>
-       <lastmod>2026-12-08T20:13:34+00:00</lastmod>
-       <priority>0.8000</priority>
+    <loc>https://xn--j-sfa590u.com/campuses</loc>
+    <lastmod>2026-12-08T20:13:34+00:00</lastmod>
+    <priority>0.8000</priority>
   </url>
   <url>
-       <loc>https://xn--j-sfa590u.com/campuses</loc>
-       <lastmod>2026-12-08T20:13:34+00:00</lastmod>
-       <priority>0.8000</priority>
+    <loc>https://xn--j-sfa590u.com/vendors</loc>
+    <lastmod>2026-12-08T20:13:34+00:00</lastmod>
+    <priority>0.8000</priority>
   </url>
   <url>
-       <loc>https://xn--j-sfa590u.com/vendors</loc>
-       <lastmod>2026-12-08T20:13:34+00:00</lastmod>
-       <priority>0.8000</priority>
+    <loc>https://xn--j-sfa590u.com/about</loc>
+    <lastmod>2026-12-08T20:13:34+00:00</lastmod>
+    <priority>0.8000</priority>
   </url>
   <url>
-       <loc>https://xn--j-sfa590u.com/about</loc>
-       <lastmod>2026-12-08T20:13:34+00:00</lastmod>
-       <priority>0.8000</priority>
+    <loc>https://xn--j-sfa590u.com/shop?openFilters=true</loc>
+    <lastmod>2026-12-08T20:13:34+00:00</lastmod>
+    <priority>0.8000</priority>
   </url>
   <url>
-       <loc>https://xn--j-sfa590u.com/cart</loc>
-       <lastmod>2026-12-08T20:13:34+00:00</lastmod>
-       <priority>0.8000</priority>
+    <loc>https://xn--j-sfa590u.com/shop?filter=sale</loc>
+    <lastmod>2026-12-08T20:13:34+00:00</lastmod>
+    <priority>0.8000</priority>
   </url>
   <url>
-       <loc>https://xn--j-sfa590u.com/auth/login</loc>
-       <lastmod>2026-12-08T20:13:34+00:00</lastmod>
-       <priority>0.8000</priority>
+    <loc>https://xn--j-sfa590u.com/shop?category=fashion</loc>
+    <lastmod>2026-12-08T20:13:34+00:00</lastmod>
+    <priority>0.8000</priority>
   </url>
   <url>
-       <loc>https://xn--j-sfa590u.com/auth/register</loc>
-       <lastmod>2026-12-08T20:13:34+00:00</lastmod>
-       <priority>0.8000</priority>
+    <loc>https://xn--j-sfa590u.com/shop?category=books-academics</loc>
+    <lastmod>2026-12-08T20:13:34+00:00</lastmod>
+    <priority>0.8000</priority>
   </url>
   <url>
-       <loc>https://xn--j-sfa590u.com/shop?openFilters=true</loc>
-       <lastmod>2026-12-08T20:13:34+00:00</lastmod>
-       <priority>0.8000</priority>
+    <loc>https://xn--j-sfa590u.com/shop?category=food-groceries</loc>
+    <lastmod>2026-12-08T20:13:34+00:00</lastmod>
+    <priority>0.8000</priority>
   </url>
   <url>
-       <loc>https://xn--j-sfa590u.com/shop?filter=sale</loc>
-       <lastmod>2026-12-08T20:13:34+00:00</lastmod>
-       <priority>0.8000</priority>
+    <loc>https://xn--j-sfa590u.com/shop?category=sports-fitness</loc>
+    <lastmod>2026-12-08T20:13:34+00:00</lastmod>
+    <priority>0.8000</priority>
   </url>
   <url>
-       <loc>https://xn--j-sfa590u.com/shop?category=fashion</loc>
-       <lastmod>2026-12-08T20:13:34+00:00</lastmod>
-       <priority>0.8000</priority>
+    <loc>https://xn--j-sfa590u.com/shop?category=services</loc>
+    <lastmod>2026-12-08T20:13:34+00:00</lastmod>
+    <priority>0.8000</priority>
   </url>
   <url>
-       <loc>https://xn--j-sfa590u.com/shop?category=books-academics</loc>
-       <lastmod>2026-12-08T20:13:34+00:00</lastmod>
-       <priority>0.8000</priority>
+    <loc>https://xn--j-sfa590u.com/shop?category=beauty-care</loc>
+    <lastmod>2026-12-08T20:13:34+00:00</lastmod>
+    <priority>0.8000</priority>
   </url>
   <url>
-       <loc>https://xn--j-sfa590u.com/shop?category=food-groceries</loc>
-       <lastmod>2026-12-08T20:13:34+00:00</lastmod>
-       <priority>0.8000</priority>
+    <loc>https://xn--j-sfa590u.com/shop?category=electronics</loc>
+    <lastmod>2026-12-08T20:13:34+00:00</lastmod>
+    <priority>0.8000</priority>
   </url>
   <url>
-       <loc>https://xn--j-sfa590u.com/shop?category=sports-fitness</loc>
-       <lastmod>2026-12-08T20:13:34+00:00</lastmod>
-       <priority>0.8000</priority>
+    <loc>https://xn--j-sfa590u.com/shop?category=hostel-essentials</loc>
+    <lastmod>2026-12-08T20:13:34+00:00</lastmod>
+    <priority>0.8000</priority>
   </url>
   <url>
-       <loc>https://xn--j-sfa590u.com/shop?category=services</loc>
-       <lastmod>2026-12-08T20:13:34+00:00</lastmod>
-       <priority>0.8000</priority>
+    <loc>https://xn--j-sfa590u.com/shop?sort=newest</loc>
+    <lastmod>2026-12-08T20:13:34+00:00</lastmod>
+    <priority>0.8000</priority>
   </url>
   <url>
-       <loc>https://xn--j-sfa590u.com/shop?category=beauty-care</loc>
-       <lastmod>2026-12-08T20:13:34+00:00</lastmod>
-       <priority>0.8000</priority>
+    <loc>https://xn--j-sfa590u.com/product/storage-basket</loc>
+    <lastmod>2026-12-08T20:13:34+00:00</lastmod>
+    <priority>0.8000</priority>
   </url>
   <url>
-       <loc>https://xn--j-sfa590u.com/shop?category=electronics</loc>
-       <lastmod>2026-12-08T20:13:34+00:00</lastmod>
-       <priority>0.8000</priority>
+    <loc>https://xn--j-sfa590u.com/store/chrissys-haven</loc>
+    <lastmod>2026-12-08T20:13:34+00:00</lastmod>
+    <priority>0.8000</priority>
   </url>
   <url>
-       <loc>https://xn--j-sfa590u.com/shop?category=hostel-essentials</loc>
-       <lastmod>2026-12-08T20:13:34+00:00</lastmod>
-       <priority>0.8000</priority>
+    <loc>https://xn--j-sfa590u.com/product/got-box</loc>
+    <lastmod>2026-12-08T20:13:34+00:00</lastmod>
+    <priority>0.8000</priority>
   </url>
   <url>
-       <loc>https://xn--j-sfa590u.com/shop?sort=newest</loc>
-       <lastmod>2026-12-08T20:13:34+00:00</lastmod>
-       <priority>0.8000</priority>
+    <loc>https://xn--j-sfa590u.com/product/fashion-glasses</loc>
+    <lastmod>2026-12-08T20:13:34+00:00</lastmod>
+    <priority>0.8000</priority>
   </url>
   <url>
-       <loc>https://xn--j-sfa590u.com/product/storage-basket</loc>
-       <lastmod>2026-12-08T20:13:34+00:00</lastmod>
-       <priority>0.8000</priority>
+    <loc>https://xn--j-sfa590u.com/product/wallet</loc>
+    <lastmod>2026-12-08T20:13:34+00:00</lastmod>
+    <priority>0.8000</priority>
   </url>
   <url>
-       <loc>https://xn--j-sfa590u.com/messages?vendor=chrissys-haven&amp;product=cmxevytjk000a8esw4au93sa5</loc>
-       <lastmod>2026-12-08T20:13:34+00:00</lastmod>
-       <priority>0.8000</priority>
+    <loc>https://xn--j-sfa590u.com/product/biore-uv-sunscreen-1-l00i</loc>
+    <lastmod>2026-12-08T20:13:34+00:00</lastmod>
+    <priority>0.8000</priority>
   </url>
   <url>
-       <loc>https://xn--j-sfa590u.com/store/chrissys-haven</loc>
-       <lastmod>2026-12-08T20:13:34+00:00</lastmod>
-       <priority>0.8000</priority>
+    <loc>https://xn--j-sfa590u.com/product/biore-uv-sunscreen</loc>
+    <lastmod>2026-12-08T20:13:34+00:00</lastmod>
+    <priority>0.8000</priority>
   </url>
   <url>
-       <loc>https://xn--j-sfa590u.com/product/got-box</loc>
-       <lastmod>2026-12-08T20:13:34+00:00</lastmod>
-       <priority>0.8000</priority>
+    <loc>https://xn--j-sfa590u.com/product/small-gift-bag-with-ribbon</loc>
+    <lastmod>2026-12-08T20:13:34+00:00</lastmod>
+    <priority>0.8000</priority>
   </url>
   <url>
-       <loc>https://xn--j-sfa590u.com/messages?vendor=chrissys-haven&amp;product=cmxettivm000h3hcsp3w568if</loc>
-       <lastmod>2026-12-08T20:13:34+00:00</lastmod>
-       <priority>0.8000</priority>
+    <loc>https://xn--j-sfa590u.com/product/wig-stand</loc>
+    <lastmod>2026-12-08T20:13:34+00:00</lastmod>
+    <priority>0.8000</priority>
   </url>
   <url>
-       <loc>https://xn--j-sfa590u.com/product/fashion-glasses</loc>
-       <lastmod>2026-12-08T20:13:34+00:00</lastmod>
-       <priority>0.8000</priority>
+    <loc>https://xn--j-sfa590u.com/store/the-double-eleven</loc>
+    <lastmod>2026-12-08T20:13:34+00:00</lastmod>
+    <priority>0.8000</priority>
   </url>
   <url>
-       <loc>https://xn--j-sfa590u.com/messages?vendor=chrissys-haven&amp;product=cmxetqwhy00053hcsylteg5ft</loc>
-       <lastmod>2026-12-08T20:13:34+00:00</lastmod>
-       <priority>0.8000</priority>
+    <loc>https://xn--j-sfa590u.com/store/m-glitz-glamour</loc>
+    <lastmod>2026-12-08T20:13:34+00:00</lastmod>
+    <priority>0.8000</priority>
   </url>
   <url>
-       <loc>https://xn--j-sfa590u.com/product/wallet</loc>
-       <lastmod>2026-12-08T20:13:34+00:00</lastmod>
-       <priority>0.8000</priority>
+    <loc>https://xn--j-sfa590u.com/store/emp-home-of-aesthetics</loc>
+    <lastmod>2026-12-08T20:13:34+00:00</lastmod>
+    <priority>0.8000</priority>
   </url>
   <url>
-       <loc>https://xn--j-sfa590u.com/messages?vendor=chrissys-haven&amp;product=cmxetl2bj0004ey1j2zkfmf7c</loc>
-       <lastmod>2026-12-08T20:13:34+00:00</lastmod>
-       <priority>0.8000</priority>
+    <loc>https://xn--j-sfa590u.com/store/tanidebo-closet</loc>
+    <lastmod>2026-12-08T20:13:34+00:00</lastmod>
+    <priority>0.8000</priority>
   </url>
   <url>
-       <loc>https://xn--j-sfa590u.com/product/biore-uv-sunscreen-1-l00i</loc>
-       <lastmod>2026-12-08T20:13:34+00:00</lastmod>
-       <priority>0.8000</priority>
+    <loc>https://xn--j-sfa590u.com/store/cornerstone-fashion-and-bags</loc>
+    <lastmod>2026-12-08T20:13:34+00:00</lastmod>
+    <priority>0.8000</priority>
   </url>
   <url>
-       <loc>https://xn--j-sfa590u.com/messages?vendor=chrissys-haven&amp;product=cmxeth4vs000ysv5vytxg3bmd</loc>
-       <lastmod>2026-12-08T20:13:34+00:00</lastmod>
-       <priority>0.8000</priority>
+    <loc>https://xn--j-sfa590u.com/ambassador</loc>
+    <lastmod>2026-12-08T20:13:34+00:00</lastmod>
+    <priority>0.8000</priority>
   </url>
   <url>
-       <loc>https://xn--j-sfa590u.com/product/biore-uv-sunscreen</loc>
-       <lastmod>2026-12-08T20:13:34+00:00</lastmod>
-       <priority>0.8000</priority>
+    <loc>https://xn--j-sfa590u.com/vendor-guidelines</loc>
+    <lastmod>2026-12-08T20:13:34+00:00</lastmod>
+    <priority>0.8000</priority>
   </url>
   <url>
-       <loc>https://xn--j-sfa590u.com/messages?vendor=chrissys-haven&amp;product=cmxeth296000asv5velh9so8w</loc>
-       <lastmod>2026-12-08T20:13:34+00:00</lastmod>
-       <priority>0.8000</priority>
+    <loc>https://xn--j-sfa590u.com/safety</loc>
+    <lastmod>2026-12-08T20:13:34+00:00</lastmod>
+    <priority>0.8000</priority>
   </url>
   <url>
-       <loc>https://xn--j-sfa590u.com/product/small-gift-bag-with-ribbon</loc>
-       <lastmod>2026-12-08T20:13:34+00:00</lastmod>
-       <priority>0.8000</priority>
+    <loc>https://xn--j-sfa590u.com/terms</loc>
+    <lastmod>2026-12-08T20:13:34+00:00</lastmod>
+    <priority>0.8000</priority>
   </url>
   <url>
-       <loc>https://xn--j-sfa590u.com/messages?vendor=chrissys-haven&amp;product=cmxetalsb001f7cxpluq7vid1</loc>
-       <lastmod>2026-12-08T20:13:34+00:00</lastmod>
-       <priority>0.8000</priority>
+    <loc>https://xn--j-sfa590u.com/privacy</loc>
+    <lastmod>2026-12-08T20:13:34+00:00</lastmod>
+    <priority>0.8000</priority>
   </url>
   <url>
-       <loc>https://xn--j-sfa590u.com/product/wig-stand</loc>
-       <lastmod>2026-12-08T20:13:34+00:00</lastmod>
-       <priority>0.8000</priority>
+    <loc>https://xn--j-sfa590u.com/shop?campus=akwaibom-state-university</loc>
+    <lastmod>2026-12-08T20:13:34+00:00</lastmod>
+    <priority>0.6400</priority>
   </url>
   <url>
-       <loc>https://xn--j-sfa590u.com/messages?vendor=chrissys-haven&amp;product=cmxet5lfj000y7cxp22nvlb72</loc>
-       <lastmod>2026-12-08T20:13:34+00:00</lastmod>
-       <priority>0.8000</priority>
+    <loc>https://xn--j-sfa590u.com/shop?campus=abia-state-university</loc>
+    <lastmod>2026-12-08T20:13:34+00:00</lastmod>
+    <priority>0.6400</priority>
   </url>
   <url>
-       <loc>https://xn--j-sfa590u.com/store/the-double-eleven</loc>
-       <lastmod>2026-12-08T20:13:34+00:00</lastmod>
-       <priority>0.8000</priority>
+    <loc>https://xn--j-sfa590u.com/shop?campus=ajayi-crowther-university</loc>
+    <lastmod>2026-12-08T20:13:34+00:00</lastmod>
+    <priority>0.6400</priority>
   </url>
   <url>
-       <loc>https://xn--j-sfa590u.com/store/m-glitz-glamour</loc>
-       <lastmod>2026-12-08T20:13:34+00:00</lastmod>
-       <priority>0.8000</priority>
+    <loc>https://xn--j-sfa590u.com/shop?campus=bamidele-olumilua-university</loc>
+    <lastmod>2026-12-08T20:13:34+00:00</lastmod>
+    <priority>0.6400</priority>
   </url>
   <url>
-       <loc>https://xn--j-sfa590u.com/store/emp-home-of-aesthetics</loc>
-       <lastmod>2026-12-08T20:13:34+00:00</lastmod>
-       <priority>0.8000</priority>
+    <loc>https://xn--j-sfa590u.com/shop?campus=bouesti</loc>
+    <lastmod>2026-12-08T20:13:34+00:00</lastmod>
+    <priority>0.6400</priority>
   </url>
   <url>
-       <loc>https://xn--j-sfa590u.com/store/tanidebo-closet</loc>
-       <lastmod>2026-12-08T20:13:34+00:00</lastmod>
-       <priority>0.8000</priority>
+    <loc>https://xn--j-sfa590u.com/shop?campus=oye-ekiti</loc>
+    <lastmod>2026-12-08T20:13:34+00:00</lastmod>
+    <priority>0.6400</priority>
   </url>
   <url>
-       <loc>https://xn--j-sfa590u.com/store/cornerstone-fashion-and-bags</loc>
-       <lastmod>2026-12-08T20:13:34+00:00</lastmod>
-       <priority>0.8000</priority>
+    <loc>https://xn--j-sfa590u.com/shop?campus=lasu</loc>
+    <lastmod>2026-12-08T20:13:34+00:00</lastmod>
+    <priority>0.6400</priority>
   </url>
   <url>
-       <loc>https://xn--j-sfa590u.com/ambassador</loc>
-       <lastmod>2026-12-08T20:13:34+00:00</lastmod>
-       <priority>0.8000</priority>
+    <loc>https://xn--j-sfa590u.com/shop?campus=lasued</loc>
+    <lastmod>2026-12-08T20:13:34+00:00</lastmod>
+    <priority>0.6400</priority>
   </url>
   <url>
-       <loc>https://xn--j-sfa590u.com/vendor-guidelines</loc>
-       <lastmod>2026-12-08T20:13:34+00:00</lastmod>
-       <priority>0.8000</priority>
+    <loc>https://xn--j-sfa590u.com/shop?campus=oau</loc>
+    <lastmod>2026-12-08T20:13:34+00:00</lastmod>
+    <priority>0.6400</priority>
   </url>
   <url>
-       <loc>https://xn--j-sfa590u.com/safety</loc>
-       <lastmod>2026-12-08T20:13:34+00:00</lastmod>
-       <priority>0.8000</priority>
+    <loc>https://xn--j-sfa590u.com/shop?campus=redeemers</loc>
+    <lastmod>2026-12-08T20:13:34+00:00</lastmod>
+    <priority>0.6400</priority>
   </url>
   <url>
-       <loc>https://xn--j-sfa590u.com/terms</loc>
-       <lastmod>2026-12-08T20:13:34+00:00</lastmod>
-       <priority>0.8000</priority>
+    <loc>https://xn--j-sfa590u.com/shop?campus=calabar</loc>
+    <lastmod>2026-12-08T20:13:34+00:00</lastmod>
+    <priority>0.6400</priority>
   </url>
   <url>
-       <loc>https://xn--j-sfa590u.com/privacy</loc>
-       <lastmod>2026-12-08T20:13:34+00:00</lastmod>
-       <priority>0.8000</priority>
+    <loc>https://xn--j-sfa590u.com/shop?campus=ui</loc>
+    <lastmod>2026-12-08T20:13:34+00:00</lastmod>
+    <priority>0.6400</priority>
   </url>
   <url>
-       <loc>https://xn--j-sfa590u.com/shop?campus=akwaibom-state-university</loc>
-       <lastmod>2026-12-08T20:13:34+00:00</lastmod>
-       <priority>0.6400</priority>
+    <loc>https://xn--j-sfa590u.com/shop?campus=unilag</loc>
+    <lastmod>2026-12-08T20:13:34+00:00</lastmod>
+    <priority>0.6400</priority>
   </url>
   <url>
-       <loc>https://xn--j-sfa590u.com/shop?campus=abia-state-university</loc>
-       <lastmod>2026-12-08T20:13:34+00:00</lastmod>
-       <priority>0.6400</priority>
+    <loc>https://xn--j-sfa590u.com/shop?campus=uniosun</loc>
+    <lastmod>2026-12-08T20:13:34+00:00</lastmod>
+    <priority>0.6400</priority>
   </url>
   <url>
-       <loc>https://xn--j-sfa590u.com/shop?campus=ajayi-crowther-university</loc>
-       <lastmod>2026-12-08T20:13:34+00:00</lastmod>
-       <priority>0.6400</priority>
+    <loc>https://xn--j-sfa590u.com/shop?vendor=chrissys-haven</loc>
+    <lastmod>2026-12-08T20:13:34+00:00</lastmod>
+    <priority>0.6400</priority>
   </url>
   <url>
-       <loc>https://xn--j-sfa590u.com/shop?campus=bamidele-olumilua-university</loc>
-       <lastmod>2026-12-08T20:13:34+00:00</lastmod>
-       <priority>0.6400</priority>
+    <loc>https://xn--j-sfa590u.com/shop?vendor=cornerstone-fashion-and-bags</loc>
+    <lastmod>2026-12-08T20:13:34+00:00</lastmod>
+    <priority>0.6400</priority>
   </url>
   <url>
-       <loc>https://xn--j-sfa590u.com/shop?campus=bouesti</loc>
-       <lastmod>2026-12-08T20:13:34+00:00</lastmod>
-       <priority>0.6400</priority>
+    <loc>https://xn--j-sfa590u.com/shop?vendor=dtimeless-eagle</loc>
+    <lastmod>2026-12-08T20:13:34+00:00</lastmod>
+    <priority>0.6400</priority>
   </url>
   <url>
-       <loc>https://xn--j-sfa590u.com/shop?campus=oye-ekiti</loc>
-       <lastmod>2026-12-08T20:13:34+00:00</lastmod>
-       <priority>0.6400</priority>
+    <loc>https://xn--j-sfa590u.com/shop?vendor=emp-home-of-aesthetics</loc>
+    <lastmod>2026-12-08T20:13:34+00:00</lastmod>
+    <priority>0.6400</priority>
   </url>
   <url>
-       <loc>https://xn--j-sfa590u.com/shop?campus=lasu</loc>
-       <lastmod>2026-12-08T20:13:34+00:00</lastmod>
-       <priority>0.6400</priority>
+    <loc>https://xn--j-sfa590u.com/shop?vendor=everythinglux_urybysopethrift-by-sope</loc>
+    <lastmod>2026-12-08T20:13:34+00:00</lastmod>
+    <priority>0.6400</priority>
   </url>
   <url>
-       <loc>https://xn--j-sfa590u.com/shop?campus=lasued</loc>
-       <lastmod>2026-12-08T20:13:34+00:00</lastmod>
-       <priority>0.6400</priority>
+    <loc>https://xn--j-sfa590u.com/shop?vendor=hooked-by-tee</loc>
+    <lastmod>2026-12-08T20:13:34+00:00</lastmod>
+    <priority>0.6400</priority>
   </url>
   <url>
-       <loc>https://xn--j-sfa590u.com/shop?campus=oau</loc>
-       <lastmod>2026-12-08T20:13:34+00:00</lastmod>
-       <priority>0.6400</priority>
+    <loc>https://xn--j-sfa590u.com/shop?vendor=m-glitz-glamour</loc>
+    <lastmod>2026-12-08T20:13:34+00:00</lastmod>
+    <priority>0.6400</priority>
   </url>
   <url>
-       <loc>https://xn--j-sfa590u.com/shop?campus=redeemers</loc>
-       <lastmod>2026-12-08T20:13:34+00:00</lastmod>
-       <priority>0.6400</priority>
+    <loc>https://xn--j-sfa590u.com/shop?vendor=tanidebo-closet</loc>
+    <lastmod>2026-12-08T20:13:34+00:00</lastmod>
+    <priority>0.6400</priority>
   </url>
   <url>
-       <loc>https://xn--j-sfa590u.com/shop?campus=calabar</loc>
-       <lastmod>2026-12-08T20:13:34+00:00</lastmod>
-       <priority>0.6400</priority>
+    <loc>https://xn--j-sfa590u.com/shop?vendor=the-double-eleven</loc>
+    <lastmod>2026-12-08T20:13:34+00:00</lastmod>
+    <priority>0.6400</priority>
   </url>
   <url>
-       <loc>https://xn--j-sfa590u.com/shop?campus=ui</loc>
-       <lastmod>2026-12-08T20:13:34+00:00</lastmod>
-       <priority>0.6400</priority>
+    <loc>https://xn--j-sfa590u.com/shop?vendor=tife-scent-and-cosmetics</loc>
+    <lastmod>2026-12-08T20:13:34+00:00</lastmod>
+    <priority>0.6400</priority>
   </url>
   <url>
-       <loc>https://xn--j-sfa590u.com/shop?campus=unilag</loc>
-       <lastmod>2026-12-08T20:13:34+00:00</lastmod>
-       <priority>0.6400</priority>
+    <loc>https://xn--j-sfa590u.com/shop?sellerType=student</loc>
+    <lastmod>2026-12-08T20:13:34+00:00</lastmod>
+    <priority>0.6400</priority>
   </url>
   <url>
-       <loc>https://xn--j-sfa590u.com/shop?campus=uniosun</loc>
-       <lastmod>2026-12-08T20:13:34+00:00</lastmod>
-       <priority>0.6400</priority>
+    <loc>https://xn--j-sfa590u.com/shop?sellerType=guest</loc>
+    <lastmod>2026-12-08T20:13:34+00:00</lastmod>
+    <priority>0.6400</priority>
   </url>
   <url>
-       <loc>https://xn--j-sfa590u.com/shop?vendor=chrissys-haven</loc>
-       <lastmod>2026-12-08T20:13:34+00:00</lastmod>
-       <priority>0.6400</priority>
+    <loc>https://xn--j-sfa590u.com/shop?condition=NEW</loc>
+    <lastmod>2026-12-08T20:13:34+00:00</lastmod>
+    <priority>0.6400</priority>
   </url>
   <url>
-       <loc>https://xn--j-sfa590u.com/shop?vendor=cornerstone-fashion-and-bags</loc>
-       <lastmod>2026-12-08T20:13:34+00:00</lastmod>
-       <priority>0.6400</priority>
+    <loc>https://xn--j-sfa590u.com/shop?condition=USED_LIKE_NEW</loc>
+    <lastmod>2026-12-08T20:13:34+00:00</lastmod>
+    <priority>0.6400</priority>
   </url>
   <url>
-       <loc>https://xn--j-sfa590u.com/shop?vendor=dtimeless-eagle</loc>
-       <lastmod>2026-12-08T20:13:34+00:00</lastmod>
-       <priority>0.6400</priority>
+    <loc>https://xn--j-sfa590u.com/shop?condition=USED_GOOD</loc>
+    <lastmod>2026-12-08T20:13:34+00:00</lastmod>
+    <priority>0.6400</priority>
   </url>
   <url>
-       <loc>https://xn--j-sfa590u.com/shop?vendor=emp-home-of-aesthetics</loc>
-       <lastmod>2026-12-08T20:13:34+00:00</lastmod>
-       <priority>0.6400</priority>
+    <loc>https://xn--j-sfa590u.com/shop?condition=USED_FAIR</loc>
+    <lastmod>2026-12-08T20:13:34+00:00</lastmod>
+    <priority>0.6400</priority>
   </url>
   <url>
-       <loc>https://xn--j-sfa590u.com/shop?vendor=everythinglux_urybysopethrift-by-sope</loc>
-       <lastmod>2026-12-08T20:13:34+00:00</lastmod>
-       <priority>0.6400</priority>
+    <loc>https://xn--j-sfa590u.com/shop?maxPrice=10000</loc>
+    <lastmod>2026-12-08T20:13:34+00:00</lastmod>
+    <priority>0.6400</priority>
   </url>
   <url>
-       <loc>https://xn--j-sfa590u.com/shop?vendor=hooked-by-tee</loc>
-       <lastmod>2026-12-08T20:13:34+00:00</lastmod>
-       <priority>0.6400</priority>
+    <loc>https://xn--j-sfa590u.com/shop?minPrice=10000&amp;maxPrice=30000</loc>
+    <lastmod>2026-12-08T20:13:34+00:00</lastmod>
+    <priority>0.6400</priority>
   </url>
   <url>
-       <loc>https://xn--j-sfa590u.com/shop?vendor=m-glitz-glamour</loc>
-       <lastmod>2026-12-08T20:13:34+00:00</lastmod>
-       <priority>0.6400</priority>
+    <loc>https://xn--j-sfa590u.com/shop?minPrice=30000&amp;maxPrice=100000</loc>
+    <lastmod>2026-12-08T20:13:34+00:00</lastmod>
+    <priority>0.6400</priority>
   </url>
   <url>
-       <loc>https://xn--j-sfa590u.com/shop?vendor=tanidebo-closet</loc>
-       <lastmod>2026-12-08T20:13:34+00:00</lastmod>
-       <priority>0.6400</priority>
+    <loc>https://xn--j-sfa590u.com/shop?minPrice=100000</loc>
+    <lastmod>2026-12-08T20:13:34+00:00</lastmod>
+    <priority>0.6400</priority>
   </url>
   <url>
-       <loc>https://xn--j-sfa590u.com/shop?vendor=the-double-eleven</loc>
-       <lastmod>2026-12-08T20:13:34+00:00</lastmod>
-       <priority>0.6400</priority>
+    <loc>https://xn--j-sfa590u.com/shop?sort=price-asc</loc>
+    <lastmod>2026-12-08T20:13:34+00:00</lastmod>
+    <priority>0.6400</priority>
   </url>
   <url>
-       <loc>https://xn--j-sfa590u.com/shop?vendor=tife-scent-and-cosmetics</loc>
-       <lastmod>2026-12-08T20:13:34+00:00</lastmod>
-       <priority>0.6400</priority>
+    <loc>https://xn--j-sfa590u.com/shop?sort=price-desc</loc>
+    <lastmod>2026-12-08T20:13:34+00:00</lastmod>
+    <priority>0.6400</priority>
   </url>
   <url>
-       <loc>https://xn--j-sfa590u.com/shop?sellerType=student</loc>
-       <lastmod>2026-12-08T20:13:34+00:00</lastmod>
-       <priority>0.6400</priority>
+    <loc>https://xn--j-sfa590u.com/product/mens-wallet</loc>
+    <lastmod>2026-12-08T20:13:34+00:00</lastmod>
+    <priority>0.6400</priority>
   </url>
   <url>
-       <loc>https://xn--j-sfa590u.com/shop?sellerType=guest</loc>
-       <lastmod>2026-12-08T20:13:34+00:00</lastmod>
-       <priority>0.6400</priority>
+    <loc>https://xn--j-sfa590u.com/product/glasses</loc>
+    <lastmod>2026-12-08T20:13:34+00:00</lastmod>
+    <priority>0.6400</priority>
   </url>
   <url>
-       <loc>https://xn--j-sfa590u.com/shop?condition=NEW</loc>
-       <lastmod>2026-12-08T20:13:34+00:00</lastmod>
-       <priority>0.6400</priority>
+    <loc>https://xn--j-sfa590u.com/product/tank-top</loc>
+    <lastmod>2026-12-08T20:13:34+00:00</lastmod>
+    <priority>0.6400</priority>
   </url>
   <url>
-       <loc>https://xn--j-sfa590u.com/shop?condition=USED_LIKE_NEW</loc>
-       <lastmod>2026-12-08T20:13:34+00:00</lastmod>
-       <priority>0.6400</priority>
+    <loc>https://xn--j-sfa590u.com/product/leg-chain</loc>
+    <lastmod>2026-12-08T20:13:34+00:00</lastmod>
+    <priority>0.6400</priority>
   </url>
   <url>
-       <loc>https://xn--j-sfa590u.com/shop?condition=USED_GOOD</loc>
-       <lastmod>2026-12-08T20:13:34+00:00</lastmod>
-       <priority>0.6400</priority>
+    <loc>https://xn--j-sfa590u.com/product/silicone-suction-phone-grips</loc>
+    <lastmod>2026-12-08T20:13:34+00:00</lastmod>
+    <priority>0.6400</priority>
   </url>
   <url>
-       <loc>https://xn--j-sfa590u.com/shop?condition=USED_FAIR</loc>
-       <lastmod>2026-12-08T20:13:34+00:00</lastmod>
-       <priority>0.6400</priority>
+    <loc>https://xn--j-sfa590u.com/product/full-watch-set</loc>
+    <lastmod>2026-12-08T20:13:34+00:00</lastmod>
+    <priority>0.6400</priority>
   </url>
   <url>
-       <loc>https://xn--j-sfa590u.com/shop?maxPrice=10000</loc>
-       <lastmod>2026-12-08T20:13:34+00:00</lastmod>
-       <priority>0.6400</priority>
+    <loc>https://xn--j-sfa590u.com/product/duvet</loc>
+    <lastmod>2026-12-08T20:13:34+00:00</lastmod>
+    <priority>0.6400</priority>
   </url>
   <url>
-       <loc>https://xn--j-sfa590u.com/shop?minPrice=10000&amp;maxPrice=30000</loc>
-       <lastmod>2026-12-08T20:13:34+00:00</lastmod>
-       <priority>0.6400</priority>
+    <loc>https://xn--j-sfa590u.com/product/bed-sheets</loc>
+    <lastmod>2026-12-08T20:13:34+00:00</lastmod>
+    <priority>0.6400</priority>
   </url>
   <url>
-       <loc>https://xn--j-sfa590u.com/shop?minPrice=30000&amp;maxPrice=100000</loc>
-       <lastmod>2026-12-08T20:13:34+00:00</lastmod>
-       <priority>0.6400</priority>
+    <loc>https://xn--j-sfa590u.com/shop?page=2</loc>
+    <lastmod>2026-12-08T20:13:34+00:00</lastmod>
+    <priority>0.6400</priority>
   </url>
   <url>
-       <loc>https://xn--j-sfa590u.com/shop?minPrice=100000</loc>
-       <lastmod>2026-12-08T20:13:34+00:00</lastmod>
-       <priority>0.6400</priority>
+    <loc>https://xn--j-sfa590u.com/campuses?campus=akwaibom-state-university</loc>
+    <lastmod>2026-12-08T20:13:34+00:00</lastmod>
+    <priority>0.6400</priority>
   </url>
   <url>
-       <loc>https://xn--j-sfa590u.com/shop?sort=price-asc</loc>
-       <lastmod>2026-12-08T20:13:34+00:00</lastmod>
-       <priority>0.6400</priority>
+    <loc>https://xn--j-sfa590u.com/campuses?campus=abia-state-university</loc>
+    <lastmod>2026-12-08T20:13:34+00:00</lastmod>
+    <priority>0.6400</priority>
   </url>
   <url>
-       <loc>https://xn--j-sfa590u.com/shop?sort=price-desc</loc>
-       <lastmod>2026-12-08T20:13:34+00:00</lastmod>
-       <priority>0.6400</priority>
+    <loc>https://xn--j-sfa590u.com/campuses?campus=ajayi-crowther-university</loc>
+    <lastmod>2026-12-08T20:13:34+00:00</lastmod>
+    <priority>0.6400</priority>
   </url>
   <url>
-       <loc>https://xn--j-sfa590u.com/product/mens-wallet</loc>
-       <lastmod>2026-12-08T20:13:34+00:00</lastmod>
-       <priority>0.6400</priority>
+    <loc>https://xn--j-sfa590u.com/campuses?campus=bamidele-olumilua-university</loc>
+    <lastmod>2026-12-08T20:13:34+00:00</lastmod>
+    <priority>0.6400</priority>
   </url>
   <url>
-       <loc>https://xn--j-sfa590u.com/messages?vendor=chrissys-haven&amp;product=cmxet33ed000j7cxpffi48hhl</loc>
-       <lastmod>2026-12-08T20:13:34+00:00</lastmod>
-       <priority>0.6400</priority>
+    <loc>https://xn--j-sfa590u.com/campuses?campus=bouesti</loc>
+    <lastmod>2026-12-08T20:13:34+00:00</lastmod>
+    <priority>0.6400</priority>
   </url>
   <url>
-       <loc>https://xn--j-sfa590u.com/product/glasses</loc>
-       <lastmod>2026-12-08T20:13:34+00:00</lastmod>
-       <priority>0.6400</priority>
+    <loc>https://xn--j-sfa590u.com/campuses?campus=oye-ekiti</loc>
+    <lastmod>2026-12-08T20:13:34+00:00</lastmod>
+    <priority>0.6400</priority>
   </url>
   <url>
-       <loc>https://xn--j-sfa590u.com/messages?vendor=chrissys-haven&amp;product=cmxet0vin00027cxpydbn9ek3</loc>
-       <lastmod>2026-12-08T20:13:34+00:00</lastmod>
-       <priority>0.6400</priority>
+    <loc>https://xn--j-sfa590u.com/campuses?campus=lasu</loc>
+    <lastmod>2026-12-08T20:13:34+00:00</lastmod>
+    <priority>0.6400</priority>
   </url>
   <url>
-       <loc>https://xn--j-sfa590u.com/product/tank-top</loc>
-       <lastmod>2026-12-08T20:13:34+00:00</lastmod>
-       <priority>0.6400</priority>
+    <loc>https://xn--j-sfa590u.com/campuses?campus=lasued</loc>
+    <lastmod>2026-12-08T20:13:34+00:00</lastmod>
+    <priority>0.6400</priority>
   </url>
   <url>
-       <loc>https://xn--j-sfa590u.com/messages?vendor=chrissys-haven&amp;product=cmxeswomn0007ng52l85lvb8n</loc>
-       <lastmod>2026-12-08T20:13:34+00:00</lastmod>
-       <priority>0.6400</priority>
+    <loc>https://xn--j-sfa590u.com/campuses?campus=oau</loc>
+    <lastmod>2026-12-08T20:13:34+00:00</lastmod>
+    <priority>0.6400</priority>
   </url>
   <url>
-       <loc>https://xn--j-sfa590u.com/product/leg-chain</loc>
-       <lastmod>2026-12-08T20:13:34+00:00</lastmod>
-       <priority>0.6400</priority>
+    <loc>https://xn--j-sfa590u.com/campuses?campus=redeemers</loc>
+    <lastmod>2026-12-08T20:13:34+00:00</lastmod>
+    <priority>0.6400</priority>
   </url>
   <url>
-       <loc>https://xn--j-sfa590u.com/messages?vendor=m-glitz-glamour&amp;product=cmxasrwhr0007f7cl9lils9mz</loc>
-       <lastmod>2026-12-08T20:13:34+00:00</lastmod>
-       <priority>0.6400</priority>
+    <loc>https://xn--j-sfa590u.com/campuses?campus=calabar</loc>
+    <lastmod>2026-12-08T20:13:34+00:00</lastmod>
+    <priority>0.6400</priority>
   </url>
   <url>
-       <loc>https://xn--j-sfa590u.com/product/silicone-suction-phone-grips</loc>
-       <lastmod>2026-12-08T20:13:34+00:00</lastmod>
-       <priority>0.6400</priority>
+    <loc>https://xn--j-sfa590u.com/campuses?campus=ui</loc>
+    <lastmod>2026-12-08T20:13:34+00:00</lastmod>
+    <priority>0.6400</priority>
   </url>
   <url>
-       <loc>https://xn--j-sfa590u.com/messages?vendor=m-glitz-glamour&amp;product=cmxaic0uc000s6o6ymlyjrbh1</loc>
-       <lastmod>2026-12-08T20:13:34+00:00</lastmod>
-       <priority>0.6400</priority>
+    <loc>https://xn--j-sfa590u.com/campuses?campus=unilag</loc>
+    <lastmod>2026-12-08T20:13:34+00:00</lastmod>
+    <priority>0.6400</priority>
   </url>
   <url>
-       <loc>https://xn--j-sfa590u.com/product/full-watch-set</loc>
-       <lastmod>2026-12-08T20:13:34+00:00</lastmod>
-       <priority>0.6400</priority>
+    <loc>https://xn--j-sfa590u.com/campuses?campus=uniosun</loc>
+    <lastmod>2026-12-08T20:13:34+00:00</lastmod>
+    <priority>0.6400</priority>
   </url>
   <url>
-       <loc>https://xn--j-sfa590u.com/messages?vendor=m-glitz-glamour&amp;product=cmxai9f4400076o6ykaqdplaj</loc>
-       <lastmod>2026-12-08T20:13:34+00:00</lastmod>
-       <priority>0.6400</priority>
+    <loc>https://xn--j-sfa590u.com/store/dtimeless-eagle</loc>
+    <lastmod>2026-12-08T20:13:34+00:00</lastmod>
+    <priority>0.6400</priority>
   </url>
   <url>
-       <loc>https://xn--j-sfa590u.com/product/duvet</loc>
-       <lastmod>2026-12-08T20:13:34+00:00</lastmod>
-       <priority>0.6400</priority>
+    <loc>https://xn--j-sfa590u.com/store/hooked-by-tee</loc>
+    <lastmod>2026-12-08T20:13:34+00:00</lastmod>
+    <priority>0.6400</priority>
   </url>
   <url>
-       <loc>https://xn--j-sfa590u.com/messages?vendor=emp-home-of-aesthetics&amp;product=cmx1maven000dig9quxsapvoj</loc>
-       <lastmod>2026-12-08T20:13:34+00:00</lastmod>
-       <priority>0.6400</priority>
+    <loc>https://xn--j-sfa590u.com/store/tife-scent-and-cosmetics</loc>
+    <lastmod>2026-12-08T20:13:34+00:00</lastmod>
+    <priority>0.6400</priority>
   </url>
   <url>
-       <loc>https://xn--j-sfa590u.com/product/bed-sheets</loc>
-       <lastmod>2026-12-08T20:13:34+00:00</lastmod>
-       <priority>0.6400</priority>
+    <loc>https://xn--j-sfa590u.com/store/everythinglux_urybysopethrift-by-sope</loc>
+    <lastmod>2026-12-08T20:13:34+00:00</lastmod>
+    <priority>0.6400</priority>
   </url>
   <url>
-       <loc>https://xn--j-sfa590u.com/messages?vendor=emp-home-of-aesthetics&amp;product=cmx1m8bk3001pz8uxqj0u5m8v</loc>
-       <lastmod>2026-12-08T20:13:34+00:00</lastmod>
-       <priority>0.6400</priority>
+    <loc>https://xn--j-sfa590u.com/shop?campus=akwaibom-state-university&amp;category=fashion</loc>
+    <lastmod>2026-12-08T20:13:34+00:00</lastmod>
+    <priority>0.6400</priority>
   </url>
   <url>
-       <loc>https://xn--j-sfa590u.com/shop?page=2</loc>
-       <lastmod>2026-12-08T20:13:34+00:00</lastmod>
-       <priority>0.6400</priority>
+    <loc>https://xn--j-sfa590u.com/shop?campus=abia-state-university&amp;category=fashion</loc>
+    <lastmod>2026-12-08T20:13:34+00:00</lastmod>
+    <priority>0.6400</priority>
   </url>
   <url>
-       <loc>https://xn--j-sfa590u.com/campuses?campus=akwaibom-state-university</loc>
-       <lastmod>2026-12-08T20:13:34+00:00</lastmod>
-       <priority>0.6400</priority>
+    <loc>https://xn--j-sfa590u.com/shop?campus=ajayi-crowther-university&amp;category=fashion</loc>
+    <lastmod>2026-12-08T20:13:34+00:00</lastmod>
+    <priority>0.6400</priority>
   </url>
   <url>
-       <loc>https://xn--j-sfa590u.com/campuses?campus=abia-state-university</loc>
-       <lastmod>2026-12-08T20:13:34+00:00</lastmod>
-       <priority>0.6400</priority>
+    <loc>https://xn--j-sfa590u.com/shop?campus=bamidele-olumilua-university&amp;category=fashion</loc>
+    <lastmod>2026-12-08T20:13:34+00:00</lastmod>
+    <priority>0.6400</priority>
   </url>
   <url>
-       <loc>https://xn--j-sfa590u.com/campuses?campus=ajayi-crowther-university</loc>
-       <lastmod>2026-12-08T20:13:34+00:00</lastmod>
-       <priority>0.6400</priority>
+    <loc>https://xn--j-sfa590u.com/shop?campus=bouesti&amp;category=fashion</loc>
+    <lastmod>2026-12-08T20:13:34+00:00</lastmod>
+    <priority>0.6400</priority>
   </url>
   <url>
-       <loc>https://xn--j-sfa590u.com/campuses?campus=bamidele-olumilua-university</loc>
-       <lastmod>2026-12-08T20:13:34+00:00</lastmod>
-       <priority>0.6400</priority>
+    <loc>https://xn--j-sfa590u.com/shop?campus=oye-ekiti&amp;category=fashion</loc>
+    <lastmod>2026-12-08T20:13:34+00:00</lastmod>
+    <priority>0.6400</priority>
   </url>
   <url>
-       <loc>https://xn--j-sfa590u.com/campuses?campus=bouesti</loc>
-       <lastmod>2026-12-08T20:13:34+00:00</lastmod>
-       <priority>0.6400</priority>
+    <loc>https://xn--j-sfa590u.com/shop?campus=lasu&amp;category=fashion</loc>
+    <lastmod>2026-12-08T20:13:34+00:00</lastmod>
+    <priority>0.6400</priority>
   </url>
   <url>
-       <loc>https://xn--j-sfa590u.com/campuses?campus=oye-ekiti</loc>
-       <lastmod>2026-12-08T20:13:34+00:00</lastmod>
-       <priority>0.6400</priority>
+    <loc>https://xn--j-sfa590u.com/shop?campus=lasued&amp;category=fashion</loc>
+    <lastmod>2026-12-08T20:13:34+00:00</lastmod>
+    <priority>0.6400</priority>
   </url>
   <url>
-       <loc>https://xn--j-sfa590u.com/campuses?campus=lasu</loc>
-       <lastmod>2026-12-08T20:13:34+00:00</lastmod>
-       <priority>0.6400</priority>
+    <loc>https://xn--j-sfa590u.com/shop?campus=oau&amp;category=fashion</loc>
+    <lastmod>2026-12-08T20:13:34+00:00</lastmod>
+    <priority>0.6400</priority>
   </url>
   <url>
-       <loc>https://xn--j-sfa590u.com/campuses?campus=lasued</loc>
-       <lastmod>2026-12-08T20:13:34+00:00</lastmod>
-       <priority>0.6400</priority>
+    <loc>https://xn--j-sfa590u.com/shop?campus=redeemers&amp;category=fashion</loc>
+    <lastmod>2026-12-08T20:13:34+00:00</lastmod>
+    <priority>0.6400</priority>
   </url>
   <url>
-       <loc>https://xn--j-sfa590u.com/campuses?campus=oau</loc>
-       <lastmod>2026-12-08T20:13:34+00:00</lastmod>
-       <priority>0.6400</priority>
+    <loc>https://xn--j-sfa590u.com/shop?campus=calabar&amp;category=fashion</loc>
+    <lastmod>2026-12-08T20:13:34+00:00</lastmod>
+    <priority>0.6400</priority>
   </url>
   <url>
-       <loc>https://xn--j-sfa590u.com/campuses?campus=redeemers</loc>
-       <lastmod>2026-12-08T20:13:34+00:00</lastmod>
-       <priority>0.6400</priority>
+    <loc>https://xn--j-sfa590u.com/shop?campus=ui&amp;category=fashion</loc>
+    <lastmod>2026-12-08T20:13:34+00:00</lastmod>
+    <priority>0.6400</priority>
   </url>
   <url>
-       <loc>https://xn--j-sfa590u.com/campuses?campus=calabar</loc>
-       <lastmod>2026-12-08T20:13:34+00:00</lastmod>
-       <priority>0.6400</priority>
+    <loc>https://xn--j-sfa590u.com/shop?campus=unilag&amp;category=fashion</loc>
+    <lastmod>2026-12-08T20:13:34+00:00</lastmod>
+    <priority>0.6400</priority>
   </url>
   <url>
-       <loc>https://xn--j-sfa590u.com/campuses?campus=ui</loc>
-       <lastmod>2026-12-08T20:13:34+00:00</lastmod>
-       <priority>0.6400</priority>
+    <loc>https://xn--j-sfa590u.com/shop?campus=uniosun&amp;category=fashion</loc>
+    <lastmod>2026-12-08T20:13:34+00:00</lastmod>
+    <priority>0.6400</priority>
   </url>
   <url>
-       <loc>https://xn--j-sfa590u.com/campuses?campus=unilag</loc>
-       <lastmod>2026-12-08T20:13:34+00:00</lastmod>
-       <priority>0.6400</priority>
+    <loc>https://xn--j-sfa590u.com/shop?category=fashion&amp;vendor=chrissys-haven</loc>
+    <lastmod>2026-12-08T20:13:34+00:00</lastmod>
+    <priority>0.6400</priority>
   </url>
   <url>
-       <loc>https://xn--j-sfa590u.com/campuses?campus=uniosun</loc>
-       <lastmod>2026-12-08T20:13:34+00:00</lastmod>
-       <priority>0.6400</priority>
+    <loc>https://xn--j-sfa590u.com/shop?category=fashion&amp;vendor=cornerstone-fashion-and-bags</loc>
+    <lastmod>2026-12-08T20:13:34+00:00</lastmod>
+    <priority>0.6400</priority>
   </url>
   <url>
-       <loc>https://xn--j-sfa590u.com/store/dtimeless-eagle</loc>
-       <lastmod>2026-12-08T20:13:34+00:00</lastmod>
-       <priority>0.6400</priority>
+    <loc>https://xn--j-sfa590u.com/shop?category=fashion&amp;vendor=dtimeless-eagle</loc>
+    <lastmod>2026-12-08T20:13:34+00:00</lastmod>
+    <priority>0.6400</priority>
   </url>
   <url>
-       <loc>https://xn--j-sfa590u.com/store/hooked-by-tee</loc>
-       <lastmod>2026-12-08T20:13:34+00:00</lastmod>
-       <priority>0.6400</priority>
+    <loc>https://xn--j-sfa590u.com/shop?category=fashion&amp;vendor=emp-home-of-aesthetics</loc>
+    <lastmod>2026-12-08T20:13:34+00:00</lastmod>
+    <priority>0.6400</priority>
   </url>
   <url>
-       <loc>https://xn--j-sfa590u.com/store/tife-scent-and-cosmetics</loc>
-       <lastmod>2026-12-08T20:13:34+00:00</lastmod>
-       <priority>0.6400</priority>
+    <loc>https://xn--j-sfa590u.com/shop?category=fashion&amp;vendor=everythinglux_urybysopethrift-by-sope</loc>
+    <lastmod>2026-12-08T20:13:34+00:00</lastmod>
+    <priority>0.6400</priority>
   </url>
   <url>
-       <loc>https://xn--j-sfa590u.com/store/everythinglux_urybysopethrift-by-sope</loc>
-       <lastmod>2026-12-08T20:13:34+00:00</lastmod>
-       <priority>0.6400</priority>
+    <loc>https://xn--j-sfa590u.com/shop?category=fashion&amp;vendor=hooked-by-tee</loc>
+    <lastmod>2026-12-08T20:13:34+00:00</lastmod>
+    <priority>0.6400</priority>
   </url>
   <url>
-       <loc>https://xn--j-sfa590u.com/auth/forgot-password</loc>
-       <lastmod>2026-12-08T20:13:34+00:00</lastmod>
-       <priority>0.6400</priority>
+    <loc>https://xn--j-sfa590u.com/shop?category=fashion&amp;vendor=m-glitz-glamour</loc>
+    <lastmod>2026-12-08T20:13:34+00:00</lastmod>
+    <priority>0.6400</priority>
   </url>
   <url>
-       <loc>https://xn--j-sfa590u.com/shop?campus=akwaibom-state-university&amp;category=fashion</loc>
-       <lastmod>2026-12-08T20:13:34+00:00</lastmod>
-       <priority>0.6400</priority>
+    <loc>https://xn--j-sfa590u.com/shop?category=fashion&amp;vendor=tanidebo-closet</loc>
+    <lastmod>2026-12-08T20:13:34+00:00</lastmod>
+    <priority>0.6400</priority>
   </url>
   <url>
-       <loc>https://xn--j-sfa590u.com/shop?campus=abia-state-university&amp;category=fashion</loc>
-       <lastmod>2026-12-08T20:13:34+00:00</lastmod>
-       <priority>0.6400</priority>
+    <loc>https://xn--j-sfa590u.com/shop?category=fashion&amp;vendor=the-double-eleven</loc>
+    <lastmod>2026-12-08T20:13:34+00:00</lastmod>
+    <priority>0.6400</priority>
   </url>
   <url>
-       <loc>https://xn--j-sfa590u.com/shop?campus=ajayi-crowther-university&amp;category=fashion</loc>
-       <lastmod>2026-12-08T20:13:34+00:00</lastmod>
-       <priority>0.6400</priority>
+    <loc>https://xn--j-sfa590u.com/shop?category=fashion&amp;vendor=tife-scent-and-cosmetics</loc>
+    <lastmod>2026-12-08T20:13:34+00:00</lastmod>
+    <priority>0.6400</priority>
   </url>
   <url>
-       <loc>https://xn--j-sfa590u.com/shop?campus=bamidele-olumilua-university&amp;category=fashion</loc>
-       <lastmod>2026-12-08T20:13:34+00:00</lastmod>
-       <priority>0.6400</priority>
+    <loc>https://xn--j-sfa590u.com/shop?category=mens-wear</loc>
+    <lastmod>2026-12-08T20:13:34+00:00</lastmod>
+    <priority>0.6400</priority>
   </url>
   <url>
-       <loc>https://xn--j-sfa590u.com/shop?campus=bouesti&amp;category=fashion</loc>
-       <lastmod>2026-12-08T20:13:34+00:00</lastmod>
-       <priority>0.6400</priority>
+    <loc>https://xn--j-sfa590u.com/shop?category=womens-wear</loc>
+    <lastmod>2026-12-08T20:13:34+00:00</lastmod>
+    <priority>0.6400</priority>
   </url>
   <url>
-       <loc>https://xn--j-sfa590u.com/shop?campus=oye-ekiti&amp;category=fashion</loc>
-       <lastmod>2026-12-08T20:13:34+00:00</lastmod>
-       <priority>0.6400</priority>
+    <loc>https://xn--j-sfa590u.com/shop?category=shoes-sneakers</loc>
+    <lastmod>2026-12-08T20:13:34+00:00</lastmod>
+    <priority>0.6400</priority>
   </url>
   <url>
-       <loc>https://xn--j-sfa590u.com/shop?campus=lasu&amp;category=fashion</loc>
-       <lastmod>2026-12-08T20:13:34+00:00</lastmod>
-       <priority>0.6400</priority>
+    <loc>https://xn--j-sfa590u.com/shop?category=fashion&amp;sellerType=student</loc>
+    <lastmod>2026-12-08T20:13:34+00:00</lastmod>
+    <priority>0.6400</priority>
   </url>
   <url>
-       <loc>https://xn--j-sfa590u.com/shop?campus=lasued&amp;category=fashion</loc>
-       <lastmod>2026-12-08T20:13:34+00:00</lastmod>
-       <priority>0.6400</priority>
+    <loc>https://xn--j-sfa590u.com/shop?category=fashion&amp;sellerType=guest</loc>
+    <lastmod>2026-12-08T20:13:34+00:00</lastmod>
+    <priority>0.6400</priority>
   </url>
   <url>
-       <loc>https://xn--j-sfa590u.com/shop?campus=oau&amp;category=fashion</loc>
-       <lastmod>2026-12-08T20:13:34+00:00</lastmod>
-       <priority>0.6400</priority>
+    <loc>https://xn--j-sfa590u.com/shop?category=fashion&amp;condition=NEW</loc>
+    <lastmod>2026-12-08T20:13:34+00:00</lastmod>
+    <priority>0.6400</priority>
   </url>
   <url>
-       <loc>https://xn--j-sfa590u.com/shop?campus=redeemers&amp;category=fashion</loc>
-       <lastmod>2026-12-08T20:13:34+00:00</lastmod>
-       <priority>0.6400</priority>
+    <loc>https://xn--j-sfa590u.com/shop?category=fashion&amp;condition=USED_LIKE_NEW</loc>
+    <lastmod>2026-12-08T20:13:34+00:00</lastmod>
+    <priority>0.6400</priority>
   </url>
   <url>
-       <loc>https://xn--j-sfa590u.com/shop?campus=calabar&amp;category=fashion</loc>
-       <lastmod>2026-12-08T20:13:34+00:00</lastmod>
-       <priority>0.6400</priority>
+    <loc>https://xn--j-sfa590u.com/shop?category=fashion&amp;condition=USED_GOOD</loc>
+    <lastmod>2026-12-08T20:13:34+00:00</lastmod>
+    <priority>0.6400</priority>
   </url>
   <url>
-       <loc>https://xn--j-sfa590u.com/shop?campus=ui&amp;category=fashion</loc>
-       <lastmod>2026-12-08T20:13:34+00:00</lastmod>
-       <priority>0.6400</priority>
+    <loc>https://xn--j-sfa590u.com/shop?category=fashion&amp;condition=USED_FAIR</loc>
+    <lastmod>2026-12-08T20:13:34+00:00</lastmod>
+    <priority>0.6400</priority>
   </url>
   <url>
-       <loc>https://xn--j-sfa590u.com/shop?campus=unilag&amp;category=fashion</loc>
-       <lastmod>2026-12-08T20:13:34+00:00</lastmod>
-       <priority>0.6400</priority>
+    <loc>https://xn--j-sfa590u.com/shop?category=fashion&amp;maxPrice=10000</loc>
+    <lastmod>2026-12-08T20:13:34+00:00</lastmod>
+    <priority>0.6400</priority>
   </url>
   <url>
-       <loc>https://xn--j-sfa590u.com/shop?campus=uniosun&amp;category=fashion</loc>
-       <lastmod>2026-12-08T20:13:34+00:00</lastmod>
-       <priority>0.6400</priority>
+    <loc>https://xn--j-sfa590u.com/shop?category=fashion&amp;minPrice=10000&amp;maxPrice=30000</loc>
+    <lastmod>2026-12-08T20:13:34+00:00</lastmod>
+    <priority>0.6400</priority>
   </url>
   <url>
-       <loc>https://xn--j-sfa590u.com/shop?category=fashion&amp;vendor=chrissys-haven</loc>
-       <lastmod>2026-12-08T20:13:34+00:00</lastmod>
-       <priority>0.6400</priority>
+    <loc>https://xn--j-sfa590u.com/shop?category=fashion&amp;minPrice=30000&amp;maxPrice=100000</loc>
+    <lastmod>2026-12-08T20:13:34+00:00</lastmod>
+    <priority>0.6400</priority>
   </url>
   <url>
-       <loc>https://xn--j-sfa590u.com/shop?category=fashion&amp;vendor=cornerstone-fashion-and-bags</loc>
-       <lastmod>2026-12-08T20:13:34+00:00</lastmod>
-       <priority>0.6400</priority>
+    <loc>https://xn--j-sfa590u.com/shop?category=fashion&amp;minPrice=100000</loc>
+    <lastmod>2026-12-08T20:13:34+00:00</lastmod>
+    <priority>0.6400</priority>
   </url>
   <url>
-       <loc>https://xn--j-sfa590u.com/shop?category=fashion&amp;vendor=dtimeless-eagle</loc>
-       <lastmod>2026-12-08T20:13:34+00:00</lastmod>
-       <priority>0.6400</priority>
+    <loc>https://xn--j-sfa590u.com/shop?category=fashion&amp;sort=newest</loc>
+    <lastmod>2026-12-08T20:13:34+00:00</lastmod>
+    <priority>0.6400</priority>
   </url>
   <url>
-       <loc>https://xn--j-sfa590u.com/shop?category=fashion&amp;vendor=emp-home-of-aesthetics</loc>
-       <lastmod>2026-12-08T20:13:34+00:00</lastmod>
-       <priority>0.6400</priority>
+    <loc>https://xn--j-sfa590u.com/shop?category=fashion&amp;sort=price-asc</loc>
+    <lastmod>2026-12-08T20:13:34+00:00</lastmod>
+    <priority>0.6400</priority>
   </url>
   <url>
-       <loc>https://xn--j-sfa590u.com/shop?category=fashion&amp;vendor=everythinglux_urybysopethrift-by-sope</loc>
-       <lastmod>2026-12-08T20:13:34+00:00</lastmod>
-       <priority>0.6400</priority>
+    <loc>https://xn--j-sfa590u.com/shop?category=fashion&amp;sort=price-desc</loc>
+    <lastmod>2026-12-08T20:13:34+00:00</lastmod>
+    <priority>0.6400</priority>
   </url>
   <url>
-       <loc>https://xn--j-sfa590u.com/shop?category=fashion&amp;vendor=hooked-by-tee</loc>
-       <lastmod>2026-12-08T20:13:34+00:00</lastmod>
-       <priority>0.6400</priority>
+    <loc>https://xn--j-sfa590u.com/product/corporate-shirt</loc>
+    <lastmod>2026-12-08T20:13:34+00:00</lastmod>
+    <priority>0.6400</priority>
   </url>
   <url>
-       <loc>https://xn--j-sfa590u.com/shop?category=fashion&amp;vendor=m-glitz-glamour</loc>
-       <lastmod>2026-12-08T20:13:34+00:00</lastmod>
-       <priority>0.6400</priority>
+    <loc>https://xn--j-sfa590u.com/product/sneakers</loc>
+    <lastmod>2026-12-08T20:13:34+00:00</lastmod>
+    <priority>0.6400</priority>
   </url>
   <url>
-       <loc>https://xn--j-sfa590u.com/shop?category=fashion&amp;vendor=tanidebo-closet</loc>
-       <lastmod>2026-12-08T20:13:34+00:00</lastmod>
-       <priority>0.6400</priority>
+    <loc>https://xn--j-sfa590u.com/product/bags</loc>
+    <lastmod>2026-12-08T20:13:34+00:00</lastmod>
+    <priority>0.6400</priority>
   </url>
   <url>
-       <loc>https://xn--j-sfa590u.com/shop?category=fashion&amp;vendor=the-double-eleven</loc>
-       <lastmod>2026-12-08T20:13:34+00:00</lastmod>
-       <priority>0.6400</priority>
+    <loc>https://xn--j-sfa590u.com/product/plaintees</loc>
+    <lastmod>2026-12-08T20:13:34+00:00</lastmod>
+    <priority>0.6400</priority>
   </url>
   <url>
-       <loc>https://xn--j-sfa590u.com/shop?category=fashion&amp;vendor=tife-scent-and-cosmetics</loc>
-       <lastmod>2026-12-08T20:13:34+00:00</lastmod>
-       <priority>0.6400</priority>
+    <loc>https://xn--j-sfa590u.com/product/chunky-men-shoes</loc>
+    <lastmod>2026-12-08T20:13:34+00:00</lastmod>
+    <priority>0.6400</priority>
   </url>
   <url>
-       <loc>https://xn--j-sfa590u.com/shop?category=mens-wear</loc>
-       <lastmod>2026-12-08T20:13:34+00:00</lastmod>
-       <priority>0.6400</priority>
+    <loc>https://xn--j-sfa590u.com/product/cooperate-show</loc>
+    <lastmod>2026-12-08T20:13:34+00:00</lastmod>
+    <priority>0.6400</priority>
   </url>
   <url>
-       <loc>https://xn--j-sfa590u.com/shop?category=womens-wear</loc>
-       <lastmod>2026-12-08T20:13:34+00:00</lastmod>
-       <priority>0.6400</priority>
+    <loc>https://xn--j-sfa590u.com/product/crochet-mesh-shirt</loc>
+    <lastmod>2026-12-08T20:13:34+00:00</lastmod>
+    <priority>0.6400</priority>
   </url>
   <url>
-       <loc>https://xn--j-sfa590u.com/shop?category=shoes-sneakers</loc>
-       <lastmod>2026-12-08T20:13:34+00:00</lastmod>
-       <priority>0.6400</priority>
+    <loc>https://xn--j-sfa590u.com/product/crochet-hairband</loc>
+    <lastmod>2026-12-08T20:13:34+00:00</lastmod>
+    <priority>0.6400</priority>
   </url>
   <url>
-       <loc>https://xn--j-sfa590u.com/shop?category=fashion&amp;sellerType=student</loc>
-       <lastmod>2026-12-08T20:13:34+00:00</lastmod>
-       <priority>0.6400</priority>
+    <loc>https://xn--j-sfa590u.com/product/brallet</loc>
+    <lastmod>2026-12-08T20:13:34+00:00</lastmod>
+    <priority>0.6400</priority>
   </url>
   <url>
-       <loc>https://xn--j-sfa590u.com/shop?category=fashion&amp;sellerType=guest</loc>
-       <lastmod>2026-12-08T20:13:34+00:00</lastmod>
-       <priority>0.6400</priority>
+    <loc>https://xn--j-sfa590u.com/product/tennis-skirt</loc>
+    <lastmod>2026-12-08T20:13:34+00:00</lastmod>
+    <priority>0.6400</priority>
   </url>
   <url>
-       <loc>https://xn--j-sfa590u.com/shop?category=fashion&amp;condition=NEW</loc>
-       <lastmod>2026-12-08T20:13:34+00:00</lastmod>
-       <priority>0.6400</priority>
+    <loc>https://xn--j-sfa590u.com/shop?category=fashion&amp;page=2</loc>
+    <lastmod>2026-12-08T20:13:34+00:00</lastmod>
+    <priority>0.6400</priority>
   </url>
   <url>
-       <loc>https://xn--j-sfa590u.com/shop?category=fashion&amp;condition=USED_LIKE_NEW</loc>
-       <lastmod>2026-12-08T20:13:34+00:00</lastmod>
-       <priority>0.6400</priority>
+    <loc>https://xn--j-sfa590u.com/shop?campus=akwaibom-state-university&amp;category=books-academics</loc>
+    <lastmod>2026-12-08T20:13:34+00:00</lastmod>
+    <priority>0.6400</priority>
   </url>
   <url>
-       <loc>https://xn--j-sfa590u.com/shop?category=fashion&amp;condition=USED_GOOD</loc>
-       <lastmod>2026-12-08T20:13:34+00:00</lastmod>
-       <priority>0.6400</priority>
+    <loc>https://xn--j-sfa590u.com/shop?campus=abia-state-university&amp;category=books-academics</loc>
+    <lastmod>2026-12-08T20:13:34+00:00</lastmod>
+    <priority>0.6400</priority>
   </url>
   <url>
-       <loc>https://xn--j-sfa590u.com/shop?category=fashion&amp;condition=USED_FAIR</loc>
-       <lastmod>2026-12-08T20:13:34+00:00</lastmod>
-       <priority>0.6400</priority>
+    <loc>https://xn--j-sfa590u.com/shop?campus=ajayi-crowther-university&amp;category=books-academics</loc>
+    <lastmod>2026-12-08T20:13:34+00:00</lastmod>
+    <priority>0.6400</priority>
   </url>
   <url>
-       <loc>https://xn--j-sfa590u.com/shop?category=fashion&amp;maxPrice=10000</loc>
-       <lastmod>2026-12-08T20:13:34+00:00</lastmod>
-       <priority>0.6400</priority>
+    <loc>https://xn--j-sfa590u.com/shop?campus=bamidele-olumilua-university&amp;category=books-academics</loc>
+    <lastmod>2026-12-08T20:13:34+00:00</lastmod>
+    <priority>0.6400</priority>
   </url>
   <url>
-       <loc>https://xn--j-sfa590u.com/shop?category=fashion&amp;minPrice=10000&amp;maxPrice=30000</loc>
-       <lastmod>2026-12-08T20:13:34+00:00</lastmod>
-       <priority>0.6400</priority>
+    <loc>https://xn--j-sfa590u.com/shop?campus=bouesti&amp;category=books-academics</loc>
+    <lastmod>2026-12-08T20:13:34+00:00</lastmod>
+    <priority>0.6400</priority>
   </url>
   <url>
-       <loc>https://xn--j-sfa590u.com/shop?category=fashion&amp;minPrice=30000&amp;maxPrice=100000</loc>
-       <lastmod>2026-12-08T20:13:34+00:00</lastmod>
-       <priority>0.6400</priority>
+    <loc>https://xn--j-sfa590u.com/shop?campus=oye-ekiti&amp;category=books-academics</loc>
+    <lastmod>2026-12-08T20:13:34+00:00</lastmod>
+    <priority>0.6400</priority>
   </url>
   <url>
-       <loc>https://xn--j-sfa590u.com/shop?category=fashion&amp;minPrice=100000</loc>
-       <lastmod>2026-12-08T20:13:34+00:00</lastmod>
-       <priority>0.6400</priority>
+    <loc>https://xn--j-sfa590u.com/shop?campus=lasu&amp;category=books-academics</loc>
+    <lastmod>2026-12-08T20:13:34+00:00</lastmod>
+    <priority>0.6400</priority>
   </url>
   <url>
-       <loc>https://xn--j-sfa590u.com/shop?category=fashion&amp;sort=newest</loc>
-       <lastmod>2026-12-08T20:13:34+00:00</lastmod>
-       <priority>0.6400</priority>
+    <loc>https://xn--j-sfa590u.com/shop?campus=lasued&amp;category=books-academics</loc>
+    <lastmod>2026-12-08T20:13:34+00:00</lastmod>
+    <priority>0.6400</priority>
   </url>
   <url>
-       <loc>https://xn--j-sfa590u.com/shop?category=fashion&amp;sort=price-asc</loc>
-       <lastmod>2026-12-08T20:13:34+00:00</lastmod>
-       <priority>0.6400</priority>
+    <loc>https://xn--j-sfa590u.com/shop?campus=oau&amp;category=books-academics</loc>
+    <lastmod>2026-12-08T20:13:34+00:00</lastmod>
+    <priority>0.6400</priority>
   </url>
   <url>
-       <loc>https://xn--j-sfa590u.com/shop?category=fashion&amp;sort=price-desc</loc>
-       <lastmod>2026-12-08T20:13:34+00:00</lastmod>
-       <priority>0.6400</priority>
+    <loc>https://xn--j-sfa590u.com/shop?campus=redeemers&amp;category=books-academics</loc>
+    <lastmod>2026-12-08T20:13:34+00:00</lastmod>
+    <priority>0.6400</priority>
   </url>
   <url>
-       <loc>https://xn--j-sfa590u.com/product/corporate-shirt</loc>
-       <lastmod>2026-12-08T20:13:34+00:00</lastmod>
-       <priority>0.6400</priority>
+    <loc>https://xn--j-sfa590u.com/shop?campus=calabar&amp;category=books-academics</loc>
+    <lastmod>2026-12-08T20:13:34+00:00</lastmod>
+    <priority>0.6400</priority>
   </url>
   <url>
-       <loc>https://xn--j-sfa590u.com/messages?vendor=cornerstone-fashion-and-bags&amp;product=cmx0uk3sk0003vy58lggmd6zl</loc>
-       <lastmod>2026-12-08T20:13:34+00:00</lastmod>
-       <priority>0.6400</priority>
+    <loc>https://xn--j-sfa590u.com/shop?campus=ui&amp;category=books-academics</loc>
+    <lastmod>2026-12-08T20:13:34+00:00</lastmod>
+    <priority>0.6400</priority>
   </url>
   <url>
-       <loc>https://xn--j-sfa590u.com/product/sneakers</loc>
-       <lastmod>2026-12-08T20:13:34+00:00</lastmod>
-       <priority>0.6400</priority>
+    <loc>https://xn--j-sfa590u.com/shop?campus=unilag&amp;category=books-academics</loc>
+    <lastmod>2026-12-08T20:13:34+00:00</lastmod>
+    <priority>0.6400</priority>
   </url>
   <url>
-       <loc>https://xn--j-sfa590u.com/messages?vendor=cornerstone-fashion-and-bags&amp;product=cmx0uai17001g6l7ilmr8o5ip</loc>
-       <lastmod>2026-12-08T20:13:34+00:00</lastmod>
-       <priority>0.6400</priority>
+    <loc>https://xn--j-sfa590u.com/shop?campus=uniosun&amp;category=books-academics</loc>
+    <lastmod>2026-12-08T20:13:34+00:00</lastmod>
+    <priority>0.6400</priority>
   </url>
   <url>
-       <loc>https://xn--j-sfa590u.com/product/bags</loc>
-       <lastmod>2026-12-08T20:13:34+00:00</lastmod>
-       <priority>0.6400</priority>
+    <loc>https://xn--j-sfa590u.com/shop?category=books-academics&amp;vendor=chrissys-haven</loc>
+    <lastmod>2026-12-08T20:13:34+00:00</lastmod>
+    <priority>0.6400</priority>
   </url>
   <url>
-       <loc>https://xn--j-sfa590u.com/messages?vendor=cornerstone-fashion-and-bags&amp;product=cmx0u8443000q6l7iaygldb77</loc>
-       <lastmod>2026-12-08T20:13:34+00:00</lastmod>
-       <priority>0.6400</priority>
+    <loc>https://xn--j-sfa590u.com/shop?category=books-academics&amp;vendor=cornerstone-fashion-and-bags</loc>
+    <lastmod>2026-12-08T20:13:34+00:00</lastmod>
+    <priority>0.6400</priority>
   </url>
   <url>
-       <loc>https://xn--j-sfa590u.com/product/plaintees</loc>
-       <lastmod>2026-12-08T20:13:34+00:00</lastmod>
-       <priority>0.6400</priority>
+    <loc>https://xn--j-sfa590u.com/shop?category=books-academics&amp;vendor=dtimeless-eagle</loc>
+    <lastmod>2026-12-08T20:13:34+00:00</lastmod>
+    <priority>0.6400</priority>
   </url>
   <url>
-       <loc>https://xn--j-sfa590u.com/messages?vendor=cornerstone-fashion-and-bags&amp;product=cmx0u48qg00036l7iv0sukff0</loc>
-       <lastmod>2026-12-08T20:13:34+00:00</lastmod>
-       <priority>0.6400</priority>
+    <loc>https://xn--j-sfa590u.com/shop?category=books-academics&amp;vendor=emp-home-of-aesthetics</loc>
+    <lastmod>2026-12-08T20:13:34+00:00</lastmod>
+    <priority>0.6400</priority>
   </url>
   <url>
-       <loc>https://xn--j-sfa590u.com/product/chunky-men-shoes</loc>
-       <lastmod>2026-12-08T20:13:34+00:00</lastmod>
-       <priority>0.6400</priority>
+    <loc>https://xn--j-sfa590u.com/shop?category=books-academics&amp;vendor=everythinglux_urybysopethrift-by-sope</loc>
+    <lastmod>2026-12-08T20:13:34+00:00</lastmod>
+    <priority>0.6400</priority>
   </url>
   <url>
-       <loc>https://xn--j-sfa590u.com/messages?vendor=cornerstone-fashion-and-bags&amp;product=cmx0u17ku00063t0cqk3la2ua</loc>
-       <lastmod>2026-12-08T20:13:34+00:00</lastmod>
-       <priority>0.6400</priority>
+    <loc>https://xn--j-sfa590u.com/shop?category=books-academics&amp;vendor=hooked-by-tee</loc>
+    <lastmod>2026-12-08T20:13:34+00:00</lastmod>
+    <priority>0.6400</priority>
   </url>
   <url>
-       <loc>https://xn--j-sfa590u.com/product/cooperate-show</loc>
-       <lastmod>2026-12-08T20:13:34+00:00</lastmod>
-       <priority>0.6400</priority>
+    <loc>https://xn--j-sfa590u.com/shop?category=books-academics&amp;vendor=m-glitz-glamour</loc>
+    <lastmod>2026-12-08T20:13:34+00:00</lastmod>
+    <priority>0.6400</priority>
   </url>
   <url>
-       <loc>https://xn--j-sfa590u.com/messages?vendor=dtimeless-eagle&amp;product=cmx0lpntu000l12flxmzkmc4s</loc>
-       <lastmod>2026-12-08T20:13:34+00:00</lastmod>
-       <priority>0.6400</priority>
+    <loc>https://xn--j-sfa590u.com/shop?category=books-academics&amp;vendor=tanidebo-closet</loc>
+    <lastmod>2026-12-08T20:13:34+00:00</lastmod>
+    <priority>0.6400</priority>
   </url>
   <url>
-       <loc>https://xn--j-sfa590u.com/product/crochet-mesh-shirt</loc>
-       <lastmod>2026-12-08T20:13:34+00:00</lastmod>
-       <priority>0.6400</priority>
+    <loc>https://xn--j-sfa590u.com/shop?category=books-academics&amp;vendor=the-double-eleven</loc>
+    <lastmod>2026-12-08T20:13:34+00:00</lastmod>
+    <priority>0.6400</priority>
   </url>
   <url>
-       <loc>https://xn--j-sfa590u.com/messages?vendor=hooked-by-tee&amp;product=cmwxe3y49000tfkwlmw8i9al3</loc>
-       <lastmod>2026-12-08T20:13:34+00:00</lastmod>
-       <priority>0.6400</priority>
+    <loc>https://xn--j-sfa590u.com/shop?category=books-academics&amp;vendor=tife-scent-and-cosmetics</loc>
+    <lastmod>2026-12-08T20:13:34+00:00</lastmod>
+    <priority>0.6400</priority>
   </url>
   <url>
-       <loc>https://xn--j-sfa590u.com/product/crochet-hairband</loc>
-       <lastmod>2026-12-08T20:13:34+00:00</lastmod>
-       <priority>0.6400</priority>
+    <loc>https://xn--j-sfa590u.com/shop?category=course-textbooks</loc>
+    <lastmod>2026-12-08T20:13:34+00:00</lastmod>
+    <priority>0.6400</priority>
   </url>
   <url>
-       <loc>https://xn--j-sfa590u.com/messages?vendor=hooked-by-tee&amp;product=cmwxdstnx0009fkwl3t1klrm9</loc>
-       <lastmod>2026-12-08T20:13:34+00:00</lastmod>
-       <priority>0.6400</priority>
+    <loc>https://xn--j-sfa590u.com/shop?category=past-questions</loc>
+    <lastmod>2026-12-08T20:13:34+00:00</lastmod>
+    <priority>0.6400</priority>
   </url>
   <url>
-       <loc>https://xn--j-sfa590u.com/product/brallet</loc>
-       <lastmod>2026-12-08T20:13:34+00:00</lastmod>
-       <priority>0.6400</priority>
+    <loc>https://xn--j-sfa590u.com/shop?category=stationery</loc>
+    <lastmod>2026-12-08T20:13:34+00:00</lastmod>
+    <priority>0.6400</priority>
   </url>
   <url>
-       <loc>https://xn--j-sfa590u.com/messages?vendor=everythinglux_urybysopethrift-by-sope&amp;product=cmwupzf9a00025ap0lflauaee</loc>
-       <lastmod>2026-12-08T20:13:34+00:00</lastmod>
-       <priority>0.6400</priority>
+    <loc>https://xn--j-sfa590u.com/shop?category=books-academics&amp;sellerType=student</loc>
+    <lastmod>2026-12-08T20:13:34+00:00</lastmod>
+    <priority>0.6400</priority>
   </url>
   <url>
-       <loc>https://xn--j-sfa590u.com/product/tennis-skirt</loc>
-       <lastmod>2026-12-08T20:13:34+00:00</lastmod>
-       <priority>0.6400</priority>
+    <loc>https://xn--j-sfa590u.com/shop?category=books-academics&amp;sellerType=guest</loc>
+    <lastmod>2026-12-08T20:13:34+00:00</lastmod>
+    <priority>0.6400</priority>
   </url>
   <url>
-       <loc>https://xn--j-sfa590u.com/messages?vendor=everythinglux_urybysopethrift-by-sope&amp;product=cmwuptuyc0009qimw88oxrkqs</loc>
-       <lastmod>2026-12-08T20:13:34+00:00</lastmod>
-       <priority>0.6400</priority>
+    <loc>https://xn--j-sfa590u.com/shop?category=books-academics&amp;condition=NEW</loc>
+    <lastmod>2026-12-08T20:13:34+00:00</lastmod>
+    <priority>0.6400</priority>
   </url>
   <url>
-       <loc>https://xn--j-sfa590u.com/shop?category=fashion&amp;page=2</loc>
-       <lastmod>2026-12-08T20:13:34+00:00</lastmod>
-       <priority>0.6400</priority>
+    <loc>https://xn--j-sfa590u.com/shop?category=books-academics&amp;condition=USED_LIKE_NEW</loc>
+    <lastmod>2026-12-08T20:13:34+00:00</lastmod>
+    <priority>0.6400</priority>
   </url>
   <url>
-       <loc>https://xn--j-sfa590u.com/shop?campus=akwaibom-state-university&amp;category=books-academics</loc>
-       <lastmod>2026-12-08T20:13:34+00:00</lastmod>
-       <priority>0.6400</priority>
+    <loc>https://xn--j-sfa590u.com/shop?category=books-academics&amp;condition=USED_GOOD</loc>
+    <lastmod>2026-12-08T20:13:34+00:00</lastmod>
+    <priority>0.6400</priority>
   </url>
   <url>
-       <loc>https://xn--j-sfa590u.com/shop?campus=abia-state-university&amp;category=books-academics</loc>
-       <lastmod>2026-12-08T20:13:34+00:00</lastmod>
-       <priority>0.6400</priority>
+    <loc>https://xn--j-sfa590u.com/shop?category=books-academics&amp;condition=USED_FAIR</loc>
+    <lastmod>2026-12-08T20:13:34+00:00</lastmod>
+    <priority>0.6400</priority>
   </url>
   <url>
-       <loc>https://xn--j-sfa590u.com/shop?campus=ajayi-crowther-university&amp;category=books-academics</loc>
-       <lastmod>2026-12-08T20:13:34+00:00</lastmod>
-       <priority>0.6400</priority>
+    <loc>https://xn--j-sfa590u.com/shop?category=books-academics&amp;maxPrice=10000</loc>
+    <lastmod>2026-12-08T20:13:34+00:00</lastmod>
+    <priority>0.6400</priority>
   </url>
   <url>
-       <loc>https://xn--j-sfa590u.com/shop?campus=bamidele-olumilua-university&amp;category=books-academics</loc>
-       <lastmod>2026-12-08T20:13:34+00:00</lastmod>
-       <priority>0.6400</priority>
+    <loc>https://xn--j-sfa590u.com/shop?category=books-academics&amp;minPrice=10000&amp;maxPrice=30000</loc>
+    <lastmod>2026-12-08T20:13:34+00:00</lastmod>
+    <priority>0.6400</priority>
   </url>
   <url>
-       <loc>https://xn--j-sfa590u.com/shop?campus=bouesti&amp;category=books-academics</loc>
-       <lastmod>2026-12-08T20:13:34+00:00</lastmod>
-       <priority>0.6400</priority>
+    <loc>https://xn--j-sfa590u.com/shop?category=books-academics&amp;minPrice=30000&amp;maxPrice=100000</loc>
+    <lastmod>2026-12-08T20:13:34+00:00</lastmod>
+    <priority>0.6400</priority>
   </url>
   <url>
-       <loc>https://xn--j-sfa590u.com/shop?campus=oye-ekiti&amp;category=books-academics</loc>
-       <lastmod>2026-12-08T20:13:34+00:00</lastmod>
-       <priority>0.6400</priority>
+    <loc>https://xn--j-sfa590u.com/shop?category=books-academics&amp;minPrice=100000</loc>
+    <lastmod>2026-12-08T20:13:34+00:00</lastmod>
+    <priority>0.6400</priority>
   </url>
   <url>
-       <loc>https://xn--j-sfa590u.com/shop?campus=lasu&amp;category=books-academics</loc>
-       <lastmod>2026-12-08T20:13:34+00:00</lastmod>
-       <priority>0.6400</priority>
+    <loc>https://xn--j-sfa590u.com/shop?category=books-academics&amp;sort=newest</loc>
+    <lastmod>2026-12-08T20:13:34+00:00</lastmod>
+    <priority>0.6400</priority>
   </url>
   <url>
-       <loc>https://xn--j-sfa590u.com/shop?campus=lasued&amp;category=books-academics</loc>
-       <lastmod>2026-12-08T20:13:34+00:00</lastmod>
-       <priority>0.6400</priority>
+    <loc>https://xn--j-sfa590u.com/shop?category=books-academics&amp;sort=price-asc</loc>
+    <lastmod>2026-12-08T20:13:34+00:00</lastmod>
+    <priority>0.6400</priority>
   </url>
   <url>
-       <loc>https://xn--j-sfa590u.com/shop?campus=oau&amp;category=books-academics</loc>
-       <lastmod>2026-12-08T20:13:34+00:00</lastmod>
-       <priority>0.6400</priority>
+    <loc>https://xn--j-sfa590u.com/shop?category=books-academics&amp;sort=price-desc</loc>
+    <lastmod>2026-12-08T20:13:34+00:00</lastmod>
+    <priority>0.6400</priority>
   </url>
   <url>
-       <loc>https://xn--j-sfa590u.com/shop?campus=redeemers&amp;category=books-academics</loc>
-       <lastmod>2026-12-08T20:13:34+00:00</lastmod>
-       <priority>0.6400</priority>
+    <loc>https://xn--j-sfa590u.com/product/note-pad-with-fluffy-pen</loc>
+    <lastmod>2026-12-08T20:13:34+00:00</lastmod>
+    <priority>0.6400</priority>
   </url>
   <url>
-       <loc>https://xn--j-sfa590u.com/shop?campus=calabar&amp;category=books-academics</loc>
-       <lastmod>2026-12-08T20:13:34+00:00</lastmod>
-       <priority>0.6400</priority>
+    <loc>https://xn--j-sfa590u.com/shop?campus=akwaibom-state-university&amp;category=food-groceries</loc>
+    <lastmod>2026-12-08T20:13:34+00:00</lastmod>
+    <priority>0.6400</priority>
   </url>
   <url>
-       <loc>https://xn--j-sfa590u.com/shop?campus=ui&amp;category=books-academics</loc>
-       <lastmod>2026-12-08T20:13:34+00:00</lastmod>
-       <priority>0.6400</priority>
+    <loc>https://xn--j-sfa590u.com/shop?campus=abia-state-university&amp;category=food-groceries</loc>
+    <lastmod>2026-12-08T20:13:34+00:00</lastmod>
+    <priority>0.6400</priority>
   </url>
   <url>
-       <loc>https://xn--j-sfa590u.com/shop?campus=unilag&amp;category=books-academics</loc>
-       <lastmod>2026-12-08T20:13:34+00:00</lastmod>
-       <priority>0.6400</priority>
+    <loc>https://xn--j-sfa590u.com/shop?campus=ajayi-crowther-university&amp;category=food-groceries</loc>
+    <lastmod>2026-12-08T20:13:34+00:00</lastmod>
+    <priority>0.6400</priority>
   </url>
   <url>
-       <loc>https://xn--j-sfa590u.com/shop?campus=uniosun&amp;category=books-academics</loc>
-       <lastmod>2026-12-08T20:13:34+00:00</lastmod>
-       <priority>0.6400</priority>
+    <loc>https://xn--j-sfa590u.com/shop?campus=bamidele-olumilua-university&amp;category=food-groceries</loc>
+    <lastmod>2026-12-08T20:13:34+00:00</lastmod>
+    <priority>0.6400</priority>
   </url>
   <url>
-       <loc>https://xn--j-sfa590u.com/shop?category=books-academics&amp;vendor=chrissys-haven</loc>
-       <lastmod>2026-12-08T20:13:34+00:00</lastmod>
-       <priority>0.6400</priority>
+    <loc>https://xn--j-sfa590u.com/shop?campus=bouesti&amp;category=food-groceries</loc>
+    <lastmod>2026-12-08T20:13:34+00:00</lastmod>
+    <priority>0.6400</priority>
   </url>
   <url>
-       <loc>https://xn--j-sfa590u.com/shop?category=books-academics&amp;vendor=cornerstone-fashion-and-bags</loc>
-       <lastmod>2026-12-08T20:13:34+00:00</lastmod>
-       <priority>0.6400</priority>
+    <loc>https://xn--j-sfa590u.com/shop?campus=oye-ekiti&amp;category=food-groceries</loc>
+    <lastmod>2026-12-08T20:13:34+00:00</lastmod>
+    <priority>0.6400</priority>
   </url>
   <url>
-       <loc>https://xn--j-sfa590u.com/shop?category=books-academics&amp;vendor=dtimeless-eagle</loc>
-       <lastmod>2026-12-08T20:13:34+00:00</lastmod>
-       <priority>0.6400</priority>
+    <loc>https://xn--j-sfa590u.com/shop?campus=lasu&amp;category=food-groceries</loc>
+    <lastmod>2026-12-08T20:13:34+00:00</lastmod>
+    <priority>0.6400</priority>
   </url>
   <url>
-       <loc>https://xn--j-sfa590u.com/shop?category=books-academics&amp;vendor=emp-home-of-aesthetics</loc>
-       <lastmod>2026-12-08T20:13:34+00:00</lastmod>
-       <priority>0.6400</priority>
+    <loc>https://xn--j-sfa590u.com/shop?campus=lasued&amp;category=food-groceries</loc>
+    <lastmod>2026-12-08T20:13:34+00:00</lastmod>
+    <priority>0.6400</priority>
   </url>
   <url>
-       <loc>https://xn--j-sfa590u.com/shop?category=books-academics&amp;vendor=everythinglux_urybysopethrift-by-sope</loc>
-       <lastmod>2026-12-08T20:13:34+00:00</lastmod>
-       <priority>0.6400</priority>
+    <loc>https://xn--j-sfa590u.com/shop?campus=oau&amp;category=food-groceries</loc>
+    <lastmod>2026-12-08T20:13:34+00:00</lastmod>
+    <priority>0.6400</priority>
   </url>
   <url>
-       <loc>https://xn--j-sfa590u.com/shop?category=books-academics&amp;vendor=hooked-by-tee</loc>
-       <lastmod>2026-12-08T20:13:34+00:00</lastmod>
-       <priority>0.6400</priority>
+    <loc>https://xn--j-sfa590u.com/shop?campus=redeemers&amp;category=food-groceries</loc>
+    <lastmod>2026-12-08T20:13:34+00:00</lastmod>
+    <priority>0.6400</priority>
   </url>
   <url>
-       <loc>https://xn--j-sfa590u.com/shop?category=books-academics&amp;vendor=m-glitz-glamour</loc>
-       <lastmod>2026-12-08T20:13:34+00:00</lastmod>
-       <priority>0.6400</priority>
+    <loc>https://xn--j-sfa590u.com/shop?campus=calabar&amp;category=food-groceries</loc>
+    <lastmod>2026-12-08T20:13:34+00:00</lastmod>
+    <priority>0.6400</priority>
   </url>
   <url>
-       <loc>https://xn--j-sfa590u.com/shop?category=books-academics&amp;vendor=tanidebo-closet</loc>
-       <lastmod>2026-12-08T20:13:34+00:00</lastmod>
-       <priority>0.6400</priority>
+    <loc>https://xn--j-sfa590u.com/shop?campus=ui&amp;category=food-groceries</loc>
+    <lastmod>2026-12-08T20:13:34+00:00</lastmod>
+    <priority>0.6400</priority>
   </url>
   <url>
-       <loc>https://xn--j-sfa590u.com/shop?category=books-academics&amp;vendor=the-double-eleven</loc>
-       <lastmod>2026-12-08T20:13:34+00:00</lastmod>
-       <priority>0.6400</priority>
+    <loc>https://xn--j-sfa590u.com/shop?campus=unilag&amp;category=food-groceries</loc>
+    <lastmod>2026-12-08T20:13:34+00:00</lastmod>
+    <priority>0.6400</priority>
   </url>
   <url>
-       <loc>https://xn--j-sfa590u.com/shop?category=books-academics&amp;vendor=tife-scent-and-cosmetics</loc>
-       <lastmod>2026-12-08T20:13:34+00:00</lastmod>
-       <priority>0.6400</priority>
+    <loc>https://xn--j-sfa590u.com/shop?campus=uniosun&amp;category=food-groceries</loc>
+    <lastmod>2026-12-08T20:13:34+00:00</lastmod>
+    <priority>0.6400</priority>
   </url>
   <url>
-       <loc>https://xn--j-sfa590u.com/shop?category=course-textbooks</loc>
-       <lastmod>2026-12-08T20:13:34+00:00</lastmod>
-       <priority>0.6400</priority>
+    <loc>https://xn--j-sfa590u.com/shop?category=food-groceries&amp;vendor=chrissys-haven</loc>
+    <lastmod>2026-12-08T20:13:34+00:00</lastmod>
+    <priority>0.6400</priority>
   </url>
   <url>
-       <loc>https://xn--j-sfa590u.com/shop?category=past-questions</loc>
-       <lastmod>2026-12-08T20:13:34+00:00</lastmod>
-       <priority>0.6400</priority>
+    <loc>https://xn--j-sfa590u.com/shop?category=food-groceries&amp;vendor=cornerstone-fashion-and-bags</loc>
+    <lastmod>2026-12-08T20:13:34+00:00</lastmod>
+    <priority>0.6400</priority>
   </url>
   <url>
-       <loc>https://xn--j-sfa590u.com/shop?category=stationery</loc>
-       <lastmod>2026-12-08T20:13:34+00:00</lastmod>
-       <priority>0.6400</priority>
+    <loc>https://xn--j-sfa590u.com/shop?category=food-groceries&amp;vendor=dtimeless-eagle</loc>
+    <lastmod>2026-12-08T20:13:34+00:00</lastmod>
+    <priority>0.6400</priority>
   </url>
   <url>
-       <loc>https://xn--j-sfa590u.com/shop?category=books-academics&amp;sellerType=student</loc>
-       <lastmod>2026-12-08T20:13:34+00:00</lastmod>
-       <priority>0.6400</priority>
+    <loc>https://xn--j-sfa590u.com/shop?category=food-groceries&amp;vendor=emp-home-of-aesthetics</loc>
+    <lastmod>2026-12-08T20:13:34+00:00</lastmod>
+    <priority>0.6400</priority>
   </url>
   <url>
-       <loc>https://xn--j-sfa590u.com/shop?category=books-academics&amp;sellerType=guest</loc>
-       <lastmod>2026-12-08T20:13:34+00:00</lastmod>
-       <priority>0.6400</priority>
+    <loc>https://xn--j-sfa590u.com/shop?category=food-groceries&amp;vendor=everythinglux_urybysopethrift-by-sope</loc>
+    <lastmod>2026-12-08T20:13:34+00:00</lastmod>
+    <priority>0.6400</priority>
   </url>
   <url>
-       <loc>https://xn--j-sfa590u.com/shop?category=books-academics&amp;condition=NEW</loc>
-       <lastmod>2026-12-08T20:13:34+00:00</lastmod>
-       <priority>0.6400</priority>
+    <loc>https://xn--j-sfa590u.com/shop?category=food-groceries&amp;vendor=hooked-by-tee</loc>
+    <lastmod>2026-12-08T20:13:34+00:00</lastmod>
+    <priority>0.6400</priority>
   </url>
   <url>
-       <loc>https://xn--j-sfa590u.com/shop?category=books-academics&amp;condition=USED_LIKE_NEW</loc>
-       <lastmod>2026-12-08T20:13:34+00:00</lastmod>
-       <priority>0.6400</priority>
+    <loc>https://xn--j-sfa590u.com/shop?category=food-groceries&amp;vendor=m-glitz-glamour</loc>
+    <lastmod>2026-12-08T20:13:34+00:00</lastmod>
+    <priority>0.6400</priority>
   </url>
   <url>
-       <loc>https://xn--j-sfa590u.com/shop?category=books-academics&amp;condition=USED_GOOD</loc>
-       <lastmod>2026-12-08T20:13:34+00:00</lastmod>
-       <priority>0.6400</priority>
+    <loc>https://xn--j-sfa590u.com/shop?category=food-groceries&amp;vendor=tanidebo-closet</loc>
+    <lastmod>2026-12-08T20:13:34+00:00</lastmod>
+    <priority>0.6400</priority>
   </url>
   <url>
-       <loc>https://xn--j-sfa590u.com/shop?category=books-academics&amp;condition=USED_FAIR</loc>
-       <lastmod>2026-12-08T20:13:34+00:00</lastmod>
-       <priority>0.6400</priority>
+    <loc>https://xn--j-sfa590u.com/shop?category=food-groceries&amp;vendor=the-double-eleven</loc>
+    <lastmod>2026-12-08T20:13:34+00:00</lastmod>
+    <priority>0.6400</priority>
   </url>
   <url>
-       <loc>https://xn--j-sfa590u.com/shop?category=books-academics&amp;maxPrice=10000</loc>
-       <lastmod>2026-12-08T20:13:34+00:00</lastmod>
-       <priority>0.6400</priority>
+    <loc>https://xn--j-sfa590u.com/shop?category=food-groceries&amp;vendor=tife-scent-and-cosmetics</loc>
+    <lastmod>2026-12-08T20:13:34+00:00</lastmod>
+    <priority>0.6400</priority>
   </url>
   <url>
-       <loc>https://xn--j-sfa590u.com/shop?category=books-academics&amp;minPrice=10000&amp;maxPrice=30000</loc>
-       <lastmod>2026-12-08T20:13:34+00:00</lastmod>
-       <priority>0.6400</priority>
+    <loc>https://xn--j-sfa590u.com/shop?category=snacks-pastries</loc>
+    <lastmod>2026-12-08T20:13:34+00:00</lastmod>
+    <priority>0.6400</priority>
   </url>
   <url>
-       <loc>https://xn--j-sfa590u.com/shop?category=books-academics&amp;minPrice=30000&amp;maxPrice=100000</loc>
-       <lastmod>2026-12-08T20:13:34+00:00</lastmod>
-       <priority>0.6400</priority>
+    <loc>https://xn--j-sfa590u.com/shop?category=provisions</loc>
+    <lastmod>2026-12-08T20:13:34+00:00</lastmod>
+    <priority>0.6400</priority>
   </url>
   <url>
-       <loc>https://xn--j-sfa590u.com/shop?category=books-academics&amp;minPrice=100000</loc>
-       <lastmod>2026-12-08T20:13:34+00:00</lastmod>
-       <priority>0.6400</priority>
+    <loc>https://xn--j-sfa590u.com/shop?category=food-groceries&amp;sellerType=student</loc>
+    <lastmod>2026-12-08T20:13:34+00:00</lastmod>
+    <priority>0.6400</priority>
   </url>
   <url>
-       <loc>https://xn--j-sfa590u.com/shop?category=books-academics&amp;sort=newest</loc>
-       <lastmod>2026-12-08T20:13:34+00:00</lastmod>
-       <priority>0.6400</priority>
+    <loc>https://xn--j-sfa590u.com/shop?category=food-groceries&amp;sellerType=guest</loc>
+    <lastmod>2026-12-08T20:13:34+00:00</lastmod>
+    <priority>0.6400</priority>
   </url>
   <url>
-       <loc>https://xn--j-sfa590u.com/shop?category=books-academics&amp;sort=price-asc</loc>
-       <lastmod>2026-12-08T20:13:34+00:00</lastmod>
-       <priority>0.6400</priority>
+    <loc>https://xn--j-sfa590u.com/shop?category=food-groceries&amp;condition=NEW</loc>
+    <lastmod>2026-12-08T20:13:34+00:00</lastmod>
+    <priority>0.6400</priority>
   </url>
   <url>
-       <loc>https://xn--j-sfa590u.com/shop?category=books-academics&amp;sort=price-desc</loc>
-       <lastmod>2026-12-08T20:13:34+00:00</lastmod>
-       <priority>0.6400</priority>
+    <loc>https://xn--j-sfa590u.com/shop?category=food-groceries&amp;condition=USED_LIKE_NEW</loc>
+    <lastmod>2026-12-08T20:13:34+00:00</lastmod>
+    <priority>0.6400</priority>
   </url>
   <url>
-       <loc>https://xn--j-sfa590u.com/product/note-pad-with-fluffy-pen</loc>
-       <lastmod>2026-12-08T20:13:34+00:00</lastmod>
-       <priority>0.6400</priority>
+    <loc>https://xn--j-sfa590u.com/shop?category=food-groceries&amp;condition=USED_GOOD</loc>
+    <lastmod>2026-12-08T20:13:34+00:00</lastmod>
+    <priority>0.6400</priority>
   </url>
   <url>
-       <loc>https://xn--j-sfa590u.com/messages?vendor=everythinglux_urybysopethrift-by-sope&amp;product=cmwuvsccd000hq2h59ir0ivsi</loc>
-       <lastmod>2026-12-08T20:13:34+00:00</lastmod>
-       <priority>0.6400</priority>
+    <loc>https://xn--j-sfa590u.com/shop?category=food-groceries&amp;condition=USED_FAIR</loc>
+    <lastmod>2026-12-08T20:13:34+00:00</lastmod>
+    <priority>0.6400</priority>
   </url>
   <url>
-       <loc>https://xn--j-sfa590u.com/shop?campus=akwaibom-state-university&amp;category=food-groceries</loc>
-       <lastmod>2026-12-08T20:13:34+00:00</lastmod>
-       <priority>0.6400</priority>
+    <loc>https://xn--j-sfa590u.com/shop?category=food-groceries&amp;maxPrice=10000</loc>
+    <lastmod>2026-12-08T20:13:34+00:00</lastmod>
+    <priority>0.6400</priority>
   </url>
   <url>
-       <loc>https://xn--j-sfa590u.com/shop?campus=abia-state-university&amp;category=food-groceries</loc>
-       <lastmod>2026-12-08T20:13:34+00:00</lastmod>
-       <priority>0.6400</priority>
+    <loc>https://xn--j-sfa590u.com/shop?category=food-groceries&amp;minPrice=10000&amp;maxPrice=30000</loc>
+    <lastmod>2026-12-08T20:13:34+00:00</lastmod>
+    <priority>0.6400</priority>
   </url>
   <url>
-       <loc>https://xn--j-sfa590u.com/shop?campus=ajayi-crowther-university&amp;category=food-groceries</loc>
-       <lastmod>2026-12-08T20:13:34+00:00</lastmod>
-       <priority>0.6400</priority>
+    <loc>https://xn--j-sfa590u.com/shop?category=food-groceries&amp;minPrice=30000&amp;maxPrice=100000</loc>
+    <lastmod>2026-12-08T20:13:34+00:00</lastmod>
+    <priority>0.6400</priority>
   </url>
   <url>
-       <loc>https://xn--j-sfa590u.com/shop?campus=bamidele-olumilua-university&amp;category=food-groceries</loc>
-       <lastmod>2026-12-08T20:13:34+00:00</lastmod>
-       <priority>0.6400</priority>
+    <loc>https://xn--j-sfa590u.com/shop?category=food-groceries&amp;minPrice=100000</loc>
+    <lastmod>2026-12-08T20:13:34+00:00</lastmod>
+    <priority>0.6400</priority>
   </url>
   <url>
-       <loc>https://xn--j-sfa590u.com/shop?campus=bouesti&amp;category=food-groceries</loc>
-       <lastmod>2026-12-08T20:13:34+00:00</lastmod>
-       <priority>0.6400</priority>
+    <loc>https://xn--j-sfa590u.com/shop?category=food-groceries&amp;sort=newest</loc>
+    <lastmod>2026-12-08T20:13:34+00:00</lastmod>
+    <priority>0.6400</priority>
   </url>
   <url>
-       <loc>https://xn--j-sfa590u.com/shop?campus=oye-ekiti&amp;category=food-groceries</loc>
-       <lastmod>2026-12-08T20:13:34+00:00</lastmod>
-       <priority>0.6400</priority>
+    <loc>https://xn--j-sfa590u.com/shop?category=food-groceries&amp;sort=price-asc</loc>
+    <lastmod>2026-12-08T20:13:34+00:00</lastmod>
+    <priority>0.6400</priority>
   </url>
   <url>
-       <loc>https://xn--j-sfa590u.com/shop?campus=lasu&amp;category=food-groceries</loc>
-       <lastmod>2026-12-08T20:13:34+00:00</lastmod>
-       <priority>0.6400</priority>
+    <loc>https://xn--j-sfa590u.com/shop?category=food-groceries&amp;sort=price-desc</loc>
+    <lastmod>2026-12-08T20:13:34+00:00</lastmod>
+    <priority>0.6400</priority>
   </url>
   <url>
-       <loc>https://xn--j-sfa590u.com/shop?campus=lasued&amp;category=food-groceries</loc>
-       <lastmod>2026-12-08T20:13:34+00:00</lastmod>
-       <priority>0.6400</priority>
+    <loc>https://xn--j-sfa590u.com/shop?campus=akwaibom-state-university&amp;category=sports-fitness</loc>
+    <lastmod>2026-12-08T20:13:34+00:00</lastmod>
+    <priority>0.6400</priority>
   </url>
   <url>
-       <loc>https://xn--j-sfa590u.com/shop?campus=oau&amp;category=food-groceries</loc>
-       <lastmod>2026-12-08T20:13:34+00:00</lastmod>
-       <priority>0.6400</priority>
+    <loc>https://xn--j-sfa590u.com/shop?campus=abia-state-university&amp;category=sports-fitness</loc>
+    <lastmod>2026-12-08T20:13:34+00:00</lastmod>
+    <priority>0.6400</priority>
   </url>
   <url>
-       <loc>https://xn--j-sfa590u.com/shop?campus=redeemers&amp;category=food-groceries</loc>
-       <lastmod>2026-12-08T20:13:34+00:00</lastmod>
-       <priority>0.6400</priority>
+    <loc>https://xn--j-sfa590u.com/shop?campus=ajayi-crowther-university&amp;category=sports-fitness</loc>
+    <lastmod>2026-12-08T20:13:34+00:00</lastmod>
+    <priority>0.6400</priority>
   </url>
   <url>
-       <loc>https://xn--j-sfa590u.com/shop?campus=calabar&amp;category=food-groceries</loc>
-       <lastmod>2026-12-08T20:13:34+00:00</lastmod>
-       <priority>0.6400</priority>
+    <loc>https://xn--j-sfa590u.com/shop?campus=bamidele-olumilua-university&amp;category=sports-fitness</loc>
+    <lastmod>2026-12-08T20:13:34+00:00</lastmod>
+    <priority>0.6400</priority>
   </url>
   <url>
-       <loc>https://xn--j-sfa590u.com/shop?campus=ui&amp;category=food-groceries</loc>
-       <lastmod>2026-12-08T20:13:34+00:00</lastmod>
-       <priority>0.6400</priority>
+    <loc>https://xn--j-sfa590u.com/shop?campus=bouesti&amp;category=sports-fitness</loc>
+    <lastmod>2026-12-08T20:13:34+00:00</lastmod>
+    <priority>0.6400</priority>
   </url>
   <url>
-       <loc>https://xn--j-sfa590u.com/shop?campus=unilag&amp;category=food-groceries</loc>
-       <lastmod>2026-12-08T20:13:34+00:00</lastmod>
-       <priority>0.6400</priority>
+    <loc>https://xn--j-sfa590u.com/shop?campus=oye-ekiti&amp;category=sports-fitness</loc>
+    <lastmod>2026-12-08T20:13:34+00:00</lastmod>
+    <priority>0.6400</priority>
   </url>
   <url>
-       <loc>https://xn--j-sfa590u.com/shop?campus=uniosun&amp;category=food-groceries</loc>
-       <lastmod>2026-12-08T20:13:34+00:00</lastmod>
-       <priority>0.6400</priority>
+    <loc>https://xn--j-sfa590u.com/shop?campus=lasu&amp;category=sports-fitness</loc>
+    <lastmod>2026-12-08T20:13:34+00:00</lastmod>
+    <priority>0.6400</priority>
   </url>
   <url>
-       <loc>https://xn--j-sfa590u.com/shop?category=food-groceries&amp;vendor=chrissys-haven</loc>
-       <lastmod>2026-12-08T20:13:34+00:00</lastmod>
-       <priority>0.6400</priority>
+    <loc>https://xn--j-sfa590u.com/shop?campus=lasued&amp;category=sports-fitness</loc>
+    <lastmod>2026-12-08T20:13:34+00:00</lastmod>
+    <priority>0.6400</priority>
   </url>
   <url>
-       <loc>https://xn--j-sfa590u.com/shop?category=food-groceries&amp;vendor=cornerstone-fashion-and-bags</loc>
-       <lastmod>2026-12-08T20:13:34+00:00</lastmod>
-       <priority>0.6400</priority>
+    <loc>https://xn--j-sfa590u.com/shop?campus=oau&amp;category=sports-fitness</loc>
+    <lastmod>2026-12-08T20:13:34+00:00</lastmod>
+    <priority>0.6400</priority>
   </url>
   <url>
-       <loc>https://xn--j-sfa590u.com/shop?category=food-groceries&amp;vendor=dtimeless-eagle</loc>
-       <lastmod>2026-12-08T20:13:34+00:00</lastmod>
-       <priority>0.6400</priority>
+    <loc>https://xn--j-sfa590u.com/shop?campus=redeemers&amp;category=sports-fitness</loc>
+    <lastmod>2026-12-08T20:13:34+00:00</lastmod>
+    <priority>0.6400</priority>
   </url>
   <url>
-       <loc>https://xn--j-sfa590u.com/shop?category=food-groceries&amp;vendor=emp-home-of-aesthetics</loc>
-       <lastmod>2026-12-08T20:13:34+00:00</lastmod>
-       <priority>0.6400</priority>
+    <loc>https://xn--j-sfa590u.com/shop?campus=calabar&amp;category=sports-fitness</loc>
+    <lastmod>2026-12-08T20:13:34+00:00</lastmod>
+    <priority>0.6400</priority>
   </url>
   <url>
-       <loc>https://xn--j-sfa590u.com/shop?category=food-groceries&amp;vendor=everythinglux_urybysopethrift-by-sope</loc>
-       <lastmod>2026-12-08T20:13:34+00:00</lastmod>
-       <priority>0.6400</priority>
+    <loc>https://xn--j-sfa590u.com/shop?campus=ui&amp;category=sports-fitness</loc>
+    <lastmod>2026-12-08T20:13:34+00:00</lastmod>
+    <priority>0.6400</priority>
   </url>
   <url>
-       <loc>https://xn--j-sfa590u.com/shop?category=food-groceries&amp;vendor=hooked-by-tee</loc>
-       <lastmod>2026-12-08T20:13:34+00:00</lastmod>
-       <priority>0.6400</priority>
+    <loc>https://xn--j-sfa590u.com/shop?campus=unilag&amp;category=sports-fitness</loc>
+    <lastmod>2026-12-08T20:13:34+00:00</lastmod>
+    <priority>0.6400</priority>
   </url>
   <url>
-       <loc>https://xn--j-sfa590u.com/shop?category=food-groceries&amp;vendor=m-glitz-glamour</loc>
-       <lastmod>2026-12-08T20:13:34+00:00</lastmod>
-       <priority>0.6400</priority>
+    <loc>https://xn--j-sfa590u.com/shop?campus=uniosun&amp;category=sports-fitness</loc>
+    <lastmod>2026-12-08T20:13:34+00:00</lastmod>
+    <priority>0.6400</priority>
   </url>
   <url>
-       <loc>https://xn--j-sfa590u.com/shop?category=food-groceries&amp;vendor=tanidebo-closet</loc>
-       <lastmod>2026-12-08T20:13:34+00:00</lastmod>
-       <priority>0.6400</priority>
+    <loc>https://xn--j-sfa590u.com/shop?category=sports-fitness&amp;vendor=chrissys-haven</loc>
+    <lastmod>2026-12-08T20:13:34+00:00</lastmod>
+    <priority>0.6400</priority>
   </url>
   <url>
-       <loc>https://xn--j-sfa590u.com/shop?category=food-groceries&amp;vendor=the-double-eleven</loc>
-       <lastmod>2026-12-08T20:13:34+00:00</lastmod>
-       <priority>0.6400</priority>
+    <loc>https://xn--j-sfa590u.com/shop?category=sports-fitness&amp;vendor=cornerstone-fashion-and-bags</loc>
+    <lastmod>2026-12-08T20:13:34+00:00</lastmod>
+    <priority>0.6400</priority>
   </url>
   <url>
-       <loc>https://xn--j-sfa590u.com/shop?category=food-groceries&amp;vendor=tife-scent-and-cosmetics</loc>
-       <lastmod>2026-12-08T20:13:34+00:00</lastmod>
-       <priority>0.6400</priority>
+    <loc>https://xn--j-sfa590u.com/shop?category=sports-fitness&amp;vendor=dtimeless-eagle</loc>
+    <lastmod>2026-12-08T20:13:34+00:00</lastmod>
+    <priority>0.6400</priority>
   </url>
   <url>
-       <loc>https://xn--j-sfa590u.com/shop?category=snacks-pastries</loc>
-       <lastmod>2026-12-08T20:13:34+00:00</lastmod>
-       <priority>0.6400</priority>
+    <loc>https://xn--j-sfa590u.com/shop?category=sports-fitness&amp;vendor=emp-home-of-aesthetics</loc>
+    <lastmod>2026-12-08T20:13:34+00:00</lastmod>
+    <priority>0.6400</priority>
   </url>
   <url>
-       <loc>https://xn--j-sfa590u.com/shop?category=provisions</loc>
-       <lastmod>2026-12-08T20:13:34+00:00</lastmod>
-       <priority>0.6400</priority>
+    <loc>https://xn--j-sfa590u.com/shop?category=sports-fitness&amp;vendor=everythinglux_urybysopethrift-by-sope</loc>
+    <lastmod>2026-12-08T20:13:34+00:00</lastmod>
+    <priority>0.6400</priority>
   </url>
   <url>
-       <loc>https://xn--j-sfa590u.com/shop?category=food-groceries&amp;sellerType=student</loc>
-       <lastmod>2026-12-08T20:13:34+00:00</lastmod>
-       <priority>0.6400</priority>
+    <loc>https://xn--j-sfa590u.com/shop?category=sports-fitness&amp;vendor=hooked-by-tee</loc>
+    <lastmod>2026-12-08T20:13:34+00:00</lastmod>
+    <priority>0.6400</priority>
   </url>
   <url>
-       <loc>https://xn--j-sfa590u.com/shop?category=food-groceries&amp;sellerType=guest</loc>
-       <lastmod>2026-12-08T20:13:34+00:00</lastmod>
-       <priority>0.6400</priority>
+    <loc>https://xn--j-sfa590u.com/shop?category=sports-fitness&amp;vendor=m-glitz-glamour</loc>
+    <lastmod>2026-12-08T20:13:34+00:00</lastmod>
+    <priority>0.6400</priority>
   </url>
   <url>
-       <loc>https://xn--j-sfa590u.com/shop?category=food-groceries&amp;condition=NEW</loc>
-       <lastmod>2026-12-08T20:13:34+00:00</lastmod>
-       <priority>0.6400</priority>
+    <loc>https://xn--j-sfa590u.com/shop?category=sports-fitness&amp;vendor=tanidebo-closet</loc>
+    <lastmod>2026-12-08T20:13:34+00:00</lastmod>
+    <priority>0.6400</priority>
   </url>
   <url>
-       <loc>https://xn--j-sfa590u.com/shop?category=food-groceries&amp;condition=USED_LIKE_NEW</loc>
-       <lastmod>2026-12-08T20:13:34+00:00</lastmod>
-       <priority>0.6400</priority>
+    <loc>https://xn--j-sfa590u.com/shop?category=sports-fitness&amp;vendor=the-double-eleven</loc>
+    <lastmod>2026-12-08T20:13:34+00:00</lastmod>
+    <priority>0.6400</priority>
   </url>
   <url>
-       <loc>https://xn--j-sfa590u.com/shop?category=food-groceries&amp;condition=USED_GOOD</loc>
-       <lastmod>2026-12-08T20:13:34+00:00</lastmod>
-       <priority>0.6400</priority>
+    <loc>https://xn--j-sfa590u.com/shop?category=sports-fitness&amp;vendor=tife-scent-and-cosmetics</loc>
+    <lastmod>2026-12-08T20:13:34+00:00</lastmod>
+    <priority>0.6400</priority>
   </url>
   <url>
-       <loc>https://xn--j-sfa590u.com/shop?category=food-groceries&amp;condition=USED_FAIR</loc>
-       <lastmod>2026-12-08T20:13:34+00:00</lastmod>
-       <priority>0.6400</priority>
+    <loc>https://xn--j-sfa590u.com/shop?category=club-jerseys</loc>
+    <lastmod>2026-12-08T20:13:34+00:00</lastmod>
+    <priority>0.6400</priority>
   </url>
   <url>
-       <loc>https://xn--j-sfa590u.com/shop?category=food-groceries&amp;maxPrice=10000</loc>
-       <lastmod>2026-12-08T20:13:34+00:00</lastmod>
-       <priority>0.6400</priority>
+    <loc>https://xn--j-sfa590u.com/shop?category=fitness-gear</loc>
+    <lastmod>2026-12-08T20:13:34+00:00</lastmod>
+    <priority>0.6400</priority>
   </url>
   <url>
-       <loc>https://xn--j-sfa590u.com/shop?category=food-groceries&amp;minPrice=10000&amp;maxPrice=30000</loc>
-       <lastmod>2026-12-08T20:13:34+00:00</lastmod>
-       <priority>0.6400</priority>
+    <loc>https://xn--j-sfa590u.com/shop?category=sports-fitness&amp;sellerType=student</loc>
+    <lastmod>2026-12-08T20:13:34+00:00</lastmod>
+    <priority>0.6400</priority>
   </url>
   <url>
-       <loc>https://xn--j-sfa590u.com/shop?category=food-groceries&amp;minPrice=30000&amp;maxPrice=100000</loc>
-       <lastmod>2026-12-08T20:13:34+00:00</lastmod>
-       <priority>0.6400</priority>
+    <loc>https://xn--j-sfa590u.com/shop?category=sports-fitness&amp;sellerType=guest</loc>
+    <lastmod>2026-12-08T20:13:34+00:00</lastmod>
+    <priority>0.6400</priority>
   </url>
   <url>
-       <loc>https://xn--j-sfa590u.com/shop?category=food-groceries&amp;minPrice=100000</loc>
-       <lastmod>2026-12-08T20:13:34+00:00</lastmod>
-       <priority>0.6400</priority>
+    <loc>https://xn--j-sfa590u.com/shop?category=sports-fitness&amp;condition=NEW</loc>
+    <lastmod>2026-12-08T20:13:34+00:00</lastmod>
+    <priority>0.6400</priority>
   </url>
   <url>
-       <loc>https://xn--j-sfa590u.com/shop?category=food-groceries&amp;sort=newest</loc>
-       <lastmod>2026-12-08T20:13:34+00:00</lastmod>
-       <priority>0.6400</priority>
+    <loc>https://xn--j-sfa590u.com/shop?category=sports-fitness&amp;condition=USED_LIKE_NEW</loc>
+    <lastmod>2026-12-08T20:13:34+00:00</lastmod>
+    <priority>0.6400</priority>
   </url>
   <url>
-       <loc>https://xn--j-sfa590u.com/shop?category=food-groceries&amp;sort=price-asc</loc>
-       <lastmod>2026-12-08T20:13:34+00:00</lastmod>
-       <priority>0.6400</priority>
+    <loc>https://xn--j-sfa590u.com/shop?category=sports-fitness&amp;condition=USED_GOOD</loc>
+    <lastmod>2026-12-08T20:13:34+00:00</lastmod>
+    <priority>0.6400</priority>
   </url>
   <url>
-       <loc>https://xn--j-sfa590u.com/shop?category=food-groceries&amp;sort=price-desc</loc>
-       <lastmod>2026-12-08T20:13:34+00:00</lastmod>
-       <priority>0.6400</priority>
+    <loc>https://xn--j-sfa590u.com/shop?category=sports-fitness&amp;condition=USED_FAIR</loc>
+    <lastmod>2026-12-08T20:13:34+00:00</lastmod>
+    <priority>0.6400</priority>
   </url>
   <url>
-       <loc>https://xn--j-sfa590u.com/shop?campus=akwaibom-state-university&amp;category=sports-fitness</loc>
-       <lastmod>2026-12-08T20:13:34+00:00</lastmod>
-       <priority>0.6400</priority>
+    <loc>https://xn--j-sfa590u.com/shop?category=sports-fitness&amp;maxPrice=10000</loc>
+    <lastmod>2026-12-08T20:13:34+00:00</lastmod>
+    <priority>0.6400</priority>
   </url>
   <url>
-       <loc>https://xn--j-sfa590u.com/shop?campus=abia-state-university&amp;category=sports-fitness</loc>
-       <lastmod>2026-12-08T20:13:34+00:00</lastmod>
-       <priority>0.6400</priority>
+    <loc>https://xn--j-sfa590u.com/shop?category=sports-fitness&amp;minPrice=10000&amp;maxPrice=30000</loc>
+    <lastmod>2026-12-08T20:13:34+00:00</lastmod>
+    <priority>0.6400</priority>
   </url>
   <url>
-       <loc>https://xn--j-sfa590u.com/shop?campus=ajayi-crowther-university&amp;category=sports-fitness</loc>
-       <lastmod>2026-12-08T20:13:34+00:00</lastmod>
-       <priority>0.6400</priority>
+    <loc>https://xn--j-sfa590u.com/shop?category=sports-fitness&amp;minPrice=30000&amp;maxPrice=100000</loc>
+    <lastmod>2026-12-08T20:13:34+00:00</lastmod>
+    <priority>0.6400</priority>
   </url>
   <url>
-       <loc>https://xn--j-sfa590u.com/shop?campus=bamidele-olumilua-university&amp;category=sports-fitness</loc>
-       <lastmod>2026-12-08T20:13:34+00:00</lastmod>
-       <priority>0.6400</priority>
+    <loc>https://xn--j-sfa590u.com/shop?category=sports-fitness&amp;minPrice=100000</loc>
+    <lastmod>2026-12-08T20:13:34+00:00</lastmod>
+    <priority>0.6400</priority>
   </url>
   <url>
-       <loc>https://xn--j-sfa590u.com/shop?campus=bouesti&amp;category=sports-fitness</loc>
-       <lastmod>2026-12-08T20:13:34+00:00</lastmod>
-       <priority>0.6400</priority>
+    <loc>https://xn--j-sfa590u.com/shop?category=sports-fitness&amp;sort=newest</loc>
+    <lastmod>2026-12-08T20:13:34+00:00</lastmod>
+    <priority>0.6400</priority>
   </url>
   <url>
-       <loc>https://xn--j-sfa590u.com/shop?campus=oye-ekiti&amp;category=sports-fitness</loc>
-       <lastmod>2026-12-08T20:13:34+00:00</lastmod>
-       <priority>0.6400</priority>
+    <loc>https://xn--j-sfa590u.com/shop?category=sports-fitness&amp;sort=price-asc</loc>
+    <lastmod>2026-12-08T20:13:34+00:00</lastmod>
+    <priority>0.6400</priority>
   </url>
   <url>
-       <loc>https://xn--j-sfa590u.com/shop?campus=lasu&amp;category=sports-fitness</loc>
-       <lastmod>2026-12-08T20:13:34+00:00</lastmod>
-       <priority>0.6400</priority>
+    <loc>https://xn--j-sfa590u.com/shop?category=sports-fitness&amp;sort=price-desc</loc>
+    <lastmod>2026-12-08T20:13:34+00:00</lastmod>
+    <priority>0.6400</priority>
   </url>
   <url>
-       <loc>https://xn--j-sfa590u.com/shop?campus=lasued&amp;category=sports-fitness</loc>
-       <lastmod>2026-12-08T20:13:34+00:00</lastmod>
-       <priority>0.6400</priority>
+    <loc>https://xn--j-sfa590u.com/shop?campus=akwaibom-state-university&amp;category=services</loc>
+    <lastmod>2026-12-08T20:13:34+00:00</lastmod>
+    <priority>0.6400</priority>
   </url>
   <url>
-       <loc>https://xn--j-sfa590u.com/shop?campus=oau&amp;category=sports-fitness</loc>
-       <lastmod>2026-12-08T20:13:34+00:00</lastmod>
-       <priority>0.6400</priority>
+    <loc>https://xn--j-sfa590u.com/shop?campus=abia-state-university&amp;category=services</loc>
+    <lastmod>2026-12-08T20:13:34+00:00</lastmod>
+    <priority>0.6400</priority>
   </url>
   <url>
-       <loc>https://xn--j-sfa590u.com/shop?campus=redeemers&amp;category=sports-fitness</loc>
-       <lastmod>2026-12-08T20:13:34+00:00</lastmod>
-       <priority>0.6400</priority>
+    <loc>https://xn--j-sfa590u.com/shop?campus=ajayi-crowther-university&amp;category=services</loc>
+    <lastmod>2026-12-08T20:13:34+00:00</lastmod>
+    <priority>0.6400</priority>
   </url>
   <url>
-       <loc>https://xn--j-sfa590u.com/shop?campus=calabar&amp;category=sports-fitness</loc>
-       <lastmod>2026-12-08T20:13:34+00:00</lastmod>
-       <priority>0.6400</priority>
+    <loc>https://xn--j-sfa590u.com/shop?campus=bamidele-olumilua-university&amp;category=services</loc>
+    <lastmod>2026-12-08T20:13:34+00:00</lastmod>
+    <priority>0.6400</priority>
   </url>
   <url>
-       <loc>https://xn--j-sfa590u.com/shop?campus=ui&amp;category=sports-fitness</loc>
-       <lastmod>2026-12-08T20:13:34+00:00</lastmod>
-       <priority>0.6400</priority>
+    <loc>https://xn--j-sfa590u.com/shop?campus=bouesti&amp;category=services</loc>
+    <lastmod>2026-12-08T20:13:34+00:00</lastmod>
+    <priority>0.6400</priority>
   </url>
   <url>
-       <loc>https://xn--j-sfa590u.com/shop?campus=unilag&amp;category=sports-fitness</loc>
-       <lastmod>2026-12-08T20:13:34+00:00</lastmod>
-       <priority>0.6400</priority>
+    <loc>https://xn--j-sfa590u.com/shop?campus=oye-ekiti&amp;category=services</loc>
+    <lastmod>2026-12-08T20:13:34+00:00</lastmod>
+    <priority>0.6400</priority>
   </url>
   <url>
-       <loc>https://xn--j-sfa590u.com/shop?campus=uniosun&amp;category=sports-fitness</loc>
-       <lastmod>2026-12-08T20:13:34+00:00</lastmod>
-       <priority>0.6400</priority>
+    <loc>https://xn--j-sfa590u.com/shop?campus=lasu&amp;category=services</loc>
+    <lastmod>2026-12-08T20:13:34+00:00</lastmod>
+    <priority>0.6400</priority>
   </url>
   <url>
-       <loc>https://xn--j-sfa590u.com/shop?category=sports-fitness&amp;vendor=chrissys-haven</loc>
-       <lastmod>2026-12-08T20:13:34+00:00</lastmod>
-       <priority>0.6400</priority>
+    <loc>https://xn--j-sfa590u.com/shop?campus=lasued&amp;category=services</loc>
+    <lastmod>2026-12-08T20:13:34+00:00</lastmod>
+    <priority>0.6400</priority>
   </url>
   <url>
-       <loc>https://xn--j-sfa590u.com/shop?category=sports-fitness&amp;vendor=cornerstone-fashion-and-bags</loc>
-       <lastmod>2026-12-08T20:13:34+00:00</lastmod>
-       <priority>0.6400</priority>
+    <loc>https://xn--j-sfa590u.com/shop?campus=oau&amp;category=services</loc>
+    <lastmod>2026-12-08T20:13:34+00:00</lastmod>
+    <priority>0.6400</priority>
   </url>
   <url>
-       <loc>https://xn--j-sfa590u.com/shop?category=sports-fitness&amp;vendor=dtimeless-eagle</loc>
-       <lastmod>2026-12-08T20:13:34+00:00</lastmod>
-       <priority>0.6400</priority>
+    <loc>https://xn--j-sfa590u.com/shop?campus=redeemers&amp;category=services</loc>
+    <lastmod>2026-12-08T20:13:34+00:00</lastmod>
+    <priority>0.6400</priority>
   </url>
   <url>
-       <loc>https://xn--j-sfa590u.com/shop?category=sports-fitness&amp;vendor=emp-home-of-aesthetics</loc>
-       <lastmod>2026-12-08T20:13:34+00:00</lastmod>
-       <priority>0.6400</priority>
+    <loc>https://xn--j-sfa590u.com/shop?campus=calabar&amp;category=services</loc>
+    <lastmod>2026-12-08T20:13:34+00:00</lastmod>
+    <priority>0.6400</priority>
   </url>
   <url>
-       <loc>https://xn--j-sfa590u.com/shop?category=sports-fitness&amp;vendor=everythinglux_urybysopethrift-by-sope</loc>
-       <lastmod>2026-12-08T20:13:34+00:00</lastmod>
-       <priority>0.6400</priority>
+    <loc>https://xn--j-sfa590u.com/shop?campus=ui&amp;category=services</loc>
+    <lastmod>2026-12-08T20:13:34+00:00</lastmod>
+    <priority>0.6400</priority>
   </url>
   <url>
-       <loc>https://xn--j-sfa590u.com/shop?category=sports-fitness&amp;vendor=hooked-by-tee</loc>
-       <lastmod>2026-12-08T20:13:34+00:00</lastmod>
-       <priority>0.6400</priority>
+    <loc>https://xn--j-sfa590u.com/shop?campus=unilag&amp;category=services</loc>
+    <lastmod>2026-12-08T20:13:34+00:00</lastmod>
+    <priority>0.6400</priority>
   </url>
   <url>
-       <loc>https://xn--j-sfa590u.com/shop?category=sports-fitness&amp;vendor=m-glitz-glamour</loc>
-       <lastmod>2026-12-08T20:13:34+00:00</lastmod>
-       <priority>0.6400</priority>
+    <loc>https://xn--j-sfa590u.com/shop?campus=uniosun&amp;category=services</loc>
+    <lastmod>2026-12-08T20:13:34+00:00</lastmod>
+    <priority>0.6400</priority>
   </url>
   <url>
-       <loc>https://xn--j-sfa590u.com/shop?category=sports-fitness&amp;vendor=tanidebo-closet</loc>
-       <lastmod>2026-12-08T20:13:34+00:00</lastmod>
-       <priority>0.6400</priority>
+    <loc>https://xn--j-sfa590u.com/shop?category=services&amp;vendor=chrissys-haven</loc>
+    <lastmod>2026-12-08T20:13:34+00:00</lastmod>
+    <priority>0.6400</priority>
   </url>
   <url>
-       <loc>https://xn--j-sfa590u.com/shop?category=sports-fitness&amp;vendor=the-double-eleven</loc>
-       <lastmod>2026-12-08T20:13:34+00:00</lastmod>
-       <priority>0.6400</priority>
+    <loc>https://xn--j-sfa590u.com/shop?category=services&amp;vendor=cornerstone-fashion-and-bags</loc>
+    <lastmod>2026-12-08T20:13:34+00:00</lastmod>
+    <priority>0.6400</priority>
   </url>
   <url>
-       <loc>https://xn--j-sfa590u.com/shop?category=sports-fitness&amp;vendor=tife-scent-and-cosmetics</loc>
-       <lastmod>2026-12-08T20:13:34+00:00</lastmod>
-       <priority>0.6400</priority>
+    <loc>https://xn--j-sfa590u.com/shop?category=services&amp;vendor=dtimeless-eagle</loc>
+    <lastmod>2026-12-08T20:13:34+00:00</lastmod>
+    <priority>0.6400</priority>
   </url>
   <url>
-       <loc>https://xn--j-sfa590u.com/shop?category=club-jerseys</loc>
-       <lastmod>2026-12-08T20:13:34+00:00</lastmod>
-       <priority>0.6400</priority>
+    <loc>https://xn--j-sfa590u.com/shop?category=services&amp;vendor=emp-home-of-aesthetics</loc>
+    <lastmod>2026-12-08T20:13:34+00:00</lastmod>
+    <priority>0.6400</priority>
   </url>
   <url>
-       <loc>https://xn--j-sfa590u.com/shop?category=fitness-gear</loc>
-       <lastmod>2026-12-08T20:13:34+00:00</lastmod>
-       <priority>0.6400</priority>
+    <loc>https://xn--j-sfa590u.com/shop?category=services&amp;vendor=everythinglux_urybysopethrift-by-sope</loc>
+    <lastmod>2026-12-08T20:13:34+00:00</lastmod>
+    <priority>0.6400</priority>
   </url>
   <url>
-       <loc>https://xn--j-sfa590u.com/shop?category=sports-fitness&amp;sellerType=student</loc>
-       <lastmod>2026-12-08T20:13:34+00:00</lastmod>
-       <priority>0.6400</priority>
+    <loc>https://xn--j-sfa590u.com/shop?category=services&amp;vendor=hooked-by-tee</loc>
+    <lastmod>2026-12-08T20:13:34+00:00</lastmod>
+    <priority>0.6400</priority>
   </url>
   <url>
-       <loc>https://xn--j-sfa590u.com/shop?category=sports-fitness&amp;sellerType=guest</loc>
-       <lastmod>2026-12-08T20:13:34+00:00</lastmod>
-       <priority>0.6400</priority>
+    <loc>https://xn--j-sfa590u.com/shop?category=services&amp;vendor=m-glitz-glamour</loc>
+    <lastmod>2026-12-08T20:13:34+00:00</lastmod>
+    <priority>0.6400</priority>
   </url>
   <url>
-       <loc>https://xn--j-sfa590u.com/shop?category=sports-fitness&amp;condition=NEW</loc>
-       <lastmod>2026-12-08T20:13:34+00:00</lastmod>
-       <priority>0.6400</priority>
+    <loc>https://xn--j-sfa590u.com/shop?category=services&amp;vendor=tanidebo-closet</loc>
+    <lastmod>2026-12-08T20:13:34+00:00</lastmod>
+    <priority>0.6400</priority>
   </url>
   <url>
-       <loc>https://xn--j-sfa590u.com/shop?category=sports-fitness&amp;condition=USED_LIKE_NEW</loc>
-       <lastmod>2026-12-08T20:13:34+00:00</lastmod>
-       <priority>0.6400</priority>
+    <loc>https://xn--j-sfa590u.com/shop?category=services&amp;vendor=the-double-eleven</loc>
+    <lastmod>2026-12-08T20:13:34+00:00</lastmod>
+    <priority>0.6400</priority>
   </url>
   <url>
-       <loc>https://xn--j-sfa590u.com/shop?category=sports-fitness&amp;condition=USED_GOOD</loc>
-       <lastmod>2026-12-08T20:13:34+00:00</lastmod>
-       <priority>0.6400</priority>
+    <loc>https://xn--j-sfa590u.com/shop?category=services&amp;vendor=tife-scent-and-cosmetics</loc>
+    <lastmod>2026-12-08T20:13:34+00:00</lastmod>
+    <priority>0.6400</priority>
   </url>
   <url>
-       <loc>https://xn--j-sfa590u.com/shop?category=sports-fitness&amp;condition=USED_FAIR</loc>
-       <lastmod>2026-12-08T20:13:34+00:00</lastmod>
-       <priority>0.6400</priority>
+    <loc>https://xn--j-sfa590u.com/shop?category=tech-design</loc>
+    <lastmod>2026-12-08T20:13:34+00:00</lastmod>
+    <priority>0.6400</priority>
   </url>
   <url>
-       <loc>https://xn--j-sfa590u.com/shop?category=sports-fitness&amp;maxPrice=10000</loc>
-       <lastmod>2026-12-08T20:13:34+00:00</lastmod>
-       <priority>0.6400</priority>
+    <loc>https://xn--j-sfa590u.com/shop?category=hair-barbing</loc>
+    <lastmod>2026-12-08T20:13:34+00:00</lastmod>
+    <priority>0.6400</priority>
   </url>
   <url>
-       <loc>https://xn--j-sfa590u.com/shop?category=sports-fitness&amp;minPrice=10000&amp;maxPrice=30000</loc>
-       <lastmod>2026-12-08T20:13:34+00:00</lastmod>
-       <priority>0.6400</priority>
+    <loc>https://xn--j-sfa590u.com/shop?category=services&amp;sellerType=student</loc>
+    <lastmod>2026-12-08T20:13:34+00:00</lastmod>
+    <priority>0.6400</priority>
   </url>
   <url>
-       <loc>https://xn--j-sfa590u.com/shop?category=sports-fitness&amp;minPrice=30000&amp;maxPrice=100000</loc>
-       <lastmod>2026-12-08T20:13:34+00:00</lastmod>
-       <priority>0.6400</priority>
+    <loc>https://xn--j-sfa590u.com/shop?category=services&amp;sellerType=guest</loc>
+    <lastmod>2026-12-08T20:13:34+00:00</lastmod>
+    <priority>0.6400</priority>
   </url>
   <url>
-       <loc>https://xn--j-sfa590u.com/shop?category=sports-fitness&amp;minPrice=100000</loc>
-       <lastmod>2026-12-08T20:13:34+00:00</lastmod>
-       <priority>0.6400</priority>
+    <loc>https://xn--j-sfa590u.com/shop?category=services&amp;condition=NEW</loc>
+    <lastmod>2026-12-08T20:13:34+00:00</lastmod>
+    <priority>0.6400</priority>
   </url>
   <url>
-       <loc>https://xn--j-sfa590u.com/shop?category=sports-fitness&amp;sort=newest</loc>
-       <lastmod>2026-12-08T20:13:34+00:00</lastmod>
-       <priority>0.6400</priority>
+    <loc>https://xn--j-sfa590u.com/shop?category=services&amp;condition=USED_LIKE_NEW</loc>
+    <lastmod>2026-12-08T20:13:34+00:00</lastmod>
+    <priority>0.6400</priority>
   </url>
   <url>
-       <loc>https://xn--j-sfa590u.com/shop?category=sports-fitness&amp;sort=price-asc</loc>
-       <lastmod>2026-12-08T20:13:34+00:00</lastmod>
-       <priority>0.6400</priority>
+    <loc>https://xn--j-sfa590u.com/shop?category=services&amp;condition=USED_GOOD</loc>
+    <lastmod>2026-12-08T20:13:34+00:00</lastmod>
+    <priority>0.6400</priority>
   </url>
   <url>
-       <loc>https://xn--j-sfa590u.com/shop?category=sports-fitness&amp;sort=price-desc</loc>
-       <lastmod>2026-12-08T20:13:34+00:00</lastmod>
-       <priority>0.6400</priority>
+    <loc>https://xn--j-sfa590u.com/shop?category=services&amp;condition=USED_FAIR</loc>
+    <lastmod>2026-12-08T20:13:34+00:00</lastmod>
+    <priority>0.6400</priority>
   </url>
   <url>
-       <loc>https://xn--j-sfa590u.com/shop?campus=akwaibom-state-university&amp;category=services</loc>
-       <lastmod>2026-12-08T20:13:34+00:00</lastmod>
-       <priority>0.6400</priority>
+    <loc>https://xn--j-sfa590u.com/shop?category=services&amp;maxPrice=10000</loc>
+    <lastmod>2026-12-08T20:13:34+00:00</lastmod>
+    <priority>0.6400</priority>
   </url>
   <url>
-       <loc>https://xn--j-sfa590u.com/shop?campus=abia-state-university&amp;category=services</loc>
-       <lastmod>2026-12-08T20:13:34+00:00</lastmod>
-       <priority>0.6400</priority>
+    <loc>https://xn--j-sfa590u.com/shop?category=services&amp;minPrice=10000&amp;maxPrice=30000</loc>
+    <lastmod>2026-12-08T20:13:34+00:00</lastmod>
+    <priority>0.6400</priority>
   </url>
   <url>
-       <loc>https://xn--j-sfa590u.com/shop?campus=ajayi-crowther-university&amp;category=services</loc>
-       <lastmod>2026-12-08T20:13:34+00:00</lastmod>
-       <priority>0.6400</priority>
+    <loc>https://xn--j-sfa590u.com/shop?category=services&amp;minPrice=30000&amp;maxPrice=100000</loc>
+    <lastmod>2026-12-08T20:13:34+00:00</lastmod>
+    <priority>0.6400</priority>
   </url>
   <url>
-       <loc>https://xn--j-sfa590u.com/shop?campus=bamidele-olumilua-university&amp;category=services</loc>
-       <lastmod>2026-12-08T20:13:34+00:00</lastmod>
-       <priority>0.6400</priority>
+    <loc>https://xn--j-sfa590u.com/shop?category=services&amp;minPrice=100000</loc>
+    <lastmod>2026-12-08T20:13:34+00:00</lastmod>
+    <priority>0.6400</priority>
   </url>
   <url>
-       <loc>https://xn--j-sfa590u.com/shop?campus=bouesti&amp;category=services</loc>
-       <lastmod>2026-12-08T20:13:34+00:00</lastmod>
-       <priority>0.6400</priority>
+    <loc>https://xn--j-sfa590u.com/shop?category=services&amp;sort=newest</loc>
+    <lastmod>2026-12-08T20:13:34+00:00</lastmod>
+    <priority>0.6400</priority>
   </url>
   <url>
-       <loc>https://xn--j-sfa590u.com/shop?campus=oye-ekiti&amp;category=services</loc>
-       <lastmod>2026-12-08T20:13:34+00:00</lastmod>
-       <priority>0.6400</priority>
+    <loc>https://xn--j-sfa590u.com/shop?category=services&amp;sort=price-asc</loc>
+    <lastmod>2026-12-08T20:13:34+00:00</lastmod>
+    <priority>0.6400</priority>
   </url>
   <url>
-       <loc>https://xn--j-sfa590u.com/shop?campus=lasu&amp;category=services</loc>
-       <lastmod>2026-12-08T20:13:34+00:00</lastmod>
-       <priority>0.6400</priority>
+    <loc>https://xn--j-sfa590u.com/shop?category=services&amp;sort=price-desc</loc>
+    <lastmod>2026-12-08T20:13:34+00:00</lastmod>
+    <priority>0.6400</priority>
   </url>
   <url>
-       <loc>https://xn--j-sfa590u.com/shop?campus=lasued&amp;category=services</loc>
-       <lastmod>2026-12-08T20:13:34+00:00</lastmod>
-       <priority>0.6400</priority>
+    <loc>https://xn--j-sfa590u.com/shop?campus=akwaibom-state-university&amp;category=beauty-care</loc>
+    <lastmod>2026-12-08T20:13:34+00:00</lastmod>
+    <priority>0.6400</priority>
   </url>
   <url>
-       <loc>https://xn--j-sfa590u.com/shop?campus=oau&amp;category=services</loc>
-       <lastmod>2026-12-08T20:13:34+00:00</lastmod>
-       <priority>0.6400</priority>
+    <loc>https://xn--j-sfa590u.com/shop?campus=abia-state-university&amp;category=beauty-care</loc>
+    <lastmod>2026-12-08T20:13:34+00:00</lastmod>
+    <priority>0.6400</priority>
   </url>
   <url>
-       <loc>https://xn--j-sfa590u.com/shop?campus=redeemers&amp;category=services</loc>
-       <lastmod>2026-12-08T20:13:34+00:00</lastmod>
-       <priority>0.6400</priority>
+    <loc>https://xn--j-sfa590u.com/shop?campus=ajayi-crowther-university&amp;category=beauty-care</loc>
+    <lastmod>2026-12-08T20:13:34+00:00</lastmod>
+    <priority>0.6400</priority>
   </url>
   <url>
-       <loc>https://xn--j-sfa590u.com/shop?campus=calabar&amp;category=services</loc>
-       <lastmod>2026-12-08T20:13:34+00:00</lastmod>
-       <priority>0.6400</priority>
+    <loc>https://xn--j-sfa590u.com/shop?campus=bamidele-olumilua-university&amp;category=beauty-care</loc>
+    <lastmod>2026-12-08T20:13:34+00:00</lastmod>
+    <priority>0.6400</priority>
   </url>
   <url>
-       <loc>https://xn--j-sfa590u.com/shop?campus=ui&amp;category=services</loc>
-       <lastmod>2026-12-08T20:13:34+00:00</lastmod>
-       <priority>0.6400</priority>
+    <loc>https://xn--j-sfa590u.com/shop?campus=bouesti&amp;category=beauty-care</loc>
+    <lastmod>2026-12-08T20:13:34+00:00</lastmod>
+    <priority>0.6400</priority>
   </url>
   <url>
-       <loc>https://xn--j-sfa590u.com/shop?campus=unilag&amp;category=services</loc>
-       <lastmod>2026-12-08T20:13:34+00:00</lastmod>
-       <priority>0.6400</priority>
+    <loc>https://xn--j-sfa590u.com/shop?campus=oye-ekiti&amp;category=beauty-care</loc>
+    <lastmod>2026-12-08T20:13:34+00:00</lastmod>
+    <priority>0.6400</priority>
   </url>
   <url>
-       <loc>https://xn--j-sfa590u.com/shop?campus=uniosun&amp;category=services</loc>
-       <lastmod>2026-12-08T20:13:34+00:00</lastmod>
-       <priority>0.6400</priority>
+    <loc>https://xn--j-sfa590u.com/shop?campus=lasu&amp;category=beauty-care</loc>
+    <lastmod>2026-12-08T20:13:34+00:00</lastmod>
+    <priority>0.6400</priority>
   </url>
   <url>
-       <loc>https://xn--j-sfa590u.com/shop?category=services&amp;vendor=chrissys-haven</loc>
-       <lastmod>2026-12-08T20:13:34+00:00</lastmod>
-       <priority>0.6400</priority>
+    <loc>https://xn--j-sfa590u.com/shop?campus=lasued&amp;category=beauty-care</loc>
+    <lastmod>2026-12-08T20:13:34+00:00</lastmod>
+    <priority>0.6400</priority>
   </url>
   <url>
-       <loc>https://xn--j-sfa590u.com/shop?category=services&amp;vendor=cornerstone-fashion-and-bags</loc>
-       <lastmod>2026-12-08T20:13:34+00:00</lastmod>
-       <priority>0.6400</priority>
+    <loc>https://xn--j-sfa590u.com/shop?campus=oau&amp;category=beauty-care</loc>
+    <lastmod>2026-12-08T20:13:34+00:00</lastmod>
+    <priority>0.6400</priority>
   </url>
   <url>
-       <loc>https://xn--j-sfa590u.com/shop?category=services&amp;vendor=dtimeless-eagle</loc>
-       <lastmod>2026-12-08T20:13:34+00:00</lastmod>
-       <priority>0.6400</priority>
+    <loc>https://xn--j-sfa590u.com/shop?campus=redeemers&amp;category=beauty-care</loc>
+    <lastmod>2026-12-08T20:13:34+00:00</lastmod>
+    <priority>0.6400</priority>
   </url>
   <url>
-       <loc>https://xn--j-sfa590u.com/shop?category=services&amp;vendor=emp-home-of-aesthetics</loc>
-       <lastmod>2026-12-08T20:13:34+00:00</lastmod>
-       <priority>0.6400</priority>
+    <loc>https://xn--j-sfa590u.com/shop?campus=calabar&amp;category=beauty-care</loc>
+    <lastmod>2026-12-08T20:13:34+00:00</lastmod>
+    <priority>0.6400</priority>
   </url>
   <url>
-       <loc>https://xn--j-sfa590u.com/shop?category=services&amp;vendor=everythinglux_urybysopethrift-by-sope</loc>
-       <lastmod>2026-12-08T20:13:34+00:00</lastmod>
-       <priority>0.6400</priority>
+    <loc>https://xn--j-sfa590u.com/shop?campus=ui&amp;category=beauty-care</loc>
+    <lastmod>2026-12-08T20:13:34+00:00</lastmod>
+    <priority>0.6400</priority>
   </url>
   <url>
-       <loc>https://xn--j-sfa590u.com/shop?category=services&amp;vendor=hooked-by-tee</loc>
-       <lastmod>2026-12-08T20:13:34+00:00</lastmod>
-       <priority>0.6400</priority>
+    <loc>https://xn--j-sfa590u.com/shop?campus=unilag&amp;category=beauty-care</loc>
+    <lastmod>2026-12-08T20:13:34+00:00</lastmod>
+    <priority>0.6400</priority>
   </url>
   <url>
-       <loc>https://xn--j-sfa590u.com/shop?category=services&amp;vendor=m-glitz-glamour</loc>
-       <lastmod>2026-12-08T20:13:34+00:00</lastmod>
-       <priority>0.6400</priority>
+    <loc>https://xn--j-sfa590u.com/shop?campus=uniosun&amp;category=beauty-care</loc>
+    <lastmod>2026-12-08T20:13:34+00:00</lastmod>
+    <priority>0.6400</priority>
   </url>
   <url>
-       <loc>https://xn--j-sfa590u.com/shop?category=services&amp;vendor=tanidebo-closet</loc>
-       <lastmod>2026-12-08T20:13:34+00:00</lastmod>
-       <priority>0.6400</priority>
+    <loc>https://xn--j-sfa590u.com/shop?category=beauty-care&amp;vendor=chrissys-haven</loc>
+    <lastmod>2026-12-08T20:13:34+00:00</lastmod>
+    <priority>0.6400</priority>
   </url>
   <url>
-       <loc>https://xn--j-sfa590u.com/shop?category=services&amp;vendor=the-double-eleven</loc>
-       <lastmod>2026-12-08T20:13:34+00:00</lastmod>
-       <priority>0.6400</priority>
+    <loc>https://xn--j-sfa590u.com/shop?category=beauty-care&amp;vendor=cornerstone-fashion-and-bags</loc>
+    <lastmod>2026-12-08T20:13:34+00:00</lastmod>
+    <priority>0.6400</priority>
   </url>
   <url>
-       <loc>https://xn--j-sfa590u.com/shop?category=services&amp;vendor=tife-scent-and-cosmetics</loc>
-       <lastmod>2026-12-08T20:13:34+00:00</lastmod>
-       <priority>0.6400</priority>
+    <loc>https://xn--j-sfa590u.com/shop?category=beauty-care&amp;vendor=dtimeless-eagle</loc>
+    <lastmod>2026-12-08T20:13:34+00:00</lastmod>
+    <priority>0.6400</priority>
   </url>
   <url>
-       <loc>https://xn--j-sfa590u.com/shop?category=tech-design</loc>
-       <lastmod>2026-12-08T20:13:34+00:00</lastmod>
-       <priority>0.6400</priority>
+    <loc>https://xn--j-sfa590u.com/shop?category=beauty-care&amp;vendor=emp-home-of-aesthetics</loc>
+    <lastmod>2026-12-08T20:13:34+00:00</lastmod>
+    <priority>0.6400</priority>
   </url>
   <url>
-       <loc>https://xn--j-sfa590u.com/shop?category=hair-barbing</loc>
-       <lastmod>2026-12-08T20:13:34+00:00</lastmod>
-       <priority>0.6400</priority>
+    <loc>https://xn--j-sfa590u.com/shop?category=beauty-care&amp;vendor=everythinglux_urybysopethrift-by-sope</loc>
+    <lastmod>2026-12-08T20:13:34+00:00</lastmod>
+    <priority>0.6400</priority>
   </url>
   <url>
-       <loc>https://xn--j-sfa590u.com/shop?category=services&amp;sellerType=student</loc>
-       <lastmod>2026-12-08T20:13:34+00:00</lastmod>
-       <priority>0.6400</priority>
+    <loc>https://xn--j-sfa590u.com/shop?category=beauty-care&amp;vendor=hooked-by-tee</loc>
+    <lastmod>2026-12-08T20:13:34+00:00</lastmod>
+    <priority>0.6400</priority>
   </url>
   <url>
-       <loc>https://xn--j-sfa590u.com/shop?category=services&amp;sellerType=guest</loc>
-       <lastmod>2026-12-08T20:13:34+00:00</lastmod>
-       <priority>0.6400</priority>
+    <loc>https://xn--j-sfa590u.com/shop?category=beauty-care&amp;vendor=m-glitz-glamour</loc>
+    <lastmod>2026-12-08T20:13:34+00:00</lastmod>
+    <priority>0.6400</priority>
   </url>
   <url>
-       <loc>https://xn--j-sfa590u.com/shop?category=services&amp;condition=NEW</loc>
-       <lastmod>2026-12-08T20:13:34+00:00</lastmod>
-       <priority>0.6400</priority>
+    <loc>https://xn--j-sfa590u.com/shop?category=beauty-care&amp;vendor=tanidebo-closet</loc>
+    <lastmod>2026-12-08T20:13:34+00:00</lastmod>
+    <priority>0.6400</priority>
   </url>
   <url>
-       <loc>https://xn--j-sfa590u.com/shop?category=services&amp;condition=USED_LIKE_NEW</loc>
-       <lastmod>2026-12-08T20:13:34+00:00</lastmod>
-       <priority>0.6400</priority>
+    <loc>https://xn--j-sfa590u.com/shop?category=beauty-care&amp;vendor=the-double-eleven</loc>
+    <lastmod>2026-12-08T20:13:34+00:00</lastmod>
+    <priority>0.6400</priority>
   </url>
   <url>
-       <loc>https://xn--j-sfa590u.com/shop?category=services&amp;condition=USED_GOOD</loc>
-       <lastmod>2026-12-08T20:13:34+00:00</lastmod>
-       <priority>0.6400</priority>
+    <loc>https://xn--j-sfa590u.com/shop?category=beauty-care&amp;vendor=tife-scent-and-cosmetics</loc>
+    <lastmod>2026-12-08T20:13:34+00:00</lastmod>
+    <priority>0.6400</priority>
   </url>
   <url>
-       <loc>https://xn--j-sfa590u.com/shop?category=services&amp;condition=USED_FAIR</loc>
-       <lastmod>2026-12-08T20:13:34+00:00</lastmod>
-       <priority>0.6400</priority>
+    <loc>https://xn--j-sfa590u.com/shop?category=fragrances</loc>
+    <lastmod>2026-12-08T20:13:34+00:00</lastmod>
+    <priority>0.6400</priority>
   </url>
   <url>
-       <loc>https://xn--j-sfa590u.com/shop?category=services&amp;maxPrice=10000</loc>
-       <lastmod>2026-12-08T20:13:34+00:00</lastmod>
-       <priority>0.6400</priority>
+    <loc>https://xn--j-sfa590u.com/shop?category=hair-grooming</loc>
+    <lastmod>2026-12-08T20:13:34+00:00</lastmod>
+    <priority>0.6400</priority>
   </url>
   <url>
-       <loc>https://xn--j-sfa590u.com/shop?category=services&amp;minPrice=10000&amp;maxPrice=30000</loc>
-       <lastmod>2026-12-08T20:13:34+00:00</lastmod>
-       <priority>0.6400</priority>
+    <loc>https://xn--j-sfa590u.com/shop?category=skincare</loc>
+    <lastmod>2026-12-08T20:13:34+00:00</lastmod>
+    <priority>0.6400</priority>
   </url>
   <url>
-       <loc>https://xn--j-sfa590u.com/shop?category=services&amp;minPrice=30000&amp;maxPrice=100000</loc>
-       <lastmod>2026-12-08T20:13:34+00:00</lastmod>
-       <priority>0.6400</priority>
+    <loc>https://xn--j-sfa590u.com/shop?category=beauty-care&amp;sellerType=student</loc>
+    <lastmod>2026-12-08T20:13:34+00:00</lastmod>
+    <priority>0.6400</priority>
   </url>
   <url>
-       <loc>https://xn--j-sfa590u.com/shop?category=services&amp;minPrice=100000</loc>
-       <lastmod>2026-12-08T20:13:34+00:00</lastmod>
-       <priority>0.6400</priority>
+    <loc>https://xn--j-sfa590u.com/shop?category=beauty-care&amp;sellerType=guest</loc>
+    <lastmod>2026-12-08T20:13:34+00:00</lastmod>
+    <priority>0.6400</priority>
   </url>
   <url>
-       <loc>https://xn--j-sfa590u.com/shop?category=services&amp;sort=newest</loc>
-       <lastmod>2026-12-08T20:13:34+00:00</lastmod>
-       <priority>0.6400</priority>
+    <loc>https://xn--j-sfa590u.com/shop?category=beauty-care&amp;condition=NEW</loc>
+    <lastmod>2026-12-08T20:13:34+00:00</lastmod>
+    <priority>0.6400</priority>
   </url>
   <url>
-       <loc>https://xn--j-sfa590u.com/shop?category=services&amp;sort=price-asc</loc>
-       <lastmod>2026-12-08T20:13:34+00:00</lastmod>
-       <priority>0.6400</priority>
+    <loc>https://xn--j-sfa590u.com/shop?category=beauty-care&amp;condition=USED_LIKE_NEW</loc>
+    <lastmod>2026-12-08T20:13:34+00:00</lastmod>
+    <priority>0.6400</priority>
   </url>
   <url>
-       <loc>https://xn--j-sfa590u.com/shop?category=services&amp;sort=price-desc</loc>
-       <lastmod>2026-12-08T20:13:34+00:00</lastmod>
-       <priority>0.6400</priority>
+    <loc>https://xn--j-sfa590u.com/shop?category=beauty-care&amp;condition=USED_GOOD</loc>
+    <lastmod>2026-12-08T20:13:34+00:00</lastmod>
+    <priority>0.6400</priority>
   </url>
   <url>
-       <loc>https://xn--j-sfa590u.com/shop?campus=akwaibom-state-university&amp;category=beauty-care</loc>
-       <lastmod>2026-12-08T20:13:34+00:00</lastmod>
-       <priority>0.6400</priority>
+    <loc>https://xn--j-sfa590u.com/shop?category=beauty-care&amp;condition=USED_FAIR</loc>
+    <lastmod>2026-12-08T20:13:34+00:00</lastmod>
+    <priority>0.6400</priority>
   </url>
   <url>
-       <loc>https://xn--j-sfa590u.com/shop?campus=abia-state-university&amp;category=beauty-care</loc>
-       <lastmod>2026-12-08T20:13:34+00:00</lastmod>
-       <priority>0.6400</priority>
+    <loc>https://xn--j-sfa590u.com/shop?category=beauty-care&amp;maxPrice=10000</loc>
+    <lastmod>2026-12-08T20:13:34+00:00</lastmod>
+    <priority>0.6400</priority>
   </url>
   <url>
-       <loc>https://xn--j-sfa590u.com/shop?campus=ajayi-crowther-university&amp;category=beauty-care</loc>
-       <lastmod>2026-12-08T20:13:34+00:00</lastmod>
-       <priority>0.6400</priority>
+    <loc>https://xn--j-sfa590u.com/shop?category=beauty-care&amp;minPrice=10000&amp;maxPrice=30000</loc>
+    <lastmod>2026-12-08T20:13:34+00:00</lastmod>
+    <priority>0.6400</priority>
   </url>
   <url>
-       <loc>https://xn--j-sfa590u.com/shop?campus=bamidele-olumilua-university&amp;category=beauty-care</loc>
-       <lastmod>2026-12-08T20:13:34+00:00</lastmod>
-       <priority>0.6400</priority>
+    <loc>https://xn--j-sfa590u.com/shop?category=beauty-care&amp;minPrice=30000&amp;maxPrice=100000</loc>
+    <lastmod>2026-12-08T20:13:34+00:00</lastmod>
+    <priority>0.6400</priority>
   </url>
   <url>
-       <loc>https://xn--j-sfa590u.com/shop?campus=bouesti&amp;category=beauty-care</loc>
-       <lastmod>2026-12-08T20:13:34+00:00</lastmod>
-       <priority>0.6400</priority>
+    <loc>https://xn--j-sfa590u.com/shop?category=beauty-care&amp;minPrice=100000</loc>
+    <lastmod>2026-12-08T20:13:34+00:00</lastmod>
+    <priority>0.6400</priority>
   </url>
   <url>
-       <loc>https://xn--j-sfa590u.com/shop?campus=oye-ekiti&amp;category=beauty-care</loc>
-       <lastmod>2026-12-08T20:13:34+00:00</lastmod>
-       <priority>0.6400</priority>
+    <loc>https://xn--j-sfa590u.com/shop?category=beauty-care&amp;sort=newest</loc>
+    <lastmod>2026-12-08T20:13:34+00:00</lastmod>
+    <priority>0.6400</priority>
   </url>
   <url>
-       <loc>https://xn--j-sfa590u.com/shop?campus=lasu&amp;category=beauty-care</loc>
-       <lastmod>2026-12-08T20:13:34+00:00</lastmod>
-       <priority>0.6400</priority>
+    <loc>https://xn--j-sfa590u.com/shop?category=beauty-care&amp;sort=price-asc</loc>
+    <lastmod>2026-12-08T20:13:34+00:00</lastmod>
+    <priority>0.6400</priority>
   </url>
   <url>
-       <loc>https://xn--j-sfa590u.com/shop?campus=lasued&amp;category=beauty-care</loc>
-       <lastmod>2026-12-08T20:13:34+00:00</lastmod>
-       <priority>0.6400</priority>
+    <loc>https://xn--j-sfa590u.com/shop?category=beauty-care&amp;sort=price-desc</loc>
+    <lastmod>2026-12-08T20:13:34+00:00</lastmod>
+    <priority>0.6400</priority>
   </url>
   <url>
-       <loc>https://xn--j-sfa590u.com/shop?campus=oau&amp;category=beauty-care</loc>
-       <lastmod>2026-12-08T20:13:34+00:00</lastmod>
-       <priority>0.6400</priority>
+    <loc>https://xn--j-sfa590u.com/product/crochet-bow-band</loc>
+    <lastmod>2026-12-08T20:13:34+00:00</lastmod>
+    <priority>0.6400</priority>
   </url>
   <url>
-       <loc>https://xn--j-sfa590u.com/shop?campus=redeemers&amp;category=beauty-care</loc>
-       <lastmod>2026-12-08T20:13:34+00:00</lastmod>
-       <priority>0.6400</priority>
+    <loc>https://xn--j-sfa590u.com/product/perfect-gift-for-him-or-her</loc>
+    <lastmod>2026-12-08T20:13:34+00:00</lastmod>
+    <priority>0.6400</priority>
   </url>
   <url>
-       <loc>https://xn--j-sfa590u.com/shop?campus=calabar&amp;category=beauty-care</loc>
-       <lastmod>2026-12-08T20:13:34+00:00</lastmod>
-       <priority>0.6400</priority>
+    <loc>https://xn--j-sfa590u.com/product/men-combo-perfume</loc>
+    <lastmod>2026-12-08T20:13:34+00:00</lastmod>
+    <priority>0.6400</priority>
   </url>
   <url>
-       <loc>https://xn--j-sfa590u.com/shop?campus=ui&amp;category=beauty-care</loc>
-       <lastmod>2026-12-08T20:13:34+00:00</lastmod>
-       <priority>0.6400</priority>
+    <loc>https://xn--j-sfa590u.com/product/4in1-perfume-gift-set</loc>
+    <lastmod>2026-12-08T20:13:34+00:00</lastmod>
+    <priority>0.6400</priority>
   </url>
   <url>
-       <loc>https://xn--j-sfa590u.com/shop?campus=unilag&amp;category=beauty-care</loc>
-       <lastmod>2026-12-08T20:13:34+00:00</lastmod>
-       <priority>0.6400</priority>
+    <loc>https://xn--j-sfa590u.com/product/badee-al-oud-amethyst</loc>
+    <lastmod>2026-12-08T20:13:34+00:00</lastmod>
+    <priority>0.6400</priority>
   </url>
   <url>
-       <loc>https://xn--j-sfa590u.com/shop?campus=uniosun&amp;category=beauty-care</loc>
-       <lastmod>2026-12-08T20:13:34+00:00</lastmod>
-       <priority>0.6400</priority>
+    <loc>https://xn--j-sfa590u.com/shop?campus=akwaibom-state-university&amp;category=electronics</loc>
+    <lastmod>2026-12-08T20:13:34+00:00</lastmod>
+    <priority>0.6400</priority>
   </url>
   <url>
-       <loc>https://xn--j-sfa590u.com/shop?category=beauty-care&amp;vendor=chrissys-haven</loc>
-       <lastmod>2026-12-08T20:13:34+00:00</lastmod>
-       <priority>0.6400</priority>
+    <loc>https://xn--j-sfa590u.com/shop?campus=abia-state-university&amp;category=electronics</loc>
+    <lastmod>2026-12-08T20:13:34+00:00</lastmod>
+    <priority>0.6400</priority>
   </url>
   <url>
-       <loc>https://xn--j-sfa590u.com/shop?category=beauty-care&amp;vendor=cornerstone-fashion-and-bags</loc>
-       <lastmod>2026-12-08T20:13:34+00:00</lastmod>
-       <priority>0.6400</priority>
+    <loc>https://xn--j-sfa590u.com/shop?campus=ajayi-crowther-university&amp;category=electronics</loc>
+    <lastmod>2026-12-08T20:13:34+00:00</lastmod>
+    <priority>0.6400</priority>
   </url>
   <url>
-       <loc>https://xn--j-sfa590u.com/shop?category=beauty-care&amp;vendor=dtimeless-eagle</loc>
-       <lastmod>2026-12-08T20:13:34+00:00</lastmod>
-       <priority>0.6400</priority>
+    <loc>https://xn--j-sfa590u.com/shop?campus=bamidele-olumilua-university&amp;category=electronics</loc>
+    <lastmod>2026-12-08T20:13:34+00:00</lastmod>
+    <priority>0.6400</priority>
   </url>
   <url>
-       <loc>https://xn--j-sfa590u.com/shop?category=beauty-care&amp;vendor=emp-home-of-aesthetics</loc>
-       <lastmod>2026-12-08T20:13:34+00:00</lastmod>
-       <priority>0.6400</priority>
+    <loc>https://xn--j-sfa590u.com/shop?campus=bouesti&amp;category=electronics</loc>
+    <lastmod>2026-12-08T20:13:34+00:00</lastmod>
+    <priority>0.6400</priority>
   </url>
   <url>
-       <loc>https://xn--j-sfa590u.com/shop?category=beauty-care&amp;vendor=everythinglux_urybysopethrift-by-sope</loc>
-       <lastmod>2026-12-08T20:13:34+00:00</lastmod>
-       <priority>0.6400</priority>
+    <loc>https://xn--j-sfa590u.com/shop?campus=oye-ekiti&amp;category=electronics</loc>
+    <lastmod>2026-12-08T20:13:34+00:00</lastmod>
+    <priority>0.6400</priority>
   </url>
   <url>
-       <loc>https://xn--j-sfa590u.com/shop?category=beauty-care&amp;vendor=hooked-by-tee</loc>
-       <lastmod>2026-12-08T20:13:34+00:00</lastmod>
-       <priority>0.6400</priority>
+    <loc>https://xn--j-sfa590u.com/shop?campus=lasu&amp;category=electronics</loc>
+    <lastmod>2026-12-08T20:13:34+00:00</lastmod>
+    <priority>0.6400</priority>
   </url>
   <url>
-       <loc>https://xn--j-sfa590u.com/shop?category=beauty-care&amp;vendor=m-glitz-glamour</loc>
-       <lastmod>2026-12-08T20:13:34+00:00</lastmod>
-       <priority>0.6400</priority>
+    <loc>https://xn--j-sfa590u.com/shop?campus=lasued&amp;category=electronics</loc>
+    <lastmod>2026-12-08T20:13:34+00:00</lastmod>
+    <priority>0.6400</priority>
   </url>
   <url>
-       <loc>https://xn--j-sfa590u.com/shop?category=beauty-care&amp;vendor=tanidebo-closet</loc>
-       <lastmod>2026-12-08T20:13:34+00:00</lastmod>
-       <priority>0.6400</priority>
+    <loc>https://xn--j-sfa590u.com/shop?campus=oau&amp;category=electronics</loc>
+    <lastmod>2026-12-08T20:13:34+00:00</lastmod>
+    <priority>0.6400</priority>
   </url>
   <url>
-       <loc>https://xn--j-sfa590u.com/shop?category=beauty-care&amp;vendor=the-double-eleven</loc>
-       <lastmod>2026-12-08T20:13:34+00:00</lastmod>
-       <priority>0.6400</priority>
+    <loc>https://xn--j-sfa590u.com/shop?campus=redeemers&amp;category=electronics</loc>
+    <lastmod>2026-12-08T20:13:34+00:00</lastmod>
+    <priority>0.6400</priority>
   </url>
   <url>
-       <loc>https://xn--j-sfa590u.com/shop?category=beauty-care&amp;vendor=tife-scent-and-cosmetics</loc>
-       <lastmod>2026-12-08T20:13:34+00:00</lastmod>
-       <priority>0.6400</priority>
+    <loc>https://xn--j-sfa590u.com/shop?campus=calabar&amp;category=electronics</loc>
+    <lastmod>2026-12-08T20:13:34+00:00</lastmod>
+    <priority>0.6400</priority>
   </url>
   <url>
-       <loc>https://xn--j-sfa590u.com/shop?category=fragrances</loc>
-       <lastmod>2026-12-08T20:13:34+00:00</lastmod>
-       <priority>0.6400</priority>
+    <loc>https://xn--j-sfa590u.com/shop?campus=ui&amp;category=electronics</loc>
+    <lastmod>2026-12-08T20:13:34+00:00</lastmod>
+    <priority>0.6400</priority>
   </url>
   <url>
-       <loc>https://xn--j-sfa590u.com/shop?category=hair-grooming</loc>
-       <lastmod>2026-12-08T20:13:34+00:00</lastmod>
-       <priority>0.6400</priority>
+    <loc>https://xn--j-sfa590u.com/shop?campus=unilag&amp;category=electronics</loc>
+    <lastmod>2026-12-08T20:13:34+00:00</lastmod>
+    <priority>0.6400</priority>
   </url>
   <url>
-       <loc>https://xn--j-sfa590u.com/shop?category=skincare</loc>
-       <lastmod>2026-12-08T20:13:34+00:00</lastmod>
-       <priority>0.6400</priority>
+    <loc>https://xn--j-sfa590u.com/shop?campus=uniosun&amp;category=electronics</loc>
+    <lastmod>2026-12-08T20:13:34+00:00</lastmod>
+    <priority>0.6400</priority>
   </url>
   <url>
-       <loc>https://xn--j-sfa590u.com/shop?category=beauty-care&amp;sellerType=student</loc>
-       <lastmod>2026-12-08T20:13:34+00:00</lastmod>
-       <priority>0.6400</priority>
+    <loc>https://xn--j-sfa590u.com/shop?category=electronics&amp;vendor=chrissys-haven</loc>
+    <lastmod>2026-12-08T20:13:34+00:00</lastmod>
+    <priority>0.6400</priority>
   </url>
   <url>
-       <loc>https://xn--j-sfa590u.com/shop?category=beauty-care&amp;sellerType=guest</loc>
-       <lastmod>2026-12-08T20:13:34+00:00</lastmod>
-       <priority>0.6400</priority>
+    <loc>https://xn--j-sfa590u.com/shop?category=electronics&amp;vendor=cornerstone-fashion-and-bags</loc>
+    <lastmod>2026-12-08T20:13:34+00:00</lastmod>
+    <priority>0.6400</priority>
   </url>
   <url>
-       <loc>https://xn--j-sfa590u.com/shop?category=beauty-care&amp;condition=NEW</loc>
-       <lastmod>2026-12-08T20:13:34+00:00</lastmod>
-       <priority>0.6400</priority>
+    <loc>https://xn--j-sfa590u.com/shop?category=electronics&amp;vendor=dtimeless-eagle</loc>
+    <lastmod>2026-12-08T20:13:34+00:00</lastmod>
+    <priority>0.6400</priority>
   </url>
   <url>
-       <loc>https://xn--j-sfa590u.com/shop?category=beauty-care&amp;condition=USED_LIKE_NEW</loc>
-       <lastmod>2026-12-08T20:13:34+00:00</lastmod>
-       <priority>0.6400</priority>
+    <loc>https://xn--j-sfa590u.com/shop?category=electronics&amp;vendor=emp-home-of-aesthetics</loc>
+    <lastmod>2026-12-08T20:13:34+00:00</lastmod>
+    <priority>0.6400</priority>
   </url>
   <url>
-       <loc>https://xn--j-sfa590u.com/shop?category=beauty-care&amp;condition=USED_GOOD</loc>
-       <lastmod>2026-12-08T20:13:34+00:00</lastmod>
-       <priority>0.6400</priority>
+    <loc>https://xn--j-sfa590u.com/shop?category=electronics&amp;vendor=everythinglux_urybysopethrift-by-sope</loc>
+    <lastmod>2026-12-08T20:13:34+00:00</lastmod>
+    <priority>0.6400</priority>
   </url>
   <url>
-       <loc>https://xn--j-sfa590u.com/shop?category=beauty-care&amp;condition=USED_FAIR</loc>
-       <lastmod>2026-12-08T20:13:34+00:00</lastmod>
-       <priority>0.6400</priority>
+    <loc>https://xn--j-sfa590u.com/shop?category=electronics&amp;vendor=hooked-by-tee</loc>
+    <lastmod>2026-12-08T20:13:34+00:00</lastmod>
+    <priority>0.6400</priority>
   </url>
   <url>
-       <loc>https://xn--j-sfa590u.com/shop?category=beauty-care&amp;maxPrice=10000</loc>
-       <lastmod>2026-12-08T20:13:34+00:00</lastmod>
-       <priority>0.6400</priority>
+    <loc>https://xn--j-sfa590u.com/shop?category=electronics&amp;vendor=m-glitz-glamour</loc>
+    <lastmod>2026-12-08T20:13:34+00:00</lastmod>
+    <priority>0.6400</priority>
   </url>
   <url>
-       <loc>https://xn--j-sfa590u.com/shop?category=beauty-care&amp;minPrice=10000&amp;maxPrice=30000</loc>
-       <lastmod>2026-12-08T20:13:34+00:00</lastmod>
-       <priority>0.6400</priority>
+    <loc>https://xn--j-sfa590u.com/shop?category=electronics&amp;vendor=tanidebo-closet</loc>
+    <lastmod>2026-12-08T20:13:34+00:00</lastmod>
+    <priority>0.6400</priority>
   </url>
   <url>
-       <loc>https://xn--j-sfa590u.com/shop?category=beauty-care&amp;minPrice=30000&amp;maxPrice=100000</loc>
-       <lastmod>2026-12-08T20:13:34+00:00</lastmod>
-       <priority>0.6400</priority>
+    <loc>https://xn--j-sfa590u.com/shop?category=electronics&amp;vendor=the-double-eleven</loc>
+    <lastmod>2026-12-08T20:13:34+00:00</lastmod>
+    <priority>0.6400</priority>
   </url>
   <url>
-       <loc>https://xn--j-sfa590u.com/shop?category=beauty-care&amp;minPrice=100000</loc>
-       <lastmod>2026-12-08T20:13:34+00:00</lastmod>
-       <priority>0.6400</priority>
+    <loc>https://xn--j-sfa590u.com/shop?category=electronics&amp;vendor=tife-scent-and-cosmetics</loc>
+    <lastmod>2026-12-08T20:13:34+00:00</lastmod>
+    <priority>0.6400</priority>
   </url>
   <url>
-       <loc>https://xn--j-sfa590u.com/shop?category=beauty-care&amp;sort=newest</loc>
-       <lastmod>2026-12-08T20:13:34+00:00</lastmod>
-       <priority>0.6400</priority>
+    <loc>https://xn--j-sfa590u.com/shop?category=phones-tablets</loc>
+    <lastmod>2026-12-08T20:13:34+00:00</lastmod>
+    <priority>0.6400</priority>
   </url>
   <url>
-       <loc>https://xn--j-sfa590u.com/shop?category=beauty-care&amp;sort=price-asc</loc>
-       <lastmod>2026-12-08T20:13:34+00:00</lastmod>
-       <priority>0.6400</priority>
+    <loc>https://xn--j-sfa590u.com/shop?category=laptops-computers</loc>
+    <lastmod>2026-12-08T20:13:34+00:00</lastmod>
+    <priority>0.6400</priority>
   </url>
   <url>
-       <loc>https://xn--j-sfa590u.com/shop?category=beauty-care&amp;sort=price-desc</loc>
-       <lastmod>2026-12-08T20:13:34+00:00</lastmod>
-       <priority>0.6400</priority>
+    <loc>https://xn--j-sfa590u.com/shop?category=audio-accessories</loc>
+    <lastmod>2026-12-08T20:13:34+00:00</lastmod>
+    <priority>0.6400</priority>
   </url>
   <url>
-       <loc>https://xn--j-sfa590u.com/product/crochet-bow-band</loc>
-       <lastmod>2026-12-08T20:13:34+00:00</lastmod>
-       <priority>0.6400</priority>
+    <loc>https://xn--j-sfa590u.com/shop?category=electronics&amp;sellerType=student</loc>
+    <lastmod>2026-12-08T20:13:34+00:00</lastmod>
+    <priority>0.6400</priority>
   </url>
   <url>
-       <loc>https://xn--j-sfa590u.com/messages?vendor=hooked-by-tee&amp;product=cmwxdcsqt0004vx0d9j70wrnb</loc>
-       <lastmod>2026-12-08T20:13:34+00:00</lastmod>
-       <priority>0.6400</priority>
+    <loc>https://xn--j-sfa590u.com/shop?category=electronics&amp;sellerType=guest</loc>
+    <lastmod>2026-12-08T20:13:34+00:00</lastmod>
+    <priority>0.6400</priority>
   </url>
   <url>
-       <loc>https://xn--j-sfa590u.com/product/perfect-gift-for-him-or-her</loc>
-       <lastmod>2026-12-08T20:13:34+00:00</lastmod>
-       <priority>0.6400</priority>
+    <loc>https://xn--j-sfa590u.com/shop?category=electronics&amp;condition=NEW</loc>
+    <lastmod>2026-12-08T20:13:34+00:00</lastmod>
+    <priority>0.6400</priority>
   </url>
   <url>
-       <loc>https://xn--j-sfa590u.com/messages?vendor=tife-scent-and-cosmetics&amp;product=cmww9u3nt0035vsiu16dux89t</loc>
-       <lastmod>2026-12-08T20:13:34+00:00</lastmod>
-       <priority>0.6400</priority>
+    <loc>https://xn--j-sfa590u.com/shop?category=electronics&amp;condition=USED_LIKE_NEW</loc>
+    <lastmod>2026-12-08T20:13:34+00:00</lastmod>
+    <priority>0.6400</priority>
   </url>
   <url>
-       <loc>https://xn--j-sfa590u.com/product/men-combo-perfume</loc>
-       <lastmod>2026-12-08T20:13:34+00:00</lastmod>
-       <priority>0.6400</priority>
+    <loc>https://xn--j-sfa590u.com/shop?category=electronics&amp;condition=USED_GOOD</loc>
+    <lastmod>2026-12-08T20:13:34+00:00</lastmod>
+    <priority>0.6400</priority>
   </url>
   <url>
-       <loc>https://xn--j-sfa590u.com/messages?vendor=tife-scent-and-cosmetics&amp;product=cmww9o4f9000tr1gqt6luhczb</loc>
-       <lastmod>2026-12-08T20:13:34+00:00</lastmod>
-       <priority>0.6400</priority>
+    <loc>https://xn--j-sfa590u.com/shop?category=electronics&amp;condition=USED_FAIR</loc>
+    <lastmod>2026-12-08T20:13:34+00:00</lastmod>
+    <priority>0.6400</priority>
   </url>
   <url>
-       <loc>https://xn--j-sfa590u.com/product/4in1-perfume-gift-set</loc>
-       <lastmod>2026-12-08T20:13:34+00:00</lastmod>
-       <priority>0.6400</priority>
+    <loc>https://xn--j-sfa590u.com/shop?category=electronics&amp;maxPrice=10000</loc>
+    <lastmod>2026-12-08T20:13:34+00:00</lastmod>
+    <priority>0.6400</priority>
   </url>
   <url>
-       <loc>https://xn--j-sfa590u.com/messages?vendor=everythinglux_urybysopethrift-by-sope&amp;product=cmwuvy09c000pq2h5cixzw0ii</loc>
-       <lastmod>2026-12-08T20:13:34+00:00</lastmod>
-       <priority>0.6400</priority>
+    <loc>https://xn--j-sfa590u.com/shop?category=electronics&amp;minPrice=10000&amp;maxPrice=30000</loc>
+    <lastmod>2026-12-08T20:13:34+00:00</lastmod>
+    <priority>0.6400</priority>
   </url>
   <url>
-       <loc>https://xn--j-sfa590u.com/product/badee-al-oud-amethyst</loc>
-       <lastmod>2026-12-08T20:13:34+00:00</lastmod>
-       <priority>0.6400</priority>
+    <loc>https://xn--j-sfa590u.com/shop?category=electronics&amp;minPrice=30000&amp;maxPrice=100000</loc>
+    <lastmod>2026-12-08T20:13:34+00:00</lastmod>
+    <priority>0.6400</priority>
   </url>
   <url>
-       <loc>https://xn--j-sfa590u.com/messages?vendor=everythinglux_urybysopethrift-by-sope&amp;product=cmwuvfezh0002q2h52fzh8g38</loc>
-       <lastmod>2026-12-08T20:13:34+00:00</lastmod>
-       <priority>0.6400</priority>
+    <loc>https://xn--j-sfa590u.com/shop?category=electronics&amp;minPrice=100000</loc>
+    <lastmod>2026-12-08T20:13:34+00:00</lastmod>
+    <priority>0.6400</priority>
   </url>
   <url>
-       <loc>https://xn--j-sfa590u.com/shop?campus=akwaibom-state-university&amp;category=electronics</loc>
-       <lastmod>2026-12-08T20:13:34+00:00</lastmod>
-       <priority>0.6400</priority>
+    <loc>https://xn--j-sfa590u.com/shop?category=electronics&amp;sort=newest</loc>
+    <lastmod>2026-12-08T20:13:34+00:00</lastmod>
+    <priority>0.6400</priority>
   </url>
   <url>
-       <loc>https://xn--j-sfa590u.com/shop?campus=abia-state-university&amp;category=electronics</loc>
-       <lastmod>2026-12-08T20:13:34+00:00</lastmod>
-       <priority>0.6400</priority>
+    <loc>https://xn--j-sfa590u.com/shop?category=electronics&amp;sort=price-asc</loc>
+    <lastmod>2026-12-08T20:13:34+00:00</lastmod>
+    <priority>0.6400</priority>
   </url>
   <url>
-       <loc>https://xn--j-sfa590u.com/shop?campus=ajayi-crowther-university&amp;category=electronics</loc>
-       <lastmod>2026-12-08T20:13:34+00:00</lastmod>
-       <priority>0.6400</priority>
+    <loc>https://xn--j-sfa590u.com/shop?category=electronics&amp;sort=price-desc</loc>
+    <lastmod>2026-12-08T20:13:34+00:00</lastmod>
+    <priority>0.6400</priority>
   </url>
   <url>
-       <loc>https://xn--j-sfa590u.com/shop?campus=bamidele-olumilua-university&amp;category=electronics</loc>
-       <lastmod>2026-12-08T20:13:34+00:00</lastmod>
-       <priority>0.6400</priority>
+    <loc>https://xn--j-sfa590u.com/product/luxury-bed-sheets-duvet-collection-premium-designs-soft-comfort-elegant-bedding-sets-1-h5dh</loc>
+    <lastmod>2026-12-08T20:13:34+00:00</lastmod>
+    <priority>0.6400</priority>
   </url>
   <url>
-       <loc>https://xn--j-sfa590u.com/shop?campus=bouesti&amp;category=electronics</loc>
-       <lastmod>2026-12-08T20:13:34+00:00</lastmod>
-       <priority>0.6400</priority>
+    <loc>https://xn--j-sfa590u.com/product/luxury-bed-sheets-duvet-collection-premium-designs-soft-comfort-elegant-bedding-sets</loc>
+    <lastmod>2026-12-08T20:13:34+00:00</lastmod>
+    <priority>0.6400</priority>
   </url>
   <url>
-       <loc>https://xn--j-sfa590u.com/shop?campus=oye-ekiti&amp;category=electronics</loc>
-       <lastmod>2026-12-08T20:13:34+00:00</lastmod>
-       <priority>0.6400</priority>
+    <loc>https://xn--j-sfa590u.com/shop?campus=akwaibom-state-university&amp;category=hostel-essentials</loc>
+    <lastmod>2026-12-08T20:13:34+00:00</lastmod>
+    <priority>0.6400</priority>
   </url>
   <url>
-       <loc>https://xn--j-sfa590u.com/shop?campus=lasu&amp;category=electronics</loc>
-       <lastmod>2026-12-08T20:13:34+00:00</lastmod>
-       <priority>0.6400</priority>
+    <loc>https://xn--j-sfa590u.com/shop?campus=abia-state-university&amp;category=hostel-essentials</loc>
+    <lastmod>2026-12-08T20:13:34+00:00</lastmod>
+    <priority>0.6400</priority>
   </url>
   <url>
-       <loc>https://xn--j-sfa590u.com/shop?campus=lasued&amp;category=electronics</loc>
-       <lastmod>2026-12-08T20:13:34+00:00</lastmod>
-       <priority>0.6400</priority>
+    <loc>https://xn--j-sfa590u.com/shop?campus=ajayi-crowther-university&amp;category=hostel-essentials</loc>
+    <lastmod>2026-12-08T20:13:34+00:00</lastmod>
+    <priority>0.6400</priority>
   </url>
   <url>
-       <loc>https://xn--j-sfa590u.com/shop?campus=oau&amp;category=electronics</loc>
-       <lastmod>2026-12-08T20:13:34+00:00</lastmod>
-       <priority>0.6400</priority>
+    <loc>https://xn--j-sfa590u.com/shop?campus=bamidele-olumilua-university&amp;category=hostel-essentials</loc>
+    <lastmod>2026-12-08T20:13:34+00:00</lastmod>
+    <priority>0.6400</priority>
   </url>
   <url>
-       <loc>https://xn--j-sfa590u.com/shop?campus=redeemers&amp;category=electronics</loc>
-       <lastmod>2026-12-08T20:13:34+00:00</lastmod>
-       <priority>0.6400</priority>
+    <loc>https://xn--j-sfa590u.com/shop?campus=bouesti&amp;category=hostel-essentials</loc>
+    <lastmod>2026-12-08T20:13:34+00:00</lastmod>
+    <priority>0.6400</priority>
   </url>
   <url>
-       <loc>https://xn--j-sfa590u.com/shop?campus=calabar&amp;category=electronics</loc>
-       <lastmod>2026-12-08T20:13:34+00:00</lastmod>
-       <priority>0.6400</priority>
+    <loc>https://xn--j-sfa590u.com/shop?campus=oye-ekiti&amp;category=hostel-essentials</loc>
+    <lastmod>2026-12-08T20:13:34+00:00</lastmod>
+    <priority>0.6400</priority>
   </url>
   <url>
-       <loc>https://xn--j-sfa590u.com/shop?campus=ui&amp;category=electronics</loc>
-       <lastmod>2026-12-08T20:13:34+00:00</lastmod>
-       <priority>0.6400</priority>
+    <loc>https://xn--j-sfa590u.com/shop?campus=lasu&amp;category=hostel-essentials</loc>
+    <lastmod>2026-12-08T20:13:34+00:00</lastmod>
+    <priority>0.6400</priority>
   </url>
   <url>
-       <loc>https://xn--j-sfa590u.com/shop?campus=unilag&amp;category=electronics</loc>
-       <lastmod>2026-12-08T20:13:34+00:00</lastmod>
-       <priority>0.6400</priority>
+    <loc>https://xn--j-sfa590u.com/shop?campus=lasued&amp;category=hostel-essentials</loc>
+    <lastmod>2026-12-08T20:13:34+00:00</lastmod>
+    <priority>0.6400</priority>
   </url>
   <url>
-       <loc>https://xn--j-sfa590u.com/shop?campus=uniosun&amp;category=electronics</loc>
-       <lastmod>2026-12-08T20:13:34+00:00</lastmod>
-       <priority>0.6400</priority>
+    <loc>https://xn--j-sfa590u.com/shop?campus=oau&amp;category=hostel-essentials</loc>
+    <lastmod>2026-12-08T20:13:34+00:00</lastmod>
+    <priority>0.6400</priority>
   </url>
   <url>
-       <loc>https://xn--j-sfa590u.com/shop?category=electronics&amp;vendor=chrissys-haven</loc>
-       <lastmod>2026-12-08T20:13:34+00:00</lastmod>
-       <priority>0.6400</priority>
+    <loc>https://xn--j-sfa590u.com/shop?campus=redeemers&amp;category=hostel-essentials</loc>
+    <lastmod>2026-12-08T20:13:34+00:00</lastmod>
+    <priority>0.6400</priority>
   </url>
   <url>
-       <loc>https://xn--j-sfa590u.com/shop?category=electronics&amp;vendor=cornerstone-fashion-and-bags</loc>
-       <lastmod>2026-12-08T20:13:34+00:00</lastmod>
-       <priority>0.6400</priority>
+    <loc>https://xn--j-sfa590u.com/shop?campus=calabar&amp;category=hostel-essentials</loc>
+    <lastmod>2026-12-08T20:13:34+00:00</lastmod>
+    <priority>0.6400</priority>
   </url>
   <url>
-       <loc>https://xn--j-sfa590u.com/shop?category=electronics&amp;vendor=dtimeless-eagle</loc>
-       <lastmod>2026-12-08T20:13:34+00:00</lastmod>
-       <priority>0.6400</priority>
+    <loc>https://xn--j-sfa590u.com/shop?campus=ui&amp;category=hostel-essentials</loc>
+    <lastmod>2026-12-08T20:13:34+00:00</lastmod>
+    <priority>0.6400</priority>
   </url>
   <url>
-       <loc>https://xn--j-sfa590u.com/shop?category=electronics&amp;vendor=emp-home-of-aesthetics</loc>
-       <lastmod>2026-12-08T20:13:34+00:00</lastmod>
-       <priority>0.6400</priority>
+    <loc>https://xn--j-sfa590u.com/shop?campus=unilag&amp;category=hostel-essentials</loc>
+    <lastmod>2026-12-08T20:13:34+00:00</lastmod>
+    <priority>0.6400</priority>
   </url>
   <url>
-       <loc>https://xn--j-sfa590u.com/shop?category=electronics&amp;vendor=everythinglux_urybysopethrift-by-sope</loc>
-       <lastmod>2026-12-08T20:13:34+00:00</lastmod>
-       <priority>0.6400</priority>
+    <loc>https://xn--j-sfa590u.com/shop?campus=uniosun&amp;category=hostel-essentials</loc>
+    <lastmod>2026-12-08T20:13:34+00:00</lastmod>
+    <priority>0.6400</priority>
   </url>
   <url>
-       <loc>https://xn--j-sfa590u.com/shop?category=electronics&amp;vendor=hooked-by-tee</loc>
-       <lastmod>2026-12-08T20:13:34+00:00</lastmod>
-       <priority>0.6400</priority>
+    <loc>https://xn--j-sfa590u.com/shop?category=hostel-essentials&amp;vendor=chrissys-haven</loc>
+    <lastmod>2026-12-08T20:13:34+00:00</lastmod>
+    <priority>0.6400</priority>
   </url>
   <url>
-       <loc>https://xn--j-sfa590u.com/shop?category=electronics&amp;vendor=m-glitz-glamour</loc>
-       <lastmod>2026-12-08T20:13:34+00:00</lastmod>
-       <priority>0.6400</priority>
+    <loc>https://xn--j-sfa590u.com/shop?category=hostel-essentials&amp;vendor=cornerstone-fashion-and-bags</loc>
+    <lastmod>2026-12-08T20:13:34+00:00</lastmod>
+    <priority>0.6400</priority>
   </url>
   <url>
-       <loc>https://xn--j-sfa590u.com/shop?category=electronics&amp;vendor=tanidebo-closet</loc>
-       <lastmod>2026-12-08T20:13:34+00:00</lastmod>
-       <priority>0.6400</priority>
+    <loc>https://xn--j-sfa590u.com/shop?category=hostel-essentials&amp;vendor=dtimeless-eagle</loc>
+    <lastmod>2026-12-08T20:13:34+00:00</lastmod>
+    <priority>0.6400</priority>
   </url>
   <url>
-       <loc>https://xn--j-sfa590u.com/shop?category=electronics&amp;vendor=the-double-eleven</loc>
-       <lastmod>2026-12-08T20:13:34+00:00</lastmod>
-       <priority>0.6400</priority>
+    <loc>https://xn--j-sfa590u.com/shop?category=hostel-essentials&amp;vendor=emp-home-of-aesthetics</loc>
+    <lastmod>2026-12-08T20:13:34+00:00</lastmod>
+    <priority>0.6400</priority>
   </url>
   <url>
-       <loc>https://xn--j-sfa590u.com/shop?category=electronics&amp;vendor=tife-scent-and-cosmetics</loc>
-       <lastmod>2026-12-08T20:13:34+00:00</lastmod>
-       <priority>0.6400</priority>
+    <loc>https://xn--j-sfa590u.com/shop?category=hostel-essentials&amp;vendor=everythinglux_urybysopethrift-by-sope</loc>
+    <lastmod>2026-12-08T20:13:34+00:00</lastmod>
+    <priority>0.6400</priority>
   </url>
   <url>
-       <loc>https://xn--j-sfa590u.com/shop?category=phones-tablets</loc>
-       <lastmod>2026-12-08T20:13:34+00:00</lastmod>
-       <priority>0.6400</priority>
+    <loc>https://xn--j-sfa590u.com/shop?category=hostel-essentials&amp;vendor=hooked-by-tee</loc>
+    <lastmod>2026-12-08T20:13:34+00:00</lastmod>
+    <priority>0.6400</priority>
   </url>
   <url>
-       <loc>https://xn--j-sfa590u.com/shop?category=laptops-computers</loc>
-       <lastmod>2026-12-08T20:13:34+00:00</lastmod>
-       <priority>0.6400</priority>
+    <loc>https://xn--j-sfa590u.com/shop?category=hostel-essentials&amp;vendor=m-glitz-glamour</loc>
+    <lastmod>2026-12-08T20:13:34+00:00</lastmod>
+    <priority>0.6400</priority>
   </url>
   <url>
-       <loc>https://xn--j-sfa590u.com/shop?category=audio-accessories</loc>
-       <lastmod>2026-12-08T20:13:34+00:00</lastmod>
-       <priority>0.6400</priority>
+    <loc>https://xn--j-sfa590u.com/shop?category=hostel-essentials&amp;vendor=tanidebo-closet</loc>
+    <lastmod>2026-12-08T20:13:34+00:00</lastmod>
+    <priority>0.6400</priority>
   </url>
   <url>
-       <loc>https://xn--j-sfa590u.com/shop?category=electronics&amp;sellerType=student</loc>
-       <lastmod>2026-12-08T20:13:34+00:00</lastmod>
-       <priority>0.6400</priority>
+    <loc>https://xn--j-sfa590u.com/shop?category=hostel-essentials&amp;vendor=the-double-eleven</loc>
+    <lastmod>2026-12-08T20:13:34+00:00</lastmod>
+    <priority>0.6400</priority>
   </url>
   <url>
-       <loc>https://xn--j-sfa590u.com/shop?category=electronics&amp;sellerType=guest</loc>
-       <lastmod>2026-12-08T20:13:34+00:00</lastmod>
-       <priority>0.6400</priority>
+    <loc>https://xn--j-sfa590u.com/shop?category=hostel-essentials&amp;vendor=tife-scent-and-cosmetics</loc>
+    <lastmod>2026-12-08T20:13:34+00:00</lastmod>
+    <priority>0.6400</priority>
   </url>
   <url>
-       <loc>https://xn--j-sfa590u.com/shop?category=electronics&amp;condition=NEW</loc>
-       <lastmod>2026-12-08T20:13:34+00:00</lastmod>
-       <priority>0.6400</priority>
+    <loc>https://xn--j-sfa590u.com/shop?category=kitchen-cooking</loc>
+    <lastmod>2026-12-08T20:13:34+00:00</lastmod>
+    <priority>0.6400</priority>
   </url>
   <url>
-       <loc>https://xn--j-sfa590u.com/shop?category=electronics&amp;condition=USED_LIKE_NEW</loc>
-       <lastmod>2026-12-08T20:13:34+00:00</lastmod>
-       <priority>0.6400</priority>
+    <loc>https://xn--j-sfa590u.com/shop?category=bedding-furniture</loc>
+    <lastmod>2026-12-08T20:13:34+00:00</lastmod>
+    <priority>0.6400</priority>
   </url>
   <url>
-       <loc>https://xn--j-sfa590u.com/shop?category=electronics&amp;condition=USED_GOOD</loc>
-       <lastmod>2026-12-08T20:13:34+00:00</lastmod>
-       <priority>0.6400</priority>
+    <loc>https://xn--j-sfa590u.com/shop?category=hostel-appliances</loc>
+    <lastmod>2026-12-08T20:13:34+00:00</lastmod>
+    <priority>0.6400</priority>
   </url>
   <url>
-       <loc>https://xn--j-sfa590u.com/shop?category=electronics&amp;condition=USED_FAIR</loc>
-       <lastmod>2026-12-08T20:13:34+00:00</lastmod>
-       <priority>0.6400</priority>
+    <loc>https://xn--j-sfa590u.com/shop?category=hostel-essentials&amp;sellerType=student</loc>
+    <lastmod>2026-12-08T20:13:34+00:00</lastmod>
+    <priority>0.6400</priority>
   </url>
   <url>
-       <loc>https://xn--j-sfa590u.com/shop?category=electronics&amp;maxPrice=10000</loc>
-       <lastmod>2026-12-08T20:13:34+00:00</lastmod>
-       <priority>0.6400</priority>
+    <loc>https://xn--j-sfa590u.com/shop?category=hostel-essentials&amp;sellerType=guest</loc>
+    <lastmod>2026-12-08T20:13:34+00:00</lastmod>
+    <priority>0.6400</priority>
   </url>
   <url>
-       <loc>https://xn--j-sfa590u.com/shop?category=electronics&amp;minPrice=10000&amp;maxPrice=30000</loc>
-       <lastmod>2026-12-08T20:13:34+00:00</lastmod>
-       <priority>0.6400</priority>
+    <loc>https://xn--j-sfa590u.com/shop?category=hostel-essentials&amp;condition=NEW</loc>
+    <lastmod>2026-12-08T20:13:34+00:00</lastmod>
+    <priority>0.6400</priority>
   </url>
   <url>
-       <loc>https://xn--j-sfa590u.com/shop?category=electronics&amp;minPrice=30000&amp;maxPrice=100000</loc>
-       <lastmod>2026-12-08T20:13:34+00:00</lastmod>
-       <priority>0.6400</priority>
+    <loc>https://xn--j-sfa590u.com/shop?category=hostel-essentials&amp;condition=USED_LIKE_NEW</loc>
+    <lastmod>2026-12-08T20:13:34+00:00</lastmod>
+    <priority>0.6400</priority>
   </url>
   <url>
-       <loc>https://xn--j-sfa590u.com/shop?category=electronics&amp;minPrice=100000</loc>
-       <lastmod>2026-12-08T20:13:34+00:00</lastmod>
-       <priority>0.6400</priority>
+    <loc>https://xn--j-sfa590u.com/shop?category=hostel-essentials&amp;condition=USED_GOOD</loc>
+    <lastmod>2026-12-08T20:13:34+00:00</lastmod>
+    <priority>0.6400</priority>
   </url>
   <url>
-       <loc>https://xn--j-sfa590u.com/shop?category=electronics&amp;sort=newest</loc>
-       <lastmod>2026-12-08T20:13:34+00:00</lastmod>
-       <priority>0.6400</priority>
+    <loc>https://xn--j-sfa590u.com/shop?category=hostel-essentials&amp;condition=USED_FAIR</loc>
+    <lastmod>2026-12-08T20:13:34+00:00</lastmod>
+    <priority>0.6400</priority>
   </url>
   <url>
-       <loc>https://xn--j-sfa590u.com/shop?category=electronics&amp;sort=price-asc</loc>
-       <lastmod>2026-12-08T20:13:34+00:00</lastmod>
-       <priority>0.6400</priority>
+    <loc>https://xn--j-sfa590u.com/shop?category=hostel-essentials&amp;maxPrice=10000</loc>
+    <lastmod>2026-12-08T20:13:34+00:00</lastmod>
+    <priority>0.6400</priority>
   </url>
   <url>
-       <loc>https://xn--j-sfa590u.com/shop?category=electronics&amp;sort=price-desc</loc>
-       <lastmod>2026-12-08T20:13:34+00:00</lastmod>
-       <priority>0.6400</priority>
+    <loc>https://xn--j-sfa590u.com/shop?category=hostel-essentials&amp;minPrice=10000&amp;maxPrice=30000</loc>
+    <lastmod>2026-12-08T20:13:34+00:00</lastmod>
+    <priority>0.6400</priority>
   </url>
   <url>
-       <loc>https://xn--j-sfa590u.com/product/luxury-bed-sheets-duvet-collection-premium-designs-soft-comfort-elegant-bedding-sets-1-h5dh</loc>
-       <lastmod>2026-12-08T20:13:34+00:00</lastmod>
-       <priority>0.6400</priority>
+    <loc>https://xn--j-sfa590u.com/shop?category=hostel-essentials&amp;minPrice=30000&amp;maxPrice=100000</loc>
+    <lastmod>2026-12-08T20:13:34+00:00</lastmod>
+    <priority>0.6400</priority>
   </url>
   <url>
-       <loc>https://xn--j-sfa590u.com/messages?vendor=emp-home-of-aesthetics&amp;product=cmx1lmqi2000lz8ux376lbz7c</loc>
-       <lastmod>2026-12-08T20:13:34+00:00</lastmod>
-       <priority>0.6400</priority>
+    <loc>https://xn--j-sfa590u.com/shop?category=hostel-essentials&amp;minPrice=100000</loc>
+    <lastmod>2026-12-08T20:13:34+00:00</lastmod>
+    <priority>0.6400</priority>
   </url>
   <url>
-       <loc>https://xn--j-sfa590u.com/product/luxury-bed-sheets-duvet-collection-premium-designs-soft-comfort-elegant-bedding-sets</loc>
-       <lastmod>2026-12-08T20:13:34+00:00</lastmod>
-       <priority>0.6400</priority>
+    <loc>https://xn--j-sfa590u.com/shop?category=hostel-essentials&amp;sort=newest</loc>
+    <lastmod>2026-12-08T20:13:34+00:00</lastmod>
+    <priority>0.6400</priority>
   </url>
   <url>
-       <loc>https://xn--j-sfa590u.com/messages?vendor=emp-home-of-aesthetics&amp;product=cmx1lik9z0006z8uxoe1jjh7i</loc>
-       <lastmod>2026-12-08T20:13:34+00:00</lastmod>
-       <priority>0.6400</priority>
+    <loc>https://xn--j-sfa590u.com/shop?category=hostel-essentials&amp;sort=price-asc</loc>
+    <lastmod>2026-12-08T20:13:34+00:00</lastmod>
+    <priority>0.6400</priority>
   </url>
   <url>
-       <loc>https://xn--j-sfa590u.com/shop?campus=akwaibom-state-university&amp;category=hostel-essentials</loc>
-       <lastmod>2026-12-08T20:13:34+00:00</lastmod>
-       <priority>0.6400</priority>
+    <loc>https://xn--j-sfa590u.com/shop?category=hostel-essentials&amp;sort=price-desc</loc>
+    <lastmod>2026-12-08T20:13:34+00:00</lastmod>
+    <priority>0.6400</priority>
   </url>
   <url>
-       <loc>https://xn--j-sfa590u.com/shop?campus=abia-state-university&amp;category=hostel-essentials</loc>
-       <lastmod>2026-12-08T20:13:34+00:00</lastmod>
-       <priority>0.6400</priority>
+    <loc>https://xn--j-sfa590u.com/product/4-pcs-dinner-set</loc>
+    <lastmod>2026-12-08T20:13:34+00:00</lastmod>
+    <priority>0.6400</priority>
   </url>
   <url>
-       <loc>https://xn--j-sfa590u.com/shop?campus=ajayi-crowther-university&amp;category=hostel-essentials</loc>
-       <lastmod>2026-12-08T20:13:34+00:00</lastmod>
-       <priority>0.6400</priority>
+    <loc>https://xn--j-sfa590u.com/product/veggies-slicer</loc>
+    <lastmod>2026-12-08T20:13:34+00:00</lastmod>
+    <priority>0.6400</priority>
   </url>
   <url>
-       <loc>https://xn--j-sfa590u.com/shop?campus=bamidele-olumilua-university&amp;category=hostel-essentials</loc>
-       <lastmod>2026-12-08T20:13:34+00:00</lastmod>
-       <priority>0.6400</priority>
+    <loc>https://xn--j-sfa590u.com/shop?sort=newest&amp;vendor=chrissys-haven</loc>
+    <lastmod>2026-12-08T20:13:34+00:00</lastmod>
+    <priority>0.6400</priority>
   </url>
   <url>
-       <loc>https://xn--j-sfa590u.com/shop?campus=bouesti&amp;category=hostel-essentials</loc>
-       <lastmod>2026-12-08T20:13:34+00:00</lastmod>
-       <priority>0.6400</priority>
+    <loc>https://xn--j-sfa590u.com/shop?sort=newest&amp;vendor=cornerstone-fashion-and-bags</loc>
+    <lastmod>2026-12-08T20:13:34+00:00</lastmod>
+    <priority>0.6400</priority>
   </url>
   <url>
-       <loc>https://xn--j-sfa590u.com/shop?campus=oye-ekiti&amp;category=hostel-essentials</loc>
-       <lastmod>2026-12-08T20:13:34+00:00</lastmod>
-       <priority>0.6400</priority>
+    <loc>https://xn--j-sfa590u.com/shop?sort=newest&amp;vendor=dtimeless-eagle</loc>
+    <lastmod>2026-12-08T20:13:34+00:00</lastmod>
+    <priority>0.6400</priority>
   </url>
   <url>
-       <loc>https://xn--j-sfa590u.com/shop?campus=lasu&amp;category=hostel-essentials</loc>
-       <lastmod>2026-12-08T20:13:34+00:00</lastmod>
-       <priority>0.6400</priority>
+    <loc>https://xn--j-sfa590u.com/shop?sort=newest&amp;vendor=emp-home-of-aesthetics</loc>
+    <lastmod>2026-12-08T20:13:34+00:00</lastmod>
+    <priority>0.6400</priority>
   </url>
   <url>
-       <loc>https://xn--j-sfa590u.com/shop?campus=lasued&amp;category=hostel-essentials</loc>
-       <lastmod>2026-12-08T20:13:34+00:00</lastmod>
-       <priority>0.6400</priority>
+    <loc>https://xn--j-sfa590u.com/shop?sort=newest&amp;vendor=everythinglux_urybysopethrift-by-sope</loc>
+    <lastmod>2026-12-08T20:13:34+00:00</lastmod>
+    <priority>0.6400</priority>
   </url>
   <url>
-       <loc>https://xn--j-sfa590u.com/shop?campus=oau&amp;category=hostel-essentials</loc>
-       <lastmod>2026-12-08T20:13:34+00:00</lastmod>
-       <priority>0.6400</priority>
+    <loc>https://xn--j-sfa590u.com/shop?sort=newest&amp;vendor=hooked-by-tee</loc>
+    <lastmod>2026-12-08T20:13:34+00:00</lastmod>
+    <priority>0.6400</priority>
   </url>
   <url>
-       <loc>https://xn--j-sfa590u.com/shop?campus=redeemers&amp;category=hostel-essentials</loc>
-       <lastmod>2026-12-08T20:13:34+00:00</lastmod>
-       <priority>0.6400</priority>
+    <loc>https://xn--j-sfa590u.com/shop?sort=newest&amp;vendor=m-glitz-glamour</loc>
+    <lastmod>2026-12-08T20:13:34+00:00</lastmod>
+    <priority>0.6400</priority>
   </url>
   <url>
-       <loc>https://xn--j-sfa590u.com/shop?campus=calabar&amp;category=hostel-essentials</loc>
-       <lastmod>2026-12-08T20:13:34+00:00</lastmod>
-       <priority>0.6400</priority>
+    <loc>https://xn--j-sfa590u.com/shop?sort=newest&amp;vendor=tanidebo-closet</loc>
+    <lastmod>2026-12-08T20:13:34+00:00</lastmod>
+    <priority>0.6400</priority>
   </url>
   <url>
-       <loc>https://xn--j-sfa590u.com/shop?campus=ui&amp;category=hostel-essentials</loc>
-       <lastmod>2026-12-08T20:13:34+00:00</lastmod>
-       <priority>0.6400</priority>
+    <loc>https://xn--j-sfa590u.com/shop?sort=newest&amp;vendor=the-double-eleven</loc>
+    <lastmod>2026-12-08T20:13:34+00:00</lastmod>
+    <priority>0.6400</priority>
   </url>
   <url>
-       <loc>https://xn--j-sfa590u.com/shop?campus=unilag&amp;category=hostel-essentials</loc>
-       <lastmod>2026-12-08T20:13:34+00:00</lastmod>
-       <priority>0.6400</priority>
+    <loc>https://xn--j-sfa590u.com/shop?sort=newest&amp;vendor=tife-scent-and-cosmetics</loc>
+    <lastmod>2026-12-08T20:13:34+00:00</lastmod>
+    <priority>0.6400</priority>
   </url>
   <url>
-       <loc>https://xn--j-sfa590u.com/shop?campus=uniosun&amp;category=hostel-essentials</loc>
-       <lastmod>2026-12-08T20:13:34+00:00</lastmod>
-       <priority>0.6400</priority>
+    <loc>https://xn--j-sfa590u.com/shop?sort=newest&amp;sellerType=student</loc>
+    <lastmod>2026-12-08T20:13:34+00:00</lastmod>
+    <priority>0.6400</priority>
   </url>
   <url>
-       <loc>https://xn--j-sfa590u.com/shop?category=hostel-essentials&amp;vendor=chrissys-haven</loc>
-       <lastmod>2026-12-08T20:13:34+00:00</lastmod>
-       <priority>0.6400</priority>
+    <loc>https://xn--j-sfa590u.com/shop?sort=newest&amp;sellerType=guest</loc>
+    <lastmod>2026-12-08T20:13:34+00:00</lastmod>
+    <priority>0.6400</priority>
   </url>
   <url>
-       <loc>https://xn--j-sfa590u.com/shop?category=hostel-essentials&amp;vendor=cornerstone-fashion-and-bags</loc>
-       <lastmod>2026-12-08T20:13:34+00:00</lastmod>
-       <priority>0.6400</priority>
+    <loc>https://xn--j-sfa590u.com/shop?sort=newest&amp;page=2</loc>
+    <lastmod>2026-12-08T20:13:34+00:00</lastmod>
+    <priority>0.6400</priority>
   </url>
   <url>
-       <loc>https://xn--j-sfa590u.com/shop?category=hostel-essentials&amp;vendor=dtimeless-eagle</loc>
-       <lastmod>2026-12-08T20:13:34+00:00</lastmod>
-       <priority>0.6400</priority>
-  </url>
-  <url>
-       <loc>https://xn--j-sfa590u.com/shop?category=hostel-essentials&amp;vendor=emp-home-of-aesthetics</loc>
-       <lastmod>2026-12-08T20:13:34+00:00</lastmod>
-       <priority>0.6400</priority>
-  </url>
-  <url>
-       <loc>https://xn--j-sfa590u.com/shop?category=hostel-essentials&amp;vendor=everythinglux_urybysopethrift-by-sope</loc>
-       <lastmod>2026-12-08T20:13:34+00:00</lastmod>
-       <priority>0.6400</priority>
-  </url>
-  <url>
-       <loc>https://xn--j-sfa590u.com/shop?category=hostel-essentials&amp;vendor=hooked-by-tee</loc>
-       <lastmod>2026-12-08T20:13:34+00:00</lastmod>
-       <priority>0.6400</priority>
-  </url>
-  <url>
-       <loc>https://xn--j-sfa590u.com/shop?category=hostel-essentials&amp;vendor=m-glitz-glamour</loc>
-       <lastmod>2026-12-08T20:13:34+00:00</lastmod>
-       <priority>0.6400</priority>
-  </url>
-  <url>
-       <loc>https://xn--j-sfa590u.com/shop?category=hostel-essentials&amp;vendor=tanidebo-closet</loc>
-       <lastmod>2026-12-08T20:13:34+00:00</lastmod>
-       <priority>0.6400</priority>
-  </url>
-  <url>
-       <loc>https://xn--j-sfa590u.com/shop?category=hostel-essentials&amp;vendor=the-double-eleven</loc>
-       <lastmod>2026-12-08T20:13:34+00:00</lastmod>
-       <priority>0.6400</priority>
-  </url>
-  <url>
-       <loc>https://xn--j-sfa590u.com/shop?category=hostel-essentials&amp;vendor=tife-scent-and-cosmetics</loc>
-       <lastmod>2026-12-08T20:13:34+00:00</lastmod>
-       <priority>0.6400</priority>
-  </url>
-  <url>
-       <loc>https://xn--j-sfa590u.com/shop?category=kitchen-cooking</loc>
-       <lastmod>2026-12-08T20:13:34+00:00</lastmod>
-       <priority>0.6400</priority>
-  </url>
-  <url>
-       <loc>https://xn--j-sfa590u.com/shop?category=bedding-furniture</loc>
-       <lastmod>2026-12-08T20:13:34+00:00</lastmod>
-       <priority>0.6400</priority>
-  </url>
-  <url>
-       <loc>https://xn--j-sfa590u.com/shop?category=hostel-appliances</loc>
-       <lastmod>2026-12-08T20:13:34+00:00</lastmod>
-       <priority>0.6400</priority>
-  </url>
-  <url>
-       <loc>https://xn--j-sfa590u.com/shop?category=hostel-essentials&amp;sellerType=student</loc>
-       <lastmod>2026-12-08T20:13:34+00:00</lastmod>
-       <priority>0.6400</priority>
-  </url>
-  <url>
-       <loc>https://xn--j-sfa590u.com/shop?category=hostel-essentials&amp;sellerType=guest</loc>
-       <lastmod>2026-12-08T20:13:34+00:00</lastmod>
-       <priority>0.6400</priority>
-  </url>
-  <url>
-       <loc>https://xn--j-sfa590u.com/shop?category=hostel-essentials&amp;condition=NEW</loc>
-       <lastmod>2026-12-08T20:13:34+00:00</lastmod>
-       <priority>0.6400</priority>
-  </url>
-  <url>
-       <loc>https://xn--j-sfa590u.com/shop?category=hostel-essentials&amp;condition=USED_LIKE_NEW</loc>
-       <lastmod>2026-12-08T20:13:34+00:00</lastmod>
-       <priority>0.6400</priority>
-  </url>
-  <url>
-       <loc>https://xn--j-sfa590u.com/shop?category=hostel-essentials&amp;condition=USED_GOOD</loc>
-       <lastmod>2026-12-08T20:13:34+00:00</lastmod>
-       <priority>0.6400</priority>
-  </url>
-  <url>
-       <loc>https://xn--j-sfa590u.com/shop?category=hostel-essentials&amp;condition=USED_FAIR</loc>
-       <lastmod>2026-12-08T20:13:34+00:00</lastmod>
-       <priority>0.6400</priority>
-  </url>
-  <url>
-       <loc>https://xn--j-sfa590u.com/shop?category=hostel-essentials&amp;maxPrice=10000</loc>
-       <lastmod>2026-12-08T20:13:34+00:00</lastmod>
-       <priority>0.6400</priority>
-  </url>
-  <url>
-       <loc>https://xn--j-sfa590u.com/shop?category=hostel-essentials&amp;minPrice=10000&amp;maxPrice=30000</loc>
-       <lastmod>2026-12-08T20:13:34+00:00</lastmod>
-       <priority>0.6400</priority>
-  </url>
-  <url>
-       <loc>https://xn--j-sfa590u.com/shop?category=hostel-essentials&amp;minPrice=30000&amp;maxPrice=100000</loc>
-       <lastmod>2026-12-08T20:13:34+00:00</lastmod>
-       <priority>0.6400</priority>
-  </url>
-  <url>
-       <loc>https://xn--j-sfa590u.com/shop?category=hostel-essentials&amp;minPrice=100000</loc>
-       <lastmod>2026-12-08T20:13:34+00:00</lastmod>
-       <priority>0.6400</priority>
-  </url>
-  <url>
-       <loc>https://xn--j-sfa590u.com/shop?category=hostel-essentials&amp;sort=newest</loc>
-       <lastmod>2026-12-08T20:13:34+00:00</lastmod>
-       <priority>0.6400</priority>
-  </url>
-  <url>
-       <loc>https://xn--j-sfa590u.com/shop?category=hostel-essentials&amp;sort=price-asc</loc>
-       <lastmod>2026-12-08T20:13:34+00:00</lastmod>
-       <priority>0.6400</priority>
-  </url>
-  <url>
-       <loc>https://xn--j-sfa590u.com/shop?category=hostel-essentials&amp;sort=price-desc</loc>
-       <lastmod>2026-12-08T20:13:34+00:00</lastmod>
-       <priority>0.6400</priority>
-  </url>
-  <url>
-       <loc>https://xn--j-sfa590u.com/product/4-pcs-dinner-set</loc>
-       <lastmod>2026-12-08T20:13:34+00:00</lastmod>
-       <priority>0.6400</priority>
-  </url>
-  <url>
-       <loc>https://xn--j-sfa590u.com/messages?vendor=everythinglux_urybysopethrift-by-sope&amp;product=cmwuvpyr0000cq2h5qu6zt8vn</loc>
-       <lastmod>2026-12-08T20:13:34+00:00</lastmod>
-       <priority>0.6400</priority>
-  </url>
-  <url>
-       <loc>https://xn--j-sfa590u.com/product/veggies-slicer</loc>
-       <lastmod>2026-12-08T20:13:34+00:00</lastmod>
-       <priority>0.6400</priority>
-  </url>
-  <url>
-       <loc>https://xn--j-sfa590u.com/messages?vendor=everythinglux_urybysopethrift-by-sope&amp;product=cmwuvlfjk0007q2h5o4aewjuy</loc>
-       <lastmod>2026-12-08T20:13:34+00:00</lastmod>
-       <priority>0.6400</priority>
-  </url>
-  <url>
-       <loc>https://xn--j-sfa590u.com/shop?sort=newest&amp;vendor=chrissys-haven</loc>
-       <lastmod>2026-12-08T20:13:34+00:00</lastmod>
-       <priority>0.6400</priority>
-  </url>
-  <url>
-       <loc>https://xn--j-sfa590u.com/shop?sort=newest&amp;vendor=cornerstone-fashion-and-bags</loc>
-       <lastmod>2026-12-08T20:13:34+00:00</lastmod>
-       <priority>0.6400</priority>
-  </url>
-  <url>
-       <loc>https://xn--j-sfa590u.com/shop?sort=newest&amp;vendor=dtimeless-eagle</loc>
-       <lastmod>2026-12-08T20:13:34+00:00</lastmod>
-       <priority>0.6400</priority>
-  </url>
-  <url>
-       <loc>https://xn--j-sfa590u.com/shop?sort=newest&amp;vendor=emp-home-of-aesthetics</loc>
-       <lastmod>2026-12-08T20:13:34+00:00</lastmod>
-       <priority>0.6400</priority>
-  </url>
-  <url>
-       <loc>https://xn--j-sfa590u.com/shop?sort=newest&amp;vendor=everythinglux_urybysopethrift-by-sope</loc>
-       <lastmod>2026-12-08T20:13:34+00:00</lastmod>
-       <priority>0.6400</priority>
-  </url>
-  <url>
-       <loc>https://xn--j-sfa590u.com/shop?sort=newest&amp;vendor=hooked-by-tee</loc>
-       <lastmod>2026-12-08T20:13:34+00:00</lastmod>
-       <priority>0.6400</priority>
-  </url>
-  <url>
-       <loc>https://xn--j-sfa590u.com/shop?sort=newest&amp;vendor=m-glitz-glamour</loc>
-       <lastmod>2026-12-08T20:13:34+00:00</lastmod>
-       <priority>0.6400</priority>
-  </url>
-  <url>
-       <loc>https://xn--j-sfa590u.com/shop?sort=newest&amp;vendor=tanidebo-closet</loc>
-       <lastmod>2026-12-08T20:13:34+00:00</lastmod>
-       <priority>0.6400</priority>
-  </url>
-  <url>
-       <loc>https://xn--j-sfa590u.com/shop?sort=newest&amp;vendor=the-double-eleven</loc>
-       <lastmod>2026-12-08T20:13:34+00:00</lastmod>
-       <priority>0.6400</priority>
-  </url>
-  <url>
-       <loc>https://xn--j-sfa590u.com/shop?sort=newest&amp;vendor=tife-scent-and-cosmetics</loc>
-       <lastmod>2026-12-08T20:13:34+00:00</lastmod>
-       <priority>0.6400</priority>
-  </url>
-  <url>
-       <loc>https://xn--j-sfa590u.com/shop?sort=newest&amp;sellerType=student</loc>
-       <lastmod>2026-12-08T20:13:34+00:00</lastmod>
-       <priority>0.6400</priority>
-  </url>
-  <url>
-       <loc>https://xn--j-sfa590u.com/shop?sort=newest&amp;sellerType=guest</loc>
-       <lastmod>2026-12-08T20:13:34+00:00</lastmod>
-       <priority>0.6400</priority>
-  </url>
-  <url>
-       <loc>https://xn--j-sfa590u.com/shop?sort=newest&amp;page=2</loc>
-       <lastmod>2026-12-08T20:13:34+00:00</lastmod>
-       <priority>0.6400</priority>
-  </url>
-  <url>
-       <loc>https://xn--j-sfa590u.com/messages?vendor=cmx3ezq28000610j3vp66e7ro&amp;product=cmxevytjk000a8esw4au93sa5</loc>
-       <lastmod>2026-12-08T20:13:34+00:00</lastmod>
-       <priority>0.6400</priority>
-  </url>
-  <url>
-       <loc>https://xn--j-sfa590u.com/auth/login?redirect=%2Fmessages%3Fvendor%3Dchrissys-haven%26product%3Dcmxevytjk000a8esw4au93sa5</loc>
-       <lastmod>2026-12-08T20:13:34+00:00</lastmod>
-       <priority>0.6400</priority>
-  </url>
-  <url>
-       <loc>https://xn--j-sfa590u.com/messages?vendor=chrissys-haven</loc>
-       <lastmod>2026-12-08T20:13:34+00:00</lastmod>
-       <priority>0.6400</priority>
-  </url>
-  <url>
-       <loc>https://xn--j-sfa590u.com/messages?vendor=cmx3ezq28000610j3vp66e7ro&amp;product=cmxettivm000h3hcsp3w568if</loc>
-       <lastmod>2026-12-08T20:13:34+00:00</lastmod>
-       <priority>0.6400</priority>
-  </url>
-  <url>
-       <loc>https://xn--j-sfa590u.com/auth/login?redirect=%2Fmessages%3Fvendor%3Dchrissys-haven%26product%3Dcmxettivm000h3hcsp3w568if</loc>
-       <lastmod>2026-12-08T20:13:34+00:00</lastmod>
-       <priority>0.6400</priority>
-  </url>
-  <url>
-       <loc>https://xn--j-sfa590u.com/messages?vendor=cmx3ezq28000610j3vp66e7ro&amp;product=cmxetqwhy00053hcsylteg5ft</loc>
-       <lastmod>2026-12-08T20:13:34+00:00</lastmod>
-       <priority>0.6400</priority>
-  </url>
-  <url>
-       <loc>https://xn--j-sfa590u.com/auth/login?redirect=%2Fmessages%3Fvendor%3Dchrissys-haven%26product%3Dcmxetqwhy00053hcsylteg5ft</loc>
-       <lastmod>2026-12-08T20:13:34+00:00</lastmod>
-       <priority>0.6400</priority>
-  </url>
-  <url>
-       <loc>https://xn--j-sfa590u.com/messages?vendor=cmx3ezq28000610j3vp66e7ro&amp;product=cmxetl2bj0004ey1j2zkfmf7c</loc>
-       <lastmod>2026-12-08T20:13:34+00:00</lastmod>
-       <priority>0.6400</priority>
-  </url>
-  <url>
-       <loc>https://xn--j-sfa590u.com/product/adidas-top</loc>
-       <lastmod>2026-12-08T20:13:34+00:00</lastmod>
-       <priority>0.6400</priority>
-  </url>
-  <url>
-       <loc>https://xn--j-sfa590u.com/messages?vendor=everythinglux_urybysopethrift-by-sope&amp;product=cmwupnrfo0002qimwolwy12vq</loc>
-       <lastmod>2026-12-08T20:13:34+00:00</lastmod>
-       <priority>0.6400</priority>
+    <loc>https://xn--j-sfa590u.com/product/adidas-top</loc>
+    <lastmod>2026-12-08T20:13:34+00:00</lastmod>
+    <priority>0.6400</priority>
   </url>
 </urlset>
