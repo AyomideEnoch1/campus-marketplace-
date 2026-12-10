@@ -158,7 +158,7 @@ export async function POST(
       await notifyAllSuperAdmins({
         title: `Dispute Update: Order #${dispute.order.orderNumber}`,
         message: `${isSeller ? "Seller" : "Buyer"} submitted a response on dispute #${dispute.order.orderNumber}.`,
-        link: "/admin/disputes",
+        link: "/admin/escrow",
       }).catch(() => {});
     }
 

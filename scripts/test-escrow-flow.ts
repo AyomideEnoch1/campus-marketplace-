@@ -317,46 +317,46 @@ async function runTests() {
     assert(unhanded.isEligible === false, "Unhanded-over order is not eligible for payout");
     assert(unhanded.handoverPending === true, "handoverPending flag is true when delivered_at is null");
 
-    // D2: Student Vendor at 24 hours post-handover -> NOT eligible (48h window active)
-    const twentyFourHoursAgo = new Date(now - 24 * 60 * 60 * 1000);
+    // D2: Student Vendor at 12 hours post-handover -> NOT eligible (24h window active)
+    const twelveHoursAgo = new Date(now - 12 * 60 * 60 * 1000);
+    const student12h = calculateEffectivePayoutEligibility(
+      { delivered_at: twelveHoursAgo },
+      { sellerType: "student" }
+    );
+    assert(student12h.isEligible === false, "Student vendor at 12h is NOT eligible (24h inspection active)");
+    assert(student12h.remainingHours === 12, "Student vendor at 12h has exactly 12 remaining inspection hours");
+
+    // D3: Student Vendor at 24.1 hours post-handover -> IS eligible
+    const twentyFourHoursAgo = new Date(now - 24.1 * 60 * 60 * 1000);
     const student24h = calculateEffectivePayoutEligibility(
       { delivered_at: twentyFourHoursAgo },
       { sellerType: "student" }
     );
-    assert(student24h.isEligible === false, "Student vendor at 24h is NOT eligible (48h inspection active)");
-    assert(student24h.remainingHours === 24, "Student vendor at 24h has exactly 24 remaining inspection hours");
+    assert(student24h.isEligible === true, "Student vendor at 24h post-handover IS eligible");
+    assert(student24h.remainingHours === 0, "Student vendor at 24h has 0 remaining inspection hours");
 
-    // D3: Student Vendor at 48 hours post-handover -> IS eligible
-    const fortyEightHoursAgo = new Date(now - 48.1 * 60 * 60 * 1000);
-    const student48h = calculateEffectivePayoutEligibility(
-      { delivered_at: fortyEightHoursAgo },
-      { sellerType: "student" }
+    // D4: Guest Vendor at 24.1 hours post-handover -> NOT eligible (48h delay required)
+    const guest24h = calculateEffectivePayoutEligibility(
+      { delivered_at: twentyFourHoursAgo },
+      { sellerType: "guest" }
     );
-    assert(student48h.isEligible === true, "Student vendor at 48h post-handover IS eligible");
-    assert(student48h.remainingHours === 0, "Student vendor at 48h has 0 remaining inspection hours");
+    assert(guest24h.isEligible === false, "Guest vendor at 24h post-handover is NOT eligible (48h required)");
+    assert(guest24h.effectiveDelayHours === 48, "Guest vendor effective delay is strictly 48 hours");
 
-    // D4: Guest Vendor at 48 hours post-handover -> NOT eligible (72h delay required)
+    // D5: Guest Vendor at 48.1 hours post-handover -> IS eligible
+    const fortyEightHoursAgo = new Date(now - 48.1 * 60 * 60 * 1000);
     const guest48h = calculateEffectivePayoutEligibility(
       { delivered_at: fortyEightHoursAgo },
       { sellerType: "guest" }
     );
-    assert(guest48h.isEligible === false, "Guest vendor at 48h post-handover is NOT eligible (72h required)");
-    assert(guest48h.effectiveDelayHours === 72, "Guest vendor effective delay is strictly 72 hours");
+    assert(guest48h.isEligible === true, "Guest vendor at 48h post-handover IS eligible");
 
-    // D5: Guest Vendor at 72 hours post-handover -> IS eligible
-    const seventyTwoHoursAgo = new Date(now - 72.1 * 60 * 60 * 1000);
-    const guest72h = calculateEffectivePayoutEligibility(
-      { delivered_at: seventyTwoHoursAgo },
-      { sellerType: "guest" }
-    );
-    assert(guest72h.isEligible === true, "Guest vendor at 72h post-handover IS eligible");
-
-    // D6: Trusted Seller at 24 hours -> NOT eligible (Inspection window is inviolable)
-    const trusted24h = calculateEffectivePayoutEligibility(
-      { delivered_at: twentyFourHoursAgo },
+    // D6: Trusted Seller at 12 hours -> NOT eligible (24h inspection window is inviolable)
+    const trusted12h = calculateEffectivePayoutEligibility(
+      { delivered_at: twelveHoursAgo },
       { sellerType: "student" }
     );
-    assert(trusted24h.isEligible === false, "Trusted seller at 24h is NOT eligible: 48h inspection window is inviolable");
+    assert(trusted12h.isEligible === false, "Trusted seller at 12h is NOT eligible: 24h inspection window is inviolable");
 
     // D7: Active Dispute blocks release even after 100 hours
     const hundredHoursAgo = new Date(now - 100 * 60 * 60 * 1000);

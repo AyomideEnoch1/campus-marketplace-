@@ -3,6 +3,10 @@ import { prisma } from "@/lib/prisma";
 import { getSession } from "@/lib/auth";
 import { createNotification, notifyAllSuperAdmins } from "@/lib/notifications";
 import { notificationService } from "@/lib/email/notification-service";
+import {
+  evaluateDisputeWindow,
+  isValidDisputeReason,
+} from "@/lib/dispute-window";
 
 export const dynamic = "force-dynamic";
 
@@ -14,17 +18,40 @@ export async function POST(req: NextRequest) {
     }
 
     const body = await req.json();
-    const { orderId, reason, description, evidencePaths } = body;
+    const rawOrderId = typeof body.orderId === "string" ? body.orderId.trim() : "";
+    const reason = typeof body.reason === "string" ? body.reason.trim() : "";
+    const description = typeof body.description === "string" ? body.description.trim() : "";
+    const { evidencePaths } = body;
 
-    if (!orderId || !reason || !description) {
+    if (!rawOrderId || !reason || !description) {
       return NextResponse.json(
         { error: "orderId, reason, and detailed description are required" },
         { status: 400 }
       );
     }
 
-    const order = await prisma.order.findUnique({
-      where: { id: orderId },
+    if (!isValidDisputeReason(reason)) {
+      return NextResponse.json(
+        { error: "Invalid dispute reason selected." },
+        { status: 400 }
+      );
+    }
+
+    if (description.length < 5) {
+      return NextResponse.json(
+        { error: "Please provide a brief explanation (at least 5 characters) describing the issue." },
+        { status: 400 }
+      );
+    }
+
+    const order = await prisma.order.findFirst({
+      where: {
+        OR: [
+          { id: rawOrderId },
+          { orderNumber: rawOrderId },
+          { tx_ref: rawOrderId },
+        ],
+      },
       include: {
         dispute: true,
         vendor: {
@@ -57,70 +84,88 @@ export async function POST(req: NextRequest) {
       );
     }
 
-    // Verify status and inspection window based on dispute reason
-    if (reason === "VENDOR_NO_SHOW") {
-      if (
-        order.escrow_status !== "paid_held" &&
-        order.escrow_status !== "delivered" &&
-        order.escrow_status !== "confirmed"
-      ) {
-        return NextResponse.json(
-          {
-            error: `Cannot report vendor no-show for order in '${order.escrow_status}' status. Payment must be confirmed.`,
-          },
-          { status: 400 }
-        );
-      }
-    } else {
-      // For item-condition disputes, order must have been handed over
-      if (order.escrow_status !== "delivered" && order.escrow_status !== "confirmed") {
-        return NextResponse.json(
-          {
-            error: `Cannot dispute item condition in '${order.escrow_status}' status. Only delivered orders can be inspected and disputed.`,
-          },
-          { status: 400 }
-        );
-      }
+    // Evaluate canonical dispute window rules (24h post-handover; VENDOR_NO_SHOW only while paid_held)
+    const windowState = evaluateDisputeWindow(order);
 
-      // Inspection & dispute window verification from handover (delivered_at)
-      if (!order.delivered_at) {
+    if (!windowState.canOpenDispute) {
+      // Allow admins to override strictly expired window on delivered/confirmed orders if needed
+      const canAdminOverride =
+        isAdmin &&
+        windowState.isExpired &&
+        order.escrow_mode === "escrow" &&
+        (order.escrow_status === "delivered" || order.escrow_status === "confirmed");
+
+      if (!canAdminOverride) {
         return NextResponse.json(
-          { error: "Cannot dispute item condition for an order that has not been confirmed as handed over." },
+          { error: windowState.blockedReason || "Dispute window is not open for this order." },
           { status: 400 }
         );
       }
-
-      const disputeDeadlineMs = order.dispute_deadline
-        ? new Date(order.dispute_deadline).getTime()
-        : new Date(order.delivered_at).getTime() + 24 * 60 * 60 * 1000;
-
-      if (Date.now() > disputeDeadlineMs && !isAdmin) {
-        return NextResponse.json(
-          { error: "The inspection and dispute window following item handover has expired." },
-          { status: 400 }
-        );
-      }
+    } else if (!windowState.allowedReasons.includes(reason)) {
+      return NextResponse.json(
+        {
+          error:
+            order.escrow_status === "paid_held"
+              ? "Cannot dispute item condition before physical handover. Only 'Vendor No-Show' disputes can be opened before delivery."
+              : `Reason '${reason}' is not permitted for this order stage.`,
+        },
+        { status: 400 }
+      );
     }
 
-    // Atomic: Create Dispute & Freeze Order Funds
-    const [newDispute] = await prisma.$transaction([
-      prisma.dispute.create({
-        data: {
-          orderId: order.id,
-          buyerId: session.id || order.buyerId || "guest_buyer",
-          reason,
-          description,
-          evidencePaths: evidencePaths ? JSON.stringify(evidencePaths) : null,
-          status: "open",
-        },
-      }),
-      prisma.order.update({
-        where: { id: order.id },
-        data: {
-          escrow_status: "disputed",
-        },
-      }),
-    ]);
+    // Atomic: Create Dispute & Freeze Order Funds (guarded against concurrent release/duplicate dispute)
+    let newDispute: any;
+    try {
+      newDispute = await prisma.$transaction(async (tx) => {
+        const freshOrder = await tx.order.findUnique({
+          where: { id: order.id },
+          select: { id: true, escrow_status: true, dispute: { select: { id: true } } },
+        });
+
+        if (!freshOrder || freshOrder.dispute || freshOrder.escrow_status === "disputed") {
+          throw new Error("DISPUTE_ALREADY_EXISTS");
+        }
+
+        if (!["paid_held", "delivered", "confirmed"].includes(freshOrder.escrow_status)) {
+          throw new Error(`INVALID_STATE:${freshOrder.escrow_status}`);
+        }
+
+        const created = await tx.dispute.create({
+          data: {
+            orderId: order.id,
+            buyerId: session.id || order.buyerId || "guest_buyer",
+            reason,
+            description,
+            evidencePaths: evidencePaths ? JSON.stringify(evidencePaths) : null,
+            status: "open",
+          },
+        });
+
+        await tx.order.update({
+          where: { id: order.id },
+          data: {
+            escrow_status: "disputed",
+          },
+        });
+
+        return created;
+      });
+    } catch (txErr: any) {
+      if (txErr?.code === "P2002" || txErr?.message === "DISPUTE_ALREADY_EXISTS") {
+        return NextResponse.json(
+          { error: "A dispute is already active or recorded for this order" },
+          { status: 400 }
+        );
+      }
+      if (typeof txErr?.message === "string" && txErr.message.startsWith("INVALID_STATE:")) {
+        const st = txErr.message.split(":")[1];
+        return NextResponse.json(
+          { error: `Cannot open dispute: escrow funds are already in '${st}' state.` },
+          { status: 400 }
+        );
+      }
+      throw txErr;
+    }
 
     // Send in-app notification to seller & superadmins
     const notificationTasks: Promise<any>[] = [];
@@ -141,7 +186,7 @@ export async function POST(req: NextRequest) {
       notifyAllSuperAdmins({
         title: `New Dispute Opened (#${order.orderNumber})`,
         message: `${order.buyerName || "Buyer"} opened a dispute against ${order.vendor?.storeName || "Vendor"} (${reason}).`,
-        link: "/admin/disputes",
+        link: "/admin/escrow",
       }).catch(() => {})
     );
 

@@ -120,7 +120,7 @@ export function VendorOrdersClient({ initialOrders }: VendorOrdersClientProps) {
 
       const data = await res.json();
       if (!res.ok || !data.success) {
-        if (data.isLocked) {
+        if (data.isLocked || data.locked) {
           setIsLocked(true);
         }
         if (data.attemptsRemaining !== undefined) {
@@ -137,9 +137,9 @@ export function VendorOrdersClient({ initialOrders }: VendorOrdersClientProps) {
             ? {
                 ...o,
                 status: "DELIVERED",
-                escrow_status: "delivered",
-                delivered_at: data.delivered_at || new Date().toISOString(),
-                dispute_deadline: data.dispute_deadline,
+                escrow_status: data.escrow_status || "confirmed",
+                delivered_at: data.delivered_at || data.deliveredAt || new Date().toISOString(),
+                dispute_deadline: data.dispute_deadline || data.disputeDeadline,
                 deliveryCode: {
                   attempts: (o.deliveryCode?.attempts || 0) + 1,
                   locked: false,
@@ -399,7 +399,7 @@ export function VendorOrdersClient({ initialOrders }: VendorOrdersClientProps) {
                         </Badge>
                       </p>
                       <p className="text-[11px] text-amber-900 mt-0.5 leading-relaxed">
-                        The buyer opened a dispute during the 48-hour inspection period. Automatic escrow release is strictly frozen. A platform mediator is reviewing the order details.
+                        The buyer opened a dispute during the 24-hour inspection period. Automatic escrow release is strictly frozen. A platform mediator is reviewing the order details.
                       </p>
                     </div>
                   </div>

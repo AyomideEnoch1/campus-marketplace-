@@ -508,7 +508,7 @@ function CheckoutForm() {
                     </p>
                     <p className="text-[10px] text-purple-700 pt-1">
                       Funds are held safely in platform escrow until you receive
-                      and verify your 6-digit delivery code. Includes a 48-hour
+                      and verify your 6-digit delivery code. Includes a 24-hour
                       inspection dispute window.
                     </p>
                   </div>
@@ -553,7 +553,7 @@ function CheckoutForm() {
                         1% service fee (
                         {formatNGN(Math.round(group.subtotal * 0.01))}). Funds
                         held safely until you verify handover with your 6-digit
-                        code. 48-hour dispute window included.
+                        code. 24-hour dispute window included.
                       </p>
                     </label>
 
@@ -585,7 +585,7 @@ function CheckoutForm() {
                       </div>
                       <p className="text-[11px] text-neutral-500 leading-tight">
                         Vendor receives payout directly upon payment
-                        verification. No 6-digit delivery code or 48-hour escrow
+                        verification. No 6-digit delivery code or 24-hour escrow
                         dispute window.
                       </p>
                     </label>

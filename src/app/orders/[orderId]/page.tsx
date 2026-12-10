@@ -28,12 +28,24 @@ import { Badge } from "@/components/ui/badge";
 import { formatNGN, buildWhatsAppUrl } from "@/lib/utils";
 import { WhatsAppIcon } from "@/components/icons/WhatsAppIcon";
 import {
+  DISPUTE_REASON_LABELS,
+  INSPECTION_WINDOW_HOURS,
+  evaluateDisputeWindow,
+  type DisputeReason,
+} from "@/lib/dispute-window";
+import {
   FlutterwaveLockedModal,
   ExistingOrderPayload,
 } from "@/components/marketplace/FlutterwaveLockedModal";
 import { usePlatformSettings } from "@/hooks/usePlatformSettings";
 
-function InspectionCountdown({ deadline }: { deadline: string | Date }) {
+function InspectionCountdown({
+  deadline,
+  onExpire,
+}: {
+  deadline: string | Date;
+  onExpire?: () => void;
+}) {
   const [timeLeft, setTimeLeft] = React.useState<{
     hours: number;
     minutes: number;
@@ -46,13 +58,20 @@ function InspectionCountdown({ deadline }: { deadline: string | Date }) {
     isExpired: false,
   });
 
+  const expiredNotifiedRef = React.useRef(false);
+
   React.useEffect(() => {
     const target = new Date(deadline).getTime();
+    expiredNotifiedRef.current = false;
 
     const updateTimer = () => {
       const diff = target - Date.now();
       if (diff <= 0) {
         setTimeLeft({ hours: 0, minutes: 0, seconds: 0, isExpired: true });
+        if (!expiredNotifiedRef.current) {
+          expiredNotifiedRef.current = true;
+          onExpire?.();
+        }
         return;
       }
       const hours = Math.floor(diff / (1000 * 60 * 60));
@@ -64,13 +83,13 @@ function InspectionCountdown({ deadline }: { deadline: string | Date }) {
     updateTimer();
     const interval = setInterval(updateTimer, 1000);
     return () => clearInterval(interval);
-  }, [deadline]);
+  }, [deadline, onExpire]);
 
   if (timeLeft.isExpired) {
     return (
       <div className="text-xs font-bold text-neutral-600 bg-neutral-100 px-3 py-1.5 rounded-xl inline-flex items-center gap-1.5">
         <CheckCircle2 className="w-3.5 h-3.5 text-emerald-600" />
-        <span>Inspection Window Concluded (48h Elapsed)</span>
+        <span>Inspection Window Concluded ({INSPECTION_WINDOW_HOURS}h Elapsed)</span>
       </div>
     );
   }
@@ -203,10 +222,12 @@ export default function OrderTrackingPage() {
 
   // Dispute modal state
   const [disputeModalOpen, setDisputeModalOpen] = React.useState(false);
-  const [disputeReason, setDisputeReason] = React.useState("ITEM_NOT_AS_DESCRIBED");
+  const [disputeReason, setDisputeReason] = React.useState<DisputeReason>("ITEM_NOT_AS_DESCRIBED");
   const [disputeDescription, setDisputeDescription] = React.useState("");
   const [disputeSubmitting, setDisputeSubmitting] = React.useState(false);
   const [disputeSuccess, setDisputeSuccess] = React.useState(false);
+  const [disputeError, setDisputeError] = React.useState<string | null>(null);
+  const [windowTick, setWindowTick] = React.useState(0);
 
   // Fetch Order
   const fetchOrder = React.useCallback(async () => {
@@ -255,15 +276,21 @@ export default function OrderTrackingPage() {
 
   const handleOpenDispute = async (e: React.FormEvent) => {
     e.preventDefault();
+    setDisputeError(null);
+    const trimmedDesc = disputeDescription.trim();
+    if (trimmedDesc.length < 5) {
+      setDisputeError("Please describe what occurred (at least 5 characters).");
+      return;
+    }
     setDisputeSubmitting(true);
     try {
       const res = await fetch("/api/disputes/open", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
-          orderId,
+          orderId: order?.id || orderId,
           reason: disputeReason,
-          description: disputeDescription,
+          description: trimmedDesc,
         }),
       });
 
@@ -274,9 +301,10 @@ export default function OrderTrackingPage() {
 
       setDisputeSuccess(true);
       setDisputeModalOpen(false);
+      setDisputeDescription("");
       fetchOrder();
     } catch (err: any) {
-      alert(err.message || "Failed to submit dispute");
+      setDisputeError(err.message || "Failed to submit dispute");
     } finally {
       setDisputeSubmitting(false);
     }
@@ -320,16 +348,28 @@ export default function OrderTrackingPage() {
     order.status !== "CANCELLED";
   const isPaidHeld = escrowStatus === "paid_held";
   const isDelivered = order.status === "DELIVERED" || escrowStatus === "delivered";
-  const isConfirmed = escrowStatus === "confirmed" || escrowStatus === "payout_pending" || escrowStatus === "released";
+  const isPayoutPending = escrowStatus === "payout_pending";
+  const isConfirmed = escrowStatus === "confirmed" || isPayoutPending || escrowStatus === "released";
   const isReleased = escrowStatus === "released";
   const isDisputed = escrowStatus === "disputed";
   const isRefunded = escrowStatus === "refunded";
+  const isSplit = escrowStatus === "split";
 
-  const effectiveDeadline =
-    order.dispute_deadline ||
-    (order.delivered_at
-      ? new Date(new Date(order.delivered_at).getTime() + 48 * 3600000).toISOString()
-      : null);
+  // Live canonical dispute window state (re-evaluated when countdown expires via windowTick)
+  void windowTick;
+  const disputeWindow = evaluateDisputeWindow(order);
+  const effectiveDeadline = disputeWindow.deadline ? disputeWindow.deadline.toISOString() : null;
+
+  const openDisputeModal = () => {
+    setDisputeError(null);
+    if (
+      disputeWindow.allowedReasons.length > 0 &&
+      !disputeWindow.allowedReasons.includes(disputeReason)
+    ) {
+      setDisputeReason(disputeWindow.allowedReasons[0]);
+    }
+    setDisputeModalOpen(true);
+  };
 
   return (
     <div className="min-h-screen bg-neutral-50/70 py-8 px-4 sm:px-6">
@@ -352,9 +392,16 @@ export default function OrderTrackingPage() {
                   Funds Held in Escrow
                 </Badge>
               )}
-              {isDelivered && !isDisputed && !isReleased && (
+              {isDelivered && !isDisputed && !isReleased && !isPayoutPending && !isRefunded && !isSplit && (
                 <Badge className="bg-blue-100 text-blue-900 border-blue-200 text-xs font-bold">
-                  Handover Verified • Inspection Active
+                  {disputeWindow.isExpired
+                    ? "Handover Verified • Inspection Closed"
+                    : "Handover Verified • Inspection Active"}
+                </Badge>
+              )}
+              {isPayoutPending && (
+                <Badge className="bg-emerald-100 text-emerald-800 border-emerald-200 text-xs font-bold">
+                  Approved • Payout Queued
                 </Badge>
               )}
               {isDisputed && (
@@ -567,18 +614,39 @@ export default function OrderTrackingPage() {
           </div>
         )}
 
-        {/* Disputed State Alert Banner */}
-        {isDisputed && (
-          <div className="p-5 rounded-3xl bg-amber-50 border-2 border-amber-400 text-amber-950 shadow-sm space-y-2">
-            <div className="flex items-center gap-2">
-              <AlertTriangle className="w-5 h-5 text-amber-600" />
-              <h3 className="font-extrabold text-sm text-amber-950">
-                Escrow Dispute Active — Payout Locked
-              </h3>
+        {/* Disputed / Resolved Dispute Banner */}
+        {(isDisputed || order.dispute) && (
+          <div className={`p-5 rounded-3xl border-2 shadow-sm space-y-2.5 ${
+            isDisputed
+              ? "bg-amber-50 border-amber-400 text-amber-950"
+              : "bg-neutral-50 border-neutral-300 text-neutral-900"
+          }`}>
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <div className="flex items-center gap-2">
+                <AlertTriangle className={`w-5 h-5 ${isDisputed ? "text-amber-600" : "text-neutral-600"}`} />
+                <h3 className="font-extrabold text-sm">
+                  {isDisputed
+                    ? "Escrow Dispute Active — Payout Locked"
+                    : `Dispute Resolved (${(order.dispute?.resolution || order.dispute?.status || "closed").replace(/_/g, " ").toUpperCase()})`}
+                </h3>
+              </div>
+              {order.dispute?.reason && (
+                <Badge className="bg-white/80 text-neutral-800 border-neutral-300 text-[10px] font-bold">
+                  {DISPUTE_REASON_LABELS[order.dispute.reason as DisputeReason] || order.dispute.reason.replace(/_/g, " ")}
+                </Badge>
+              )}
             </div>
-            <p className="text-xs text-amber-900 leading-relaxed">
-              You opened an escrow dispute for this order. Escrow payout to the vendor is strictly frozen. A platform mediator is reviewing the provided documentation and will contact both parties within 24 hours to issue a resolution.
+            <p className={`text-xs leading-relaxed ${isDisputed ? "text-amber-900" : "text-neutral-700"}`}>
+              {isDisputed
+                ? "You opened an escrow dispute for this order. Escrow payout to the vendor is strictly frozen. A platform mediator is reviewing the case and will contact both parties within 24 hours."
+                : order.dispute?.resolutionNotes || "This dispute has been reviewed and finalized by a platform mediator."}
             </p>
+            {order.dispute?.description && (
+              <div className="p-3 rounded-2xl bg-white/70 border border-black/5 text-xs text-neutral-700">
+                <span className="font-bold text-neutral-900 block mb-0.5">Submitted Report:</span>
+                <p className="italic">&ldquo;{order.dispute.description}&rdquo;</p>
+              </div>
+            )}
           </div>
         )}
 
@@ -670,8 +738,10 @@ export default function OrderTrackingPage() {
                 <p className="text-[11px] text-neutral-600 leading-snug">
                   {isReleased
                     ? "Vendor paid out successfully."
+                    : isPayoutPending
+                    ? "Approved — payout queued."
                     : isDelivered
-                    ? "Releases after 48h inspection."
+                    ? `Releases after ${INSPECTION_WINDOW_HOURS}h inspection.`
                     : "Held until delivery code is verified."}
                 </p>
               </div>
@@ -735,41 +805,50 @@ export default function OrderTrackingPage() {
           </div>
         )}
 
-        {/* 3. Inspection Window Card (Shown once handover code is verified) */}
-        {isEscrow && isDelivered && !isDisputed && !isReleased && effectiveDeadline && (
+        {/* 3. Inspection Window Card (Shown once handover code is verified and payout not yet queued/released) */}
+        {isEscrow && isDelivered && !isDisputed && !isReleased && !isPayoutPending && !isRefunded && !isSplit && effectiveDeadline && (
           <div className="bg-gradient-to-br from-blue-50 via-white to-sky-50 rounded-3xl border-2 border-blue-400 p-6 sm:p-8 shadow-sm space-y-4">
             <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
               <div className="space-y-1">
                 <div className="flex items-center gap-2">
                   <span className="text-[10px] font-extrabold uppercase tracking-wider text-blue-700 bg-blue-100 px-2.5 py-0.5 rounded-full">
-                    Handover Confirmed • Inspection Window
+                    Handover Confirmed • {INSPECTION_WINDOW_HOURS}h Inspection Window
                   </span>
                 </div>
                 <h3 className="text-xl font-black text-neutral-950">
                   Buyer Inspection Period
                 </h3>
                 <p className="text-xs text-neutral-600 leading-relaxed max-w-xl">
-                  Your delivery code was verified. Inspect your items to ensure they match the description. If you are satisfied now, you can release payment directly to the seller, or it will auto-release when the timer reaches zero.
+                  {disputeWindow.isExpired
+                    ? `The ${INSPECTION_WINDOW_HOURS}-hour inspection and dispute window has concluded. Escrow funds are now eligible for release to the vendor.`
+                    : "Your delivery code was verified. Inspect your items to ensure they match the description. If you are satisfied now, you can release payment directly to the seller, or it will auto-release when the timer reaches zero."}
                 </p>
               </div>
 
               {/* Live Inspection Countdown */}
-              <InspectionCountdown deadline={effectiveDeadline} />
+              <InspectionCountdown
+                deadline={effectiveDeadline}
+                onExpire={() => setWindowTick((t) => t + 1)}
+              />
             </div>
 
             <div className="pt-3 border-t border-blue-100 flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3 text-xs">
               <p className="text-neutral-500 text-[11px] leading-relaxed max-w-md">
-                If the item has defects or issues, open a dispute before the timer expires to freeze payment release.
+                {disputeWindow.isExpired
+                  ? "The dispute window has closed. You can still confirm satisfaction to speed up vendor payout."
+                  : "If the item has defects or issues, open a dispute before the timer expires to freeze payment release."}
               </p>
               <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-2 w-full sm:w-auto">
-                <Button
-                  variant="outline"
-                  size="sm"
-                  onClick={() => setDisputeModalOpen(true)}
-                  className="w-full sm:w-auto text-xs font-bold text-rose-600 border-rose-200 hover:bg-rose-50 rounded-xl cursor-pointer justify-center"
-                >
-                  Open Dispute / Report Issue
-                </Button>
+                {disputeWindow.canOpenDispute && (
+                  <Button
+                    variant="outline"
+                    size="sm"
+                    onClick={openDisputeModal}
+                    className="w-full sm:w-auto text-xs font-bold text-rose-600 border-rose-200 hover:bg-rose-50 rounded-xl cursor-pointer justify-center"
+                  >
+                    Open Dispute / Report Issue
+                  </Button>
+                )}
                 <Button
                   size="sm"
                   onClick={() => {
@@ -870,19 +949,28 @@ export default function OrderTrackingPage() {
                 </p>
               </div>
 
-              {/* Dispute Button (Available if escrow mode, before 48h elapsed, and not yet disputed/refunded) */}
-              {isEscrow && !isDisputed && !isRefunded && (
+              {/* Dispute Button (Strictly gated by canonical disputeWindow rules) */}
+              {isEscrow && disputeWindow.canOpenDispute && (
                 <div className="pt-4 border-t border-neutral-100 space-y-2">
                   <Button
                     variant="outline"
                     size="sm"
-                    onClick={() => setDisputeModalOpen(true)}
+                    onClick={openDisputeModal}
                     className="w-full text-xs font-semibold text-rose-600 border-rose-200 hover:bg-rose-50 cursor-pointer"
                   >
-                    Open Dispute / Report Issue
+                    {isPaidHeld ? "Report Vendor No-Show" : "Open Dispute / Report Issue"}
                   </Button>
                   <p className="text-[10px] text-neutral-400 text-center">
-                    Disputes freeze escrow funds immediately
+                    {isPaidHeld
+                      ? "Report if vendor fails to meet at agreed spot"
+                      : "Disputes freeze escrow funds immediately"}
+                  </p>
+                </div>
+              )}
+              {isEscrow && !disputeWindow.canOpenDispute && disputeWindow.isExpired && !isDisputed && !isRefunded && !isReleased && !isPayoutPending && (
+                <div className="pt-4 border-t border-neutral-100">
+                  <p className="text-[11px] text-neutral-500 text-center font-medium">
+                    The {INSPECTION_WINDOW_HOURS}-hour dispute window for this order has closed.
                   </p>
                 </div>
               )}
@@ -916,19 +1004,34 @@ export default function OrderTrackingPage() {
             </div>
 
             <form onSubmit={handleOpenDispute} className="space-y-4 text-xs">
+              {disputeError && (
+                <div className="p-3 rounded-xl bg-rose-50 border border-rose-200 text-rose-700 text-xs flex items-start gap-2">
+                  <AlertCircle className="w-4 h-4 shrink-0 mt-0.5" />
+                  <span>{disputeError}</span>
+                </div>
+              )}
+
               <div>
                 <label className="font-bold text-neutral-800 block mb-1">Reason for Dispute:</label>
                 <select
                   value={disputeReason}
-                  onChange={(e) => setDisputeReason(e.target.value)}
+                  onChange={(e) => setDisputeReason(e.target.value as DisputeReason)}
                   className="w-full p-2.5 rounded-xl border border-neutral-300 focus:outline-none focus:ring-1 focus:ring-emerald-500 bg-white"
                 >
-                  <option value="ITEM_NOT_AS_DESCRIBED">Item condition not as described</option>
-                  <option value="DEFECTIVE_OR_DAMAGED">Item is damaged or defective</option>
-                  <option value="VENDOR_NO_SHOW">Vendor failed to meet at agreed meetup point</option>
-                  <option value="WRONG_ITEM_DELIVERED">Completely different product delivered</option>
-                  <option value="OTHER">Other issue</option>
+                  {(disputeWindow.allowedReasons.length > 0
+                    ? disputeWindow.allowedReasons
+                    : (["ITEM_NOT_AS_DESCRIBED", "DEFECTIVE_OR_DAMAGED", "VENDOR_NO_SHOW", "WRONG_ITEM_DELIVERED", "OTHER"] as DisputeReason[])
+                  ).map((r) => (
+                    <option key={r} value={r}>
+                      {DISPUTE_REASON_LABELS[r]}
+                    </option>
+                  ))}
                 </select>
+                {isPaidHeld && (
+                  <p className="text-[11px] text-neutral-500 mt-1">
+                    Before item handover is verified, only Vendor No-Show disputes can be filed.
+                  </p>
+                )}
               </div>
 
               <div>

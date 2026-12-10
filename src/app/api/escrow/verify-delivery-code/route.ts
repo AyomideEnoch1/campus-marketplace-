@@ -3,6 +3,7 @@ import { prisma } from "@/lib/prisma";
 import { getSession } from "@/lib/auth";
 import { createNotification } from "@/lib/notifications";
 import { notificationService } from "@/lib/email/notification-service";
+import { INSPECTION_WINDOW_MS } from "@/lib/dispute-window";
 import crypto from "crypto";
 
 export const dynamic = "force-dynamic";
@@ -93,6 +94,7 @@ export async function POST(req: NextRequest) {
         {
           error: "Delivery code has been locked due to 5 failed attempts. Please contact platform support.",
           locked: true,
+          isLocked: true,
         },
         { status: 423 }
       );
@@ -109,7 +111,11 @@ export async function POST(req: NextRequest) {
     // MATCH: Valid code
     if (submittedHash === storedHash) {
       const now = new Date();
-      const disputeDeadline = new Date(now.getTime() + 24 * 60 * 60 * 1000); // 24-hour dispute window
+      const disputeDeadline = new Date(now.getTime() + INSPECTION_WINDOW_MS); // 24-hour dispute window
+      const sellerDelayHours = order.vendor.sellerType === "guest" ? 48 : 24;
+      const autoReleaseAt = new Date(
+        now.getTime() + Math.max(24, sellerDelayHours) * 60 * 60 * 1000
+      );
 
       await prisma.$transaction([
         // Update Order: mark delivered, then confirmed
@@ -121,6 +127,7 @@ export async function POST(req: NextRequest) {
             delivered_at: now,
             confirmed_at: now,
             dispute_deadline: disputeDeadline,
+            auto_release_at: autoReleaseAt,
           },
         }),
         // Reset attempts
@@ -184,7 +191,13 @@ export async function POST(req: NextRequest) {
         message: "Delivery code verified successfully! Order marked as delivered and confirmed.",
         orderId: order.id,
         status: "confirmed",
+        escrow_status: "confirmed",
+        delivered_at: now.toISOString(),
+        deliveredAt: now.toISOString(),
+        dispute_deadline: disputeDeadline.toISOString(),
         disputeDeadline: disputeDeadline.toISOString(),
+        auto_release_at: autoReleaseAt.toISOString(),
+        autoReleaseAt: autoReleaseAt.toISOString(),
       });
     }
 
@@ -216,6 +229,7 @@ export async function POST(req: NextRequest) {
         {
           error: "Incorrect code. Maximum 5 attempts reached. Code has been locked for fraud protection.",
           locked: true,
+          isLocked: true,
           attemptsRemaining: 0,
         },
         { status: 423 }

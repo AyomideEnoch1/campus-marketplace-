@@ -43,7 +43,7 @@ export interface PayoutEligibilityResult {
   isEligible: boolean;
   remainingHours: number;
   sellerDelayHours: number;
-  inspectionHours: number; // 48
+  inspectionHours: number; // 24
   effectiveDelayHours: number;
   reason: string;
   disputeBlocked: boolean;
@@ -65,6 +65,7 @@ export interface PayoutEligibilityResult {
 export function calculateEffectivePayoutEligibility(
   order: {
     delivered_at?: Date | string | null;
+    dispute_deadline?: Date | string | null;
     createdAt?: Date | string;
     escrow_status?: string | null;
     dispute?: { status: string } | null;
@@ -97,7 +98,15 @@ export function calculateEffectivePayoutEligibility(
   const inspectionHours = 24;
   const sellerDelayHours = vendor.sellerType === "guest" ? 48 : 24;
   const effectiveDelayHours = Math.max(inspectionHours, sellerDelayHours);
-  const eligibleDate = new Date(handoverTime + effectiveDelayHours * 60 * 60 * 1000);
+  const standardEligibleMs = handoverTime + effectiveDelayHours * 60 * 60 * 1000;
+  const explicitDeadlineMs = order.dispute_deadline
+    ? new Date(order.dispute_deadline).getTime()
+    : 0;
+  const effectiveEligibleMs = Math.max(
+    standardEligibleMs,
+    Number.isFinite(explicitDeadlineMs) ? explicitDeadlineMs : 0
+  );
+  const eligibleDate = new Date(effectiveEligibleMs);
 
   const now = Date.now();
   const isTimeReached = now >= eligibleDate.getTime();
