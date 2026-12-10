@@ -5,6 +5,7 @@ import { getSession } from "@/lib/auth";
 import { prisma } from "@/lib/prisma";
 import { Button } from "@/components/ui/button";
 import { StoreCustomizerClient } from "../customize/StoreCustomizerClient";
+import { UpgradeToNonStudentCard } from "@/components/account/UpgradeToNonStudentCard";
 
 export default async function VendorSettingsPage() {
   const session = await getSession();
@@ -51,6 +52,22 @@ export default async function VendorSettingsPage() {
           </Button>
         </Link>
       </div>
+
+      {/* Student -> Non-Student Vendor Account Upgrade */}
+      <UpgradeToNonStudentCard
+        accountType={vendor.sellerType === "guest" ? "non-student" : "student"}
+        hasVendorProfile={true}
+        vendorInfo={{
+          storeName: vendor.storeName,
+          sellerType: vendor.sellerType,
+          businessName: vendor.businessName,
+          businessCategory: vendor.businessCategory,
+          businessAddress: vendor.businessAddress,
+          isRegisteredBusiness: vendor.isRegisteredBusiness,
+          whatsapp: vendor.whatsapp,
+          campusId: vendor.campusId,
+        }}
+      />
 
       <StoreCustomizerClient initialVendor={vendor} sampleProducts={vendor.products} />
     </div>

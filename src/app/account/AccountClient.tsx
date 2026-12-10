@@ -33,6 +33,7 @@ import { useLogout } from "@/hooks/use-auth-query";
 import { SignoutModal } from "@/components/ui/SignoutModal";
 import { DeviceNotificationPrompt } from "@/components/notifications/DeviceNotificationPrompt";
 import { EmailPreferencesCard } from "@/components/notifications/EmailPreferencesCard";
+import { UpgradeToNonStudentCard } from "@/components/account/UpgradeToNonStudentCard";
 
 interface AccountUser {
   id: string;
@@ -40,6 +41,7 @@ interface AccountUser {
   fullName: string;
   phone: string | null;
   role: string;
+  accountType?: "student" | "non-student";
   avatarUrl: string | null;
   createdAt: string | Date;
   campus?: {
@@ -54,6 +56,13 @@ interface AccountUser {
     storeName: string;
     slug: string;
     status: string;
+    sellerType?: string | null;
+    businessName?: string | null;
+    businessCategory?: string | null;
+    businessAddress?: string | null;
+    isRegisteredBusiness?: boolean | null;
+    whatsapp?: string | null;
+    campusId?: string | null;
     campus?: {
       id: string;
       name: string;
@@ -102,6 +111,10 @@ export function AccountClient({ initialUser, availableCampuses = [] }: AccountCl
   const [saveSuccess, setSaveSuccess] = React.useState(false);
   const [saveError, setSaveError] = React.useState<string | null>(null);
 
+  const [accountType, setAccountType] = React.useState<"student" | "non-student">(
+    initialUser.accountType ||
+      (initialUser.vendorProfile?.sellerType === "guest" ? "non-student" : "student")
+  );
   // Campus affiliation state
   const initialCampus = initialUser.campus || initialUser.vendorProfile?.campus || null;
   const [userCampus, setUserCampus] = React.useState<any>(initialCampus);
@@ -245,7 +258,17 @@ export function AccountClient({ initialUser, availableCampuses = [] }: AccountCl
                     {initialUser.fullName}
                   </h1>
                   <Badge variant="secondary" className="text-[10px] sm:text-[11px] font-bold uppercase tracking-wider shrink-0">
-                    {initialUser.role === "VENDOR" ? "Campus Vendor" : initialUser.role === "SUPERADMIN" ? "Super Admin" : initialUser.role === "ADMIN" ? "Admin" : "Student Buyer"}
+                    {initialUser.role === "VENDOR"
+                      ? accountType === "non-student"
+                        ? "Non-Student Vendor"
+                        : "Student Vendor"
+                      : initialUser.role === "SUPERADMIN"
+                      ? "Super Admin"
+                      : initialUser.role === "ADMIN"
+                      ? "Admin"
+                      : accountType === "non-student"
+                      ? "Non-Student Account"
+                      : "Student Buyer"}
                   </Badge>
                 </div>
 
@@ -284,7 +307,7 @@ export function AccountClient({ initialUser, availableCampuses = [] }: AccountCl
         </div>
 
         {/* One-Time University Affiliation Setup Banner (For Students without a Campus) */}
-        {!userCampus && (
+        {!userCampus && accountType !== "non-student" && (
           <div className="bg-gradient-to-br from-emerald-950 via-neutral-900 to-neutral-950 border-2 border-emerald-500/40 rounded-3xl p-6 sm:p-8 shadow-xl relative overflow-hidden">
             <div className="absolute top-0 right-0 w-80 h-80 bg-emerald-500/10 rounded-full blur-3xl pointer-events-none" />
 
@@ -353,6 +376,18 @@ export function AccountClient({ initialUser, availableCampuses = [] }: AccountCl
               )}
             </div>
           </div>
+        )}
+
+        {/* Student -> Non-Student Account Upgrade Card */}
+        {initialUser.role !== "ADMIN" && initialUser.role !== "SUPERADMIN" && (
+          <UpgradeToNonStudentCard
+            accountType={accountType}
+            hasVendorProfile={Boolean(initialUser.vendorProfile)}
+            vendorInfo={initialUser.vendorProfile}
+            availableCampuses={availableCampuses}
+            userPhone={initialUser.phone}
+            onUpgraded={() => setAccountType("non-student")}
+          />
         )}
 
         {/* Device Push Notifications Banner for User */}

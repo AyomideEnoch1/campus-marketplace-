@@ -2,6 +2,7 @@ import { redirect } from "next/navigation";
 import { getSession } from "@/lib/auth";
 import { prisma } from "@/lib/prisma";
 import { getUserCampus } from "@/lib/user-campus";
+import { getUserAccountType } from "@/lib/account-type";
 import { AccountClient } from "./AccountClient";
 
 export const dynamic = "force-dynamic";
@@ -77,12 +78,18 @@ export default async function AccountPage() {
     redirect("/auth/login");
   }
 
+  const accountType = await getUserAccountType(
+    user.id,
+    user.vendorProfile?.sellerType
+  );
+
   const sanitizedUser = {
     id: user.id,
     email: user.email,
     fullName: user.fullName,
     phone: user.phone,
     role: user.role,
+    accountType,
     avatarUrl: user.avatarUrl,
     createdAt: user.createdAt,
     campus: userCampus,
@@ -92,6 +99,13 @@ export default async function AccountPage() {
           storeName: user.vendorProfile.storeName,
           slug: user.vendorProfile.slug,
           status: user.vendorProfile.status,
+          sellerType: user.vendorProfile.sellerType,
+          businessName: user.vendorProfile.businessName,
+          businessCategory: user.vendorProfile.businessCategory,
+          businessAddress: user.vendorProfile.businessAddress,
+          isRegisteredBusiness: user.vendorProfile.isRegisteredBusiness,
+          whatsapp: user.vendorProfile.whatsapp,
+          campusId: user.vendorProfile.campusId,
           campus: user.vendorProfile.campus
             ? {
                 id: user.vendorProfile.campus.id,
