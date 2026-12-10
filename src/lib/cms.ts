@@ -521,6 +521,21 @@ export const ALL_CMS_SETTING_KEYS = Object.keys(
   DEFAULT_SITE_CMS
 ) as Array<keyof SiteCmsConfig>;
 
+export const LEGACY_SUPPORT_EMAILS = new Set([
+  "support@campustrade.ng",
+  "support@ojacampusmarketsquare.com",
+  "support@xn--j-sfa590u.com",
+  "safety@unitrade.ng",
+]);
+
+export function resolveSupportEmail(value?: string | null): string {
+  const trimmed = (value || "").trim();
+  if (!trimmed || LEGACY_SUPPORT_EMAILS.has(trimmed.toLowerCase())) {
+    return DEFAULT_SITE_CMS.support_email;
+  }
+  return trimmed;
+}
+
 export function mergeSiteCms(
   raw: Record<string, string | undefined | null>
 ): SiteCmsConfig {
@@ -540,6 +555,7 @@ export function mergeSiteCms(
     }
   }
   merged.site_logo_url = resolveSiteLogoUrl(raw.site_logo_url);
+  merged.support_email = resolveSupportEmail(raw.support_email);
   return merged;
 }
 
