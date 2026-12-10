@@ -3,20 +3,40 @@ import dynamic from "next/dynamic";
 import {
   Users,
   Package,
-  MapPin,
   ShoppingBag,
-  Clock,
-  CheckCircle,
-  AlertCircle,
-  ExternalLink,
   ArrowUpRight,
   ShieldCheck,
+  Wallet,
 } from "lucide-react";
 import { prisma } from "@/lib/prisma";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
-import { formatDate } from "@/lib/utils";
+import { formatDate, formatNGN } from "@/lib/utils";
 import type { PageTrafficItem } from "@/components/admin/TrafficPieChart";
+import type {
+  AdminAnalyticsData,
+  DailyMetricPoint,
+  OrderStatusSummary,
+  CampusPerformanceItem,
+} from "@/components/admin/AdminOverviewCharts";
+
+const AdminOverviewCharts = dynamic(
+  () =>
+    import("@/components/admin/AdminOverviewCharts").then(
+      (m) => m.AdminOverviewCharts
+    ),
+  {
+    loading: () => (
+      <div className="space-y-6">
+        <div className="h-[340px] rounded-2xl bg-neutral-900 border border-neutral-800 animate-pulse" />
+        <div className="grid grid-cols-1 xl:grid-cols-2 gap-6">
+          <div className="h-72 rounded-2xl bg-neutral-900 border border-neutral-800 animate-pulse" />
+          <div className="h-72 rounded-2xl bg-neutral-900 border border-neutral-800 animate-pulse" />
+        </div>
+      </div>
+    ),
+  }
+);
 
 const TrafficPieChart = dynamic(
   () => import("@/components/admin/TrafficPieChart").then((m) => m.TrafficPieChart),
@@ -27,7 +47,27 @@ const TrafficPieChart = dynamic(
   }
 );
 
+function toDateKey(date: Date): string {
+  const y = date.getUTCFullYear();
+  const m = String(date.getUTCMonth() + 1).padStart(2, "0");
+  const d = String(date.getUTCDate()).padStart(2, "0");
+  return `${y}-${m}-${d}`;
+}
+
+function toShortDateLabel(date: Date): string {
+  return date.toLocaleDateString("en-US", {
+    month: "short",
+    day: "2-digit",
+    timeZone: "UTC",
+  });
+}
+
 async function getAdminMetrics() {
+  const now = new Date();
+  const startDay = new Date(
+    Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), now.getUTCDate() - 29)
+  );
+
   const [
     totalVendors,
     pendingVendors,
@@ -36,7 +76,13 @@ async function getAdminMetrics() {
     totalOrders,
     recentVendors,
     recentProducts,
-    siteSettings,
+    ordersLast30Days,
+    usersLast30Days,
+    orderStatusGroups,
+    campusStats,
+    vendorStatusGroups,
+    productStatusGroups,
+    userRoleGroups,
   ] = await Promise.all([
     prisma.vendorProfile.count(),
     prisma.vendorProfile.count({ where: { status: "PENDING" } }),
@@ -60,8 +106,209 @@ async function getAdminMetrics() {
         category: { select: { name: true } },
       },
     }),
-    prisma.siteSetting.findMany(),
+    prisma.order.findMany({
+      where: { createdAt: { gte: startDay } },
+      select: { totalAmount: true, status: true, createdAt: true },
+    }),
+    prisma.user.findMany({
+      where: { createdAt: { gte: startDay } },
+      select: { createdAt: true },
+    }),
+    prisma.order.groupBy({
+      by: ["status"],
+      _count: { id: true },
+      _sum: { totalAmount: true },
+    }),
+    prisma.campus.findMany({
+      where: { isActive: true },
+      select: {
+        id: true,
+        name: true,
+        slug: true,
+        vendors: {
+          where: { status: "APPROVED" },
+          select: {
+            id: true,
+            _count: {
+              select: {
+                products: { where: { status: "PUBLISHED" } },
+              },
+            },
+          },
+        },
+      },
+    }),
+    prisma.vendorProfile.groupBy({
+      by: ["status", "sellerType"],
+      _count: { id: true },
+    }),
+    prisma.product.groupBy({
+      by: ["status"],
+      _count: { id: true },
+    }),
+    prisma.user.groupBy({
+      by: ["role"],
+      _count: { id: true },
+    }),
   ]);
+
+  // Build 30-day chronological series
+  const seriesMap = new Map<string, DailyMetricPoint>();
+  for (let i = 0; i < 30; i++) {
+    const d = new Date(
+      Date.UTC(
+        startDay.getUTCFullYear(),
+        startDay.getUTCMonth(),
+        startDay.getUTCDate() + i
+      )
+    );
+    const key = toDateKey(d);
+    seriesMap.set(key, {
+      date: key,
+      label: toShortDateLabel(d),
+      orders: 0,
+      revenue: 0,
+      signups: 0,
+    });
+  }
+
+  for (const order of ordersLast30Days) {
+    const key = toDateKey(order.createdAt);
+    const bucket = seriesMap.get(key);
+    if (bucket) {
+      bucket.orders += 1;
+      if (order.status !== "CANCELLED") {
+        bucket.revenue += order.totalAmount || 0;
+      }
+    }
+  }
+
+  for (const u of usersLast30Days) {
+    const key = toDateKey(u.createdAt);
+    const bucket = seriesMap.get(key);
+    if (bucket) {
+      bucket.signups += 1;
+    }
+  }
+
+  const dailySeries = Array.from(seriesMap.values());
+
+  // Normalize order statuses in formal executive order
+  const statusMap = new Map<string, { count: number; revenue: number }>();
+  for (const g of orderStatusGroups) {
+    statusMap.set(g.status, {
+      count: g._count.id,
+      revenue: g._sum.totalAmount || 0,
+    });
+  }
+
+  const orderedStatusKeys = ["DELIVERED", "CONFIRMED", "PENDING", "CANCELLED"];
+  const orderStatuses: OrderStatusSummary[] = orderedStatusKeys.map((status) => ({
+    status,
+    count: statusMap.get(status)?.count ?? 0,
+    revenue: statusMap.get(status)?.revenue ?? 0,
+  }));
+
+  // Non-cancelled GMV and Average Order Value
+  let totalRevenue = 0;
+  let nonCancelledOrderCount = 0;
+  for (const s of orderStatuses) {
+    if (s.status !== "CANCELLED") {
+      totalRevenue += s.revenue;
+      nonCancelledOrderCount += s.count;
+    }
+  }
+  const avgOrderValue =
+    nonCancelledOrderCount > 0
+      ? Math.round(totalRevenue / nonCancelledOrderCount)
+      : 0;
+
+  // Campus activity comparison
+  const campuses: CampusPerformanceItem[] = campusStats
+    .map((c) => {
+      const products = c.vendors.reduce(
+        (sum, v) => sum + (v._count.products || 0),
+        0
+      );
+      return {
+        id: c.id,
+        name: c.name,
+        slug: c.slug,
+        vendors: c.vendors.length,
+        products,
+      };
+    })
+    .sort((a, b) => b.products - a.products || b.vendors - a.vendors);
+
+  // Vendor composition
+  let approvedVendors = 0;
+  let pendingVendorCount = 0;
+  let otherVendors = 0;
+  let studentVendors = 0;
+  let nonStudentVendors = 0;
+
+  for (const g of vendorStatusGroups) {
+    const count = g._count.id;
+    if (g.status === "APPROVED") approvedVendors += count;
+    else if (g.status === "PENDING") pendingVendorCount += count;
+    else otherVendors += count;
+
+    if (g.sellerType === "guest") nonStudentVendors += count;
+    else studentVendors += count;
+  }
+
+  // Product catalog health
+  let publishedProducts = 0;
+  let draftProducts = 0;
+  let flaggedOrHiddenProducts = 0;
+
+  for (const g of productStatusGroups) {
+    const count = g._count.id;
+    if (g.status === "PUBLISHED") publishedProducts += count;
+    else if (g.status === "DRAFT") draftProducts += count;
+    else flaggedOrHiddenProducts += count;
+  }
+
+  // User base breakdown
+  let totalUsers = 0;
+  let buyers = 0;
+  let vendorUsers = 0;
+  let ambassadors = 0;
+
+  for (const g of userRoleGroups) {
+    const count = g._count.id;
+    totalUsers += count;
+    if (g.role === "BUYER") buyers += count;
+    else if (g.role === "VENDOR") vendorUsers += count;
+    else if (g.role === "AMBASSADOR") ambassadors += count;
+  }
+
+  const analytics: AdminAnalyticsData = {
+    dailySeries,
+    orderStatuses,
+    totalRevenue,
+    avgOrderValue,
+    campuses,
+    vendorBreakdown: {
+      approved: approvedVendors,
+      pending: pendingVendorCount,
+      other: otherVendors,
+      student: studentVendors,
+      nonStudent: nonStudentVendors,
+    },
+    productBreakdown: {
+      published: publishedProducts,
+      draft: draftProducts,
+      flaggedOrHidden: flaggedOrHiddenProducts,
+    },
+    userBreakdown: {
+      total: totalUsers,
+      buyers,
+      vendors: vendorUsers,
+      ambassadors,
+      last30Days: usersLast30Days.length,
+    },
+  };
 
   let totalViews = 0;
   let uniqueVisitors = 0;
@@ -102,10 +349,10 @@ async function getAdminMetrics() {
     totalOrders,
     recentVendors,
     recentProducts,
-    siteSettings,
     totalViews,
     uniqueVisitors,
     topPages,
+    analytics,
   };
 }
 
@@ -118,38 +365,38 @@ export default async function AdminDashboardPage() {
     totalOrders,
     recentVendors,
     recentProducts,
-    siteSettings,
     totalViews,
     uniqueVisitors,
     topPages,
+    analytics,
   } = await getAdminMetrics();
 
   const statCards = [
     {
-      label: "Total Vendors",
-      value: totalVendors,
-      sub: `${pendingVendors} awaiting approval`,
-      icon: Users,
+      label: "Gross Volume (GMV)",
+      value: formatNGN(analytics.totalRevenue),
+      sub: `Avg ${formatNGN(analytics.avgOrderValue)} / order`,
+      icon: Wallet,
       color: "text-emerald-400 bg-emerald-950/60 border-emerald-800/60",
     },
     {
-      label: "Active Products",
-      value: totalProducts,
-      sub: "Across all campuses",
-      icon: Package,
+      label: "Total Vendors",
+      value: totalVendors.toLocaleString(),
+      sub: `${pendingVendors} awaiting approval`,
+      icon: Users,
       color: "text-blue-400 bg-blue-950/60 border-blue-800/60",
     },
     {
-      label: "Active Campuses",
-      value: totalCampuses,
-      sub: "UNILAG, UI, OAU",
-      icon: MapPin,
+      label: "Active Products",
+      value: analytics.productBreakdown.published.toLocaleString(),
+      sub: `${totalProducts.toLocaleString()} total listings`,
+      icon: Package,
       color: "text-amber-400 bg-amber-950/60 border-amber-800/60",
     },
     {
       label: "Order Requests",
-      value: totalOrders,
-      sub: "Student transactions",
+      value: totalOrders.toLocaleString(),
+      sub: `Across ${totalCampuses} active campuses`,
       icon: ShoppingBag,
       color: "text-purple-400 bg-purple-950/60 border-purple-800/60",
     },
@@ -164,7 +411,7 @@ export default async function AdminDashboardPage() {
             Platform Overview
           </h1>
           <p className="text-xs sm:text-sm text-neutral-400 mt-1">
-            Real-time multi-vendor activity, campus signups, and moderation control
+            Executive analytics, campus marketplace activity, and vendor moderation control
           </p>
         </div>
 
@@ -190,24 +437,27 @@ export default async function AdminDashboardPage() {
           return (
             <div
               key={i}
-              className="p-3 sm:p-5 rounded-2xl bg-neutral-900 border border-neutral-800 flex items-center justify-between gap-2"
+              className="p-3.5 sm:p-5 rounded-2xl bg-neutral-900 border border-neutral-800 flex items-center justify-between gap-2"
             >
               <div className="min-w-0 flex-1">
                 <p className="text-[10px] sm:text-xs font-semibold text-neutral-400 uppercase tracking-wider truncate">
                   {stat.label}
                 </p>
-                <h3 className="text-xl sm:text-2xl lg:text-3xl font-extrabold text-white mt-0.5 sm:mt-1">
+                <h3 className="text-lg sm:text-2xl lg:text-[26px] font-extrabold text-white mt-0.5 sm:mt-1 tabular-nums truncate">
                   {stat.value}
                 </h3>
                 <p className="text-[10px] sm:text-xs text-neutral-400 mt-0.5 sm:mt-1 truncate">{stat.sub}</p>
               </div>
-              <div className={`w-9 h-9 sm:w-12 sm:h-12 rounded-xl sm:rounded-2xl border flex items-center justify-center shrink-0 ${stat.color}`}>
-                <Icon className="w-4 h-4 sm:w-6 sm:h-6" />
+              <div className={`w-9 h-9 sm:w-11 sm:h-11 rounded-xl border flex items-center justify-center shrink-0 ${stat.color}`}>
+                <Icon className="w-4 h-4 sm:w-5 sm:h-5" />
               </div>
             </div>
           );
         })}
       </div>
+
+      {/* Executive Graphical Analytics Suite */}
+      <AdminOverviewCharts data={analytics} />
 
       {/* Site Traffic & Most Visited Pages Pie Chart */}
       <TrafficPieChart

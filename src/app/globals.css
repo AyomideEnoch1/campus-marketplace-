@@ -276,9 +276,17 @@ input[type="search"]::-webkit-search-results-decoration {
   border-color: #e2e8f0;
 }
 
-/* Light Mode — SVG Chart Strokes */
+/* Light Mode — SVG Chart Strokes & Labels */
 [data-admin-theme="light"] .stroke-neutral-900 {
   stroke: #ffffff;
+}
+
+[data-admin-theme="light"] .stroke-neutral-800 {
+  stroke: #e2e8f0;
+}
+
+[data-admin-theme="light"] .fill-neutral-500 {
+  fill: #64748b;
 }
 
 /* Light Mode — Neutral Text Hierarchy */
