@@ -83,7 +83,25 @@ export async function POST(request: Request) {
         );
       }
 
-      const safeFolder = folder === "stores" ? "stores" : folder === "verification" ? "verification" : "products";
+      const safeFolder =
+        folder === "branding"
+          ? "branding"
+          : folder === "stores"
+          ? "stores"
+          : folder === "verification"
+          ? "verification"
+          : "products";
+
+      if (safeFolder === "branding") {
+        const isAdmin =
+          session && (session.role === "ADMIN" || session.role === "SUPERADMIN");
+        if (!isAdmin) {
+          return NextResponse.json(
+            { error: "Admin privileges required to upload site branding assets." },
+            { status: 403 }
+          );
+        }
+      }
 
       if (safeFolder === "products") {
         const isAuthorized = await checkProductUploadAuthorization(session);
@@ -128,7 +146,25 @@ export async function POST(request: Request) {
     if (contentType.includes("multipart/form-data")) {
       const formData = await request.formData();
       const folderParam = (formData.get("folder") as string) || "products";
-      const safeFolder = folderParam === "stores" ? "stores" : folderParam === "verification" ? "verification" : "products";
+      const safeFolder =
+        folderParam === "branding"
+          ? "branding"
+          : folderParam === "stores"
+          ? "stores"
+          : folderParam === "verification"
+          ? "verification"
+          : "products";
+
+      if (safeFolder === "branding") {
+        const isAdmin =
+          session && (session.role === "ADMIN" || session.role === "SUPERADMIN");
+        if (!isAdmin) {
+          return NextResponse.json(
+            { error: "Admin privileges required to upload site branding assets." },
+            { status: 403 }
+          );
+        }
+      }
 
       if (safeFolder === "products") {
         const isAuthorized = await checkProductUploadAuthorization(session);

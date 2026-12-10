@@ -32,6 +32,7 @@ import { SignInAsBuyerButton } from "@/components/vendor/SignInAsBuyerButton";
 import { SwitchRoleButton } from "@/components/auth/SwitchRoleButton";
 import { NotificationBell } from "./NotificationBell";
 import { SearchBar } from "@/components/marketplace/SearchBar";
+import { SiteLogo } from "@/components/common/SiteLogo";
 
 interface NavbarProps {
   initialUser?: any;
@@ -95,12 +96,7 @@ export function Navbar({ initialUser }: NavbarProps) {
       <header className="sticky top-0 z-40 w-full bg-white/95 backdrop-blur-md border-b border-neutral-100">
         <div className="container mx-auto px-4 h-16 flex items-center justify-between">
           <Link href="/" className="flex items-center gap-2 group">
-            <div className="w-8 h-8 rounded-xl bg-gradient-to-tr from-emerald-500 via-teal-500 to-rose-400 flex items-center justify-center text-white shadow-xs">
-              <ShoppingCart className="w-4 h-4" />
-            </div>
-            <span className="font-extrabold text-xl text-neutral-900 tracking-tight lowercase">
-              ọ<span className="text-emerald-500">jà</span>
-            </span>
+            <SiteLogo size="sm" imgClassName="group-hover:scale-105" />
           </Link>
 
           <Link
@@ -128,18 +124,12 @@ export function Navbar({ initialUser }: NavbarProps) {
       <div className="container mx-auto px-4 h-16 flex items-center justify-between gap-3">
         {/* Brand Logo */}
         <div className="flex items-center gap-3">
-          <Link href="/" className="flex items-center gap-2 group">
-            <div className="w-9 h-9 md:w-10 md:h-10 rounded-2xl bg-gradient-to-tr from-emerald-500 via-teal-500 to-rose-400 flex items-center justify-center text-white shadow-md shadow-emerald-500/20 group-hover:scale-105 transition-transform shrink-0">
-              <ShoppingCart className="w-5 h-5 md:w-6 md:h-6" />
-            </div>
-            <div className="flex flex-col">
-              <span className="font-black text-2xl md:text-3xl tracking-tight text-neutral-900 leading-none lowercase">
-                ọ<span className="text-emerald-500">jà</span>
-              </span>
-              <span className="text-[10px] font-semibold text-neutral-400 tracking-tight hidden sm:inline-block">
-                Shop &bull; Sell &bull; Connect
-              </span>
-            </div>
+          <Link href="/" className="flex items-center gap-2 group shrink-0">
+            <SiteLogo
+              size="md"
+              showTagline={true}
+              imgClassName="group-hover:scale-105"
+            />
           </Link>
 
           {/* Shop Search Bar in Navbar on large screen after brand name */}

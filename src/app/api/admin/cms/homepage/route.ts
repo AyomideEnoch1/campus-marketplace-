@@ -1,6 +1,7 @@
 export const dynamic = "force-dynamic";
 
 import { NextResponse } from "next/server";
+import { revalidatePath, revalidateTag } from "next/cache";
 import { prisma } from "@/lib/prisma";
 import { requireAdmin } from "@/lib/auth";
 
@@ -10,6 +11,7 @@ export async function GET() {
       where: {
         key: {
           in: [
+            "site_logo_url",
             "hero_badge",
             "hero_title",
             "hero_subtitle",
@@ -42,6 +44,7 @@ export async function POST(request: Request) {
     const body = await request.json();
 
     const allowedKeys = [
+      "site_logo_url",
       "hero_badge",
       "hero_title",
       "hero_subtitle",
@@ -78,6 +81,10 @@ export async function POST(request: Request) {
         metadataJson: JSON.stringify(body),
       },
     });
+
+    // Bust cached site settings (logo, announcement, homepage banners) across the entire app
+    revalidateTag("site-settings");
+    revalidatePath("/", "layout");
 
     return NextResponse.json({ success: true });
   } catch (error: any) {

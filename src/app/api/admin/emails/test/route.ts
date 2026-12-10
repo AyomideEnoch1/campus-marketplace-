@@ -2,6 +2,7 @@ export const dynamic = "force-dynamic";
 
 import { NextRequest, NextResponse } from "next/server";
 import { requireAdmin } from "@/lib/auth";
+import { prisma } from "@/lib/prisma";
 import { notificationService } from "@/lib/email/notification-service";
 import { EmailTemplateId } from "@/lib/email/templates/types";
 
@@ -221,7 +222,47 @@ export async function POST(req: NextRequest) {
       },
     };
 
-    const payload = samplePayloads[template] || samplePayloads.buyer_welcome;
+    let payload = samplePayloads[template] || samplePayloads.buyer_welcome;
+
+    // For buyer_new_arrivals test emails, pull real published products so every link resolves cleanly
+    if (template === "buyer_new_arrivals") {
+      const liveProducts = await prisma.product
+        .findMany({
+          where: { status: "PUBLISHED", stock: { gt: 0 } },
+          orderBy: { createdAt: "desc" },
+          take: 3,
+          select: {
+            id: true,
+            slug: true,
+            title: true,
+            price: true,
+            vendor: {
+              select: {
+                storeName: true,
+                campus: { select: { name: true } },
+              },
+            },
+            images: { take: 1, orderBy: { position: "asc" }, select: { url: true } },
+          },
+        })
+        .catch(() => []);
+
+      if (liveProducts.length > 0) {
+        payload = {
+          recipientName: admin.fullName || "Admin",
+          campusName: liveProducts[0].vendor?.campus?.name || undefined,
+          items: liveProducts.map((p) => ({
+            id: p.id,
+            slug: p.slug,
+            title: p.title,
+            price: p.price,
+            storeName: p.vendor?.storeName || "Campus Vendor",
+            campusName: p.vendor?.campus?.name,
+            imageUrl: p.images[0]?.url,
+          })),
+        };
+      }
+    }
 
     const result = await notificationService.enqueue({
       recipient: targetEmail,

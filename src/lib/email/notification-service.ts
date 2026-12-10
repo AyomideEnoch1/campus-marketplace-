@@ -518,6 +518,7 @@ class NotificationService {
     campusName?: string;
     items: Array<{
       id: string;
+      slug?: string;
       title: string;
       price: number;
       storeName: string;

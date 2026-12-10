@@ -4,6 +4,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { ShoppingCart, ShieldCheck, Heart } from "lucide-react";
 import { WhatsAppIcon } from "@/components/icons/WhatsAppIcon";
+import { SiteLogo } from "@/components/common/SiteLogo";
 
 export function Footer() {
   const pathname = usePathname();
@@ -58,13 +59,8 @@ export function Footer() {
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-10 mb-12">
           {/* Brand Info */}
           <div className="lg:col-span-2 space-y-4">
-            <Link href="/" className="flex items-center gap-2">
-              <div className="w-10 h-10 rounded-2xl bg-emerald-500 flex items-center justify-center text-white shadow-md shadow-emerald-500/25">
-                <ShoppingCart className="w-6 h-6" />
-              </div>
-              <span className="font-black text-2xl tracking-tight text-neutral-950 lowercase">
-                ọ<span className="text-emerald-600">jà</span>
-              </span>
+            <Link href="/" className="inline-flex items-center group">
+              <SiteLogo size="lg" imgClassName="group-hover:scale-105" />
             </Link>
             <p className="text-sm text-neutral-600 max-w-sm leading-relaxed">
               The premier student-to-student marketplace across Nigerian universities. Buy and sell textbooks, fashion, tech gadgets, and hostel essentials with zero stress.

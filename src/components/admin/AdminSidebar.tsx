@@ -27,6 +27,7 @@ import {
   UserPlus,
 } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
+import { SiteLogo } from "@/components/common/SiteLogo";
 import { VendorLogoutButton } from "@/components/vendor/VendorLogoutButton";
 
 const adminNavItems = [
@@ -117,9 +118,7 @@ export function AdminSidebar({ session }: AdminSidebarProps) {
       {/* Mobile Top Header */}
       <div className="md:hidden flex items-center justify-between bg-neutral-900 border-b border-neutral-800 px-4 py-3 sticky top-0 z-30 shadow-md">
         <Link href="/admin" className="flex items-center gap-2.5">
-          <div className="w-8 h-8 rounded-xl bg-emerald-600 flex items-center justify-center text-white font-black text-xs shadow-md lowercase">
-            ọjà
-          </div>
+          <SiteLogo size="xs" onDark={true} />
           <div>
             <h2 className="font-extrabold text-sm tracking-tight text-white leading-none">
               Admin <span className="text-emerald-400">CMS</span>
@@ -159,9 +158,7 @@ export function AdminSidebar({ session }: AdminSidebarProps) {
                   onClick={() => setMobileOpen(false)}
                   className="flex items-center gap-2.5"
                 >
-                  <div className="w-8 h-8 rounded-xl bg-emerald-600 flex items-center justify-center text-white font-extrabold text-sm shadow-md">
-                    ọjà
-                  </div>
+                  <SiteLogo size="xs" onDark={true} />
                   <div>
                     <h2 className="font-extrabold text-sm tracking-tight text-white leading-none">
                       Admin <span className="text-emerald-400">CMS</span>
@@ -298,9 +295,7 @@ export function AdminSidebar({ session }: AdminSidebarProps) {
           ) : (
             <div className="flex items-center justify-between pb-4 border-b border-neutral-800">
               <Link href="/admin" className="flex items-center gap-2.5">
-                <div className="w-9 h-9 rounded-xl bg-emerald-600 flex items-center justify-center text-white font-black text-xs shadow-md lowercase">
-                  ọjà
-                </div>
+                <SiteLogo size="xs" onDark={true} />
                 <div>
                   <h2 className="font-extrabold text-base tracking-tight text-white leading-none">
                     Admin <span className="text-emerald-400">CMS</span>

@@ -1,8 +1,9 @@
 "use client";
 
-import { useState } from "react";
+import { useState, useRef } from "react";
 import Image from "next/image";
 import Link from "next/link";
+import { useRouter } from "next/navigation";
 import {
   Sparkles,
   Truck,
@@ -18,16 +19,25 @@ import {
   RotateCcw,
   SlidersHorizontal,
   Flame,
+  UploadCloud,
+  Image as ImageIcon,
+  Loader2,
+  AlertCircle,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
+import { DEFAULT_SITE_LOGO_URL, resolveSiteLogoUrl } from "@/lib/branding";
+import { SiteLogo } from "@/components/common/SiteLogo";
 
 interface Props {
   initialSettings: Record<string, string>;
 }
 
 export function HomepageCmsEditor({ initialSettings }: Props) {
+  const router = useRouter();
+  const logoInputRef = useRef<HTMLInputElement | null>(null);
   const defaultValues = {
+    site_logo_url: resolveSiteLogoUrl(initialSettings.site_logo_url),
     announcement_bar:
       initialSettings.announcement_bar ||
       "🔥 BACK TO CAMPUS DEALS: Up to 40% OFF Laptops, Textbooks, and Dorm Essentials across all campuses!",
@@ -54,7 +64,7 @@ export function HomepageCmsEditor({ initialSettings }: Props) {
 
   const [formData, setFormData] = useState(defaultValues);
   const [activeTab, setActiveTab] = useState<
-    "all" | "announcement" | "hero" | "promo"
+    "all" | "branding" | "announcement" | "hero" | "promo"
   >("all");
   const [previewDevice, setPreviewDevice] = useState<"desktop" | "mobile">(
     "desktop",
@@ -62,6 +72,43 @@ export function HomepageCmsEditor({ initialSettings }: Props) {
   const [saving, setSaving] = useState(false);
   const [success, setSuccess] = useState(false);
   const [hasChanges, setHasChanges] = useState(false);
+  const [uploadingLogo, setUploadingLogo] = useState(false);
+  const [logoUploadError, setLogoUploadError] = useState<string | null>(null);
+
+  const handleLogoFileUpload = async (file: File) => {
+    setLogoUploadError(null);
+    if (!file.type.startsWith("image/")) {
+      setLogoUploadError("Please select a valid image file (PNG, WEBP, SVG, or JPG).");
+      return;
+    }
+    if (file.size > 5 * 1024 * 1024) {
+      setLogoUploadError("Logo file must be 5MB or smaller.");
+      return;
+    }
+
+    setUploadingLogo(true);
+    try {
+      const fd = new FormData();
+      fd.append("folder", "branding");
+      fd.append("file", file);
+
+      const res = await fetch("/api/upload", {
+        method: "POST",
+        body: fd,
+      });
+      const data = await res.json();
+      if (!res.ok || !data.url) {
+        throw new Error(data.error || "Failed to upload logo image");
+      }
+
+      updateField("site_logo_url", data.url);
+    } catch (err: any) {
+      setLogoUploadError(err?.message || "Failed to upload logo image.");
+    } finally {
+      setUploadingLogo(false);
+      if (logoInputRef.current) logoInputRef.current.value = "";
+    }
+  };
 
   const updateField = (field: keyof typeof defaultValues, value: string) => {
     setFormData((prev) => ({ ...prev, [field]: value }));
@@ -92,6 +139,7 @@ export function HomepageCmsEditor({ initialSettings }: Props) {
 
       setSuccess(true);
       setHasChanges(false);
+      router.refresh();
       setTimeout(() => setSuccess(false), 4000);
     } catch (err) {
       console.error(err);
@@ -124,7 +172,18 @@ export function HomepageCmsEditor({ initialSettings }: Props) {
                   : "text-neutral-400 hover:text-white"
               }`}
             >
-              All Banners
+              All Sections
+            </button>
+            <button
+              type="button"
+              onClick={() => setActiveTab("branding")}
+              className={`px-3 py-1.5 rounded-lg font-semibold transition-colors ${
+                activeTab === "branding"
+                  ? "bg-emerald-600 text-white"
+                  : "text-neutral-400 hover:text-white"
+              }`}
+            >
+              Brand Logo
             </button>
             <button
               type="button"
@@ -245,6 +304,134 @@ export function HomepageCmsEditor({ initialSettings }: Props) {
       </div>
 
       <form onSubmit={handleSubmit} className="space-y-10">
+        {/* ========================================================= */}
+        {/* 0. SITE LOGO & BRANDING SECTION                           */}
+        {/* ========================================================= */}
+        {(activeTab === "all" || activeTab === "branding") && (
+          <div className="space-y-4">
+            <div className="flex items-center justify-between">
+              <div>
+                <h2 className="text-base sm:text-lg font-bold text-white flex items-center gap-2">
+                  <span className="w-2.5 h-2.5 rounded-full bg-emerald-400 animate-pulse" />
+                  Site Logo &amp; Branding (Global Header, Footer &amp; Auth)
+                </h2>
+                <p className="text-xs text-neutral-400 mt-0.5">
+                  Upload a seasonal, campaign, or permanent logo (transparent PNG, WEBP, or SVG recommended). Updates across the entire site upon publishing.
+                </p>
+              </div>
+              <Badge className="bg-neutral-800 text-neutral-300 border-neutral-700 text-[10px]">
+                Global Site Asset
+              </Badge>
+            </div>
+
+            {/* LIVE HEADER & DARK SURFACE PREVIEW */}
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+              <div className="rounded-2xl border-2 border-dashed border-emerald-500/40 p-4 bg-white space-y-2 shadow-md">
+                <span className="text-[10px] font-bold uppercase tracking-wider text-neutral-400 block">
+                  Live Navbar Preview (Light Header)
+                </span>
+                <div className="flex items-center justify-between border border-neutral-100 rounded-xl px-4 py-2.5 bg-white">
+                  <SiteLogo
+                    src={formData.site_logo_url}
+                    size="md"
+                    showTagline={true}
+                  />
+                  <div className="flex items-center gap-2 text-[11px] font-semibold text-neutral-400">
+                    <span>Home</span>
+                    <span>Shop</span>
+                    <span>Vendors</span>
+                  </div>
+                </div>
+              </div>
+
+              <div className="rounded-2xl border-2 border-dashed border-neutral-700 p-4 bg-neutral-950 space-y-2 shadow-md">
+                <span className="text-[10px] font-bold uppercase tracking-wider text-neutral-500 block">
+                  Dark Surface Preview (Admin / Dark Banners)
+                </span>
+                <div className="flex items-center justify-between border border-neutral-800 rounded-xl px-4 py-2.5 bg-neutral-900">
+                  <SiteLogo
+                    src={formData.site_logo_url}
+                    size="sm"
+                    onDark={true}
+                  />
+                  <span className="text-[11px] font-bold text-emerald-400">
+                    Admin CMS
+                  </span>
+                </div>
+              </div>
+            </div>
+
+            {/* UPLOAD & URL CONTROLS */}
+            <div className="p-5 rounded-2xl bg-neutral-900 border border-neutral-800 space-y-4">
+              {logoUploadError && (
+                <div className="p-3 rounded-xl bg-rose-950/70 border border-rose-800 text-rose-200 text-xs flex items-center gap-2">
+                  <AlertCircle className="w-4 h-4 text-rose-400 shrink-0" />
+                  <span>{logoUploadError}</span>
+                </div>
+              )}
+
+              <div className="flex flex-col sm:flex-row sm:items-center gap-3">
+                <input
+                  ref={logoInputRef}
+                  type="file"
+                  accept="image/png,image/webp,image/svg+xml,image/jpeg,image/gif"
+                  onChange={(e) => {
+                    const file = e.target.files?.[0];
+                    if (file) handleLogoFileUpload(file);
+                  }}
+                  className="hidden"
+                />
+
+                <Button
+                  type="button"
+                  onClick={() => logoInputRef.current?.click()}
+                  disabled={uploadingLogo}
+                  className="bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-xs gap-2 rounded-xl"
+                >
+                  {uploadingLogo ? (
+                    <>
+                      <Loader2 className="w-4 h-4 animate-spin" />
+                      <span>Uploading Logo...</span>
+                    </>
+                  ) : (
+                    <>
+                      <UploadCloud className="w-4 h-4" />
+                      <span>Upload New Logo Image</span>
+                    </>
+                  )}
+                </Button>
+
+                <Button
+                  type="button"
+                  variant="outline"
+                  onClick={() => updateField("site_logo_url", DEFAULT_SITE_LOGO_URL)}
+                  className="text-xs text-neutral-300 hover:text-white border-neutral-700 hover:bg-neutral-800 rounded-xl gap-1.5"
+                >
+                  <RotateCcw className="w-3.5 h-3.5" />
+                  <span>Reset to Default Logo</span>
+                </Button>
+              </div>
+
+              <div className="space-y-1.5">
+                <label className="text-xs font-bold text-neutral-300 flex items-center gap-1.5">
+                  <ImageIcon className="w-3.5 h-3.5 text-emerald-400" />
+                  <span>Logo Image URL</span>
+                </label>
+                <input
+                  type="text"
+                  value={formData.site_logo_url}
+                  onChange={(e) => updateField("site_logo_url", e.target.value)}
+                  placeholder="/images/logo.png or https://..."
+                  className="w-full px-3.5 py-2.5 rounded-xl bg-neutral-950 border border-neutral-800 text-sm text-white placeholder-neutral-500 focus:outline-none focus:border-emerald-500 font-mono"
+                />
+                <p className="text-[11px] text-neutral-500">
+                  Uploading an image fills this automatically. Click <strong>Publish Changes</strong> above to apply across the live site.
+                </p>
+              </div>
+            </div>
+          </div>
+        )}
+
         {/* ========================================================= */}
         {/* 1. TOP ANNOUNCEMENT BANNER SECTION                         */}
         {/* ========================================================= */}

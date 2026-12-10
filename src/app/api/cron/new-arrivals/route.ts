@@ -157,6 +157,7 @@ async function handleNewArrivalsDigest(req: NextRequest) {
 
     const formatProduct = (p: (typeof newProducts)[number]) => ({
       id: p.id,
+      slug: p.slug,
       title: p.title,
       price: p.price,
       storeName: p.vendor.storeName,

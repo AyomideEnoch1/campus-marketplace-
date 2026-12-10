@@ -591,6 +591,7 @@ export interface BuyerNewArrivalsProps {
   campusName?: string;
   items: Array<{
     id: string;
+    slug?: string;
     title: string;
     price: number;
     storeName: string;
@@ -614,7 +615,7 @@ export function renderBuyerNewArrivals(
   const itemsHtml = props.items
     .slice(0, 6)
     .map((item) => {
-      const productUrl = `${APP_BASE_URL}/product/${item.id}`;
+      const productUrl = `${APP_BASE_URL}/product/${encodeURIComponent(item.slug || item.id)}`;
       const safeTitle = escapeHtmlText(item.title);
       const safeStore = escapeHtmlText(item.storeName);
       const safeCampus = item.campusName ? ` • ${escapeHtmlText(item.campusName)}` : "";
@@ -694,7 +695,7 @@ export function renderBuyerNewArrivals(
 
   const textList = props.items
     .slice(0, 6)
-    .map((i) => `- ${i.title} (${formatNaira(i.price)}) by ${i.storeName}: ${APP_BASE_URL}/product/${i.id}`)
+    .map((i) => `- ${i.title} (${formatNaira(i.price)}) by ${i.storeName}: ${APP_BASE_URL}/product/${encodeURIComponent(i.slug || i.id)}`)
     .join("\n");
   const text = `${subject}\n\nHello ${props.recipientName},\nFresh products just landed on ${BRAND_NAME}:\n\n${textList}\n\nBrowse all: ${shopUrl}${props.unsubscribeUrl ? `\n\nUnsubscribe: ${props.unsubscribeUrl}` : ""}`;
 

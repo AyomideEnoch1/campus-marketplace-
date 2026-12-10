@@ -11,6 +11,7 @@ import {
   Loader2,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import { SiteLogo } from "@/components/common/SiteLogo";
 import { Input } from "@/components/ui/input";
 import { Loader } from "@/components/ui/Loader";
 
@@ -59,8 +60,8 @@ function ForgotPasswordForm() {
     <div className="w-full max-w-md bg-white rounded-3xl border border-neutral-200/80 shadow-2xl shadow-neutral-900/5 p-7 sm:p-9 space-y-6">
       {/* Brand Header */}
       <div className="text-center space-y-2">
-        <div className="w-12 h-12 rounded-2xl bg-emerald-500 text-white flex items-center justify-center mx-auto shadow-md shadow-emerald-500/25">
-          <ShoppingCart className="w-7 h-7" />
+        <div className="flex justify-center">
+          <SiteLogo size="lg" />
         </div>
         <h1 className="text-xl sm:text-2xl font-black text-neutral-900 tracking-tight">
           Forgot Password?

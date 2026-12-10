@@ -1,7 +1,7 @@
 "use client";
 
 import * as React from "react";
-import { ShoppingCart } from "lucide-react";
+import { SiteLogo } from "@/components/common/SiteLogo";
 
 export interface LoaderProps {
   /**
@@ -24,9 +24,9 @@ export function Loader({ isModal = true, className = "" }: LoaderProps) {
         {/* Synchronized Sweeping Light Wave moving from first end to other end across Logo & Text */}
         <div className="pointer-events-none absolute inset-0 -translate-x-full animate-loader-sweep bg-gradient-to-r from-transparent via-white/70 to-transparent z-20" />
 
-        {/* Brand Logo Squircle */}
-        <div className="relative z-10 w-10 h-10 sm:w-11 sm:h-11 rounded-2xl bg-gradient-to-tr from-emerald-500 via-teal-500 to-rose-400 flex items-center justify-center text-white shadow-md shadow-emerald-500/25 shrink-0 animate-pulse">
-          <ShoppingCart className="w-5 h-5 sm:w-6 sm:h-6 drop-shadow-xs" />
+        {/* Brand Logo */}
+        <div className="relative z-10 flex items-center justify-center shrink-0 animate-pulse">
+          <SiteLogo size="md" />
         </div>
 
         {/* Brand text turned to Loading... with the exact font, text, style, and vibe */}

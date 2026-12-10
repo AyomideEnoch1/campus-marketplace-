@@ -13,6 +13,7 @@ import {
 } from "lucide-react";
 import { useCurrentUser } from "@/hooks/use-auth-query";
 import { Loader } from "@/components/ui/Loader";
+import { SiteLogo } from "@/components/common/SiteLogo";
 
 export const dynamic = "force-dynamic";
 
@@ -32,8 +33,8 @@ export default function RoleSelectPage() {
       <div className="w-full max-w-lg bg-white rounded-3xl border border-neutral-200/80 shadow-2xl shadow-neutral-900/5 p-7 sm:p-9 space-y-6">
         {/* Brand Header */}
         <div className="text-center space-y-2">
-          <div className="w-12 h-12 rounded-2xl bg-emerald-50 text-emerald-600 flex items-center justify-center mx-auto border border-emerald-100 shadow-sm">
-            <ShoppingCart className="w-6 h-6" />
+          <div className="flex justify-center">
+            <SiteLogo size="lg" />
           </div>
           <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-50 border border-emerald-200 text-emerald-800 text-[11px] font-bold">
             <Sparkles className="w-3 h-3 text-emerald-600" />

@@ -4,6 +4,11 @@ import { prisma } from "@/lib/prisma";
 import { getEffectiveProductPrice } from "@/lib/promotions";
 import { computeTrendingScore, rankAndDiversifyTrending } from "@/lib/trending";
 import {
+  DEFAULT_SITE_LOGO_URL,
+  SITE_LOGO_SETTING_KEY,
+  resolveSiteLogoUrl,
+} from "@/lib/branding";
+import {
   DEFAULT_PAGE_SIZE,
   PRODUCT_CARD_SELECT,
   PRODUCT_DETAIL_SELECT,
@@ -85,6 +90,22 @@ export const getCachedAnnouncement = unstable_cache(
     }
   },
   ["announcement-bar"],
+  { revalidate: 300, tags: ["site-settings"] }
+);
+
+export const getCachedSiteLogo = unstable_cache(
+  async (): Promise<string> => {
+    try {
+      const setting = await prisma.siteSetting.findUnique({
+        where: { key: SITE_LOGO_SETTING_KEY },
+        select: { value: true },
+      });
+      return resolveSiteLogoUrl(setting?.value);
+    } catch {
+      return DEFAULT_SITE_LOGO_URL;
+    }
+  },
+  ["site-logo"],
   { revalidate: 300, tags: ["site-settings"] }
 );
 
@@ -671,12 +692,29 @@ export const getCachedCampusesPageData = unstable_cache(
 
 /**
  * Per-request deduplicated lookup for `/product/[slug]` (`generateMetadata` + page).
+ * Matches by canonical `slug` first, falling back to `id` so legacy/email links
+ * using `/product/<id>` resolve cleanly instead of 404ing.
  */
-export const getProductBySlug = cache(async (slug: string) => {
-  const product = await prisma.product.findUnique({
-    where: { slug },
+export const getProductBySlug = cache(async (rawSlugOrId: string) => {
+  let slugOrId = rawSlugOrId;
+  try {
+    slugOrId = decodeURIComponent(rawSlugOrId);
+  } catch {
+    // keep raw value if malformed encoding
+  }
+
+  let product = await prisma.product.findUnique({
+    where: { slug: slugOrId },
     select: PRODUCT_DETAIL_SELECT,
   });
+
+  if (!product) {
+    product = await prisma.product.findUnique({
+      where: { id: slugOrId },
+      select: PRODUCT_DETAIL_SELECT,
+    });
+  }
+
   if (!product) return null;
   const [withPromos] = await attachPromotions([product], ["ACTIVE", "SCHEDULED"]);
   return withPromos;

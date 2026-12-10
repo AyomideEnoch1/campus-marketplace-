@@ -21,6 +21,8 @@ import { RouteNavigationLoader } from "@/components/common/RouteNavigationLoader
 import { ReferralTracker } from "@/components/ambassador/ReferralTracker";
 import { PageViewTracker } from "@/components/analytics/PageViewTracker";
 import { getSession } from "@/lib/auth";
+import { getCachedSiteLogo } from "@/lib/db/queries";
+import { SiteBrandingProvider } from "@/lib/branding-context";
 
 export const metadata: Metadata = {
   metadataBase: new URL(process.env.NEXT_PUBLIC_APP_URL || "https://xn--j-sfa590u.com"),
@@ -36,6 +38,10 @@ export const metadata: Metadata = {
     "student vendors",
     "nigeria campus ecommerce",
   ],
+  icons: {
+    icon: "/images/logo.png",
+    apple: "/images/logo.png",
+  },
   verification: {
     google: process.env.GOOGLE_SITE_VERIFICATION || undefined,
   },
@@ -46,7 +52,10 @@ export default async function RootLayout({
 }: {
   children: React.ReactNode;
 }) {
-  const sessionUser = await getSession();
+  const [sessionUser, siteLogoUrl] = await Promise.all([
+    getSession(),
+    getCachedSiteLogo(),
+  ]);
 
   const supabaseOrigin =
     process.env.NEXT_PUBLIC_SUPABASE_URL &&
@@ -66,22 +75,24 @@ export default async function RootLayout({
         )}
       </head>
       <body className="min-h-screen flex flex-col font-sans antialiased bg-white text-neutral-900">
-        <QueryProvider>
-          <CartProvider initialUser={sessionUser}>
-            <WishlistProvider>
-              <Suspense fallback={null}>
-                <ReferralTracker />
-                <PageViewTracker />
-              </Suspense>
-              <RouteNavigationLoader />
-              <AnnouncementBar />
-              <Navbar initialUser={sessionUser} />
-              <AppMainContent>{children}</AppMainContent>
-              <MobileNav initialUser={sessionUser} />
-              <Footer />
-            </WishlistProvider>
-          </CartProvider>
-        </QueryProvider>
+        <SiteBrandingProvider logoUrl={siteLogoUrl}>
+          <QueryProvider>
+            <CartProvider initialUser={sessionUser}>
+              <WishlistProvider>
+                <Suspense fallback={null}>
+                  <ReferralTracker />
+                  <PageViewTracker />
+                </Suspense>
+                <RouteNavigationLoader />
+                <AnnouncementBar />
+                <Navbar initialUser={sessionUser} />
+                <AppMainContent>{children}</AppMainContent>
+                <MobileNav initialUser={sessionUser} />
+                <Footer />
+              </WishlistProvider>
+            </CartProvider>
+          </QueryProvider>
+        </SiteBrandingProvider>
       </body>
     </html>
   );

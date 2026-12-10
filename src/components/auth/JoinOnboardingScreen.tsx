@@ -11,6 +11,7 @@ import {
   ArrowRight,
   Sparkles,
 } from "lucide-react";
+import { SiteLogo } from "@/components/common/SiteLogo";
 
 export type IntentType = "buy" | "sell";
 export type AffiliationType = "student" | "guest";
@@ -135,13 +136,10 @@ export function JoinOnboardingScreen({
     <div
       className={`w-full max-w-[420px] mx-auto bg-white rounded-3xl border border-neutral-200/80 p-5 sm:p-6 shadow-xl shadow-neutral-900/5 flex flex-col justify-between ${className}`}
     >
-      {/* 1. Header with centered small green cart icon in a soft rounded square */}
+      {/* 1. Brand Logo Header */}
       <div className="text-center">
-        <div
-          className="w-11 h-11 rounded-2xl bg-[#0F9D76]/10 flex items-center justify-center mx-auto text-[#0F9D76]"
-          aria-hidden="true"
-        >
-          <ShoppingCart className="w-5 h-5 text-[#0F9D76]" strokeWidth={2.2} />
+        <div className="flex justify-center">
+          <SiteLogo size="lg" />
         </div>
 
         {/* 2. Heading and one-line subtext */}

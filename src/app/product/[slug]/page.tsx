@@ -1,4 +1,4 @@
-import { notFound } from "next/navigation";
+import { notFound, redirect } from "next/navigation";
 import Link from "next/link";
 import type { Metadata } from "next";
 import { ChevronRight } from "lucide-react";
@@ -40,6 +40,15 @@ export default async function ProductDetailPage({ params }: ProductPageProps) {
 
   if (!product || product.status !== "PUBLISHED") {
     notFound();
+  }
+
+  // If reached via legacy `/product/<id>` link (e.g. older emails/notifications), redirect to canonical slug
+  let decodedParam = params.slug;
+  try {
+    decodedParam = decodeURIComponent(params.slug);
+  } catch {}
+  if (product.slug && decodedParam !== product.slug) {
+    redirect(`/product/${encodeURIComponent(product.slug)}`);
   }
 
   const serverNow = new Date();
