@@ -29,7 +29,7 @@ export default async function SafetyPage() {
     getCachedSiteCms(),
   ]);
 
-  const supportEmail = cms.support_email || "support@ojacampusmarketsquare.com";
+  const supportEmail = cms.support_email || "ojamarketsquare26@gmail.com";
 
   const safetyRules = [
     {

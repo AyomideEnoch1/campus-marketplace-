@@ -15,7 +15,7 @@ export function SettingsForm({ initialSettings }: Props) {
     site_name: initialSettings.site_name || "ọjà Nigeria",
     brand_primary_color: initialSettings.brand_primary_color || "#059669",
     support_phone: initialSettings.support_phone || "+234 812 345 6789",
-    support_email: initialSettings.support_email || "support@campustrade.ng",
+    support_email: initialSettings.support_email || "ojamarketsquare26@gmail.com",
     require_vendor_approval: initialSettings.require_vendor_approval ?? "true",
     commission_percent: initialSettings.commission_percent || "5.0",
     vendor_access_fee: initialSettings.vendor_access_fee || "15000",

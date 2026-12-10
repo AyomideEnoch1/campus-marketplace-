@@ -11,7 +11,7 @@ export const VAPID_PRIVATE_KEY =
   "FLDdu7etJ_mmI2kzOqc5UfMMmZpcqJt6RFFVpUYWQrk";
 
 export const VAPID_SUBJECT =
-  process.env.VAPID_SUBJECT || "mailto:support@xn--j-sfa590u.com";
+  process.env.VAPID_SUBJECT || "mailto:ojamarketsquare26@gmail.com";
 
 // Configure web-push with VAPID credentials
 try {

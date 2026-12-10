@@ -354,7 +354,7 @@ export const DEFAULT_SITE_CMS: SiteCmsConfig = {
   seo_meta_title: "ọjà | Multi-Vendor Marketplace for Nigerian University Students",
   seo_meta_description:
     "Buy and sell textbooks, fashion, tech gadgets, and hostel essentials from verified student vendors across UNILAG, UI, and OAU on ọjà.",
-  support_email: "support@ojacampusmarketsquare.com",
+  support_email: "ojamarketsquare26@gmail.com",
   support_phone: "+234 812 345 6789",
 
   // Announcement Bar

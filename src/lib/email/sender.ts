@@ -14,7 +14,7 @@ function resolveSenderFromEmail(): string {
 
 const primaryFromEmail = resolveSenderFromEmail();
 const fallbackFromEmail = "notifications@xn--j-sfa590u.com";
-const replyToEmail = process.env.EMAIL_REPLY_TO || "support@xn--j-sfa590u.com";
+const replyToEmail = process.env.EMAIL_REPLY_TO || "ojamarketsquare26@gmail.com";
 
 const resend = resendApiKey ? new Resend(resendApiKey) : null;
 

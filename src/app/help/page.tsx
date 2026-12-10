@@ -31,7 +31,7 @@ export default async function HelpPage() {
     getCachedCmsPageBySlug("help"),
   ]);
 
-  const supportEmail = cms.support_email || "support@ojacampusmarketsquare.com";
+  const supportEmail = cms.support_email || "ojamarketsquare26@gmail.com";
   const helpFaqs = parseHelpFaqs(cms.help_faqs_json);
   const showTicketForm = isCmsFlagEnabled(cms.help_show_ticket_form, true);
   const supportWhatsAppUrl =

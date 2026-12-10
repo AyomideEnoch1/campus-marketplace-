@@ -6,7 +6,7 @@ export const BRAND_NAME = "ọjà.";
 export const BRAND_COLOR = "#10b981"; // Emerald
 export const BRAND_DARK = "#0f172a"; // Slate 900
 export const APP_BASE_URL = process.env.NEXT_PUBLIC_APP_URL || "https://xn--j-sfa590u.com";
-export const SUPPORT_EMAIL = "support@xn--j-sfa590u.com";
+export const SUPPORT_EMAIL = "ojamarketsquare26@gmail.com";
 
 /**
  * Format amount as Nigerian Naira (NGN)

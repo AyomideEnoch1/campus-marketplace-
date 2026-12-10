@@ -82,7 +82,7 @@ export async function POST(request: Request) {
     const supportInbox =
       cms.support_email ||
       process.env.ADMIN_SUPPORT_EMAIL ||
-      "support@ojacampusmarketsquare.com";
+      "ojamarketsquare26@gmail.com";
 
     const subject = `[${ticketRef}] ${topic} — ${name}${
       orderNumber ? ` (Order ${orderNumber})` : ""
