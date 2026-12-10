@@ -20,6 +20,22 @@ export interface TrustPillar {
   desc: string;
 }
 
+export type HelpFaqCategory =
+  | "buying"
+  | "escrow"
+  | "selling"
+  | "safety"
+  | "ambassadors";
+
+export interface HelpFaqItem {
+  id: string;
+  category: HelpFaqCategory;
+  question: string;
+  answer: string;
+  actionLabel?: string;
+  actionHref?: string;
+}
+
 export interface FooterCustomPageLink {
   title: string;
   slug: string;
@@ -110,6 +126,10 @@ export interface SiteCmsConfig {
   about_hero_badge: string;
   about_hero_title: string;
   about_hero_subtitle: string;
+  about_hero_image_1: string;
+  about_hero_image_2: string;
+  about_hero_caption_tag: string;
+  about_hero_caption_text: string;
   about_story_title: string;
   about_story_body: string;
   about_mission_title: string;
@@ -118,6 +138,7 @@ export interface SiteCmsConfig {
   about_vision_body: string;
   about_values_title: string;
   about_values_subtitle: string;
+  about_values_image: string;
   about_impact_title: string;
   about_impact_body: string;
   about_show_team: string;
@@ -129,6 +150,14 @@ export interface SiteCmsConfig {
   about_founder_photo: string;
   about_cta_title: string;
   about_cta_subtitle: string;
+
+  // Help & Support Center (/help)
+  help_hero_badge: string;
+  help_hero_title: string;
+  help_hero_subtitle: string;
+  help_response_time: string;
+  help_show_ticket_form: string;
+  help_faqs_json: string;
 
   // Trust Bar (4 Pillars)
   trust_pillars_json: string;
@@ -194,6 +223,127 @@ export const DEFAULT_TRUST_PILLARS: TrustPillar[] = [
   {
     title: "Dedicated Support",
     desc: "We're always here to help",
+  },
+];
+
+export const DEFAULT_HELP_FAQS: HelpFaqItem[] = [
+  {
+    id: "buy-1",
+    category: "buying",
+    question: "How do I find products specifically on my university campus?",
+    answer:
+      "Visit the Shop or Campuses page and select your university from the campus filter bar. Every product and vendor card displays the seller's campus so you only meet peers within walking distance.",
+    actionLabel: "Browse by campus",
+    actionHref: "/campuses",
+  },
+  {
+    id: "buy-2",
+    category: "buying",
+    question: "How does the 'Chat Vendor on WhatsApp' button work?",
+    answer:
+      "Every product page and vendor directory card links directly to the verified vendor's WhatsApp number with a pre-filled message containing the item title, price, and product link—so you can ask questions or agree on a meetup spot immediately.",
+    actionLabel: "Browse verified stores",
+    actionHref: "/vendors",
+  },
+  {
+    id: "buy-3",
+    category: "buying",
+    question: "How do I track my order after checkout?",
+    answer:
+      "Sign in and open My Orders from the top menu. You can view real-time status milestones (Pending, Confirmed, Delivered), see your meetup location, chat the vendor on WhatsApp, or confirm receipt once you've inspected the item.",
+    actionLabel: "Go to My Orders",
+    actionHref: "/orders",
+  },
+  {
+    id: "escrow-1",
+    category: "escrow",
+    question: "How does Escrow Protection keep my money safe?",
+    answer:
+      "When you pay with Escrow Protection, your payment is held securely by Ọjà rather than sent immediately to the seller. Funds are only scheduled for vendor payout after delivery is confirmed and the 24-hour inspection window passes without an active dispute.",
+  },
+  {
+    id: "escrow-2",
+    category: "escrow",
+    question: "What is the 24-hour dispute window and how do I open a dispute?",
+    answer:
+      "After an order is marked delivered, buyers have a 24-hour inspection window. If an item is damaged, counterfeit, significantly different from the listing, or never arrived, open the order inside My Orders and click 'Open Dispute' with a clear description and photo evidence. Our admin team freezes the escrow payout and mediates a refund or resolution.",
+    actionLabel: "Open My Orders",
+    actionHref: "/orders",
+  },
+  {
+    id: "escrow-3",
+    category: "escrow",
+    question: "What happens if I don't confirm delivery within 24 hours?",
+    answer:
+      "If no dispute is raised within the 24-hour inspection window after delivery, the order automatically finalizes and the vendor's payout is queued for release. Always inspect your item promptly upon handover.",
+  },
+  {
+    id: "sell-1",
+    category: "selling",
+    question: "How do I open a student storefront on Ọjà?",
+    answer:
+      "Register as a vendor with your campus, active WhatsApp number, and student ID or business verification details. Once reviewed and approved by campus admins, you can customize your storefront template and start listing products right away.",
+    actionLabel: "Register as a vendor",
+    actionHref: "/auth/register?role=vendor",
+  },
+  {
+    id: "sell-2",
+    category: "selling",
+    question: "Can I customize how my storefront looks?",
+    answer:
+      "Yes. Inside your Vendor Dashboard under Customize Storefront, you can upload a logo and banner, choose your brand color, and switch between 4 storefront layouts: Grid, List, Showcase, and Lookbook.",
+    actionLabel: "Open Storefront Studio",
+    actionHref: "/dashboard/customize",
+  },
+  {
+    id: "sell-3",
+    category: "selling",
+    question: "How and when do vendors receive payouts?",
+    answer:
+      "Add and verify your Nigerian bank account inside Dashboard → Wallet. For escrow orders, funds become eligible for payout after the buyer confirms delivery or the 24-hour dispute window closes without an open dispute.",
+    actionLabel: "Manage Vendor Wallet",
+    actionHref: "/dashboard/wallet",
+  },
+  {
+    id: "sell-4",
+    category: "selling",
+    question: "How do Founding Vendor coupons work?",
+    answer:
+      "If you received a Founding Vendor coupon code from a Campus Ambassador or Ọjà campaign, enter it on Dashboard → Activate to unlock storefront access without paying the standard subscription fee.",
+  },
+  {
+    id: "safety-1",
+    category: "safety",
+    question: "Where should I meet a seller on campus?",
+    answer:
+      "Always meet in daylight at busy, public campus landmarks—such as the University Library steps, Student Union Building (SUB), faculty foyers, or campus cafeterias. Never send off-platform advance transfers for uninspected goods.",
+    actionLabel: "Read Campus Safety Guide",
+    actionHref: "/safety",
+  },
+  {
+    id: "safety-2",
+    category: "safety",
+    question: "How do I report a suspicious listing or vendor?",
+    answer:
+      "Use the Report option on the product or review, or submit the Support Form below with the store name, product link, and screenshots. Our moderation team investigates reports urgently and suspends fraudulent accounts.",
+  },
+  {
+    id: "safety-3",
+    category: "safety",
+    question: "I forgot my password or need to verify my email—what should I do?",
+    answer:
+      "Use the Forgot Password page to request a secure reset link to your registered email address. If you don't see the email within 2 minutes, check your spam folder or message our support team below.",
+    actionLabel: "Reset Password",
+    actionHref: "/auth/forgot-password",
+  },
+  {
+    id: "amb-1",
+    category: "ambassadors",
+    question: "How do Campus Ambassadors earn bounties?",
+    answer:
+      "Activate your profile inside the Campus Ambassador Hub to receive your referral link and downloadable QR poster. You earn direct cash bounties whenever referred student vendors qualify on your campus, and you can request payouts directly to your bank account.",
+    actionLabel: "Visit Ambassador Hub",
+    actionHref: "/ambassador",
   },
 ];
 
@@ -301,6 +451,12 @@ export const DEFAULT_SITE_CMS: SiteCmsConfig = {
     "Connecting Nigerian University Students Through a Safe, Trusted Campus Marketplace",
   about_hero_subtitle:
     "Buy, sell, and discover textbooks, gadgets, fashion, hostel essentials, and student services directly within your university community—with verified student vendors, direct WhatsApp communication, and escrow-backed safety.",
+  about_hero_image_1:
+    "https://images.unsplash.com/photo-1523240795612-9a054b0db644?w=900&q=85",
+  about_hero_image_2:
+    "https://images.unsplash.com/photo-1519389950473-47ba0277781c?w=600&q=85",
+  about_hero_caption_tag: "Nigeria",
+  about_hero_caption_text: "Peer-to-peer commerce built for campus life.",
   about_story_title: "Built From Real Campus Frustrations",
   about_story_body:
     "Ọjà Campus Market Square started with a simple observation across Nigerian universities: students constantly need affordable textbooks, gadgets, thrift fashion, hostel essentials, and campus services—yet trading relied on scattered WhatsApp statuses, risky unverified DMs, and expensive interstate delivery fees.\n\nWe built Ọjà to bring every trusted campus seller and buyer into one organized, searchable, and student-verified digital square—so whether you are shopping between lectures or building your first student brand from your hostel room, campus commerce feels effortless and safe.",
@@ -313,6 +469,8 @@ export const DEFAULT_SITE_CMS: SiteCmsConfig = {
   about_values_title: "Why Students Love Ọjà",
   about_values_subtitle:
     "Designed around the real pace, budget, and safety needs of Nigerian university life.",
+  about_values_image:
+    "https://images.unsplash.com/photo-1541339907198-e08756dedf3f?w=900&q=85",
   about_impact_title: "Building Stronger Campus Economies Across Nigeria",
   about_impact_body:
     "Every order on Ọjà keeps value inside the student community. When a student buys a laptop charger, textbook, or custom outfit from a verified peer on campus, they save money and delivery time while helping a fellow student fund their tuition, skills, and entrepreneurship journey. Through our Campus Ambassador Hub, students also earn direct cash bounties for growing safe trade in their faculties and hostels.",
@@ -328,6 +486,16 @@ export const DEFAULT_SITE_CMS: SiteCmsConfig = {
   about_cta_title: "Ready to Trade Smarter on Your Campus?",
   about_cta_subtitle:
     "Explore verified student deals, open your own campus storefront in under 3 minutes, join our WhatsApp community, or represent Ọjà as a Campus Ambassador.",
+
+  // Help & Support Center (/help)
+  help_hero_badge: "Help & Support Center",
+  help_hero_title: "How can we help you today?",
+  help_hero_subtitle:
+    "Find clear guides for buying safely on campus, escrow protection and 24-hour disputes, managing your student storefront, or reach our support team directly.",
+  help_response_time:
+    "2–4 hours for escrow/order disputes; within 24 hours for general enquiries.",
+  help_show_ticket_form: "true",
+  help_faqs_json: JSON.stringify(DEFAULT_HELP_FAQS),
 
   // Trust Bar
   trust_pillars_json: JSON.stringify(DEFAULT_TRUST_PILLARS),
@@ -436,6 +604,53 @@ export function parseTrustPillars(raw?: string | null): TrustPillar[] {
   }
 }
 
+const VALID_FAQ_CATEGORIES = new Set<HelpFaqCategory>([
+  "buying",
+  "escrow",
+  "selling",
+  "safety",
+  "ambassadors",
+]);
+
+export function parseHelpFaqs(raw?: string | null): HelpFaqItem[] {
+  if (!raw) return DEFAULT_HELP_FAQS;
+  try {
+    const parsed = JSON.parse(raw);
+    if (!Array.isArray(parsed) || parsed.length === 0) {
+      return DEFAULT_HELP_FAQS;
+    }
+    const valid = parsed
+      .filter(
+        (item: any) =>
+          item &&
+          typeof item.question === "string" &&
+          item.question.trim() &&
+          typeof item.answer === "string" &&
+          item.answer.trim()
+      )
+      .map((item: any, idx: number) => {
+        const cat = VALID_FAQ_CATEGORIES.has(item.category)
+          ? (item.category as HelpFaqCategory)
+          : "buying";
+        return {
+          id: String(item.id || `faq-${idx + 1}`),
+          category: cat,
+          question: String(item.question).trim(),
+          answer: String(item.answer).trim(),
+          actionLabel: item.actionLabel
+            ? String(item.actionLabel).trim()
+            : undefined,
+          actionHref: item.actionHref
+            ? String(item.actionHref).trim()
+            : undefined,
+        };
+      });
+    return valid.length > 0 ? valid : DEFAULT_HELP_FAQS;
+  } catch {
+    return DEFAULT_HELP_FAQS;
+  }
+}
+
 /**
  * Built-in system pages that have dedicated routes and can be overridden
  * directly from `/admin/cms/pages`.
@@ -536,6 +751,22 @@ Your passwords are cryptographically hashed using industry-standard bcrypt. We n
 ## Your Rights & Support
 
 You may update your profile details or request account removal at any time by contacting our support team.`,
+  },
+  {
+    slug: "help",
+    route: "/help",
+    title: "Help & Support Center",
+    description:
+      "Adds an optional custom notice, office hours, or extra FAQs to the live /help support page.",
+    metaTitle: "Help & Support Center | Ọjà Campus Market Square",
+    metaDescription:
+      "Get help with buying, escrow protection, 24-hour disputes, student storefronts, and campus safety on Ọjà.",
+    defaultMarkdown: `## Support Hours & Response Times
+
+Our campus support team responds to WhatsApp and email enquiries daily from **8:00 AM – 8:00 PM WAT**.
+
+- **Order & Escrow Disputes:** Prioritized within 2–4 hours when submitted with your Order Number.
+- **Vendor Verification:** Reviewed within 24 hours after uploading valid campus credentials.`,
   },
   {
     slug: "vendor-guidelines",

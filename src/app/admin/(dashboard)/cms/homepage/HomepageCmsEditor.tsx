@@ -36,14 +36,18 @@ import { SiteLogo } from "@/components/common/SiteLogo";
 import { FlashSaleCountdown } from "@/components/marketplace/FlashSaleCountdown";
 import { DEFAULT_SITE_LOGO_URL } from "@/lib/branding";
 import {
+  DEFAULT_HELP_FAQS,
   DEFAULT_SHOP_HERO_SLIDES,
   DEFAULT_SITE_CMS,
   DEFAULT_TRUST_PILLARS,
   isCmsFlagEnabled,
   mergeSiteCms,
   parseBullets,
+  parseHelpFaqs,
   parseShopHeroSlides,
   parseTrustPillars,
+  type HelpFaqCategory,
+  type HelpFaqItem,
   type ShopHeroSlide,
   type SiteCmsConfig,
   type TrustPillar,
@@ -96,6 +100,9 @@ export function HomepageCmsEditor({ initialSettings }: Props) {
   const [trustPillars, setTrustPillars] = useState<TrustPillar[]>(() =>
     parseTrustPillars(initialMerged.trust_pillars_json)
   );
+  const [helpFaqs, setHelpFaqs] = useState<HelpFaqItem[]>(() =>
+    parseHelpFaqs(initialMerged.help_faqs_json)
+  );
 
   const [previewDevice, setPreviewDevice] = useState<"desktop" | "mobile">(
     "desktop"
@@ -112,6 +119,9 @@ export function HomepageCmsEditor({ initialSettings }: Props) {
     null
   );
   const [uploadingFounderPhoto, setUploadingFounderPhoto] = useState(false);
+  const [uploadingAboutImg, setUploadingAboutImg] = useState<string | null>(
+    null
+  );
   const logoInputRef = useRef<HTMLInputElement | null>(null);
 
   const updateField = <K extends keyof SiteCmsConfig>(
@@ -257,11 +267,80 @@ export function HomepageCmsEditor({ initialSettings }: Props) {
     }
   };
 
+  const handleAboutImageUpload = async (
+    key: "about_hero_image_1" | "about_hero_image_2" | "about_values_image",
+    file: File
+  ) => {
+    if (!file.type.startsWith("image/")) return;
+    setUploadingAboutImg(key);
+    try {
+      const fd = new FormData();
+      fd.append("file", file);
+      const res = await fetch("/api/upload", { method: "POST", body: fd });
+      const data = await res.json();
+      if (res.ok && data?.url) {
+        updateField(key, data.url);
+      }
+    } catch (err) {
+      console.error("About photo upload failed:", err);
+    } finally {
+      setUploadingAboutImg(null);
+    }
+  };
+
+  const updateHelpFaq = (idx: number, patch: Partial<HelpFaqItem>) => {
+    setHelpFaqs((prev) => {
+      const next = prev.map((item, i) =>
+        i === idx ? { ...item, ...patch } : item
+      );
+      setFormData((f) => ({
+        ...f,
+        help_faqs_json: JSON.stringify(next),
+      }));
+      return next;
+    });
+    setHasChanges(true);
+    setSuccess(false);
+  };
+
+  const addHelpFaq = () => {
+    setHelpFaqs((prev) => {
+      const next: HelpFaqItem[] = [
+        ...prev,
+        {
+          id: `faq-${Date.now()}`,
+          category: "buying",
+          question: "New Frequently Asked Question",
+          answer: "Provide a clear, helpful answer for students or vendors.",
+        },
+      ];
+      setFormData((f) => ({
+        ...f,
+        help_faqs_json: JSON.stringify(next),
+      }));
+      return next;
+    });
+    setHasChanges(true);
+  };
+
+  const removeHelpFaq = (idx: number) => {
+    setHelpFaqs((prev) => {
+      const next = prev.filter((_, i) => i !== idx);
+      setFormData((f) => ({
+        ...f,
+        help_faqs_json: JSON.stringify(next),
+      }));
+      return next;
+    });
+    setHasChanges(true);
+  };
+
   const handleReset = () => {
     if (!confirm("Reset all CMS fields to their built-in defaults?")) return;
     setFormData({ ...DEFAULT_SITE_CMS });
     setShopSlides([...DEFAULT_SHOP_HERO_SLIDES]);
     setTrustPillars([...DEFAULT_TRUST_PILLARS]);
+    setHelpFaqs([...DEFAULT_HELP_FAQS]);
     setHasChanges(true);
     setSuccess(false);
   };
@@ -276,6 +355,7 @@ export function HomepageCmsEditor({ initialSettings }: Props) {
       ...formData,
       shop_hero_slides_json: JSON.stringify(shopSlides),
       trust_pillars_json: JSON.stringify(trustPillars),
+      help_faqs_json: JSON.stringify(helpFaqs),
     };
 
     try {
@@ -310,7 +390,7 @@ export function HomepageCmsEditor({ initialSettings }: Props) {
     { id: "branding", label: "Branding, SEO & Top Bar", icon: Globe },
     { id: "homepage", label: "Homepage Hero & Layout", icon: Sparkles },
     { id: "promos", label: "Promos & Banners", icon: Flame },
-    { id: "pages", label: "Shop, Vendors & Campuses", icon: Store },
+    { id: "pages", label: "Shop, Vendors, About & Help", icon: Store },
     { id: "footer", label: "Footer, WhatsApp & Trust", icon: MessageCircle },
   ];
 
@@ -333,6 +413,7 @@ export function HomepageCmsEditor({ initialSettings }: Props) {
             { label: "Vendors", href: "/vendors" },
             { label: "Campuses", href: "/campuses" },
             { label: "About", href: "/about" },
+            { label: "Help", href: "/help" },
           ].map((route) => (
             <Link
               key={route.href}
@@ -2118,6 +2199,99 @@ export function HomepageCmsEditor({ initialSettings }: Props) {
                 </div>
               </div>
 
+              {/* Editorial Photos & Hero Caption */}
+              <div className="p-4 rounded-xl bg-neutral-950 border border-neutral-800 space-y-3">
+                <div>
+                  <h4 className="text-xs font-bold text-white">
+                    About Page Editorial Photos &amp; Hero Caption
+                  </h4>
+                  <p className="text-[11px] text-neutral-400">
+                    Customize the 3 campus photographs and dark caption tile displayed on the redesigned About Us page.
+                  </p>
+                </div>
+
+                <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
+                  {(
+                    [
+                      {
+                        key: "about_hero_image_1",
+                        label: "Hero Primary Photo (Left)",
+                      },
+                      {
+                        key: "about_hero_image_2",
+                        label: "Hero Secondary Photo (Top-Right)",
+                      },
+                      {
+                        key: "about_values_image",
+                        label: "Why Choose Ọjà Photo",
+                      },
+                    ] as const
+                  ).map((imgField) => (
+                    <div key={imgField.key} className="space-y-1.5">
+                      <label className="text-[11px] font-semibold text-neutral-400 block">
+                        {imgField.label}
+                      </label>
+                      <div className="flex items-center gap-1.5">
+                        <input
+                          type="text"
+                          value={formData[imgField.key]}
+                          onChange={(e) =>
+                            updateField(imgField.key, e.target.value)
+                          }
+                          className="flex-1 min-w-0 px-2.5 py-1.5 bg-neutral-900 border border-neutral-700 rounded-lg text-xs text-white font-mono focus:outline-none focus:border-emerald-500"
+                        />
+                        <label className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-neutral-800 hover:bg-neutral-700 text-[11px] font-semibold text-neutral-200 cursor-pointer shrink-0">
+                          {uploadingAboutImg === imgField.key ? (
+                            <Loader2 className="w-3.5 h-3.5 animate-spin" />
+                          ) : (
+                            <UploadCloud className="w-3.5 h-3.5" />
+                          )}
+                          <span>Upload</span>
+                          <input
+                            type="file"
+                            accept="image/*"
+                            className="hidden"
+                            onChange={(e) => {
+                              const f = e.target.files?.[0];
+                              if (f) handleAboutImageUpload(imgField.key, f);
+                            }}
+                          />
+                        </label>
+                      </div>
+                    </div>
+                  ))}
+                </div>
+
+                <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-1">
+                  <div>
+                    <label className="text-[11px] font-semibold text-neutral-400 block mb-1">
+                      Hero Dark Tile Tag
+                    </label>
+                    <input
+                      type="text"
+                      value={formData.about_hero_caption_tag}
+                      onChange={(e) =>
+                        updateField("about_hero_caption_tag", e.target.value)
+                      }
+                      className="w-full px-3 py-1.5 bg-neutral-900 border border-neutral-700 rounded-lg text-xs text-white focus:outline-none focus:border-emerald-500"
+                    />
+                  </div>
+                  <div className="sm:col-span-2">
+                    <label className="text-[11px] font-semibold text-neutral-400 block mb-1">
+                      Hero Dark Tile Caption
+                    </label>
+                    <input
+                      type="text"
+                      value={formData.about_hero_caption_text}
+                      onChange={(e) =>
+                        updateField("about_hero_caption_text", e.target.value)
+                      }
+                      className="w-full px-3 py-1.5 bg-neutral-900 border border-neutral-700 rounded-lg text-xs text-white focus:outline-none focus:border-emerald-500"
+                    />
+                  </div>
+                </div>
+              </div>
+
               {/* Bottom CTA */}
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2 border-t border-neutral-800">
                 <div>
@@ -2145,6 +2319,209 @@ export function HomepageCmsEditor({ initialSettings }: Props) {
                     }
                     className="w-full px-3.5 py-2 bg-neutral-950 border border-neutral-700 rounded-xl text-xs text-white focus:outline-none focus:border-emerald-500"
                   />
+                </div>
+              </div>
+            </div>
+
+            {/* 4D. HELP & SUPPORT CENTER (/help) */}
+            <div className="p-5 rounded-2xl bg-neutral-900 border border-neutral-800 space-y-5">
+              <div className="flex flex-wrap items-center justify-between gap-3">
+                <div>
+                  <h3 className="text-sm font-bold text-white flex items-center gap-2">
+                    <ShieldCheck className="w-4 h-4 text-emerald-400" />
+                    Help &amp; Support Center (`/help`)
+                  </h3>
+                  <p className="text-[11px] text-neutral-400">
+                    Controls the Help Center hero, support response SLA, ticket form toggle, and all searchable FAQs. Add an optional banner notice via Content Pages → <code>/help</code>.
+                  </p>
+                </div>
+                <div className="flex items-center gap-4">
+                  <ToggleSwitch
+                    checked={isCmsFlagEnabled(
+                      formData.help_show_ticket_form,
+                      true
+                    )}
+                    onChange={(v) => updateFlag("help_show_ticket_form", v)}
+                    label="Show Ticket Form"
+                  />
+                  <Link
+                    href="/help"
+                    target="_blank"
+                    className="text-[11px] text-emerald-400 hover:underline flex items-center gap-1"
+                  >
+                    View Live <ExternalLink className="w-3 h-3" />
+                  </Link>
+                </div>
+              </div>
+
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div>
+                  <label className="text-xs font-semibold text-neutral-300 block mb-1">
+                    Help Hero Eyebrow
+                  </label>
+                  <input
+                    type="text"
+                    value={formData.help_hero_badge}
+                    onChange={(e) =>
+                      updateField("help_hero_badge", e.target.value)
+                    }
+                    className="w-full px-3.5 py-2 bg-neutral-950 border border-neutral-700 rounded-xl text-xs text-white focus:outline-none focus:border-emerald-500"
+                  />
+                </div>
+                <div>
+                  <label className="text-xs font-semibold text-neutral-300 block mb-1">
+                    Help Hero Headline
+                  </label>
+                  <input
+                    type="text"
+                    value={formData.help_hero_title}
+                    onChange={(e) =>
+                      updateField("help_hero_title", e.target.value)
+                    }
+                    className="w-full px-3.5 py-2 bg-neutral-950 border border-neutral-700 rounded-xl text-xs text-white font-bold focus:outline-none focus:border-emerald-500"
+                  />
+                </div>
+                <div className="sm:col-span-2">
+                  <label className="text-xs font-semibold text-neutral-300 block mb-1">
+                    Help Hero Subtitle
+                  </label>
+                  <textarea
+                    rows={2}
+                    value={formData.help_hero_subtitle}
+                    onChange={(e) =>
+                      updateField("help_hero_subtitle", e.target.value)
+                    }
+                    className="w-full px-3.5 py-2 bg-neutral-950 border border-neutral-700 rounded-xl text-xs text-white focus:outline-none focus:border-emerald-500"
+                  />
+                </div>
+                <div className="sm:col-span-2">
+                  <label className="text-xs font-semibold text-neutral-300 block mb-1">
+                    Typical Support Response Time Note
+                  </label>
+                  <input
+                    type="text"
+                    value={formData.help_response_time}
+                    onChange={(e) =>
+                      updateField("help_response_time", e.target.value)
+                    }
+                    className="w-full px-3.5 py-2 bg-neutral-950 border border-neutral-700 rounded-xl text-xs text-white focus:outline-none focus:border-emerald-500"
+                  />
+                </div>
+              </div>
+
+              {/* Interactive FAQ Manager */}
+              <div className="space-y-3 pt-3 border-t border-neutral-800">
+                <div className="flex flex-wrap items-center justify-between gap-2">
+                  <span className="text-xs font-bold text-neutral-200">
+                    Help Center FAQs ({helpFaqs.length})
+                  </span>
+                  <div className="flex items-center gap-2">
+                    <Button
+                      type="button"
+                      size="sm"
+                      variant="outline"
+                      onClick={() => {
+                        setHelpFaqs([...DEFAULT_HELP_FAQS]);
+                        updateField(
+                          "help_faqs_json",
+                          JSON.stringify(DEFAULT_HELP_FAQS)
+                        );
+                      }}
+                      className="text-xs text-neutral-300 border-neutral-700 hover:bg-neutral-800 rounded-xl gap-1"
+                    >
+                      <RotateCcw className="w-3 h-3" /> Reset FAQs
+                    </Button>
+                    <Button
+                      type="button"
+                      size="sm"
+                      onClick={addHelpFaq}
+                      className="bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold gap-1 rounded-xl"
+                    >
+                      <Plus className="w-3.5 h-3.5" /> Add FAQ
+                    </Button>
+                  </div>
+                </div>
+
+                <div className="space-y-3 max-h-[540px] overflow-y-auto pr-1">
+                  {helpFaqs.map((faq, idx) => (
+                    <div
+                      key={faq.id || idx}
+                      className="p-4 rounded-xl bg-neutral-950 border border-neutral-800 space-y-2.5"
+                    >
+                      <div className="flex flex-wrap items-center justify-between gap-2">
+                        <div className="flex items-center gap-2">
+                          <span className="text-[11px] font-bold text-emerald-400">
+                            FAQ #{idx + 1}
+                          </span>
+                          <select
+                            value={faq.category}
+                            onChange={(e) =>
+                              updateHelpFaq(idx, {
+                                category: e.target.value as HelpFaqCategory,
+                              })
+                            }
+                            className="px-2.5 py-1 bg-neutral-900 border border-neutral-700 rounded-lg text-[11px] text-white focus:outline-none focus:border-emerald-500"
+                          >
+                            <option value="buying">Buying &amp; Orders</option>
+                            <option value="escrow">Escrow &amp; Disputes</option>
+                            <option value="selling">Selling &amp; Storefronts</option>
+                            <option value="safety">Safety &amp; Accounts</option>
+                            <option value="ambassadors">Ambassadors</option>
+                          </select>
+                        </div>
+                        <button
+                          type="button"
+                          onClick={() => removeHelpFaq(idx)}
+                          className="text-xs text-neutral-400 hover:text-rose-400 inline-flex items-center gap-1"
+                        >
+                          <Trash2 className="w-3.5 h-3.5" /> Remove
+                        </button>
+                      </div>
+
+                      <input
+                        type="text"
+                        value={faq.question}
+                        onChange={(e) =>
+                          updateHelpFaq(idx, { question: e.target.value })
+                        }
+                        placeholder="Question"
+                        className="w-full px-3 py-1.5 bg-neutral-900 border border-neutral-700 rounded-lg text-xs text-white font-bold focus:outline-none focus:border-emerald-500"
+                      />
+                      <textarea
+                        rows={2}
+                        value={faq.answer}
+                        onChange={(e) =>
+                          updateHelpFaq(idx, { answer: e.target.value })
+                        }
+                        placeholder="Answer"
+                        className="w-full px-3 py-1.5 bg-neutral-900 border border-neutral-700 rounded-lg text-xs text-white focus:outline-none focus:border-emerald-500"
+                      />
+                      <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                        <input
+                          type="text"
+                          value={faq.actionLabel || ""}
+                          onChange={(e) =>
+                            updateHelpFaq(idx, {
+                              actionLabel: e.target.value || undefined,
+                            })
+                          }
+                          placeholder="Optional link label (e.g. Open My Orders)"
+                          className="w-full px-3 py-1.5 bg-neutral-900 border border-neutral-700 rounded-lg text-[11px] text-white focus:outline-none focus:border-emerald-500"
+                        />
+                        <input
+                          type="text"
+                          value={faq.actionHref || ""}
+                          onChange={(e) =>
+                            updateHelpFaq(idx, {
+                              actionHref: e.target.value || undefined,
+                            })
+                          }
+                          placeholder="Optional link path (e.g. /orders)"
+                          className="w-full px-3 py-1.5 bg-neutral-900 border border-neutral-700 rounded-lg text-[11px] text-white font-mono focus:outline-none focus:border-emerald-500"
+                        />
+                      </div>
+                    </div>
+                  ))}
                 </div>
               </div>
             </div>

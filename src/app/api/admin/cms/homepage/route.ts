@@ -78,6 +78,7 @@ export async function POST(request: Request) {
     revalidatePath("/vendors");
     revalidatePath("/campuses");
     revalidatePath("/about");
+    revalidatePath("/help");
     revalidatePath("/safety");
 
     return NextResponse.json({ success: true, updatedCount: updates.length });

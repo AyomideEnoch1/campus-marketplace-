@@ -1,37 +1,25 @@
 import Link from "next/link";
 import type { Metadata } from "next";
 import {
-  ShoppingCart,
-  ShieldCheck,
   ShoppingBag,
-  Truck,
-  Sparkles,
-  Target,
-  Compass,
-  CheckCircle2,
-  MapPin,
   Store,
   Search,
   Lock,
-  Users,
   Award,
-  ArrowRight,
-  Flag,
-  FileCheck2,
-  KeyRound,
-  HeartHandshake,
-  GraduationCap,
+  ArrowUpRight,
+  ShieldCheck,
+  Check,
+  Minus,
 } from "lucide-react";
-import { Button } from "@/components/ui/button";
-import { TrustBar } from "@/components/marketplace/TrustBar";
 import { WhatsAppIcon } from "@/components/icons/WhatsAppIcon";
 import { CmsMarkdownRenderer } from "@/components/cms/CmsMarkdownRenderer";
+import { AboutHowItWorksTabs } from "@/components/about/AboutHowItWorksTabs";
 import {
   getCachedCmsPageBySlug,
   getCachedSiteCms,
   getCachedSiteLiveStats,
 } from "@/lib/db/queries";
-import { isCmsFlagEnabled, parseTrustPillars } from "@/lib/cms";
+import { isCmsFlagEnabled } from "@/lib/cms";
 
 export const revalidate = 120;
 
@@ -55,7 +43,6 @@ export default async function AboutPage() {
     getCachedSiteLiveStats(),
   ]);
 
-  const trustPillars = parseTrustPillars(cms.trust_pillars_json);
   const showCommunity = isCmsFlagEnabled(cms.community_banner_enabled, true);
   const showTeam = isCmsFlagEnabled(cms.about_show_team, true);
   const storyParagraphs = cms.about_story_body
@@ -88,95 +75,95 @@ export default async function AboutPage() {
 
   const offerings = [
     {
+      index: "01",
       icon: ShoppingBag,
-      tone: "bg-emerald-50 text-emerald-600 border-emerald-100",
       title: "Student-to-Student Marketplace",
-      desc: "Buy and sell textbooks, laptops, smartphones, thrift fashion, hostel essentials, and everyday student services right inside your university.",
+      desc: "Textbooks, laptops, phones, thrift streetwear, hostel appliances, and everyday campus services in one organized catalog.",
     },
     {
+      index: "02",
       icon: Store,
-      tone: "bg-blue-50 text-blue-600 border-blue-100",
       title: "Verified Campus Storefronts",
-      desc: "Student entrepreneurs get their own customizable store link with 4 layout templates (Grid, List, Showcase, Lookbook) and brand colors.",
+      desc: "Student entrepreneurs launch a custom store link with 4 layout templates—Grid, List, Showcase, and Lookbook—plus custom branding.",
     },
     {
+      index: "03",
       icon: Search,
-      tone: "bg-purple-50 text-purple-600 border-purple-100",
       title: "Smart Campus Discovery",
-      desc: "Filter products by university, category, item condition, and price range—or browse live Trending Campus Drops updated from real student interest.",
+      desc: "Filter listings by university, category, condition, and budget, or explore Trending Campus Drops ranked from live student demand.",
     },
     {
+      index: "04",
       icon: WhatsAppIcon,
-      tone: "bg-emerald-50 text-[#1ea851] border-emerald-100",
-      title: "Direct WhatsApp Communication",
-      desc: "Connect directly with verified vendors on WhatsApp in one tap—with the item title, price, and link pre-filled for fast negotiation.",
+      title: "Direct WhatsApp Ordering",
+      desc: "Message verified vendors directly on WhatsApp in one tap, with product name, price, and link pre-filled for fast negotiation.",
     },
     {
+      index: "05",
       icon: Lock,
-      tone: "bg-amber-50 text-amber-600 border-amber-100",
       title: "Escrow & 24-Hour Dispute Window",
-      desc: "Pay confidently with escrow holding funds until delivery confirmation, backed by a structured 24-hour inspection and dispute window.",
+      desc: "Online payments are held securely until delivery confirmation, giving buyers a 24-hour inspection window to confirm or raise a dispute.",
     },
     {
+      index: "06",
       icon: Award,
-      tone: "bg-rose-50 text-rose-600 border-rose-100",
-      title: "Campus Ambassador Opportunities",
-      desc: "Students can join the Ambassador Hub, share custom QR flyers around hostels and faculties, and earn direct cash bounties on referrals.",
+      title: "Campus Ambassador Program",
+      desc: "Students earn direct cash bounties by onboarding peers and vendors with custom QR flyers and live referral tracking.",
     },
   ];
 
   const whyChooseBenefits = [
     {
-      title: "Campus-Focused Marketplace",
-      desc: "Built around Nigerian university campuses so buyers and sellers are within walking distance.",
+      title: "Campus-Focused",
+      desc: "Built around Nigerian university communities so buyers and sellers are within walking distance.",
     },
     {
-      title: "Built for Nigerian Students",
-      desc: "Naira pricing, student-friendly deals, and campus pickup hubs tailored to hostel and faculty life.",
+      title: "Student-Friendly Pricing",
+      desc: "Naira pricing, peer-to-peer deals, and zero interstate courier markups for items two hostels away.",
     },
     {
-      title: "Affordable Products & Services",
-      desc: "Skip interstate shipping markups and discover fair peer-to-peer deals and clearance drops.",
+      title: "Built for Student Brands",
+      desc: "Equips student creatives, thrifters, and tech vendors with a real online storefront and payout wallet.",
     },
     {
-      title: "Supports Student Entrepreneurs",
-      desc: "Gives student creatives, thrifters, and tech vendors a real online storefront and wallet dashboard.",
+      title: "Fast, Frictionless Flow",
+      desc: "Browse by campus, save wishlists, track orders in real time, and chat sellers on WhatsApp in seconds.",
     },
     {
-      title: "Fast, Easy-to-Use Platform",
-      desc: "Browse by campus, save wishlists, track orders live, and chat vendors on WhatsApp in seconds.",
+      title: "Verified & Moderated",
+      desc: "Admin vendor review, verified-buyer-only reviews, and active moderation deter scams and fake listings.",
     },
     {
-      title: "Trusted & Moderated Community",
-      desc: "Student ID reviews, verified buyer ratings, and active admin moderation protect every transaction.",
+      title: "Safe Campus Handovers",
+      desc: "Every university hub recommends daylight public meetup spots like the Library quad, SUB, and faculty foyers.",
     },
   ];
 
   const trustMeasures = [
     {
-      icon: FileCheck2,
-      title: "Verified Seller Process",
-      desc: "New vendors submit campus details and student or business verification documents for admin review before going live.",
+      index: "01",
+      title: "Verified Seller Review",
+      desc: "New vendors submit their campus details along with student ID or business verification documents for admin review before their storefront goes live.",
     },
     {
-      icon: ShieldCheck,
-      title: "Escrow & 24h Dispute Protection",
-      desc: "Online escrow payments stay safeguarded until delivery confirmation, with a 24-hour window to inspect goods or raise a dispute.",
+      index: "02",
+      title: "Escrow Protection & 24-Hour Dispute Window",
+      desc: "Escrow payments remain protected until delivery is confirmed. Buyers have a structured 24-hour window after delivery to inspect items or open an admin-mediated dispute.",
     },
     {
-      icon: MapPin,
-      title: "Safe Campus Meetup Points",
-      desc: "Every campus has recommended daylight pickup spots (Library quad, SUB, faculty foyers) for stress-free, transparent handovers.",
+      index: "03",
+      title: "Designated Campus Meetup Points",
+      desc: "We encourage daylight in-person handovers at busy, well-known university landmarks—such as the Library quad, Student Union Building, or faculty foyers.",
     },
     {
-      icon: Flag,
-      title: "Moderation, Reviews & Reporting",
-      desc: "Only verified buyers can leave product reviews, and suspicious listings or accounts can be reported directly to campus admins.",
+      index: "04",
+      title: "Community Guidelines, Reviews & Reporting",
+      desc: "Only verified buyers can post product reviews. Contraband, counterfeit goods, and deceptive listings are strictly prohibited and can be flagged directly to campus admins.",
     },
     {
-      icon: KeyRound,
-      title: "Privacy & Security Commitment",
-      desc: "Account passwords are encrypted with bcrypt, and we never sell student contact details or share personal data with unauthorized third parties.",
+      index: "05",
+      title: "Privacy & Account Security",
+      desc: "Passwords are encrypted with industry-standard bcrypt hashing, and we never sell student contact details or share personal data with unauthorized third parties.",
     },
   ];
 
@@ -188,201 +175,71 @@ export default async function AboutPage() {
     .join("");
 
   return (
-    <div className="min-h-screen bg-white">
+    <div className="min-h-screen bg-white text-neutral-900 font-sans">
       {/* ========================================================= */}
-      {/* 1. HERO SECTION                                           */}
+      {/* 1. EDITORIAL SPLIT HERO                                   */}
       {/* ========================================================= */}
-      <section className="relative overflow-hidden bg-gradient-to-b from-emerald-50/70 via-white to-white pt-12 pb-14 sm:pt-16 sm:pb-16 px-4 border-b border-neutral-100">
-        <div className="absolute -top-24 right-0 w-96 h-96 bg-emerald-200/30 rounded-full blur-3xl pointer-events-none" />
-        <div className="absolute -bottom-24 left-0 w-80 h-80 bg-teal-100/40 rounded-full blur-3xl pointer-events-none" />
-
-        <div className="container mx-auto max-w-4xl text-center space-y-5 relative z-10">
-          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-emerald-100/80 text-emerald-800 border border-emerald-200/80 text-xs font-extrabold tracking-wide">
-            <Sparkles className="w-3.5 h-3.5 text-emerald-600" />
-            <span>{cms.about_hero_badge}</span>
-          </div>
-
-          <h1 className="text-3xl sm:text-5xl font-black text-neutral-950 tracking-tight leading-[1.12]">
-            {cms.about_hero_title}
-          </h1>
-
-          <p className="text-sm sm:text-lg text-neutral-600 leading-relaxed max-w-2xl mx-auto">
-            {cms.about_hero_subtitle}
-          </p>
-
-          <div className="flex flex-wrap items-center justify-center gap-3 pt-2">
-            <Link href="/shop">
-              <Button
-                size="lg"
-                className="rounded-full bg-emerald-600 hover:bg-emerald-700 text-white font-bold px-6 text-xs sm:text-sm shadow-md shadow-emerald-600/20 gap-1.5"
-              >
-                <span>Browse Marketplace</span>
-                <ArrowRight className="w-4 h-4" />
-              </Button>
-            </Link>
-            <Link href="/auth/register?role=vendor">
-              <Button
-                size="lg"
-                variant="outline"
-                className="rounded-full border-neutral-300 hover:border-emerald-600 text-neutral-900 hover:text-emerald-800 bg-white font-bold px-6 text-xs sm:text-sm"
-              >
-                Start Selling on Campus
-              </Button>
-            </Link>
-            <Link href="/campuses">
-              <Button
-                size="lg"
-                variant="outline"
-                className="rounded-full border-neutral-200 hover:border-neutral-400 text-neutral-700 bg-neutral-50 font-semibold px-5 text-xs sm:text-sm"
-              >
-                Find Your Campus
-              </Button>
-            </Link>
-          </div>
-        </div>
-      </section>
-
-      {/* ========================================================= */}
-      {/* 2. LIVE PLATFORM STATISTICS / ACHIEVEMENTS                */}
-      {/* ========================================================= */}
-      <div className="container mx-auto px-4 -mt-6 relative z-20">
-        <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-4 p-6 sm:p-8 rounded-3xl bg-neutral-900 text-white shadow-xl border border-neutral-800">
-          {stats.map((s, i) => (
-            <div
-              key={i}
-              className={`text-center space-y-1 ${
-                i === stats.length - 1 ? "col-span-2 sm:col-span-1" : ""
-              }`}
-            >
-              <p className="text-2xl sm:text-3xl md:text-4xl font-black text-emerald-400 tracking-tight">
-                {s.value}
+      <section className="border-b border-neutral-200 bg-white">
+        <div className="container mx-auto max-w-6xl px-4 sm:px-6 py-10 sm:py-16 lg:py-24">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 sm:gap-10 lg:gap-12 items-center">
+            {/* Left Copy */}
+            <div className="lg:col-span-7 space-y-5 sm:space-y-6">
+              <p className="text-[11px] sm:text-xs uppercase tracking-[0.14em] text-emerald-700 font-bold">
+                {cms.about_hero_badge}
               </p>
-              <p className="text-[11px] sm:text-xs text-neutral-300 font-medium">
-                {s.label}
+
+              <h1 className="text-3xl sm:text-4xl md:text-5xl lg:text-[52px] font-extrabold text-neutral-950 tracking-tight leading-[1.08]">
+                {cms.about_hero_title}
+              </h1>
+
+              <p className="text-sm sm:text-base lg:text-lg text-neutral-600 leading-relaxed max-w-xl">
+                {cms.about_hero_subtitle}
               </p>
-            </div>
-          ))}
-        </div>
-      </div>
 
-      {/* ========================================================= */}
-      {/* 3. OUR STORY                                              */}
-      {/* ========================================================= */}
-      <section className="py-16 container mx-auto px-4">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center max-w-6xl mx-auto">
-          <div className="lg:col-span-7 space-y-4">
-            <span className="inline-flex items-center gap-1.5 text-xs font-extrabold uppercase tracking-wider text-emerald-700">
-              <GraduationCap className="w-4 h-4" />
-              <span>Our Story</span>
-            </span>
-            <h2 className="text-2xl sm:text-4xl font-black text-neutral-950 tracking-tight leading-tight">
-              {cms.about_story_title}
-            </h2>
-            <div className="space-y-3.5 text-sm sm:text-base text-neutral-600 leading-relaxed">
-              {storyParagraphs.map((para, idx) => (
-                <p key={idx}>{para}</p>
-              ))}
-            </div>
-          </div>
-
-          {/* Before vs With Ọjà visual card */}
-          <div className="lg:col-span-5">
-            <div className="rounded-3xl bg-neutral-50 border border-neutral-200/80 p-6 sm:p-7 space-y-5 shadow-xs">
-              <div className="space-y-2.5">
-                <p className="text-[11px] font-extrabold uppercase tracking-wider text-rose-600">
-                  The Old Way on Campus
-                </p>
-                <ul className="space-y-2 text-xs sm:text-sm text-neutral-600">
-                  <li className="flex items-start gap-2">
-                    <span className="text-rose-500 font-bold mt-0.5">&times;</span>
-                    <span>Scrolling endless WhatsApp statuses hoping to find a seller</span>
-                  </li>
-                  <li className="flex items-start gap-2">
-                    <span className="text-rose-500 font-bold mt-0.5">&times;</span>
-                    <span>Paying upfront to unverified strangers with zero protection</span>
-                  </li>
-                  <li className="flex items-start gap-2">
-                    <span className="text-rose-500 font-bold mt-0.5">&times;</span>
-                    <span>Expensive off-campus dispatch fees for items sold two hostels away</span>
-                  </li>
-                </ul>
-              </div>
-
-              <div className="border-t border-neutral-200 pt-5 space-y-2.5">
-                <p className="text-[11px] font-extrabold uppercase tracking-wider text-emerald-700">
-                  The Ọjà Campus Market Square Way
-                </p>
-                <ul className="space-y-2 text-xs sm:text-sm text-neutral-800 font-medium">
-                  <li className="flex items-start gap-2">
-                    <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0 mt-0.5" />
-                    <span>Searchable catalog filtered by your university, category &amp; budget</span>
-                  </li>
-                  <li className="flex items-start gap-2">
-                    <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0 mt-0.5" />
-                    <span>Admin-verified student stores, escrow protection &amp; 24h dispute window</span>
-                  </li>
-                  <li className="flex items-start gap-2">
-                    <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0 mt-0.5" />
-                    <span>Direct WhatsApp chat &amp; safe daylight campus pickup hubs</span>
-                  </li>
-                </ul>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* Optional Extended CMS Editorial Story (if customized in /admin/cms/pages -> "about") */}
-      {cmsPage?.content && (
-        <section className="pb-12 container mx-auto px-4">
-          <div className="max-w-4xl mx-auto p-6 sm:p-10 rounded-3xl bg-neutral-50 border border-neutral-200/80 shadow-xs space-y-4">
-            <h2 className="text-xl sm:text-2xl font-extrabold text-neutral-950 tracking-tight">
-              {cmsPage.title}
-            </h2>
-            <CmsMarkdownRenderer content={cmsPage.content} />
-          </div>
-        </section>
-      )}
-
-      {/* ========================================================= */}
-      {/* 4. OUR MISSION & VISION FOR THE FUTURE                    */}
-      {/* ========================================================= */}
-      <section className="py-12 bg-neutral-50/70 border-y border-neutral-100">
-        <div className="container mx-auto px-4 max-w-6xl">
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-            {/* Mission */}
-            <div className="p-7 sm:p-9 rounded-3xl bg-white border border-emerald-200/70 shadow-xs space-y-4">
-              <div className="w-12 h-12 rounded-2xl bg-emerald-50 border border-emerald-100 text-emerald-600 flex items-center justify-center">
-                <Target className="w-6 h-6" />
-              </div>
-              <div className="space-y-2">
-                <span className="text-[11px] font-extrabold uppercase tracking-wider text-emerald-700">
-                  Purpose &amp; Today
-                </span>
-                <h2 className="text-xl sm:text-2xl font-black text-neutral-950">
-                  {cms.about_mission_title}
-                </h2>
-                <p className="text-sm text-neutral-600 leading-relaxed">
-                  {cms.about_mission_body}
-                </p>
+              <div className="flex flex-col sm:flex-row flex-wrap items-stretch sm:items-center gap-3 pt-1">
+                <Link
+                  href="/shop"
+                  className="inline-flex items-center justify-center gap-2 px-6 py-3 bg-neutral-950 hover:bg-neutral-800 text-white text-xs sm:text-sm font-semibold transition-colors"
+                >
+                  <span>Browse Marketplace</span>
+                  <ArrowUpRight className="w-4 h-4" />
+                </Link>
+                <Link
+                  href="/auth/register?role=vendor"
+                  className="inline-flex items-center justify-center gap-2 px-6 py-3 bg-white hover:bg-neutral-50 text-neutral-950 border border-neutral-300 hover:border-neutral-950 text-xs sm:text-sm font-semibold transition-colors"
+                >
+                  <span>Start Selling on Campus</span>
+                </Link>
               </div>
             </div>
 
-            {/* Future Vision */}
-            <div className="p-7 sm:p-9 rounded-3xl bg-gradient-to-br from-neutral-900 via-neutral-900 to-emerald-950 text-white border border-neutral-800 shadow-lg space-y-4">
-              <div className="w-12 h-12 rounded-2xl bg-emerald-500/20 border border-emerald-500/30 text-emerald-300 flex items-center justify-center">
-                <Compass className="w-6 h-6" />
-              </div>
-              <div className="space-y-2">
-                <span className="text-[11px] font-extrabold uppercase tracking-wider text-emerald-400">
-                  Where We&apos;re Headed
-                </span>
-                <h2 className="text-xl sm:text-2xl font-black text-white">
-                  {cms.about_vision_title}
-                </h2>
-                <p className="text-sm text-neutral-300 leading-relaxed">
-                  {cms.about_vision_body}
-                </p>
+            {/* Right Editorial Photography */}
+            <div className="lg:col-span-5">
+              <div className="grid grid-cols-12 gap-2.5 sm:gap-3">
+                <div className="col-span-7 sm:col-span-8 relative aspect-[4/5] overflow-hidden bg-neutral-100 border border-neutral-200">
+                  <img
+                    src={cms.about_hero_image_1}
+                    alt="University students collaborating on campus"
+                    className="w-full h-full object-cover"
+                  />
+                </div>
+                <div className="col-span-5 sm:col-span-4 flex flex-col gap-2.5 sm:gap-3">
+                  <div className="relative flex-1 min-h-[110px] sm:min-h-[140px] overflow-hidden bg-neutral-100 border border-neutral-200">
+                    <img
+                      src={cms.about_hero_image_2}
+                      alt="Student entrepreneur managing digital store"
+                      className="w-full h-full object-cover"
+                    />
+                  </div>
+                  <div className="p-3.5 sm:p-4 bg-[#0D1F18] text-white flex flex-col justify-between gap-3 min-h-[105px] sm:min-h-[120px]">
+                    <span className="text-[10px] uppercase tracking-[0.14em] font-semibold text-emerald-300">
+                      {cms.about_hero_caption_tag}
+                    </span>
+                    <p className="text-[11px] sm:text-xs font-semibold leading-snug text-neutral-100">
+                      {cms.about_hero_caption_text}
+                    </p>
+                  </div>
+                </div>
               </div>
             </div>
           </div>
@@ -390,589 +247,537 @@ export default async function AboutPage() {
       </section>
 
       {/* ========================================================= */}
-      {/* 5. WHAT WE OFFER (6 Visual Platform Cards)                */}
+      {/* 2. ARCHITECTURAL STATS STRIP                              */}
       {/* ========================================================= */}
-      <section className="py-16 container mx-auto px-4 max-w-6xl">
-        <div className="text-center max-w-2xl mx-auto mb-12 space-y-2">
-          <span className="text-xs font-extrabold uppercase tracking-wider text-emerald-700">
-            What We Offer
-          </span>
-          <h2 className="text-2xl sm:text-4xl font-black text-neutral-950 tracking-tight">
-            Everything Students Need to Buy, Sell &amp; Earn on Campus
-          </h2>
-          <p className="text-xs sm:text-sm text-neutral-500">
-            Every feature on Ọjà is purposefully built around how university students actually discover products, talk to sellers, and complete safe campus handovers.
-          </p>
-        </div>
-
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-          {offerings.map((item, idx) => {
-            const Icon = item.icon;
-            return (
+      <section className="border-b border-neutral-200 bg-[#FAFAF8]">
+        <div className="container mx-auto max-w-6xl px-4 sm:px-6">
+          <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-px bg-neutral-200 border-x border-neutral-200">
+            {stats.map((s, i) => (
               <div
-                key={idx}
-                className="p-6 sm:p-7 rounded-3xl bg-white border border-neutral-200/80 hover:border-emerald-300 hover:shadow-md transition-all space-y-3.5"
+                key={i}
+                className={`bg-[#FAFAF8] py-6 sm:py-8 lg:py-9 px-4 sm:px-6 ${
+                  i === stats.length - 1 ? "col-span-2 sm:col-span-1" : ""
+                }`}
               >
-                <div
-                  className={`w-12 h-12 rounded-2xl border flex items-center justify-center ${item.tone}`}
-                >
-                  <Icon className="w-6 h-6" />
-                </div>
-                <h3 className="font-extrabold text-base sm:text-lg text-neutral-950">
-                  {item.title}
-                </h3>
-                <p className="text-xs sm:text-sm text-neutral-600 leading-relaxed">
-                  {item.desc}
+                <p className="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-neutral-950 tracking-tight">
+                  {s.value}
+                </p>
+                <p className="text-[11px] sm:text-xs uppercase tracking-[0.1em] font-semibold text-neutral-500 mt-1.5">
+                  {s.label}
                 </p>
               </div>
-            );
-          })}
-        </div>
-      </section>
-
-      {/* ========================================================= */}
-      {/* 6. HOW TO NAVIGATE & USE ỌJÀ (BUYERS, VENDORS, AMBASSADORS) */}
-      {/* ========================================================= */}
-      <section className="py-16 bg-gradient-to-b from-emerald-50/40 via-neutral-50/70 to-white border-y border-neutral-100">
-        <div className="container mx-auto px-4 max-w-6xl space-y-10">
-          <div className="text-center max-w-2xl mx-auto space-y-2">
-            <span className="text-xs font-extrabold uppercase tracking-wider text-emerald-700">
-              How Ọjà Works
-            </span>
-            <h2 className="text-2xl sm:text-4xl font-black text-neutral-950 tracking-tight">
-              How to Navigate the Platform
-            </h2>
-            <p className="text-xs sm:text-sm text-neutral-500">
-              Whether you are shopping for a deal, running a student store, or referring peers as an ambassador, here is your quick roadmap.
-            </p>
-          </div>
-
-          <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
-            {/* Buyer Journey */}
-            <div className="rounded-3xl bg-white border border-neutral-200/80 p-6 sm:p-7 shadow-xs flex flex-col justify-between space-y-6">
-              <div className="space-y-4">
-                <div className="flex items-center justify-between">
-                  <span className="px-3 py-1 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200 text-xs font-extrabold">
-                    For Student Buyers
-                  </span>
-                  <ShoppingCart className="w-5 h-5 text-emerald-600" />
-                </div>
-                <h3 className="text-lg font-extrabold text-neutral-950">
-                  Shop Safely in 4 Simple Steps
-                </h3>
-                <ol className="space-y-3 text-xs sm:text-sm text-neutral-600">
-                  <li className="flex items-start gap-2.5">
-                    <span className="w-5 h-5 rounded-full bg-emerald-600 text-white text-[11px] font-bold flex items-center justify-center shrink-0 mt-0.5">
-                      1
-                    </span>
-                    <span>
-                      Explore{" "}
-                      <Link href="/shop" className="text-emerald-700 font-semibold hover:underline">
-                        Shop
-                      </Link>{" "}
-                      or select your university on{" "}
-                      <Link href="/campuses" className="text-emerald-700 font-semibold hover:underline">
-                        Campuses
-                      </Link>{" "}
-                      to filter items near your hostel.
-                    </span>
-                  </li>
-                  <li className="flex items-start gap-2.5">
-                    <span className="w-5 h-5 rounded-full bg-emerald-600 text-white text-[11px] font-bold flex items-center justify-center shrink-0 mt-0.5">
-                      2
-                    </span>
-                    <span>
-                      Check seller ratings, item condition, and tap <strong>Chat Vendor on WhatsApp</strong> to ask questions or agree on a pickup spot.
-                    </span>
-                  </li>
-                  <li className="flex items-start gap-2.5">
-                    <span className="w-5 h-5 rounded-full bg-emerald-600 text-white text-[11px] font-bold flex items-center justify-center shrink-0 mt-0.5">
-                      3
-                    </span>
-                    <span>
-                      Add to bag and place your order with Escrow protection or safe campus meetup handover.
-                    </span>
-                  </li>
-                  <li className="flex items-start gap-2.5">
-                    <span className="w-5 h-5 rounded-full bg-emerald-600 text-white text-[11px] font-bold flex items-center justify-center shrink-0 mt-0.5">
-                      4
-                    </span>
-                    <span>
-                      Track status in{" "}
-                      <Link href="/orders" className="text-emerald-700 font-semibold hover:underline">
-                        My Orders
-                      </Link>
-                      , inspect your item on delivery, confirm receipt (or use the 24h dispute window), and leave a review.
-                    </span>
-                  </li>
-                </ol>
-              </div>
-              <Link href="/shop" className="block">
-                <Button className="w-full rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs h-10 gap-1.5">
-                  <span>Start Browsing Products</span>
-                  <ArrowRight className="w-3.5 h-3.5" />
-                </Button>
-              </Link>
-            </div>
-
-            {/* Vendor Journey */}
-            <div className="rounded-3xl bg-white border border-neutral-200/80 p-6 sm:p-7 shadow-xs flex flex-col justify-between space-y-6">
-              <div className="space-y-4">
-                <div className="flex items-center justify-between">
-                  <span className="px-3 py-1 rounded-full bg-blue-50 text-blue-700 border border-blue-200 text-xs font-extrabold">
-                    For Student Vendors
-                  </span>
-                  <Store className="w-5 h-5 text-blue-600" />
-                </div>
-                <h3 className="text-lg font-extrabold text-neutral-950">
-                  Launch Your Campus Store
-                </h3>
-                <ol className="space-y-3 text-xs sm:text-sm text-neutral-600">
-                  <li className="flex items-start gap-2.5">
-                    <span className="w-5 h-5 rounded-full bg-blue-600 text-white text-[11px] font-bold flex items-center justify-center shrink-0 mt-0.5">
-                      1
-                    </span>
-                    <span>
-                      Sign up on{" "}
-                      <Link href="/auth/register?role=vendor" className="text-blue-700 font-semibold hover:underline">
-                        Vendor Registration
-                      </Link>{" "}
-                      with your campus, WhatsApp number, and student verification details.
-                    </span>
-                  </li>
-                  <li className="flex items-start gap-2.5">
-                    <span className="w-5 h-5 rounded-full bg-blue-600 text-white text-[11px] font-bold flex items-center justify-center shrink-0 mt-0.5">
-                      2
-                    </span>
-                    <span>
-                      Customize your storefront banner, logo, brand color, and template from your{" "}
-                      <Link href="/dashboard/customize" className="text-blue-700 font-semibold hover:underline">
-                        Storefront Studio
-                      </Link>
-                      .
-                    </span>
-                  </li>
-                  <li className="flex items-start gap-2.5">
-                    <span className="w-5 h-5 rounded-full bg-blue-600 text-white text-[11px] font-bold flex items-center justify-center shrink-0 mt-0.5">
-                      3
-                    </span>
-                    <span>
-                      List products with clear photos, variants, and optional flash sale promotions in{" "}
-                      <Link href="/dashboard" className="text-blue-700 font-semibold hover:underline">
-                        Vendor Dashboard
-                      </Link>
-                      .
-                    </span>
-                  </li>
-                  <li className="flex items-start gap-2.5">
-                    <span className="w-5 h-5 rounded-full bg-blue-600 text-white text-[11px] font-bold flex items-center justify-center shrink-0 mt-0.5">
-                      4
-                    </span>
-                    <span>
-                      Receive direct WhatsApp inquiries &amp; orders, deliver at campus pickup hubs, and receive payouts to your verified bank account.
-                    </span>
-                  </li>
-                </ol>
-              </div>
-              <Link href="/auth/register?role=vendor" className="block">
-                <Button className="w-full rounded-xl bg-neutral-900 hover:bg-neutral-800 text-white font-bold text-xs h-10 gap-1.5">
-                  <span>Open Your Storefront</span>
-                  <ArrowRight className="w-3.5 h-3.5" />
-                </Button>
-              </Link>
-            </div>
-
-            {/* Ambassador Journey */}
-            <div className="rounded-3xl bg-white border border-neutral-200/80 p-6 sm:p-7 shadow-xs flex flex-col justify-between space-y-6">
-              <div className="space-y-4">
-                <div className="flex items-center justify-between">
-                  <span className="px-3 py-1 rounded-full bg-amber-50 text-amber-800 border border-amber-200 text-xs font-extrabold">
-                    For Campus Ambassadors
-                  </span>
-                  <Award className="w-5 h-5 text-amber-600" />
-                </div>
-                <h3 className="text-lg font-extrabold text-neutral-950">
-                  Represent Ọjà &amp; Earn Bounties
-                </h3>
-                <ol className="space-y-3 text-xs sm:text-sm text-neutral-600">
-                  <li className="flex items-start gap-2.5">
-                    <span className="w-5 h-5 rounded-full bg-amber-500 text-white text-[11px] font-bold flex items-center justify-center shrink-0 mt-0.5">
-                      1
-                    </span>
-                    <span>
-                      Activate your profile inside the{" "}
-                      <Link href="/ambassador" className="text-amber-700 font-semibold hover:underline">
-                        Campus Ambassador Hub
-                      </Link>{" "}
-                      and get your personal referral code.
-                    </span>
-                  </li>
-                  <li className="flex items-start gap-2.5">
-                    <span className="w-5 h-5 rounded-full bg-amber-500 text-white text-[11px] font-bold flex items-center justify-center shrink-0 mt-0.5">
-                      2
-                    </span>
-                    <span>
-                      Download your ready-to-share QR code &amp; poster for hostel WhatsApp groups and faculty notice boards.
-                    </span>
-                  </li>
-                  <li className="flex items-start gap-2.5">
-                    <span className="w-5 h-5 rounded-full bg-amber-500 text-white text-[11px] font-bold flex items-center justify-center shrink-0 mt-0.5">
-                      3
-                    </span>
-                    <span>
-                      Help student vendors and buyers onboard safely on your campus.
-                    </span>
-                  </li>
-                  <li className="flex items-start gap-2.5">
-                    <span className="w-5 h-5 rounded-full bg-amber-500 text-white text-[11px] font-bold flex items-center justify-center shrink-0 mt-0.5">
-                      4
-                    </span>
-                    <span>
-                      Track clicks, verified signups, and cash earnings live—and request direct bank payouts.
-                    </span>
-                  </li>
-                </ol>
-              </div>
-              <Link href="/ambassador" className="block">
-                <Button
-                  variant="outline"
-                  className="w-full rounded-xl border-amber-300 hover:bg-amber-50 text-amber-900 font-bold text-xs h-10 gap-1.5"
-                >
-                  <span>Join Ambassador Hub</span>
-                  <ArrowRight className="w-3.5 h-3.5" />
-                </Button>
-              </Link>
-            </div>
+            ))}
           </div>
         </div>
       </section>
 
       {/* ========================================================= */}
-      {/* 7. WHY STUDENTS LOVE ỌJÀ + TRUST BAR                      */}
+      {/* 3. OUR STORY (Editorial Magazine Two-Column)              */}
       {/* ========================================================= */}
-      <section className="py-16 container mx-auto px-4 max-w-6xl space-y-10">
-        <div className="text-center max-w-2xl mx-auto space-y-2">
-          <span className="text-xs font-extrabold uppercase tracking-wider text-emerald-700">
-            Why Choose Ọjà
-          </span>
-          <h2 className="text-2xl sm:text-4xl font-black text-neutral-950 tracking-tight">
-            {cms.about_values_title}
-          </h2>
-          <p className="text-xs sm:text-sm text-neutral-500">
-            {cms.about_values_subtitle}
-          </p>
-        </div>
-
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-5">
-          {whyChooseBenefits.map((benefit, idx) => (
-            <div
-              key={idx}
-              className="p-5 rounded-2xl bg-neutral-50 border border-neutral-200/70 flex items-start gap-3.5"
-            >
-              <div className="w-8 h-8 rounded-xl bg-emerald-100 text-emerald-700 flex items-center justify-center shrink-0 mt-0.5">
-                <CheckCircle2 className="w-4 h-4" />
-              </div>
-              <div className="space-y-1">
-                <h3 className="font-extrabold text-sm text-neutral-950">
-                  {benefit.title}
-                </h3>
-                <p className="text-xs text-neutral-600 leading-relaxed">
-                  {benefit.desc}
-                </p>
-              </div>
-            </div>
-          ))}
-        </div>
-
-        <div className="pt-2">
-          <TrustBar pillars={trustPillars} />
-        </div>
-      </section>
-
-      {/* ========================================================= */}
-      {/* 8. TRUST & SAFETY ARCHITECTURE                            */}
-      {/* ========================================================= */}
-      <section className="py-16 bg-neutral-950 text-white">
-        <div className="container mx-auto px-4 max-w-6xl space-y-10">
-          <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
-            <div className="space-y-2 max-w-2xl">
-              <span className="inline-flex items-center gap-1.5 text-xs font-extrabold uppercase tracking-wider text-emerald-400">
-                <ShieldCheck className="w-4 h-4" />
-                <span>Trust &amp; Safety</span>
-              </span>
-              <h2 className="text-2xl sm:text-4xl font-black tracking-tight">
-                Trade Confidently With Campus-Grade Safeguards
+      <section className="py-12 sm:py-16 lg:py-24 bg-white">
+        <div className="container mx-auto max-w-6xl px-4 sm:px-6">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 sm:gap-10 lg:gap-14">
+            {/* Left Label & Heading */}
+            <div className="lg:col-span-4 space-y-2.5 sm:space-y-3">
+              <p className="text-[11px] sm:text-xs uppercase tracking-[0.14em] font-bold text-neutral-400">
+                01 / Our Story
+              </p>
+              <h2 className="text-2xl sm:text-3xl font-extrabold text-neutral-950 tracking-tight leading-tight">
+                {cms.about_story_title}
               </h2>
-              <p className="text-xs sm:text-sm text-neutral-300 leading-relaxed">
-                We are committed to creating a safe marketplace where students can trade without fear of scams. Every layer of Ọjà—from vendor onboarding to escrow delivery confirmation—is designed to protect buyers and honest sellers.
+            </div>
+
+            {/* Right Narrative + Crisp Comparison */}
+            <div className="lg:col-span-8 space-y-8 sm:space-y-10">
+              <div className="space-y-4 text-sm sm:text-base text-neutral-600 leading-[1.75]">
+                {storyParagraphs.map((para, idx) => (
+                  <p key={idx}>{para}</p>
+                ))}
+              </div>
+
+              {/* Seamless CMS Editorial Continuation (if customized in /admin/cms/pages -> "about") */}
+              {cmsPage?.content && (
+                <div className="pt-6 border-t border-neutral-200">
+                  <CmsMarkdownRenderer content={cmsPage.content} />
+                </div>
+              )}
+
+              {/* Sharp Before vs After Comparison Table */}
+              <div className="grid grid-cols-1 sm:grid-cols-2 border border-neutral-200 divide-y sm:divide-y-0 sm:divide-x divide-neutral-200">
+                <div className="p-5 sm:p-6 bg-[#FAFAF8] space-y-4">
+                  <p className="text-[11px] uppercase tracking-[0.12em] text-neutral-500 font-bold">
+                    Before Ọjà
+                  </p>
+                  <ul className="space-y-3 text-xs sm:text-sm text-neutral-600">
+                    <li className="flex items-start gap-2.5">
+                      <Minus className="w-4 h-4 text-neutral-400 shrink-0 mt-0.5" />
+                      <span>
+                        Hunting through scattered WhatsApp statuses to find a seller
+                      </span>
+                    </li>
+                    <li className="flex items-start gap-2.5">
+                      <Minus className="w-4 h-4 text-neutral-400 shrink-0 mt-0.5" />
+                      <span>
+                        Sending upfront transfers to unverified strangers with no recourse
+                      </span>
+                    </li>
+                    <li className="flex items-start gap-2.5">
+                      <Minus className="w-4 h-4 text-neutral-400 shrink-0 mt-0.5" />
+                      <span>
+                        Paying off-campus dispatch fees for items sold two hostels away
+                      </span>
+                    </li>
+                  </ul>
+                </div>
+
+                <div className="p-5 sm:p-6 bg-white space-y-4">
+                  <p className="text-[11px] uppercase tracking-[0.12em] text-emerald-700 font-bold">
+                    With Ọjà Campus Market Square
+                  </p>
+                  <ul className="space-y-3 text-xs sm:text-sm text-neutral-900">
+                    <li className="flex items-start gap-2.5">
+                      <Check className="w-4 h-4 text-emerald-700 shrink-0 mt-0.5" />
+                      <span>
+                        Searchable catalog filtered by university, category, and budget
+                      </span>
+                    </li>
+                    <li className="flex items-start gap-2.5">
+                      <Check className="w-4 h-4 text-emerald-700 shrink-0 mt-0.5" />
+                      <span>
+                        Admin-verified student stores, escrow protection, and 24h dispute window
+                      </span>
+                    </li>
+                    <li className="flex items-start gap-2.5">
+                      <Check className="w-4 h-4 text-emerald-700 shrink-0 mt-0.5" />
+                      <span>
+                        1-tap WhatsApp seller chat and safe daylight campus pickup hubs
+                      </span>
+                    </li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* ========================================================= */}
+      {/* 4. MISSION & VISION (Full-Bleed Architectural Split)      */}
+      {/* ========================================================= */}
+      <section className="border-y border-neutral-200">
+        <div className="grid grid-cols-1 lg:grid-cols-2">
+          {/* Left: Mission */}
+          <div className="bg-[#F6F6F3] px-5 sm:px-10 lg:px-16 py-12 sm:py-16 lg:py-20 flex flex-col justify-between">
+            <div className="max-w-lg lg:ml-auto space-y-4 sm:space-y-5">
+              <p className="text-[11px] sm:text-xs uppercase tracking-[0.14em] text-emerald-800 font-bold">
+                Mission / Today
+              </p>
+              <h2 className="text-2xl sm:text-3xl font-extrabold text-neutral-950 tracking-tight leading-tight">
+                {cms.about_mission_title}
+              </h2>
+              <p className="text-sm sm:text-base text-neutral-700 leading-[1.75]">
+                {cms.about_mission_body}
               </p>
             </div>
-
-            <div className="flex flex-wrap gap-2 shrink-0">
-              <Link
-                href="/safety"
-                className="px-3.5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold transition-colors"
-              >
-                Read Safety Guide &rarr;
-              </Link>
-              <Link
-                href="/vendor-guidelines"
-                className="px-3.5 py-2 rounded-xl bg-neutral-900 hover:bg-neutral-800 border border-neutral-800 text-neutral-200 text-xs font-semibold transition-colors"
-              >
-                Seller Code of Conduct
-              </Link>
-            </div>
           </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
-            {trustMeasures.map((m, idx) => {
-              const Icon = m.icon;
+          {/* Right: Vision */}
+          <div className="bg-[#0D1F18] text-white px-5 sm:px-10 lg:px-16 py-12 sm:py-16 lg:py-20 flex flex-col justify-between">
+            <div className="max-w-lg space-y-4 sm:space-y-5">
+              <p className="text-[11px] sm:text-xs uppercase tracking-[0.14em] text-emerald-400 font-bold">
+                Vision / Future
+              </p>
+              <h2 className="text-2xl sm:text-3xl font-extrabold text-white tracking-tight leading-tight">
+                {cms.about_vision_title}
+              </h2>
+              <p className="text-sm sm:text-base text-neutral-300 leading-[1.75]">
+                {cms.about_vision_body}
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* ========================================================= */}
+      {/* 5. WHAT WE OFFER (Swiss Hairline Grid — 3x2)              */}
+      {/* ========================================================= */}
+      <section className="py-12 sm:py-16 lg:py-24 bg-white">
+        <div className="container mx-auto max-w-6xl px-4 sm:px-6 space-y-8 sm:space-y-12">
+          <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
+            <div className="space-y-2.5 sm:space-y-3 max-w-2xl">
+              <p className="text-[11px] sm:text-xs uppercase tracking-[0.14em] font-bold text-neutral-400">
+                02 / What We Offer
+              </p>
+              <h2 className="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-neutral-950 tracking-tight leading-tight">
+                Everything students need to buy, sell, and earn on campus.
+              </h2>
+            </div>
+            <Link
+              href="/shop"
+              className="inline-flex items-center gap-1.5 text-xs sm:text-sm font-semibold text-neutral-950 hover:text-emerald-700 underline underline-offset-4 decoration-neutral-300 hover:decoration-emerald-700 shrink-0 self-start md:self-auto"
+            >
+              <span>Explore live catalog</span>
+              <ArrowUpRight className="w-4 h-4" />
+            </Link>
+          </div>
+
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-px bg-neutral-200 border border-neutral-200">
+            {offerings.map((item) => {
+              const Icon = item.icon;
               return (
                 <div
-                  key={idx}
-                  className="p-6 rounded-2xl bg-neutral-900/90 border border-neutral-800 space-y-3"
+                  key={item.index}
+                  className="bg-white p-6 sm:p-7 lg:p-8 flex flex-col justify-between gap-5 sm:gap-6 hover:bg-[#FAFAF8] transition-colors"
                 >
-                  <div className="w-10 h-10 rounded-xl bg-emerald-500/15 border border-emerald-500/30 text-emerald-400 flex items-center justify-center">
-                    <Icon className="w-5 h-5" />
+                  <div className="flex items-center justify-between">
+                    <span className="text-xs font-bold tracking-wider text-neutral-400">
+                      {item.index}
+                    </span>
+                    <Icon className="w-5 h-5 text-neutral-900 stroke-[1.6]" />
                   </div>
-                  <h3 className="font-bold text-sm sm:text-base text-white">
-                    {m.title}
-                  </h3>
-                  <p className="text-xs text-neutral-400 leading-relaxed">
-                    {m.desc}
-                  </p>
+                  <div className="space-y-2">
+                    <h3 className="text-base sm:text-lg font-bold text-neutral-950 tracking-tight">
+                      {item.title}
+                    </h3>
+                    <p className="text-xs sm:text-sm text-neutral-600 leading-relaxed">
+                      {item.desc}
+                    </p>
+                  </div>
                 </div>
               );
             })}
+          </div>
+        </div>
+      </section>
 
-            {/* Policy & Legal Quick Links Card */}
-            <div className="p-6 rounded-2xl bg-gradient-to-br from-emerald-950/70 to-neutral-900 border border-emerald-800/50 flex flex-col justify-between space-y-4">
-              <div className="space-y-2">
-                <h3 className="font-bold text-sm sm:text-base text-white">
-                  Transparent Policies &amp; Support
-                </h3>
-                <p className="text-xs text-neutral-300 leading-relaxed">
-                  Review our full legal terms, data privacy commitments, or reach out directly whenever you need help with an order or listing.
+      {/* ========================================================= */}
+      {/* 6. HOW TO NAVIGATE ỌJÀ (Interactive Tabbed Walkthrough)   */}
+      {/* ========================================================= */}
+      <section className="py-12 sm:py-16 lg:py-24 bg-[#FAFAF8] border-y border-neutral-200">
+        <div className="container mx-auto max-w-6xl px-4 sm:px-6 space-y-8 sm:space-y-10">
+          <div className="space-y-2.5 sm:space-y-3 max-w-2xl">
+            <p className="text-[11px] sm:text-xs uppercase tracking-[0.14em] font-bold text-neutral-400">
+              03 / How to Navigate Ọjà
+            </p>
+            <h2 className="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-neutral-950 tracking-tight leading-tight">
+              A clear path for buyers, student vendors, and ambassadors.
+            </h2>
+          </div>
+
+          <AboutHowItWorksTabs />
+        </div>
+      </section>
+
+      {/* ========================================================= */}
+      {/* 7. WHY CHOOSE ỌJÀ (Asymmetric Split + Hairline Ledger)    */}
+      {/* ========================================================= */}
+      <section className="py-12 sm:py-16 lg:py-24 bg-white">
+        <div className="container mx-auto max-w-6xl px-4 sm:px-6">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 sm:gap-10 lg:gap-14 items-start">
+            {/* Left Sticky Thesis */}
+            <div className="lg:col-span-5 space-y-5 sm:space-y-6">
+              <div className="space-y-2.5 sm:space-y-3">
+                <p className="text-[11px] sm:text-xs uppercase tracking-[0.14em] font-bold text-neutral-400">
+                  04 / Why Choose Ọjà
+                </p>
+                <h2 className="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-neutral-950 tracking-tight leading-tight">
+                  {cms.about_values_title}
+                </h2>
+                <p className="text-sm text-neutral-600 leading-relaxed">
+                  {cms.about_values_subtitle}
                 </p>
               </div>
-              <div className="flex flex-wrap gap-2 text-xs">
-                <Link
-                  href="/terms"
-                  className="px-3 py-1.5 rounded-lg bg-white/10 hover:bg-white/20 text-white font-semibold transition-colors"
-                >
-                  Terms of Service
-                </Link>
-                <Link
-                  href="/privacy"
-                  className="px-3 py-1.5 rounded-lg bg-white/10 hover:bg-white/20 text-white font-semibold transition-colors"
-                >
-                  Privacy Policy
-                </Link>
-                {cms.support_email && (
-                  <a
-                    href={`mailto:${cms.support_email}`}
-                    className="px-3 py-1.5 rounded-lg bg-emerald-500/20 hover:bg-emerald-500/30 text-emerald-300 font-semibold transition-colors"
-                  >
-                    {cms.support_email}
-                  </a>
-                )}
+
+              <div className="relative aspect-[16/10] w-full overflow-hidden border border-neutral-200 bg-neutral-100">
+                <img
+                  src={cms.about_values_image}
+                  alt="University campus community"
+                  className="w-full h-full object-cover"
+                />
               </div>
+            </div>
+
+            {/* Right Clean Hairline List */}
+            <div className="lg:col-span-7 border-t border-neutral-200">
+              {whyChooseBenefits.map((benefit, idx) => (
+                <div
+                  key={idx}
+                  className="py-5 sm:py-6 border-b border-neutral-200 grid grid-cols-1 sm:grid-cols-12 gap-2 sm:gap-6 items-baseline"
+                >
+                  <div className="sm:col-span-5 flex items-center gap-2.5">
+                    <Check className="w-4 h-4 text-emerald-700 shrink-0" />
+                    <h3 className="text-sm sm:text-base font-bold text-neutral-950">
+                      {benefit.title}
+                    </h3>
+                  </div>
+                  <p className="sm:col-span-7 text-xs sm:text-sm text-neutral-600 leading-relaxed pl-6 sm:pl-0">
+                    {benefit.desc}
+                  </p>
+                </div>
+              ))}
             </div>
           </div>
         </div>
       </section>
 
       {/* ========================================================= */}
-      {/* 9. COMMUNITY IMPACT & JOIN THE ỌJÀ FAMILY                 */}
+      {/* 8. TRUST & SAFETY (Deep Charcoal Editorial Ledger)        */}
       {/* ========================================================= */}
-      <section className="py-16 container mx-auto px-4 max-w-6xl space-y-10">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
-          <div className="lg:col-span-6 space-y-4">
-            <span className="inline-flex items-center gap-1.5 text-xs font-extrabold uppercase tracking-wider text-emerald-700">
-              <HeartHandshake className="w-4 h-4" />
-              <span>Community Impact</span>
-            </span>
-            <h2 className="text-2xl sm:text-4xl font-black text-neutral-950 tracking-tight leading-tight">
-              {cms.about_impact_title}
-            </h2>
-            <p className="text-sm sm:text-base text-neutral-600 leading-relaxed">
-              {cms.about_impact_body}
-            </p>
+      <section className="py-12 sm:py-16 lg:py-24 bg-[#0B0F0E] text-white">
+        <div className="container mx-auto max-w-6xl px-4 sm:px-6 space-y-10 sm:space-y-12">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 sm:gap-8 items-end">
+            <div className="lg:col-span-8 space-y-2.5 sm:space-y-3">
+              <p className="text-[11px] sm:text-xs uppercase tracking-[0.14em] text-emerald-400 font-bold flex items-center gap-2">
+                <ShieldCheck className="w-4 h-4" />
+                <span>05 / Trust &amp; Safety</span>
+              </p>
+              <h2 className="text-2xl sm:text-3xl lg:text-4xl font-extrabold tracking-tight leading-tight">
+                Trade confidently with campus-grade safeguards.
+              </h2>
+              <p className="text-sm sm:text-base text-neutral-400 leading-relaxed max-w-2xl">
+                Every layer of Ọjà—from vendor verification and escrow holding to our 24-hour dispute window and daylight campus pickup points—is designed to keep student commerce transparent and safe.
+              </p>
+            </div>
+
+            <div className="lg:col-span-4 flex flex-col sm:flex-row flex-wrap lg:justify-end gap-2.5">
+              <Link
+                href="/safety"
+                className="inline-flex items-center justify-center gap-1.5 px-4 py-2.5 bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-semibold transition-colors"
+              >
+                <span>Anti-Scam Guide</span>
+                <ArrowUpRight className="w-3.5 h-3.5" />
+              </Link>
+              <Link
+                href="/vendor-guidelines"
+                className="inline-flex items-center justify-center gap-1.5 px-4 py-2.5 border border-white/20 hover:border-white/50 text-white text-xs font-semibold transition-colors"
+              >
+                <span>Seller Guidelines</span>
+              </Link>
+            </div>
           </div>
 
-          <div className="lg:col-span-6">
-            {showCommunity ? (
-              <div className="p-7 sm:p-9 rounded-3xl bg-gradient-to-br from-emerald-950 via-neutral-900 to-emerald-900 border border-emerald-800/50 text-white shadow-xl relative overflow-hidden space-y-5">
-                <div className="absolute top-0 right-0 w-72 h-72 bg-emerald-500/10 rounded-full blur-3xl pointer-events-none" />
-                <div className="relative z-10 space-y-2.5">
-                  <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-500/20 text-emerald-300 text-xs font-bold border border-emerald-500/30">
-                    <WhatsAppIcon className="w-3.5 h-3.5 fill-[#25D366]" />
-                    <span>{cms.community_badge}</span>
-                  </div>
-                  <h3 className="text-2xl sm:text-3xl font-black text-white tracking-tight">
-                    {cms.community_title}
-                  </h3>
-                  <p className="text-xs sm:text-sm text-neutral-300 leading-relaxed">
-                    {cms.community_description}
-                  </p>
-                </div>
-
-                <a
-                  href={cms.community_whatsapp_url}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="relative z-10 w-full sm:w-auto inline-flex items-center justify-center gap-2.5 px-6 py-3.5 rounded-2xl bg-[#25D366] hover:bg-[#20ba5a] text-white font-bold text-sm shadow-lg transition-all hover:scale-[1.02] active:scale-[0.98]"
-                >
-                  <WhatsAppIcon className="w-5 h-5 fill-current" />
-                  <span>{cms.community_cta_label}</span>
-                </a>
-              </div>
-            ) : (
-              <div className="p-7 rounded-3xl bg-emerald-50 border border-emerald-100 space-y-3">
-                <Users className="w-8 h-8 text-emerald-600" />
-                <h3 className="text-xl font-black text-neutral-950">
-                  Empowering Campus Entrepreneurs
+          {/* 5-Row Security Ledger */}
+          <div className="border-t border-white/15">
+            {trustMeasures.map((m) => (
+              <div
+                key={m.index}
+                className="py-5 sm:py-6 border-b border-white/15 grid grid-cols-1 md:grid-cols-12 gap-2 md:gap-8 items-baseline"
+              >
+                <span className="md:col-span-1 text-xs font-bold tracking-wider text-emerald-400">
+                  {m.index}
+                </span>
+                <h3 className="md:col-span-4 text-sm sm:text-base font-bold text-white">
+                  {m.title}
                 </h3>
-                <p className="text-sm text-neutral-600 leading-relaxed">
-                  From hostel fashion brands to peer tech repair and textbook reselling, Ọjà helps Nigerian students turn talent and hustle into sustainable campus income.
+                <p className="md:col-span-7 text-xs sm:text-sm text-neutral-400 leading-relaxed">
+                  {m.desc}
                 </p>
               </div>
+            ))}
+          </div>
+
+          {/* Policy & Support Bar */}
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pt-2 text-xs text-neutral-400">
+            <div className="flex flex-wrap items-center gap-x-5 gap-y-2.5">
+              <Link
+                href="/terms"
+                className="hover:text-white underline underline-offset-4 decoration-white/25 transition-colors"
+              >
+                Terms of Service
+              </Link>
+              <Link
+                href="/privacy"
+                className="hover:text-white underline underline-offset-4 decoration-white/25 transition-colors"
+              >
+                Privacy Policy
+              </Link>
+              <Link
+                href="/safety"
+                className="hover:text-white underline underline-offset-4 decoration-white/25 transition-colors"
+              >
+                Campus Safety Guide
+              </Link>
+              <Link
+                href="/help"
+                className="hover:text-white underline underline-offset-4 decoration-white/25 transition-colors"
+              >
+                Help &amp; Support Center
+              </Link>
+            </div>
+            {cms.support_email && (
+              <a
+                href={`mailto:${cms.support_email}`}
+                className="font-semibold text-emerald-400 hover:text-emerald-300 transition-colors break-all sm:break-normal"
+              >
+                {cms.support_email}
+              </a>
             )}
           </div>
         </div>
       </section>
 
       {/* ========================================================= */}
-      {/* 10. MEET THE TEAM / FOUNDER (CMS-Managed & Toggleable)    */}
+      {/* 9. COMMUNITY IMPACT & MEET THE FOUNDER                    */}
       {/* ========================================================= */}
-      {showTeam && (
-        <section className="py-16 bg-neutral-50/70 border-t border-neutral-100">
-          <div className="container mx-auto px-4 max-w-5xl space-y-10">
-            <div className="text-center max-w-2xl mx-auto space-y-2">
-              <span className="text-xs font-extrabold uppercase tracking-wider text-emerald-700">
-                Real People Behind the Platform
-              </span>
-              <h2 className="text-2xl sm:text-4xl font-black text-neutral-950 tracking-tight">
-                {cms.about_team_title}
-              </h2>
-              <p className="text-xs sm:text-sm text-neutral-500">
-                {cms.about_team_subtitle}
+      <section className="py-12 sm:py-16 lg:py-24 bg-white">
+        <div className="container mx-auto max-w-6xl px-4 sm:px-6 space-y-14 sm:space-y-20">
+          {/* Community Impact Pull-Quote Statement */}
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 sm:gap-8 items-start">
+            <div className="lg:col-span-4 space-y-2">
+              <p className="text-[11px] sm:text-xs uppercase tracking-[0.14em] font-bold text-neutral-400">
+                06 / Community Impact
               </p>
+              <h2 className="text-2xl sm:text-3xl font-extrabold text-neutral-950 tracking-tight leading-tight">
+                {cms.about_impact_title}
+              </h2>
             </div>
 
-            <div className="grid grid-cols-1 md:grid-cols-12 gap-6 items-stretch">
-              {/* Founder Card */}
-              <div className="md:col-span-7 p-6 sm:p-8 rounded-3xl bg-white border border-neutral-200/80 shadow-xs flex flex-col sm:flex-row items-center sm:items-start gap-6">
-                {cms.about_founder_photo ? (
-                  <img
-                    src={cms.about_founder_photo}
-                    alt={cms.about_founder_name}
-                    className="w-24 h-24 sm:w-28 sm:h-28 rounded-2xl object-cover border-2 border-emerald-200 shadow-md shrink-0"
-                  />
-                ) : (
-                  <div className="w-24 h-24 sm:w-28 sm:h-28 rounded-2xl bg-gradient-to-br from-emerald-600 to-teal-700 text-white flex items-center justify-center text-2xl sm:text-3xl font-black shadow-md shrink-0">
-                    {founderInitials || "ỌJ"}
-                  </div>
-                )}
-
-                <div className="space-y-2 text-center sm:text-left">
-                  <div>
-                    <h3 className="text-lg sm:text-xl font-black text-neutral-950">
-                      {cms.about_founder_name}
-                    </h3>
-                    <p className="text-xs font-bold text-emerald-700">
-                      {cms.about_founder_role}
-                    </p>
-                  </div>
-                  <p className="text-xs sm:text-sm text-neutral-600 leading-relaxed">
-                    {cms.about_founder_bio}
-                  </p>
-                </div>
-              </div>
-
-              {/* Campus Ambassadors & Moderation Team Card */}
-              <div className="md:col-span-5 p-6 sm:p-8 rounded-3xl bg-white border border-neutral-200/80 shadow-xs flex flex-col justify-between space-y-4">
-                <div className="space-y-2.5">
-                  <div className="w-11 h-11 rounded-2xl bg-emerald-50 border border-emerald-100 text-emerald-600 flex items-center justify-center">
-                    <Users className="w-5 h-5" />
-                  </div>
-                  <h3 className="text-lg font-black text-neutral-950">
-                    Campus Leads &amp; Student Ambassadors
-                  </h3>
-                  <p className="text-xs sm:text-sm text-neutral-600 leading-relaxed">
-                    Across partner universities, our student ambassadors and campus moderators verify local sellers, champion safe meetup points, and help new vendors grow.
-                  </p>
-                </div>
+            <div className="lg:col-span-8 border-l-2 border-emerald-700 pl-5 sm:pl-8 space-y-4">
+              <p className="text-sm sm:text-base lg:text-lg text-neutral-800 leading-[1.75] font-medium">
+                {cms.about_impact_body}
+              </p>
+              <div className="flex flex-wrap items-center gap-x-6 gap-y-2 pt-1 text-xs font-semibold text-neutral-950">
+                <Link
+                  href="/vendors"
+                  className="inline-flex items-center gap-1 underline underline-offset-4 decoration-neutral-300 hover:decoration-emerald-700 hover:text-emerald-800"
+                >
+                  <span>Meet verified student stores</span>
+                  <ArrowUpRight className="w-3.5 h-3.5" />
+                </Link>
                 <Link
                   href="/ambassador"
-                  className="inline-flex items-center gap-1.5 text-xs font-extrabold text-emerald-700 hover:text-emerald-800 hover:underline"
+                  className="inline-flex items-center gap-1 underline underline-offset-4 decoration-neutral-300 hover:decoration-emerald-700 hover:text-emerald-800"
                 >
-                  <span>Become a Campus Ambassador</span>
-                  <ArrowRight className="w-3.5 h-3.5" />
+                  <span>Explore Campus Ambassador Hub</span>
+                  <ArrowUpRight className="w-3.5 h-3.5" />
                 </Link>
               </div>
             </div>
           </div>
-        </section>
-      )}
+
+          {/* Meet the Team / Founder (Toggleable via CMS) */}
+          {showTeam && (
+            <div className="pt-12 sm:pt-16 border-t border-neutral-200 grid grid-cols-1 lg:grid-cols-12 gap-8 sm:gap-10 items-start">
+              <div className="lg:col-span-4 space-y-2">
+                <p className="text-[11px] sm:text-xs uppercase tracking-[0.14em] font-bold text-neutral-400">
+                  07 / Leadership &amp; Team
+                </p>
+                <h2 className="text-2xl sm:text-3xl font-extrabold text-neutral-950 tracking-tight leading-tight">
+                  {cms.about_team_title}
+                </h2>
+                <p className="text-xs sm:text-sm text-neutral-600 leading-relaxed">
+                  {cms.about_team_subtitle}
+                </p>
+              </div>
+
+              <div className="lg:col-span-8 grid grid-cols-1 sm:grid-cols-12 gap-8 items-start">
+                {/* Founder Portrait & Bio */}
+                <div className="sm:col-span-7 flex flex-col sm:flex-row items-start gap-4 sm:gap-5">
+                  {cms.about_founder_photo ? (
+                    <img
+                      src={cms.about_founder_photo}
+                      alt={cms.about_founder_name}
+                      className="w-20 h-20 sm:w-24 sm:h-24 object-cover border border-neutral-200 shrink-0"
+                    />
+                  ) : (
+                    <div className="w-16 h-16 sm:w-20 sm:h-20 bg-[#0D1F18] text-white flex items-center justify-center text-lg sm:text-xl font-extrabold tracking-wide shrink-0">
+                      {founderInitials || "ỌJ"}
+                    </div>
+                  )}
+
+                  <div className="space-y-2">
+                    <div>
+                      <h3 className="text-base sm:text-lg font-bold text-neutral-950">
+                        {cms.about_founder_name}
+                      </h3>
+                      <p className="text-[11px] text-emerald-700 font-bold uppercase tracking-[0.08em] mt-0.5">
+                        {cms.about_founder_role}
+                      </p>
+                    </div>
+                    <p className="text-xs sm:text-sm text-neutral-600 leading-relaxed">
+                      {cms.about_founder_bio}
+                    </p>
+                  </div>
+                </div>
+
+                {/* Campus Ambassadors & Moderation Team */}
+                <div className="sm:col-span-5 border-t sm:border-t-0 sm:border-l border-neutral-200 pt-6 sm:pt-0 sm:pl-6 space-y-3">
+                  <h3 className="text-sm sm:text-base font-bold text-neutral-950">
+                    Campus Leads &amp; Student Ambassadors
+                  </h3>
+                  <p className="text-xs sm:text-sm text-neutral-600 leading-relaxed">
+                    Across partner Nigerian universities, student ambassadors and campus moderators verify local sellers, champion safe meetup points, and help campus businesses grow.
+                  </p>
+                  <Link
+                    href="/ambassador"
+                    className="inline-flex items-center gap-1 text-xs font-semibold text-neutral-950 hover:text-emerald-700 underline underline-offset-4 decoration-neutral-300"
+                  >
+                    <span>Join as an ambassador</span>
+                    <ArrowUpRight className="w-3.5 h-3.5" />
+                  </Link>
+                </div>
+              </div>
+            </div>
+          )}
+        </div>
+      </section>
 
       {/* ========================================================= */}
-      {/* 11. MULTI-ACTION CALL TO ACTION                           */}
+      {/* 10. MINIMALIST CLOSING CTA BAND                           */}
       {/* ========================================================= */}
-      <section className="py-16 container mx-auto px-4">
-        <div className="p-8 sm:p-12 rounded-3xl bg-gradient-to-tr from-emerald-600 via-emerald-600 to-teal-700 text-white text-center max-w-4xl mx-auto space-y-6 shadow-xl shadow-emerald-600/20 relative overflow-hidden">
-          <div className="absolute -top-16 -right-16 w-64 h-64 bg-white/10 rounded-full blur-3xl pointer-events-none" />
-          <div className="relative z-10 space-y-4">
-            <ShoppingCart className="w-11 h-11 mx-auto text-emerald-200" />
-            <h2 className="text-2xl sm:text-4xl font-black tracking-tight">
-              {cms.about_cta_title}
-            </h2>
-            <p className="text-xs sm:text-sm text-emerald-100 max-w-xl mx-auto leading-relaxed">
-              {cms.about_cta_subtitle}
-            </p>
-            <div className="flex flex-wrap items-center justify-center gap-3 pt-2">
-              <Link href="/shop">
-                <Button
-                  size="lg"
-                  className="rounded-full bg-white text-neutral-950 hover:bg-neutral-100 font-bold px-6 shadow-md text-xs sm:text-sm gap-1.5"
+      <section className="bg-[#F6F6F3] border-t border-neutral-200 py-12 sm:py-16 lg:py-20">
+        <div className="container mx-auto max-w-6xl px-4 sm:px-6">
+          <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-8">
+            <div className="space-y-3 max-w-xl">
+              <p className="text-[11px] sm:text-xs uppercase tracking-[0.14em] text-emerald-800 font-bold">
+                Get Started
+              </p>
+              <h2 className="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-neutral-950 tracking-tight leading-tight">
+                {cms.about_cta_title}
+              </h2>
+              <p className="text-sm text-neutral-600 leading-relaxed">
+                {cms.about_cta_subtitle}
+              </p>
+            </div>
+
+            <div className="space-y-4 w-full lg:w-auto shrink-0">
+              <div className="flex flex-col sm:flex-row flex-wrap items-stretch sm:items-center gap-3">
+                <Link
+                  href="/shop"
+                  className="inline-flex items-center justify-center gap-2 px-6 py-3 bg-neutral-950 hover:bg-neutral-800 text-white text-xs sm:text-sm font-semibold transition-colors"
                 >
                   <span>Browse Products</span>
-                  <ArrowRight className="w-4 h-4" />
-                </Button>
-              </Link>
-              <Link href="/auth/register?role=vendor">
-                <Button
-                  size="lg"
-                  variant="outline"
-                  className="rounded-full bg-neutral-950/25 border-white/50 text-white hover:bg-white hover:text-emerald-900 font-bold px-6 text-xs sm:text-sm transition-colors"
+                  <ArrowUpRight className="w-4 h-4" />
+                </Link>
+                <Link
+                  href="/auth/register?role=vendor"
+                  className="inline-flex items-center justify-center gap-2 px-6 py-3 bg-emerald-700 hover:bg-emerald-800 text-white text-xs sm:text-sm font-semibold transition-colors"
                 >
-                  Start Selling Today
-                </Button>
-              </Link>
-              <Link href="/ambassador">
-                <Button
-                  size="lg"
-                  variant="outline"
-                  className="rounded-full bg-transparent border-white/50 text-white hover:bg-white hover:text-emerald-900 font-bold px-6 text-xs sm:text-sm transition-colors"
+                  <span>Start Selling Today</span>
+                  <ArrowUpRight className="w-4 h-4" />
+                </Link>
+              </div>
+
+              <div className="flex flex-wrap items-center gap-x-5 gap-y-2 text-xs font-semibold text-neutral-700">
+                <Link
+                  href="/ambassador"
+                  className="inline-flex items-center gap-1 hover:text-neutral-950 underline underline-offset-4 decoration-neutral-300"
                 >
-                  Become an Ambassador
-                </Button>
-              </Link>
-              {showCommunity && (
-                <a
-                  href={cms.community_whatsapp_url}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                >
-                  <Button
-                    size="lg"
-                    className="rounded-full bg-[#25D366] hover:bg-[#20ba5a] text-white font-bold px-6 text-xs sm:text-sm gap-2 shadow-md"
+                  <span>Become a Campus Ambassador</span>
+                  <ArrowUpRight className="w-3.5 h-3.5" />
+                </Link>
+                {showCommunity && (
+                  <a
+                    href={cms.community_whatsapp_url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-1.5 hover:text-emerald-800 underline underline-offset-4 decoration-neutral-300"
                   >
-                    <WhatsAppIcon className="w-4 h-4 fill-current" />
+                    <WhatsAppIcon className="w-3.5 h-3.5 fill-[#25D366]" />
                     <span>Join the Community</span>
-                  </Button>
-                </a>
-              )}
+                  </a>
+                )}
+              </div>
             </div>
           </div>
         </div>

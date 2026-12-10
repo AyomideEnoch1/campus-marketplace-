@@ -117,6 +117,7 @@ export function Navbar({ initialUser }: NavbarProps) {
     { name: "Campuses", href: "/campuses", icon: GraduationCap },
     { name: "Vendors", href: "/vendors", icon: ShoppingBag },
     { name: "About", href: "/about", icon: Sparkles },
+    { name: "Help", href: "/help", icon: ShieldCheck },
   ];
 
   return (

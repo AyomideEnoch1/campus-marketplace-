@@ -202,6 +202,14 @@ export function Footer() {
                 </Link>
               </li>
               <li>
+                <Link
+                  href="/help"
+                  className="hover:text-emerald-700 transition-colors font-semibold text-neutral-800"
+                >
+                  Help &amp; Support Center
+                </Link>
+              </li>
+              <li>
                 <a
                   href={whatsappInviteUrl}
                   target="_blank"
