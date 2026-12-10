@@ -39,8 +39,8 @@ export const metadata: Metadata = {
     "nigeria campus ecommerce",
   ],
   icons: {
-    icon: "/images/logo.png",
-    apple: "/images/logo.png",
+    icon: "/images/logo.png?v=2",
+    apple: "/images/logo.png?v=2",
   },
   verification: {
     google: process.env.GOOGLE_SITE_VERIFICATION || undefined,

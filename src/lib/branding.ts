@@ -1,4 +1,4 @@
-export const DEFAULT_SITE_LOGO_URL = "/images/logo.png";
+export const DEFAULT_SITE_LOGO_URL = "/images/logo.png?v=2";
 export const SITE_LOGO_SETTING_KEY = "site_logo_url";
 
 /**

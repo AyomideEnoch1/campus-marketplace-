@@ -25,8 +25,8 @@ export function Loader({ isModal = true, className = "" }: LoaderProps) {
         <div className="pointer-events-none absolute inset-0 -translate-x-full animate-loader-sweep bg-gradient-to-r from-transparent via-white/70 to-transparent z-20" />
 
         {/* Brand Logo */}
-        <div className="relative z-10 flex items-center justify-center shrink-0 animate-pulse">
-          <SiteLogo size="md" />
+        <div className="relative z-10 flex items-center justify-center shrink-0 animate-pulse py-1">
+          <SiteLogo size="lg" />
         </div>
 
         {/* Brand text turned to Loading... with the exact font, text, style, and vibe */}
