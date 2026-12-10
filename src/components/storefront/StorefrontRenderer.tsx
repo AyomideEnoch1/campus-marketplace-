@@ -25,7 +25,8 @@ import { GridLayout } from "./layouts/GridLayout";
 import { ListLayout } from "./layouts/ListLayout";
 import { ShowcaseLayout } from "./layouts/ShowcaseLayout";
 import { LookbookLayout } from "./layouts/LookbookLayout";
-import { formatDate } from "@/lib/utils";
+import { formatDate, buildWhatsAppUrl } from "@/lib/utils";
+import { WhatsAppIcon } from "@/components/icons/WhatsAppIcon";
 
 interface StorefrontRendererProps {
   vendor: {
@@ -152,14 +153,36 @@ export function StorefrontRenderer({
 
             {/* Action CTAs */}
             <div className="flex items-center gap-2.5 sm:gap-3 w-full sm:w-auto">
-              <Link
-                href={`/messages?vendor=${vendor.slug || vendor.id}`}
-                className="flex-1 sm:flex-initial inline-flex items-center justify-center gap-2 px-5 py-2.5 sm:py-3 rounded-full text-xs sm:text-sm font-bold text-white shadow-md transition-all hover:scale-105"
-                style={{ backgroundColor: brandColor }}
-              >
-                <MessageSquare className="w-4 h-4" />
-                <span>Chat with Vendor</span>
-              </Link>
+              {(() => {
+                const whatsappUrl = buildWhatsAppUrl(
+                  vendor.whatsapp,
+                  `Hi ${vendor.storeName}, I came across your store on ọjà and would like to make an enquiry.`
+                );
+                if (whatsappUrl) {
+                  return (
+                    <a
+                      href={whatsappUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="flex-1 sm:flex-initial inline-flex items-center justify-center gap-2 px-5 py-2.5 sm:py-3 rounded-full text-xs sm:text-sm font-bold text-white shadow-md transition-all hover:scale-105"
+                      style={{ backgroundColor: brandColor }}
+                    >
+                      <WhatsAppIcon className="w-4 h-4" />
+                      <span>Chat Vendor on WhatsApp</span>
+                    </a>
+                  );
+                }
+                return (
+                  <Link
+                    href={`/messages?vendor=${vendor.slug || vendor.id}`}
+                    className="flex-1 sm:flex-initial inline-flex items-center justify-center gap-2 px-5 py-2.5 sm:py-3 rounded-full text-xs sm:text-sm font-bold text-white shadow-md transition-all hover:scale-105"
+                    style={{ backgroundColor: brandColor }}
+                  >
+                    <MessageSquare className="w-4 h-4" />
+                    <span>Chat with Vendor</span>
+                  </Link>
+                );
+              })()}
 
               <button
                 type="button"

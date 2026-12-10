@@ -49,6 +49,12 @@ export async function GET(req: NextRequest) {
       },
       include: {
         deliveryCode: true,
+        vendor: {
+          select: {
+            storeName: true,
+            whatsapp: true,
+          },
+        },
       },
     });
 
@@ -81,6 +87,11 @@ export async function GET(req: NextRequest) {
     return NextResponse.json({
       success: order.escrow_status === "paid_held",
       orderId: order.id,
+      orderNumber: order.orderNumber,
+      totalAmount: order.totalAmount,
+      deliveryAddress: order.deliveryAddress,
+      vendorStoreName: order.vendor?.storeName || null,
+      vendorWhatsApp: order.vendor?.whatsapp || null,
       txRef: order.tx_ref,
       status: order.escrow_status,
       escrow_mode: order.escrow_mode,

@@ -18,7 +18,8 @@ import { getUserCampus } from "@/lib/user-campus";
 import { decryptCode } from "@/lib/crypto";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
-import { formatNGN, formatDate } from "@/lib/utils";
+import { formatNGN, formatDate, buildWhatsAppUrl } from "@/lib/utils";
+import { WhatsAppIcon } from "@/components/icons/WhatsAppIcon";
 
 interface OrderSuccessPageProps {
   params: { orderNumber: string };
@@ -55,6 +56,10 @@ export default async function OrderSuccessPage({
 
   const isGuestSeller = order.vendor.sellerType === "guest";
   const buyerCampus = order.buyerId ? await getUserCampus(order.buyerId) : null;
+  const whatsappUrl = buildWhatsAppUrl(
+    order.vendor.whatsapp,
+    `Hi ${order.vendor.storeName}, I just placed ọjà order #${order.orderNumber} for ${formatNGN(order.totalAmount)}. Let's coordinate pickup/delivery at: ${order.deliveryAddress}.`
+  );
 
   return (
     <div className="min-h-screen bg-neutral-50/60 py-16 px-4">
@@ -205,22 +210,45 @@ export default async function OrderSuccessPage({
           </div>
         </div>
 
-        {/* In-App Chat Action: Exclusive secure communication */}
+        {/* Direct WhatsApp Chat Action (with in-app fallback if unavailable) */}
         <div className="space-y-3">
-          <Link
-            href={`/messages?vendor=${order.vendor.slug || order.vendor.id}${order.items[0]?.productId ? `&product=${order.items[0].productId}` : ""}`}
-            className={`inline-flex items-center justify-center gap-2.5 w-full h-14 rounded-2xl text-white font-extrabold text-sm sm:text-base shadow-xl transition-all hover:scale-[1.01] ${
-              isGuestSeller
-                ? "bg-purple-700 hover:bg-purple-800 shadow-purple-700/30"
-                : "bg-emerald-600 hover:bg-emerald-700 shadow-emerald-600/30"
-            }`}
-          >
-            <MessageSquare className="w-5 h-5" />
-            <span>Chat with Seller in App &rarr;</span>
-          </Link>
-          <p className="text-[11px] text-neutral-500">
-            🔒 All order communications and meetup coordination must be done in the secure in-app chat to protect your escrow guarantee.
-          </p>
+          {whatsappUrl ? (
+            <>
+              <a
+                href={whatsappUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className={`inline-flex items-center justify-center gap-2.5 w-full h-14 rounded-2xl text-white font-extrabold text-sm sm:text-base shadow-xl transition-all hover:scale-[1.01] ${
+                  isGuestSeller
+                    ? "bg-purple-700 hover:bg-purple-800 shadow-purple-700/30"
+                    : "bg-emerald-600 hover:bg-emerald-700 shadow-emerald-600/30"
+                }`}
+              >
+                <WhatsAppIcon className="w-5 h-5 text-white" />
+                <span>Chat Vendor on WhatsApp &rarr;</span>
+              </a>
+              <p className="text-[11px] text-neutral-500">
+                💬 Reach out directly to {order.vendor.storeName} on WhatsApp to coordinate your campus meetup or delivery.
+              </p>
+            </>
+          ) : (
+            <>
+              <Link
+                href={`/messages?vendor=${order.vendor.slug || order.vendor.id}${order.items[0]?.productId ? `&product=${order.items[0].productId}` : ""}`}
+                className={`inline-flex items-center justify-center gap-2.5 w-full h-14 rounded-2xl text-white font-extrabold text-sm sm:text-base shadow-xl transition-all hover:scale-[1.01] ${
+                  isGuestSeller
+                    ? "bg-purple-700 hover:bg-purple-800 shadow-purple-700/30"
+                    : "bg-emerald-600 hover:bg-emerald-700 shadow-emerald-600/30"
+                }`}
+              >
+                <MessageSquare className="w-5 h-5" />
+                <span>Chat with Seller in App &rarr;</span>
+              </Link>
+              <p className="text-[11px] text-neutral-500">
+                🔒 Coordinate your order and meetup details directly with the seller.
+              </p>
+            </>
+          )}
         </div>
 
         {/* Action Navigation */}

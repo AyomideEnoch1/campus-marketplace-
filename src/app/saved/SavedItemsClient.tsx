@@ -40,7 +40,8 @@ export function SavedItemsClient() {
       vendor: {
         id: item.vendorId || item.vendor?.id || item.id,
         storeName: item.vendorName || item.vendor?.storeName || "Campus Vendor",
-        slug: item.vendor?.slug || item.slug,
+        slug: item.vendorSlug || item.vendor?.slug || item.slug,
+        whatsapp: item.vendorWhatsApp || item.vendor?.whatsapp,
       },
     });
 

@@ -15,7 +15,10 @@ export interface SavedItem {
   image: string;
   condition?: string;
   categoryName?: string;
+  vendorId?: string;
   vendorName?: string;
+  vendorSlug?: string;
+  vendorWhatsApp?: string;
   vendorCampus?: string;
 }
 

@@ -30,6 +30,13 @@ function CheckoutConfirmContent() {
   const [orderStatus, setOrderStatus] = React.useState<string>("checking");
   const [escrowMode, setEscrowMode] = React.useState<"escrow" | "direct">("escrow");
   const [orderId, setOrderId] = React.useState<string | null>(null);
+  const [orderMeta, setOrderMeta] = React.useState<{
+    orderNumber?: string;
+    totalAmount?: number;
+    deliveryAddress?: string;
+    vendorStoreName?: string;
+    vendorWhatsApp?: string | null;
+  }>({});
   const [errorMessage, setErrorMessage] = React.useState<string | null>(null);
   const [deliveryCode, setDeliveryCode] = React.useState<string | null>(null);
   const [codeCopied, setCodeCopied] = React.useState(false);
@@ -93,6 +100,15 @@ function CheckoutConfirmContent() {
 
       if (data.orderId) {
         setOrderId(data.orderId);
+      }
+      if (data.vendorStoreName || data.vendorWhatsApp || data.orderNumber || data.totalAmount) {
+        setOrderMeta({
+          orderNumber: data.orderNumber,
+          totalAmount: data.totalAmount,
+          deliveryAddress: data.deliveryAddress,
+          vendorStoreName: data.vendorStoreName,
+          vendorWhatsApp: data.vendorWhatsApp,
+        });
       }
       if (data.escrow_mode) {
         setEscrowMode(data.escrow_mode);
@@ -356,9 +372,11 @@ function CheckoutConfirmContent() {
           orderId || txRef
             ? {
                 orderId: orderId || undefined,
-                orderNumber: txRef || "PENDING",
-                totalAmount: 0,
-                vendorStoreName: "Campus Vendor",
+                orderNumber: orderMeta.orderNumber || txRef || "PENDING",
+                totalAmount: orderMeta.totalAmount || 0,
+                vendorStoreName: orderMeta.vendorStoreName || "Campus Vendor",
+                vendorWhatsApp: orderMeta.vendorWhatsApp || null,
+                deliveryAddress: orderMeta.deliveryAddress,
               }
             : null
         }

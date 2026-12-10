@@ -25,7 +25,8 @@ import {
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
-import { formatNGN } from "@/lib/utils";
+import { formatNGN, buildWhatsAppUrl } from "@/lib/utils";
+import { WhatsAppIcon } from "@/components/icons/WhatsAppIcon";
 import {
   FlutterwaveLockedModal,
   ExistingOrderPayload,
@@ -412,13 +413,34 @@ export default function OrderTrackingPage() {
               </>
             )}
 
-            <Link
-              href={`/messages?vendor=${order.vendor?.slug || order.vendor?.id || ""}${order.items?.[0]?.productId ? `&product=${order.items[0].productId}` : ""}`}
-              className="inline-flex items-center gap-2 px-4 py-2.5 rounded-full bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs shadow-md transition-all shrink-0"
-            >
-              <MessageSquare className="w-4 h-4" />
-              <span>Chat with Vendor</span>
-            </Link>
+            {(() => {
+              const whatsappUrl = buildWhatsAppUrl(
+                order.vendor?.whatsapp,
+                `Hi ${order.vendor?.storeName || "there"}, regarding my ọjà order #${order.orderNumber} (${formatNGN(order.totalAmount)}). Let's coordinate pickup/delivery at: ${order.deliveryAddress}.`
+              );
+              if (whatsappUrl) {
+                return (
+                  <a
+                    href={whatsappUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-2 px-4 py-2.5 rounded-full bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs shadow-md transition-all shrink-0"
+                  >
+                    <WhatsAppIcon className="w-4 h-4 text-white" />
+                    <span>Chat Vendor on WhatsApp</span>
+                  </a>
+                );
+              }
+              return (
+                <Link
+                  href={`/messages?vendor=${order.vendor?.slug || order.vendor?.id || ""}${order.items?.[0]?.productId ? `&product=${order.items[0].productId}` : ""}`}
+                  className="inline-flex items-center gap-2 px-4 py-2.5 rounded-full bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs shadow-md transition-all shrink-0"
+                >
+                  <MessageSquare className="w-4 h-4" />
+                  <span>Chat with Vendor</span>
+                </Link>
+              );
+            })()}
           </div>
         </div>
 

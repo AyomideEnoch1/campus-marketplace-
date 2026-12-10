@@ -22,7 +22,8 @@ import {
   ArrowRight,
   Maximize2,
 } from "lucide-react";
-import { formatNGN } from "@/lib/utils";
+import { formatNGN, buildWhatsAppUrl } from "@/lib/utils";
+import { WhatsAppIcon } from "@/components/icons/WhatsAppIcon";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { useCart } from "@/lib/cart";
@@ -189,7 +190,10 @@ export function ProductInteractiveView({ product }: ProductInteractiveViewProps)
       image: currentImage,
       condition: conditionLabels[product.condition] || product.condition,
       categoryName: product.category.name,
+      vendorId: product.vendor.id,
       vendorName: product.vendor.storeName,
+      vendorSlug: product.vendor.slug,
+      vendorWhatsApp: product.vendor.whatsapp || undefined,
       vendorCampus: product.vendor.campus?.name,
     });
   };
@@ -526,15 +530,36 @@ export function ProductInteractiveView({ product }: ProductInteractiveViewProps)
               </button>
             </div>
 
-            {/* Direct In-App Chat Action */}
+            {/* Direct WhatsApp Chat Action (with in-app fallback if unavailable) */}
             <div>
-              <Link
-                href={`/messages?vendor=${product.vendor.id}&product=${product.id}`}
-                className="w-full h-12 rounded-2xl bg-neutral-900 hover:bg-neutral-800 text-white font-bold text-xs sm:text-sm flex items-center justify-center gap-2 shadow-md transition-all hover:scale-[1.01]"
-              >
-                <MessageSquare className="w-4 h-4 text-emerald-400" />
-                <span>Chat with Seller</span>
-              </Link>
+              {(() => {
+                const whatsappUrl = buildWhatsAppUrl(
+                  product.vendor.whatsapp,
+                  `Hi ${product.vendor.storeName}, I'm interested in "${product.title}" (${formatNGN(currentPrice)}) on ọjà.`
+                );
+                if (whatsappUrl) {
+                  return (
+                    <a
+                      href={whatsappUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="w-full h-12 rounded-2xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs sm:text-sm flex items-center justify-center gap-2 shadow-md transition-all hover:scale-[1.01]"
+                    >
+                      <WhatsAppIcon className="w-4 h-4 text-white" />
+                      <span>Chat Vendor on WhatsApp</span>
+                    </a>
+                  );
+                }
+                return (
+                  <Link
+                    href={`/messages?vendor=${product.vendor.id}&product=${product.id}`}
+                    className="w-full h-12 rounded-2xl bg-neutral-900 hover:bg-neutral-800 text-white font-bold text-xs sm:text-sm flex items-center justify-center gap-2 shadow-md transition-all hover:scale-[1.01]"
+                  >
+                    <MessageSquare className="w-4 h-4 text-emerald-400" />
+                    <span>Chat with Seller</span>
+                  </Link>
+                );
+              })()}
             </div>
           </div>
         </div>

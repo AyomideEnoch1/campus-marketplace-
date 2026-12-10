@@ -2,7 +2,8 @@ import * as React from "react";
 import Link from "next/link";
 import Image from "next/image";
 import { MessageCircle, MessageSquare, ShoppingBag, Sparkles, ArrowRight } from "lucide-react";
-import { formatNGN } from "@/lib/utils";
+import { formatNGN, buildWhatsAppUrl } from "@/lib/utils";
+import { WhatsAppIcon } from "@/components/icons/WhatsAppIcon";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { ProductCard } from "@/components/marketplace/ProductCard";
@@ -64,13 +65,34 @@ export function ShowcaseLayout({ vendor, products }: LayoutProps) {
                 </Button>
               </Link>
 
-              <Link prefetch={false}
-                href={`/messages?vendor=${vendor.slug || vendor.id}&product=${featured.id}`}
-                className="inline-flex items-center gap-2 px-4 py-2 rounded-full text-xs font-bold text-neutral-900 bg-white hover:bg-neutral-100 transition-colors shadow-sm"
-              >
-                <MessageSquare className="w-4 h-4 text-emerald-600" />
-                Chat with Vendor
-              </Link>
+              {(() => {
+                const whatsappUrl = buildWhatsAppUrl(
+                  vendor?.whatsapp,
+                  `Hi ${vendor?.storeName || "there"}, I'm interested in "${featured.title}" (${formatNGN(featured.price)}) on ọjà.`
+                );
+                if (whatsappUrl) {
+                  return (
+                    <a
+                      href={whatsappUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-2 px-4 py-2 rounded-full text-xs font-bold text-neutral-900 bg-white hover:bg-neutral-100 transition-colors shadow-sm"
+                    >
+                      <WhatsAppIcon className="w-4 h-4 text-emerald-600" />
+                      Chat with Vendor
+                    </a>
+                  );
+                }
+                return (
+                  <Link prefetch={false}
+                    href={`/messages?vendor=${vendor.slug || vendor.id}&product=${featured.id}`}
+                    className="inline-flex items-center gap-2 px-4 py-2 rounded-full text-xs font-bold text-neutral-900 bg-white hover:bg-neutral-100 transition-colors shadow-sm"
+                  >
+                    <MessageSquare className="w-4 h-4 text-emerald-600" />
+                    Chat with Vendor
+                  </Link>
+                );
+              })()}
             </div>
           </div>
 

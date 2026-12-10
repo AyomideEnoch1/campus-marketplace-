@@ -129,13 +129,6 @@ export async function GET(
       return NextResponse.json({ error: "Order not found" }, { status: 404 });
     }
 
-    // Hide vendor phone / sensitive data if payment has not been made yet
-    if (order.escrow_status === "pending") {
-      if (order.vendor) {
-        order.vendor.whatsapp = "";
-      }
-    }
-
     const buyerCampus = order.buyerId ? await getUserCampus(order.buyerId) : null;
 
     return NextResponse.json({

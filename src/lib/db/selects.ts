@@ -134,6 +134,7 @@ export const VENDOR_CARD_SELECT = {
   banner: true,
   layout: true,
   brandColor: true,
+  whatsapp: true,
   faculty: true,
   sellerType: true,
   isTrustedSeller: true,

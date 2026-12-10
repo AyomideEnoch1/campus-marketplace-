@@ -26,7 +26,8 @@ import {
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
-import { formatNGN, formatDate } from "@/lib/utils";
+import { formatNGN, formatDate, buildWhatsAppUrl } from "@/lib/utils";
+import { WhatsAppIcon } from "@/components/icons/WhatsAppIcon";
 import { OrderMilestoneTracker } from "@/components/orders/OrderMilestoneTracker";
 import { FlutterwaveLockedModal } from "@/components/marketplace/FlutterwaveLockedModal";
 import { usePlatformSettings } from "@/hooks/usePlatformSettings";
@@ -384,14 +385,35 @@ export function OrderTrackingClient({ order }: OrderTrackingClientProps) {
               </p>
             </div>
 
-            {/* Direct In-App Chat button */}
-            <Link
-              href={`/messages?vendor=${order.vendor.slug || order.vendor.id}${order.items[0]?.productId ? `&product=${order.items[0].productId}` : ""}`}
-              className="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-2xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs shadow-md shadow-emerald-600/20 transition-all hover:scale-[1.02]"
-            >
-              <MessageSquare className="w-4 h-4" />
-              <span>Chat with Seller</span>
-            </Link>
+            {/* Direct WhatsApp Chat button (with in-app fallback if unavailable) */}
+            {(() => {
+              const whatsappUrl = buildWhatsAppUrl(
+                order.vendor.whatsapp,
+                `Hi ${order.vendor.storeName}, regarding my ọjà order #${order.orderNumber} (${formatNGN(order.totalAmount)}). Let's coordinate pickup/delivery at: ${order.deliveryAddress}.`
+              );
+              if (whatsappUrl) {
+                return (
+                  <a
+                    href={whatsappUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-2xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs shadow-md shadow-emerald-600/20 transition-all hover:scale-[1.02]"
+                  >
+                    <WhatsAppIcon className="w-4 h-4 text-white" />
+                    <span>Chat Vendor on WhatsApp</span>
+                  </a>
+                );
+              }
+              return (
+                <Link
+                  href={`/messages?vendor=${order.vendor.slug || order.vendor.id}${order.items[0]?.productId ? `&product=${order.items[0].productId}` : ""}`}
+                  className="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-2xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs shadow-md shadow-emerald-600/20 transition-all hover:scale-[1.02]"
+                >
+                  <MessageSquare className="w-4 h-4" />
+                  <span>Chat with Seller</span>
+                </Link>
+              );
+            })()}
           </div>
 
           {/* Quick Meta Grid */}

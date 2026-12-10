@@ -12,6 +12,8 @@ import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { getCachedVendorsPageData } from "@/lib/db/queries";
 import { clampPage } from "@/lib/db/selects";
+import { buildWhatsAppUrl } from "@/lib/utils";
+import { WhatsAppIcon } from "@/components/icons/WhatsAppIcon";
 
 export const revalidate = 120;
 
@@ -152,10 +154,28 @@ export default async function VendorsPage({ searchParams }: VendorsPageProps) {
                       <Package className="w-3.5 h-3.5 text-neutral-400" />
                       {v._count.products} Products Listed
                     </span>
-                    <span className="text-emerald-600 font-bold flex items-center gap-1 text-[11px]">
-                      <MessageSquare className="w-3.5 h-3.5" />
-                      In-App Chat
-                    </span>
+                    {(() => {
+                      const whatsappUrl = buildWhatsAppUrl(
+                        v.whatsapp,
+                        `Hi ${v.storeName}, I found your storefront on ọjà and would like to make an enquiry.`
+                      );
+                      return whatsappUrl ? (
+                        <a
+                          href={whatsappUrl}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="text-emerald-600 hover:text-emerald-700 font-bold flex items-center gap-1 text-[11px] hover:underline"
+                        >
+                          <WhatsAppIcon className="w-3.5 h-3.5" />
+                          Chat on WhatsApp
+                        </a>
+                      ) : (
+                        <span className="text-emerald-600 font-bold flex items-center gap-1 text-[11px]">
+                          <WhatsAppIcon className="w-3.5 h-3.5" />
+                          WhatsApp Chat
+                        </span>
+                      );
+                    })()}
                   </div>
                 </div>
               </div>

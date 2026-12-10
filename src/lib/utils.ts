@@ -90,6 +90,11 @@ export function cleanPhoneNumber(phone: string): string {
     return "";
   }
 
+  // If starts with 2340 and has 14 digits (e.g. +23408012345678 -> +2348012345678)
+  if (digits.startsWith("2340") && digits.length === 14) {
+    return `+234${digits.slice(4)}`;
+  }
+
   // If starts with 234 and has standard 13 digits (e.g. 2348012345678)
   if (digits.startsWith("234") && digits.length >= 12) {
     return `+${digits}`;
@@ -106,4 +111,19 @@ export function cleanPhoneNumber(phone: string): string {
   }
 
   return cleaned.startsWith("+") ? cleaned : `+${cleaned}`;
+}
+
+/**
+ * Normalizes a vendor phone number and builds a https://wa.me/<digits> URL
+ * with an optional pre-filled UTF-8 message.
+ */
+export function buildWhatsAppUrl(
+  phone?: string | null,
+  message?: string
+): string | null {
+  const normalized = cleanPhoneNumber(phone || "");
+  const digits = normalized.replace(/\D/g, "");
+  if (!digits) return null;
+  const base = `https://wa.me/${digits}`;
+  return message ? `${base}?text=${encodeURIComponent(message)}` : base;
 }

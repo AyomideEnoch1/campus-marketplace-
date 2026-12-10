@@ -37,6 +37,7 @@ export async function GET() {
                 id: true,
                 storeName: true,
                 slug: true,
+                whatsapp: true,
                 campus: { select: { name: true, slug: true } },
               },
             },
@@ -58,7 +59,10 @@ export async function GET() {
           "https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=600&q=80",
         condition: f.product.condition,
         categoryName: f.product.category?.name,
+        vendorId: f.product.vendor?.id,
         vendorName: f.product.vendor?.storeName,
+        vendorSlug: f.product.vendor?.slug,
+        vendorWhatsApp: f.product.vendor?.whatsapp,
         vendorCampus: f.product.vendor?.campus?.name,
       }));
 

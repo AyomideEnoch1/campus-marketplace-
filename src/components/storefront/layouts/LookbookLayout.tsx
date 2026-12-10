@@ -2,7 +2,8 @@ import * as React from "react";
 import Link from "next/link";
 import Image from "next/image";
 import { MessageCircle, MessageSquare, Heart, ArrowUpRight } from "lucide-react";
-import { formatNGN } from "@/lib/utils";
+import { formatNGN, buildWhatsAppUrl } from "@/lib/utils";
+import { WhatsAppIcon } from "@/components/icons/WhatsAppIcon";
 import { Badge } from "@/components/ui/badge";
 
 interface LayoutProps {
@@ -63,14 +64,36 @@ export function LookbookLayout({ vendor, products }: LayoutProps) {
                   </Badge>
                 </div>
 
-                {/* In-app Chat Button */}
-                <Link prefetch={false}
-                  href={`/messages?vendor=${vendor.slug || vendor.id}&product=${p.id}`}
-                  className="absolute top-4 right-4 w-9 h-9 rounded-full bg-emerald-600 text-white flex items-center justify-center shadow-lg hover:scale-110 transition-transform z-10"
-                  title="Chat with Vendor"
-                >
-                  <MessageSquare className="w-4 h-4" />
-                </Link>
+                {/* Direct WhatsApp Chat Button */}
+                {(() => {
+                  const whatsappUrl = buildWhatsAppUrl(
+                    vendor?.whatsapp,
+                    `Hi ${vendor?.storeName || "there"}, I'm interested in "${p.title}" (${formatNGN(p.price)}) from your lookbook on ọjà.`
+                  );
+                  if (whatsappUrl) {
+                    return (
+                      <a
+                        href={whatsappUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="absolute top-4 right-4 w-9 h-9 rounded-full bg-emerald-600 text-white flex items-center justify-center shadow-lg hover:scale-110 transition-transform z-10"
+                        title="Chat with Vendor on WhatsApp"
+                        aria-label="Chat with Vendor on WhatsApp"
+                      >
+                        <WhatsAppIcon className="w-4 h-4" />
+                      </a>
+                    );
+                  }
+                  return (
+                    <Link prefetch={false}
+                      href={`/messages?vendor=${vendor.slug || vendor.id}&product=${p.id}`}
+                      className="absolute top-4 right-4 w-9 h-9 rounded-full bg-emerald-600 text-white flex items-center justify-center shadow-lg hover:scale-110 transition-transform z-10"
+                      title="Chat with Vendor"
+                    >
+                      <MessageSquare className="w-4 h-4" />
+                    </Link>
+                  );
+                })()}
 
                 {/* Editorial Caption on Photo */}
                 <div className="absolute bottom-5 left-5 right-5 text-white z-10 space-y-2">

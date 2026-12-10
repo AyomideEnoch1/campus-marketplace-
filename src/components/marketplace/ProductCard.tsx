@@ -16,7 +16,8 @@ import {
   Eye,
   Images,
 } from "lucide-react";
-import { formatNGN } from "@/lib/utils";
+import { formatNGN, buildWhatsAppUrl } from "@/lib/utils";
+import { WhatsAppIcon } from "@/components/icons/WhatsAppIcon";
 import { Badge } from "@/components/ui/badge";
 import { useWishlist } from "@/lib/wishlist";
 import { useCart } from "@/lib/cart";
@@ -236,7 +237,10 @@ export function ProductCard({ product }: ProductCardProps) {
                 image: primaryImage,
                 condition: product.condition,
                 categoryName: product.category?.name,
+                vendorId: product.vendor?.id,
                 vendorName: product.vendor?.storeName,
+                vendorSlug: product.vendor?.slug,
+                vendorWhatsApp: product.vendor?.whatsapp || undefined,
                 vendorCampus: product.vendor?.campus?.name,
               });
             }}
@@ -269,15 +273,37 @@ export function ProductCard({ product }: ProductCardProps) {
               <Eye className="w-3.5 h-3.5 transition-transform group-hover/btn:scale-110" />
               <span>View Item Image</span>
             </button>
-            {(product.vendor?.slug || product.vendor?.id) && (
-              <Link prefetch={false}
-                href={`/messages?vendor=${product.vendor.slug || product.vendor.id}&product=${product.id}`}
-                className="w-8 h-8 rounded-xl bg-emerald-600 text-white flex items-center justify-center shadow-md hover:bg-emerald-700 transition-colors shrink-0"
-                title="Chat with Seller"
-              >
-                <MessageSquare className="w-4 h-4" />
-              </Link>
-            )}
+            {(product.vendor?.whatsapp || product.vendor?.slug || product.vendor?.id) && (() => {
+              const whatsappUrl = buildWhatsAppUrl(
+                product.vendor?.whatsapp,
+                `Hi ${product.vendor?.storeName || "there"}, I'm interested in "${product.title}" (${formatNGN(currentPrice)}) on ọjà.`
+              );
+              const fallbackUrl = `/messages?vendor=${product.vendor?.slug || product.vendor?.id}&product=${product.id}`;
+
+              return whatsappUrl ? (
+                <a
+                  href={whatsappUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  onClick={(e) => e.stopPropagation()}
+                  className="w-8 h-8 rounded-xl bg-emerald-600 text-white flex items-center justify-center shadow-md hover:bg-emerald-700 transition-colors shrink-0"
+                  title="Chat with Vendor on WhatsApp"
+                  aria-label="Chat with Vendor on WhatsApp"
+                >
+                  <WhatsAppIcon className="w-4 h-4" />
+                </a>
+              ) : (
+                <Link
+                  prefetch={false}
+                  href={fallbackUrl}
+                  onClick={(e) => e.stopPropagation()}
+                  className="w-8 h-8 rounded-xl bg-emerald-600 text-white flex items-center justify-center shadow-md hover:bg-emerald-700 transition-colors shrink-0"
+                  title="Chat with Seller"
+                >
+                  <MessageSquare className="w-4 h-4" />
+                </Link>
+              );
+            })()}
           </div>
 
           {/* Multiple Photos Count Indicator */}

@@ -28,7 +28,8 @@ import {
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { Input } from "@/components/ui/input";
-import { formatNGN, formatDate } from "@/lib/utils";
+import { formatNGN, formatDate, buildWhatsAppUrl } from "@/lib/utils";
+import { WhatsAppIcon } from "@/components/icons/WhatsAppIcon";
 import { ReviewFormModal } from "@/components/marketplace/ReviewFormModal";
 import {
   FlutterwaveLockedModal,
@@ -461,9 +462,7 @@ export function OrdersClient({ initialOrders }: OrdersClientProps) {
                 order.status !== "CANCELLED";
 
               const whatsappMsg = `Hi ${order.vendor.storeName}, regarding my ọjà order #${order.orderNumber} for ${formatNGN(order.totalAmount)}. Let's coordinate pickup/delivery at: ${order.deliveryAddress}.`;
-              const whatsappUrl = order.vendor.whatsapp
-                ? `https://wa.me/${order.vendor.whatsapp.replace(/[^0-9]/g, "")}?text=${encodeURIComponent(whatsappMsg)}`
-                : null;
+              const whatsappUrl = buildWhatsAppUrl(order.vendor.whatsapp, whatsappMsg);
 
               const canReviewOrder =
                 order.status === "CONFIRMED" || order.status === "DELIVERED";
@@ -554,13 +553,25 @@ export function OrdersClient({ initialOrders }: OrdersClientProps) {
                         </Button>
                       </Link>
 
-                      <Link
-                        href={`/messages?vendor=${order.vendor.slug || order.vendor.id}${order.items[0]?.productId ? `&product=${order.items[0].productId}` : ""}`}
-                        className="inline-flex items-center gap-1.5 text-xs font-bold bg-neutral-100 hover:bg-neutral-200 text-neutral-800 px-3 py-2 rounded-xl border border-neutral-200/80 transition-colors"
-                      >
-                        <MessageSquare className="w-3.5 h-3.5 text-emerald-600" />
-                        <span>Chat Seller</span>
-                      </Link>
+                      {whatsappUrl ? (
+                        <a
+                          href={whatsappUrl}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="inline-flex items-center gap-1.5 text-xs font-bold bg-emerald-600 hover:bg-emerald-700 text-white px-3 py-2 rounded-xl transition-colors shadow-sm"
+                        >
+                          <WhatsAppIcon className="w-3.5 h-3.5 text-white" />
+                          <span>Chat Vendor</span>
+                        </a>
+                      ) : (
+                        <Link
+                          href={`/messages?vendor=${order.vendor.slug || order.vendor.id}${order.items[0]?.productId ? `&product=${order.items[0].productId}` : ""}`}
+                          className="inline-flex items-center gap-1.5 text-xs font-bold bg-neutral-100 hover:bg-neutral-200 text-neutral-800 px-3 py-2 rounded-xl border border-neutral-200/80 transition-colors"
+                        >
+                          <MessageSquare className="w-3.5 h-3.5 text-emerald-600" />
+                          <span>Chat Seller</span>
+                        </Link>
+                      )}
 
                       <Link href={`/order-success/${order.orderNumber}`}>
                         <Button

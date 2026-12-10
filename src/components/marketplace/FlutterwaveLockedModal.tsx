@@ -22,7 +22,8 @@ import {
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
-import { formatNGN } from "@/lib/utils";
+import { formatNGN, buildWhatsAppUrl } from "@/lib/utils";
+import { WhatsAppIcon } from "@/components/icons/WhatsAppIcon";
 
 export interface CheckoutDataPayload {
   buyerName: string;
@@ -110,6 +111,14 @@ export function FlutterwaveLockedModal({
 
   const vendorId = checkoutData?.vendorId || "";
   const inAppChatUrl = vendorId ? `/messages?vendor=${vendorId}` : "/messages";
+  const rawWhatsApp =
+    checkoutData?.vendorWhatsApp || existingOrder?.vendorWhatsApp || null;
+  const whatsappMessage = checkoutData
+    ? `Hi ${vendorName}, I'd like to order from your store on ọjà (Total: ${formatNGN(totalPayable)}).`
+    : existingOrder
+    ? `Hi ${vendorName}, regarding my ọjà order #${existingOrder.orderNumber} (${formatNGN(totalPayable)}).`
+    : `Hi ${vendorName}, I'd like to chat regarding an order on ọjà.`;
+  const whatsappUrl = buildWhatsAppUrl(rawWhatsApp, whatsappMessage);
 
   // Handler for placing offline / pay-on-meetup order directly from modal
   const handlePlaceMeetupOrder = async () => {
@@ -315,8 +324,19 @@ export function FlutterwaveLockedModal({
             </Button>
           )}
 
-          {/* Action 2: Chat with Vendor In-App */}
-          {inAppChatUrl && (
+          {/* Action 2: Chat with Vendor directly on WhatsApp (fallback to in-app chat) */}
+          {whatsappUrl ? (
+            <a
+              href={whatsappUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              onClick={onClose}
+              className="w-full inline-flex items-center justify-center gap-2 h-11 px-4 rounded-2xl bg-neutral-900 hover:bg-neutral-800 text-white font-bold text-xs sm:text-sm shadow-md transition-all cursor-pointer"
+            >
+              <WhatsAppIcon className="w-4 h-4 text-[#25D366]" />
+              <span>Chat with Vendor on WhatsApp</span>
+            </a>
+          ) : inAppChatUrl ? (
             <Link
               href={inAppChatUrl}
               onClick={onClose}
@@ -325,7 +345,7 @@ export function FlutterwaveLockedModal({
               <MessageSquare className="w-4 h-4 text-emerald-400" />
               <span>Chat with Vendor in App</span>
             </Link>
-          )}
+          ) : null}
 
           {/* Action 3: Track Existing Order (If triggered on existing order) */}
           {existingOrder && (
