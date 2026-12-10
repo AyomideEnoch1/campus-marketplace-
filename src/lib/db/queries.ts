@@ -2,6 +2,7 @@ import { cache } from "react";
 import { unstable_cache } from "next/cache";
 import { prisma } from "@/lib/prisma";
 import { getEffectiveProductPrice } from "@/lib/promotions";
+import { computeTrendingScore, rankAndDiversifyTrending } from "@/lib/trending";
 import {
   DEFAULT_PAGE_SIZE,
   PRODUCT_CARD_SELECT,
@@ -416,6 +417,176 @@ export async function queryPaginatedProducts(input: ShopFilterInput) {
     totalPages: Math.max(1, Math.ceil(total / limit)),
   };
 }
+
+/**
+ * Cached Trending Campus Drops query.
+ * Pulls a bounded candidate pool of published, in-stock products (top viewed,
+ * newest drops, and admin-featured), enriches them with 14-day order volume,
+ * wishlist saves, and active promotions, scores them with recency decay, and
+ * enforces a per-vendor cap (max 2 items/vendor) for feed diversity.
+ */
+export const getCachedTrendingProducts = unstable_cache(
+  async (campusSlug?: string, categorySlug?: string, limit = 10) => {
+    try {
+      const safeLimit = clampLimit(limit, 10, 16);
+      const where: any = {
+        status: "PUBLISHED",
+        stock: { gt: 0 },
+        vendor: {
+          status: "APPROVED",
+          ...(campusSlug ? { campus: { slug: campusSlug } } : {}),
+        },
+      };
+
+      if (categorySlug) {
+        const matchedCategory = await prisma.category.findUnique({
+          where: { slug: categorySlug },
+          select: {
+            slug: true,
+            children: { select: { slug: true } },
+          },
+        });
+
+        if (matchedCategory && matchedCategory.children.length > 0) {
+          where.category = {
+            slug: {
+              in: [
+                matchedCategory.slug,
+                ...matchedCategory.children.map((c) => c.slug),
+              ],
+            },
+          };
+        } else {
+          where.category = { slug: categorySlug };
+        }
+      }
+
+      const candidateSelect = {
+        ...PRODUCT_CARD_SELECT,
+        viewsCount: true,
+      };
+
+      // Fetch bounded candidate pools in parallel (top viewed + freshest + featured)
+      const [mostViewed, newestDrops, featuredDrops] = await Promise.all([
+        prisma.product.findMany({
+          where,
+          orderBy: [{ viewsCount: "desc" }, { createdAt: "desc" }],
+          take: 28,
+          select: candidateSelect,
+        }),
+        prisma.product.findMany({
+          where,
+          orderBy: { createdAt: "desc" },
+          take: 20,
+          select: candidateSelect,
+        }),
+        prisma.product.findMany({
+          where: { ...where, isFeatured: true },
+          orderBy: [{ viewsCount: "desc" }, { createdAt: "desc" }],
+          take: 12,
+          select: candidateSelect,
+        }),
+      ]);
+
+      // Deduplicate candidates by product ID
+      const candidateMap = new Map<string, any>();
+      for (const p of [...mostViewed, ...newestDrops, ...featuredDrops]) {
+        if (!candidateMap.has(p.id)) {
+          candidateMap.set(p.id, p);
+        }
+      }
+
+      const candidates = Array.from(candidateMap.values());
+      if (candidates.length === 0) {
+        return [];
+      }
+
+      const candidateIds = candidates.map((c) => c.id);
+      const now = new Date();
+      const fourteenDaysAgo = new Date(now.getTime() - 14 * 24 * 60 * 60 * 1000);
+
+      // Fetch engagement aggregates & active promos strictly for the candidate IDs
+      const [recentOrderGroups, recentFavGroups, totalFavGroups, withPromos] =
+        await Promise.all([
+          prisma.orderItem.groupBy({
+            by: ["productId"],
+            where: {
+              productId: { in: candidateIds },
+              createdAt: { gte: fourteenDaysAgo },
+              order: { status: { not: "CANCELLED" } },
+            },
+            _count: { _all: true },
+          }),
+          prisma.favorite.groupBy({
+            by: ["productId"],
+            where: {
+              productId: { in: candidateIds },
+              createdAt: { gte: fourteenDaysAgo },
+            },
+            _count: { _all: true },
+          }),
+          prisma.favorite.groupBy({
+            by: ["productId"],
+            where: {
+              productId: { in: candidateIds },
+            },
+            _count: { _all: true },
+          }),
+          attachPromotions(candidates, ["ACTIVE"]),
+        ]);
+
+      const recentOrdersMap = new Map(
+        recentOrderGroups.map((g) => [g.productId, g._count._all])
+      );
+      const recentFavsMap = new Map(
+        recentFavGroups.map((g) => [g.productId, g._count._all])
+      );
+      const totalFavsMap = new Map(
+        totalFavGroups.map((g) => [g.productId, g._count._all])
+      );
+
+      const scored = withPromos.map((prod: any) => {
+        const priceInfo = getEffectiveProductPrice(prod, now);
+        const trendingScore = computeTrendingScore(
+          {
+            viewsCount: prod.viewsCount || 0,
+            recentOrdersCount: recentOrdersMap.get(prod.id) || 0,
+            recentFavoritesCount: recentFavsMap.get(prod.id) || 0,
+            totalFavoritesCount: totalFavsMap.get(prod.id) || 0,
+            reviewCount: prod.reviewCount || 0,
+            avgRating: prod.avgRating || 0,
+            hasActivePromo: Boolean(priceInfo.activePromo),
+            price: priceInfo.effectivePrice,
+            comparePrice: priceInfo.comparePrice,
+            isFeatured: Boolean(prod.isFeatured),
+            isTrustedSeller: Boolean(prod.vendor?.isTrustedSeller),
+            hasImage: Array.isArray(prod.images) && prod.images.length > 0,
+            createdAt: prod.createdAt,
+          },
+          now
+        );
+
+        return {
+          ...prod,
+          price: priceInfo.effectivePrice,
+          originalPrice: priceInfo.originalPrice,
+          comparePrice: priceInfo.comparePrice,
+          effectivePrice: priceInfo.effectivePrice,
+          promo: priceInfo.activePromo,
+          activePromo: priceInfo.activePromo,
+          trendingScore,
+        };
+      });
+
+      return rankAndDiversifyTrending(scored, safeLimit, 2);
+    } catch (error) {
+      console.error("Error computing trending products:", error);
+      return [];
+    }
+  },
+  ["trending-campus-drops"],
+  { revalidate: 180, tags: ["products", "orders", "promotions"] }
+);
 
 export const getCachedShopSidebarVendors = unstable_cache(
   async () => {

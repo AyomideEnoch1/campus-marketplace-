@@ -34,6 +34,7 @@ import {
   getCachedCampuses,
   getCachedCategories,
   getCachedShopSidebarVendors,
+  getCachedTrendingProducts,
   queryPaginatedProducts,
 } from "@/lib/db/queries";
 import { DEFAULT_PAGE_SIZE, clampPage } from "@/lib/db/selects";
@@ -74,7 +75,9 @@ export default async function ShopPage({ searchParams }: ShopPageProps) {
   const currentPage = clampPage(searchParams.page);
   const rawQ = q?.trim() || "";
 
-  const [productResult, categories, campuses, vendors] = await Promise.all([
+  const shouldShowTrending = !rawQ && !vendor;
+
+  const [productResult, categories, campuses, vendors, trendingProducts] = await Promise.all([
     queryPaginatedProducts({
       campus,
       category,
@@ -91,9 +94,26 @@ export default async function ShopPage({ searchParams }: ShopPageProps) {
     getCachedCategories(),
     getCachedCampuses(),
     getCachedShopSidebarVendors(),
+    shouldShowTrending
+      ? getCachedTrendingProducts(campus, category, 10)
+      : Promise.resolve([]),
   ]);
 
   const { products, total, totalPages, page } = productResult;
+
+  const activeCampusName = campus
+    ? campuses.find((c) => c.slug === campus)?.name
+    : undefined;
+  const activeCategoryName = category
+    ? categories.find((c: any) => c.slug === category)?.name
+    : undefined;
+  const trendingSubtitle = activeCampusName && activeCategoryName
+    ? `Most viewed, saved & ordered ${activeCategoryName.toLowerCase()} on ${activeCampusName} right now`
+    : activeCampusName
+    ? `Most viewed, saved & ordered drops on ${activeCampusName} right now`
+    : activeCategoryName
+    ? `Hot ${activeCategoryName.toLowerCase()} picks ranked by campus views, saves & orders`
+    : "Ranked by live campus views, saves, orders & fresh drops right now";
 
   const buildShopHref = (overrides: Record<string, string | undefined>) => {
     const base: Record<string, string> = {};
@@ -744,16 +764,12 @@ export default async function ShopPage({ searchParams }: ShopPageProps) {
               </div>
             )}
 
-            {/* Horizontal Scrollable Row for Featured / Trending Products */}
-            {products.length >= 4 && !rawQ && (
+            {/* Horizontal Scrollable Row for Trending Campus Drops */}
+            {shouldShowTrending && trendingProducts.length >= 3 && (
               <HorizontalProductRow
                 title="⚡ Trending Campus Drops"
-                subtitle="Scroll horizontally to explore top campus student gear & drops"
-                products={
-                  products.filter((p) => p.isFeatured).length >= 3
-                    ? products.filter((p) => p.isFeatured)
-                    : products.slice(0, 8)
-                }
+                subtitle={trendingSubtitle}
+                products={trendingProducts}
               />
             )}
 
