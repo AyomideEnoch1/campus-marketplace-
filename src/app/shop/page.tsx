@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import * as React from "react";
 import Link from "next/link";
 import Image from "next/image";
@@ -42,6 +43,39 @@ import { isCmsFlagEnabled, parseShopHeroSlides } from "@/lib/cms";
 import { DEFAULT_PAGE_SIZE, clampPage } from "@/lib/db/selects";
 
 export const revalidate = 60;
+
+export function generateMetadata({ searchParams }: ShopPageProps): Metadata {
+  const hasFilterParams = Boolean(
+    searchParams.campus ||
+      searchParams.category ||
+      searchParams.condition ||
+      searchParams.minPrice ||
+      searchParams.maxPrice ||
+      searchParams.sort ||
+      searchParams.q ||
+      searchParams.vendor ||
+      searchParams.sellerType ||
+      (searchParams.page && searchParams.page !== "1")
+  );
+
+  if (hasFilterParams) {
+    return {
+      robots: {
+        index: false,
+        follow: false,
+      },
+      alternates: {
+        canonical: "/shop",
+      },
+    };
+  }
+
+  return {
+    alternates: {
+      canonical: "/shop",
+    },
+  };
+}
 
 interface ShopPageProps {
   searchParams: {
@@ -216,6 +250,7 @@ export default async function ShopPage({ searchParams }: ShopPageProps) {
                   key={cat.id}
                   href={`/shop?category=${cat.slug}${campus ? `&campus=${campus}` : ""}`}
                   prefetch={false}
+                  rel="nofollow"
                   className={`inline-flex items-center gap-1.5 pl-2 sm:pl-2.5 pr-3.5 py-1 sm:py-1.5 rounded-full text-xs font-semibold whitespace-nowrap transition-colors shrink-0 ${
                     isSelected
                       ? "bg-emerald-500 text-white shadow-xs"
@@ -290,6 +325,7 @@ export default async function ShopPage({ searchParams }: ShopPageProps) {
                 </label>
                 <div className="space-y-1 text-xs">
                   <Link prefetch={false}
+                    rel="nofollow"
                     href={`/shop?${new URLSearchParams({
                       ...(category ? { category } : {}),
                       ...(condition ? { condition } : {}),
@@ -308,7 +344,8 @@ export default async function ShopPage({ searchParams }: ShopPageProps) {
                     return (
                       <Link prefetch={false}
                         key={c.id}
-                        href={`/shop?${new URLSearchParams({
+                        rel="nofollow"
+                    href={`/shop?${new URLSearchParams({
                           campus: c.slug,
                           ...(category ? { category } : {}),
                           ...(condition ? { condition } : {}),
@@ -335,6 +372,7 @@ export default async function ShopPage({ searchParams }: ShopPageProps) {
                 </label>
                 <div className="space-y-1 max-h-48 overflow-y-auto text-xs">
                   <Link prefetch={false}
+                    rel="nofollow"
                     href={`/shop?${new URLSearchParams({
                       ...(campus ? { campus } : {}),
                       ...(category ? { category } : {}),
@@ -356,7 +394,8 @@ export default async function ShopPage({ searchParams }: ShopPageProps) {
                     return (
                       <Link prefetch={false}
                         key={v.id}
-                        href={`/shop?${new URLSearchParams({
+                        rel="nofollow"
+                    href={`/shop?${new URLSearchParams({
                           ...(campus ? { campus } : {}),
                           ...(category ? { category } : {}),
                           ...(condition ? { condition } : {}),
@@ -398,7 +437,8 @@ export default async function ShopPage({ searchParams }: ShopPageProps) {
                     return (
                       <div key={c.id} className="space-y-0.5">
                         <Link prefetch={false}
-                          href={`/shop?${new URLSearchParams({
+                          rel="nofollow"
+                    href={`/shop?${new URLSearchParams({
                             category: c.slug,
                             ...(campus ? { campus } : {}),
                             ...(vendor ? { vendor } : {}),
@@ -436,7 +476,8 @@ export default async function ShopPage({ searchParams }: ShopPageProps) {
                               return (
                                 <Link prefetch={false}
                                   key={sub.id}
-                                  href={`/shop?${new URLSearchParams({
+                                  rel="nofollow"
+                    href={`/shop?${new URLSearchParams({
                                     category: sub.slug,
                                     ...(campus ? { campus } : {}),
                                     ...(vendor ? { vendor } : {}),
@@ -478,7 +519,8 @@ export default async function ShopPage({ searchParams }: ShopPageProps) {
                     return (
                       <Link prefetch={false}
                         key={st.value}
-                        href={`/shop?${new URLSearchParams({
+                        rel="nofollow"
+                    href={`/shop?${new URLSearchParams({
                           ...(campus ? { campus } : {}),
                           ...(category ? { category } : {}),
                           ...(condition ? { condition } : {}),
@@ -516,7 +558,8 @@ export default async function ShopPage({ searchParams }: ShopPageProps) {
                     return (
                       <Link prefetch={false}
                         key={cond.value}
-                        href={`/shop?${new URLSearchParams({
+                        rel="nofollow"
+                    href={`/shop?${new URLSearchParams({
                           ...(campus ? { campus } : {}),
                           ...(vendor ? { vendor } : {}),
                           ...(category ? { category } : {}),
@@ -542,6 +585,7 @@ export default async function ShopPage({ searchParams }: ShopPageProps) {
                 </label>
                 <div className="grid grid-cols-2 gap-2 text-xs">
                   <Link prefetch={false}
+                    rel="nofollow"
                     href={`/shop?${new URLSearchParams({
                       ...(campus ? { campus } : {}),
                       ...(category ? { category } : {}),
@@ -552,6 +596,7 @@ export default async function ShopPage({ searchParams }: ShopPageProps) {
                     Under ₦10k
                   </Link>
                   <Link prefetch={false}
+                    rel="nofollow"
                     href={`/shop?${new URLSearchParams({
                       ...(campus ? { campus } : {}),
                       ...(category ? { category } : {}),
@@ -563,6 +608,7 @@ export default async function ShopPage({ searchParams }: ShopPageProps) {
                     ₦10k - ₦30k
                   </Link>
                   <Link prefetch={false}
+                    rel="nofollow"
                     href={`/shop?${new URLSearchParams({
                       ...(campus ? { campus } : {}),
                       ...(category ? { category } : {}),
@@ -574,6 +620,7 @@ export default async function ShopPage({ searchParams }: ShopPageProps) {
                     ₦30k - ₦100k
                   </Link>
                   <Link prefetch={false}
+                    rel="nofollow"
                     href={`/shop?${new URLSearchParams({
                       ...(campus ? { campus } : {}),
                       ...(category ? { category } : {}),
@@ -612,6 +659,7 @@ export default async function ShopPage({ searchParams }: ShopPageProps) {
                 <span className="text-neutral-500 font-medium hidden sm:inline">Sort by:</span>
                 <div className="flex items-center gap-1 bg-neutral-100 p-1 rounded-full">
                   <Link prefetch={false}
+                    rel="nofollow"
                     href={`/shop?${new URLSearchParams({
                       ...(campus ? { campus } : {}),
                       ...(category ? { category } : {}),
@@ -627,6 +675,7 @@ export default async function ShopPage({ searchParams }: ShopPageProps) {
                     Newest
                   </Link>
                   <Link prefetch={false}
+                    rel="nofollow"
                     href={`/shop?${new URLSearchParams({
                       ...(campus ? { campus } : {}),
                       ...(category ? { category } : {}),
@@ -642,6 +691,7 @@ export default async function ShopPage({ searchParams }: ShopPageProps) {
                     Price Low-High
                   </Link>
                   <Link prefetch={false}
+                    rel="nofollow"
                     href={`/shop?${new URLSearchParams({
                       ...(campus ? { campus } : {}),
                       ...(category ? { category } : {}),
@@ -668,7 +718,8 @@ export default async function ShopPage({ searchParams }: ShopPageProps) {
                   <Badge variant="campus" className="gap-1 py-1 px-2.5 text-[11px] sm:text-xs shrink-0 max-w-full">
                     <span className="truncate">Campus: {campuses.find((c) => c.slug === campus)?.slug.toUpperCase() || campus.toUpperCase()}</span>
                     <Link prefetch={false}
-                      href={`/shop?${new URLSearchParams({
+                      rel="nofollow"
+                    href={`/shop?${new URLSearchParams({
                         ...(category ? { category } : {}),
                         ...(condition ? { condition } : {}),
                         ...(vendor ? { vendor } : {}),
@@ -683,7 +734,8 @@ export default async function ShopPage({ searchParams }: ShopPageProps) {
                   <Badge variant="secondary" className="gap-1 py-1 px-2.5 text-[11px] sm:text-xs font-bold shrink-0 max-w-full">
                     <span className="truncate max-w-[150px] sm:max-w-[200px]">Vendor: {vendors.find((v) => v.slug === vendor)?.storeName || vendor}</span>
                     <Link prefetch={false}
-                      href={`/shop?${new URLSearchParams({
+                      rel="nofollow"
+                    href={`/shop?${new URLSearchParams({
                         ...(campus ? { campus } : {}),
                         ...(category ? { category } : {}),
                         ...(condition ? { condition } : {}),
@@ -704,7 +756,8 @@ export default async function ShopPage({ searchParams }: ShopPageProps) {
                       }
                     </span>
                     <Link prefetch={false}
-                      href={`/shop?${new URLSearchParams({
+                      rel="nofollow"
+                    href={`/shop?${new URLSearchParams({
                         ...(campus ? { campus } : {}),
                         ...(condition ? { condition } : {}),
                         ...(vendor ? { vendor } : {}),
@@ -719,7 +772,8 @@ export default async function ShopPage({ searchParams }: ShopPageProps) {
                   <Badge variant="secondary" className="gap-1 py-1 px-2.5 text-[11px] sm:text-xs shrink-0 max-w-full">
                     <span className="truncate">Condition: {condition}</span>
                     <Link prefetch={false}
-                      href={`/shop?${new URLSearchParams({
+                      rel="nofollow"
+                    href={`/shop?${new URLSearchParams({
                         ...(campus ? { campus } : {}),
                         ...(category ? { category } : {}),
                         ...(vendor ? { vendor } : {}),
@@ -816,7 +870,7 @@ export default async function ShopPage({ searchParams }: ShopPageProps) {
                 {totalPages > 1 && (
                   <div className="pt-8 flex items-center justify-center gap-2">
                     {page > 1 && (
-                      <Link href={buildShopHref({ page: String(page - 1) })} prefetch={false}>
+                      <Link href={buildShopHref({ page: String(page - 1) })} prefetch={false} rel="nofollow">
                         <Button variant="outline" size="sm" className="rounded-xl text-xs font-bold">
                           &larr; Previous
                         </Button>
@@ -826,7 +880,7 @@ export default async function ShopPage({ searchParams }: ShopPageProps) {
                       Page {page} of {totalPages} ({total} items)
                     </span>
                     {page < totalPages && (
-                      <Link href={buildShopHref({ page: String(page + 1) })} prefetch={false}>
+                      <Link href={buildShopHref({ page: String(page + 1) })} prefetch={false} rel="nofollow">
                         <Button variant="outline" size="sm" className="rounded-xl text-xs font-bold">
                           Next &rarr;
                         </Button>

@@ -95,11 +95,11 @@ export function Navbar({ initialUser }: NavbarProps) {
     return (
       <header className="sticky top-0 z-40 w-full bg-white/95 backdrop-blur-md border-b border-neutral-100">
         <div className="container mx-auto px-4 h-16 md:h-[72px] flex items-center justify-between gap-3">
-          <Link href="/" className="flex items-center gap-2 group shrink-0">
+          <Link prefetch={false} href="/" className="flex items-center gap-2 group shrink-0">
             <SiteLogo size="md" imgClassName="group-hover:scale-105" />
           </Link>
 
-          <Link
+          <Link prefetch={false}
             href="/cart"
             className="text-xs font-bold text-neutral-500 hover:text-neutral-900 flex items-center gap-1"
           >
@@ -125,7 +125,7 @@ export function Navbar({ initialUser }: NavbarProps) {
       <div className="container mx-auto px-3 sm:px-4 h-16 md:h-[72px] flex items-center justify-between gap-2 sm:gap-3">
         {/* Brand Logo */}
         <div className="flex items-center gap-2 sm:gap-3 min-w-0">
-          <Link href="/" className="flex items-center gap-2 group shrink-0">
+          <Link prefetch={false} href="/" className="flex items-center gap-2 group shrink-0">
             <SiteLogo
               size="md"
               showTagline={true}
@@ -177,7 +177,7 @@ export function Navbar({ initialUser }: NavbarProps) {
           {navLinks.map((link) => {
             const isActive = pathname === link.href;
             return (
-              <Link
+              <Link prefetch={false}
                 key={link.name}
                 href={link.href}
                 className={`px-3.5 py-2 text-sm rounded-full transition-all ${
@@ -196,7 +196,7 @@ export function Navbar({ initialUser }: NavbarProps) {
         <div className="flex items-center gap-1.5 sm:gap-2.5">
           {/* Wishlist / Saved Items (Only on screens >= sm; mobile has bottom nav) */}
           {user && (
-            <Link
+            <Link prefetch={false}
               href="/saved"
               className="hidden sm:flex relative w-10 h-10 rounded-full items-center justify-center text-neutral-600 hover:bg-neutral-100 hover:text-neutral-900 transition-colors"
               title="Saved Items"
@@ -214,7 +214,7 @@ export function Navbar({ initialUser }: NavbarProps) {
           )}
 
           {/* Cart / Bag Icon (Screens >= sm; mobile has bottom nav) */}
-          <Link
+          <Link prefetch={false}
             href="/cart"
             className="hidden sm:flex relative w-10 h-10 rounded-full items-center justify-center text-neutral-600 hover:bg-neutral-100 hover:text-neutral-900 transition-colors"
             title="Bag"
@@ -275,7 +275,7 @@ export function Navbar({ initialUser }: NavbarProps) {
                   </div>
 
                   {(user.role === "ADMIN" || user.role === "SUPERADMIN") && (
-                    <Link
+                    <Link prefetch={false}
                       href="/admin"
                       onClick={() => setUserDropdownOpen(false)}
                       className="flex items-center gap-2.5 px-4 py-2.5 text-sm text-neutral-700 hover:bg-emerald-50 hover:text-emerald-800 transition-colors font-medium"
@@ -286,7 +286,7 @@ export function Navbar({ initialUser }: NavbarProps) {
                   )}
 
                   {user.role === "VENDOR" && (
-                    <Link
+                    <Link prefetch={false}
                       href="/dashboard"
                       onClick={() => setUserDropdownOpen(false)}
                       className="flex items-center gap-2.5 px-4 py-2.5 text-sm text-emerald-700 hover:bg-emerald-50 font-bold transition-colors"
@@ -296,7 +296,7 @@ export function Navbar({ initialUser }: NavbarProps) {
                     </Link>
                   )}
 
-                  <Link
+                  <Link prefetch={false}
                     href="/ambassador"
                     onClick={() => setUserDropdownOpen(false)}
                     className="flex items-center gap-2.5 px-4 py-2.5 text-sm text-emerald-800 hover:bg-emerald-50/70 font-semibold transition-colors"
@@ -305,7 +305,7 @@ export function Navbar({ initialUser }: NavbarProps) {
                     Ambassador Hub
                   </Link>
 
-                  <Link
+                  <Link prefetch={false}
                     href="/account"
                     onClick={() => setUserDropdownOpen(false)}
                     className="flex items-center gap-2.5 px-4 py-2.5 text-sm text-neutral-700 hover:bg-neutral-50 transition-colors"
@@ -314,7 +314,7 @@ export function Navbar({ initialUser }: NavbarProps) {
                     My Account
                   </Link>
 
-                  <Link
+                  <Link prefetch={false}
                     href="/orders"
                     onClick={() => setUserDropdownOpen(false)}
                     className="flex items-center gap-2.5 px-4 py-2.5 text-sm text-neutral-700 hover:bg-neutral-50 transition-colors"
@@ -323,7 +323,7 @@ export function Navbar({ initialUser }: NavbarProps) {
                     My Orders
                   </Link>
 
-                  <Link
+                  <Link prefetch={false}
                     href="/saved"
                     onClick={() => setUserDropdownOpen(false)}
                     className="flex items-center gap-2.5 px-4 py-2.5 text-sm text-neutral-700 hover:bg-neutral-50 transition-colors"
@@ -353,7 +353,7 @@ export function Navbar({ initialUser }: NavbarProps) {
             </div>
           ) : (
             <div className="flex items-center gap-1.5 sm:gap-2">
-              <Link href="/auth/login">
+              <Link prefetch={false} href="/auth/login">
                 <Button
                   variant="ghost"
                   size="sm"
@@ -362,7 +362,7 @@ export function Navbar({ initialUser }: NavbarProps) {
                   Sign In
                 </Button>
               </Link>
-              <Link href="/auth/register">
+              <Link prefetch={false} href="/auth/register">
                 <Button
                   size="sm"
                   className="hidden sm:inline-flex text-xs font-semibold px-3 sm:px-4 shadow-sm bg-emerald-500 hover:bg-emerald-600 text-white rounded-full"
@@ -394,13 +394,13 @@ export function Navbar({ initialUser }: NavbarProps) {
           {/* Main Navigation Links */}
           <div className="space-y-1">
             <p className="text-[10px] font-extrabold uppercase tracking-wider text-neutral-400 px-3 pb-1">
-              Explore ọjà
+              Explore á»jÃ 
             </p>
             {navLinks.map((link) => {
               const Icon = link.icon;
               const isActive = pathname === link.href;
               return (
-                <Link
+                <Link prefetch={false}
                   key={link.name}
                   href={link.href}
                   onClick={() => setMobileMenuOpen(false)}
@@ -422,14 +422,14 @@ export function Navbar({ initialUser }: NavbarProps) {
           {/* Guest Sign In & Join Buttons */}
           {!user && (
             <div className="pt-2 border-t border-neutral-100 flex items-center gap-2">
-              <Link
+              <Link prefetch={false}
                 href="/auth/login"
                 onClick={() => setMobileMenuOpen(false)}
                 className="flex-1 py-2.5 px-4 rounded-2xl border border-neutral-200 text-center font-bold text-sm text-neutral-800 hover:bg-neutral-50 transition-colors"
               >
                 Sign In
               </Link>
-              <Link
+              <Link prefetch={false}
                 href="/auth/register"
                 onClick={() => setMobileMenuOpen(false)}
                 className="flex-1 py-2.5 px-4 rounded-2xl bg-emerald-500 hover:bg-emerald-600 text-white text-center font-bold text-sm shadow-sm transition-colors"
@@ -441,7 +441,7 @@ export function Navbar({ initialUser }: NavbarProps) {
 
           {/* Become a Student Seller Action Button */}
           <div className="pt-2 border-t border-neutral-100">
-            <Link
+            <Link prefetch={false}
               href={user?.role === "VENDOR" ? "/dashboard" : "/auth/register?role=vendor"}
               onClick={() => setMobileMenuOpen(false)}
               className="flex items-center justify-between p-3.5 rounded-2xl bg-gradient-to-r from-emerald-50 via-teal-50 to-amber-50 border border-emerald-200/90 text-emerald-950 font-bold text-xs shadow-xs group"

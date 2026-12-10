@@ -20,7 +20,6 @@ import { WishlistProvider } from "@/lib/wishlist";
 import { RouteNavigationLoader } from "@/components/common/RouteNavigationLoader";
 import { ReferralTracker } from "@/components/ambassador/ReferralTracker";
 import { PageViewTracker } from "@/components/analytics/PageViewTracker";
-import { getSession } from "@/lib/auth";
 import {
   getCachedPublishedCustomPages,
   getCachedSiteCms,
@@ -61,8 +60,7 @@ export default async function RootLayout({
 }: {
   children: React.ReactNode;
 }) {
-  const [sessionUser, siteCms, customPages] = await Promise.all([
-    getSession(),
+  const [siteCms, customPages] = await Promise.all([
     getCachedSiteCms(),
     getCachedPublishedCustomPages(),
   ]);
@@ -95,7 +93,7 @@ export default async function RootLayout({
           customPages={customPages}
         >
           <QueryProvider>
-            <CartProvider initialUser={sessionUser}>
+            <CartProvider>
               <WishlistProvider>
                 <Suspense fallback={null}>
                   <ReferralTracker />
@@ -103,9 +101,9 @@ export default async function RootLayout({
                 </Suspense>
                 <RouteNavigationLoader />
                 <AnnouncementBar />
-                <Navbar initialUser={sessionUser} />
+                <Navbar />
                 <AppMainContent>{children}</AppMainContent>
-                <MobileNav initialUser={sessionUser} />
+                <MobileNav />
                 <Footer />
               </WishlistProvider>
             </CartProvider>

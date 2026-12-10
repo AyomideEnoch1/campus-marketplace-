@@ -68,7 +68,7 @@ export default async function HomePage() {
             <div className="flex-1">
               <SearchBar placeholder="What are you looking for?" />
             </div>
-            <Link
+            <Link prefetch={false}
               href="/shop?openFilters=true"
               className="w-10 h-10 sm:w-11 sm:h-11 md:w-12 md:h-12 rounded-2xl bg-white border border-neutral-200/80 flex items-center justify-center text-neutral-700 shadow-xs hover:border-emerald-500 transition-colors shrink-0"
               title="Filters"
@@ -100,14 +100,14 @@ export default async function HomePage() {
         {/* 3. Category Filter Chips */}
         <div className="px-4 sm:px-6 md:px-8 max-w-2xl md:max-w-5xl mx-auto w-full">
           <div className="flex items-center gap-2 sm:gap-2.5 overflow-x-auto no-scrollbar py-1">
-            <Link
+            <Link prefetch={false}
               href="/shop"
               className="px-4 py-1.5 sm:px-5 sm:py-2 rounded-full text-xs sm:text-sm font-bold bg-emerald-500 text-white shadow-xs shrink-0"
             >
               All
             </Link>
             {categories.slice(0, 6).map((cat: any) => (
-              <Link
+              <Link prefetch={false}
                 key={cat.id}
                 href={`/shop?category=${cat.slug}`}
                 className="inline-flex items-center gap-1.5 pl-1.5 pr-3.5 py-1 sm:py-1.5 rounded-full text-xs sm:text-sm font-semibold bg-white border border-neutral-200/80 text-neutral-700 hover:border-emerald-500 hover:text-emerald-700 transition-colors shrink-0 shadow-2xs"
@@ -138,7 +138,7 @@ export default async function HomePage() {
                   {cmsSettings.home_categories_title || "Categories"}
                 </h3>
               </div>
-              <Link
+              <Link prefetch={false}
                 href="/shop"
                 className="text-xs sm:text-sm md:text-base font-semibold text-emerald-600 hover:text-emerald-700 flex items-center gap-0.5"
               >
@@ -151,7 +151,7 @@ export default async function HomePage() {
               {categories.slice(0, 8).map((cat: any) => {
                 const img = getCategoryImage(cat.slug);
                 return (
-                  <Link
+                  <Link prefetch={false}
                     key={cat.id}
                     href={`/shop?category=${cat.slug}`}
                     className="flex flex-col items-center justify-center group text-center"
@@ -187,7 +187,7 @@ export default async function HomePage() {
                 {cmsSettings.home_recommended_title || "Recommended For You"}
               </h3>
             </div>
-            <Link
+            <Link prefetch={false}
               href="/shop?sort=newest"
               className="text-xs sm:text-sm md:text-base font-semibold text-emerald-600 hover:text-emerald-700 flex items-center gap-0.5"
             >
@@ -223,7 +223,7 @@ export default async function HomePage() {
                   <FlashSaleCountdown endDate={cmsSettings.flash_sale_end_date} compact />
                 )}
               </div>
-              <Link
+              <Link prefetch={false}
                 href={cmsSettings.flash_sale_cta_href || "/shop?filter=sale"}
                 className="w-10 h-10 sm:w-12 sm:h-12 md:w-16 md:h-16 rounded-full bg-white text-neutral-950 flex items-center justify-center font-bold shadow-md hover:scale-105 active:scale-95 transition-transform z-10 shrink-0 cursor-pointer"
               >
@@ -252,7 +252,7 @@ export default async function HomePage() {
                   </p>
                 </div>
               </div>
-              <Link
+              <Link prefetch={false}
                 href="/vendors"
                 className="text-xs sm:text-sm md:text-base text-emerald-600 hover:text-emerald-700 font-bold flex items-center gap-1 group"
               >
@@ -350,7 +350,7 @@ export default async function HomePage() {
             </div>
 
             <div className="relative z-10 pt-6">
-              <Link href={cmsSettings.seller_promo_cta_href || "/auth/register?role=vendor"}>
+              <Link prefetch={false} href={cmsSettings.seller_promo_cta_href || "/auth/register?role=vendor"}>
                 <Button className="bg-emerald-500 hover:bg-emerald-600 text-white font-bold px-7 py-3 shadow-md rounded-full text-xs sm:text-sm">
                   {cmsSettings.seller_promo_cta_text || "Register Your Store"} &rarr;
                 </Button>
@@ -379,7 +379,7 @@ export default async function HomePage() {
                 {cmsSettings.ambassador_promo_badge || "Campus Ambassador Hub"}
               </Badge>
               <h3 className="text-2xl sm:text-3xl md:text-4xl font-extrabold tracking-tight leading-tight">
-                {cmsSettings.ambassador_promo_title || "Represent ọjà & Earn On Every Referral"}
+                {cmsSettings.ambassador_promo_title || "Represent á»jÃ  & Earn On Every Referral"}
               </h3>
               <p className="text-xs sm:text-sm text-neutral-400 max-w-sm">
                 {cmsSettings.ambassador_promo_subtitle ||
@@ -396,7 +396,7 @@ export default async function HomePage() {
             </div>
 
             <div className="relative z-10 pt-6">
-              <Link href={cmsSettings.ambassador_promo_cta_href || "/ambassador"}>
+              <Link prefetch={false} href={cmsSettings.ambassador_promo_cta_href || "/ambassador"}>
                 <Button className="bg-emerald-500 hover:bg-emerald-600 text-white font-bold px-7 py-3 shadow-md rounded-full text-xs sm:text-sm">
                   {cmsSettings.ambassador_promo_cta_text || "Join Ambassador Hub"} &rarr;
                 </Button>
@@ -452,7 +452,7 @@ export default async function HomePage() {
                     "Curated departments tailored to campus lifestyles and student budgets"}
                 </p>
               </div>
-              <Link
+              <Link prefetch={false}
                 href="/shop"
                 className="text-xs sm:text-sm font-semibold text-emerald-600 hover:text-emerald-700 flex items-center gap-1 group"
               >
@@ -468,7 +468,7 @@ export default async function HomePage() {
                   (cat.children?.reduce((acc: number, c: any) => acc + (c._count?.products || 0), 0) || 0);
 
                 return (
-                  <Link
+                  <Link prefetch={false}
                     key={cat.id}
                     href={`/shop?category=${cat.slug}`}
                     className="group relative rounded-2xl overflow-hidden bg-neutral-100 border border-neutral-100 hover:shadow-lg transition-all duration-300"
@@ -518,7 +518,7 @@ export default async function HomePage() {
                   {cmsSettings.home_new_arrivals_title || "New Arrivals"}
                 </h2>
               </div>
-              <Link
+              <Link prefetch={false}
                 href="/shop?sort=newest"
                 className="text-xs sm:text-sm font-semibold text-purple-600 hover:text-purple-700 flex items-center gap-1 group"
               >
@@ -560,7 +560,7 @@ export default async function HomePage() {
               </div>
 
               <div className="relative z-10 pt-6 md:pt-0">
-                <Link href={cmsSettings.flash_sale_cta_href || "/shop?filter=sale"}>
+                <Link prefetch={false} href={cmsSettings.flash_sale_cta_href || "/shop?filter=sale"}>
                   <Button className="bg-white text-neutral-950 hover:bg-neutral-100 font-bold px-6 py-3.5 shadow-md text-xs sm:text-sm rounded-full">
                     {cmsSettings.flash_sale_cta_text || "Shop Flash Sale Now"} &rarr;
                   </Button>
@@ -607,7 +607,7 @@ export default async function HomePage() {
                 </div>
 
                 <div className="relative z-10 pt-6">
-                  <Link href={cmsSettings.seller_promo_cta_href || "/auth/register?role=vendor"}>
+                  <Link prefetch={false} href={cmsSettings.seller_promo_cta_href || "/auth/register?role=vendor"}>
                     <Button className="bg-emerald-500 hover:bg-emerald-600 text-white font-bold px-7 py-3 shadow-md rounded-full text-xs sm:text-sm">
                       {cmsSettings.seller_promo_cta_text || "Register Your Store"} &rarr;
                     </Button>
@@ -634,7 +634,7 @@ export default async function HomePage() {
                     {cmsSettings.ambassador_promo_badge || "Campus Ambassador Hub"}
                   </Badge>
                   <h3 className="text-2xl sm:text-3xl md:text-4xl font-extrabold tracking-tight leading-tight">
-                    {cmsSettings.ambassador_promo_title || "Represent ọjà & Earn On Every Referral"}
+                    {cmsSettings.ambassador_promo_title || "Represent á»jÃ  & Earn On Every Referral"}
                   </h3>
                   <p className="text-xs sm:text-sm text-neutral-400 max-w-sm">
                     {cmsSettings.ambassador_promo_subtitle ||
@@ -651,7 +651,7 @@ export default async function HomePage() {
                 </div>
 
                 <div className="relative z-10 pt-6">
-                  <Link href={cmsSettings.ambassador_promo_cta_href || "/ambassador"}>
+                  <Link prefetch={false} href={cmsSettings.ambassador_promo_cta_href || "/ambassador"}>
                     <Button className="bg-emerald-500 hover:bg-emerald-600 text-white font-bold px-7 py-3 shadow-md rounded-full text-xs sm:text-sm">
                       {cmsSettings.ambassador_promo_cta_text || "Join Ambassador Hub"} &rarr;
                     </Button>
@@ -689,7 +689,7 @@ export default async function HomePage() {
                     "Top rated student entrepreneurs with active storefronts"}
                 </p>
               </div>
-              <Link
+              <Link prefetch={false}
                 href="/vendors"
                 className="text-xs sm:text-sm font-semibold text-emerald-600 hover:text-emerald-700 flex items-center gap-1 group"
               >

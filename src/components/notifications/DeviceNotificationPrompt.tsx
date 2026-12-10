@@ -68,13 +68,26 @@ export function DeviceNotificationPrompt({
           .then(async (sub) => {
             if (sub) {
               setIsSubscribed(true);
+              try {
+                if (sessionStorage.getItem("oja_push_synced") === "1") {
+                  return;
+                }
+              } catch {}
               const subJson = typeof sub.toJSON === "function" ? sub.toJSON() : sub;
-              // Auto-sync subscription with current user on server
+              // Auto-sync subscription with current user once per browser session
               await fetch("/api/push/subscribe", {
                 method: "POST",
                 headers: { "Content-Type": "application/json" },
                 body: JSON.stringify({ subscription: subJson }),
-              }).catch(() => null);
+              })
+                .then((r) => {
+                  if (r.ok) {
+                    try {
+                      sessionStorage.setItem("oja_push_synced", "1");
+                    } catch {}
+                  }
+                })
+                .catch(() => null);
             }
           })
           .catch(() => null);

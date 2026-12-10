@@ -41,6 +41,15 @@ async function fetchCurrentUser(): Promise<AuthResponse> {
   return { user: data?.user || null };
 }
 
+const BOT_UA_RE =
+  /bot|crawler|spider|headless|slurp|mediapartners|meta-externalagent|gptbot|bytespider|claudebot|reflectionbot|elevenlabscrawler|mj12bot|seranking/i;
+
+function isLikelyBotClient(): boolean {
+  if (typeof navigator === "undefined") return false;
+  if (navigator.webdriver) return true;
+  return BOT_UA_RE.test(navigator.userAgent || "");
+}
+
 /**
  * Hook to retrieve the currently logged in user session.
  * Caches the response and deduplicates requests across components.
@@ -51,9 +60,11 @@ export function useCurrentUser(initialUser?: AuthUser | null) {
     queryKey: queryKeys.auth.me(),
     queryFn: fetchCurrentUser,
     initialData: initialUser ? { user: initialUser } : undefined,
-    staleTime: 15 * 1000, // 15 seconds
-    gcTime: 5 * 60 * 1000,
-    refetchOnWindowFocus: true,
+    enabled: !isLikelyBotClient(),
+    staleTime: 5 * 60 * 1000, // 5 minutes
+    gcTime: 15 * 60 * 1000,
+    refetchOnWindowFocus: false,
+    refetchOnMount: false,
   });
 }
 

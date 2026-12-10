@@ -69,7 +69,7 @@ export function Footer() {
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-10 mb-12">
           {/* Brand Info */}
           <div className="lg:col-span-2 space-y-4">
-            <Link href="/" className="inline-flex items-center group">
+            <Link prefetch={false} href="/" className="inline-flex items-center group">
               <SiteLogo size="lg" imgClassName="group-hover:scale-105" />
             </Link>
             <p className="text-sm text-neutral-600 max-w-sm leading-relaxed">
@@ -104,7 +104,7 @@ export function Footer() {
             </h4>
             <ul className="space-y-2 text-sm">
               <li>
-                <Link
+                <Link prefetch={false}
                   href="/shop?category=fashion"
                   className="hover:text-emerald-700 transition-colors"
                 >
@@ -112,7 +112,7 @@ export function Footer() {
                 </Link>
               </li>
               <li>
-                <Link
+                <Link prefetch={false}
                   href="/shop?category=electronics"
                   className="hover:text-emerald-700 transition-colors"
                 >
@@ -120,7 +120,7 @@ export function Footer() {
                 </Link>
               </li>
               <li>
-                <Link
+                <Link prefetch={false}
                   href="/shop?category=hostel-essentials"
                   className="hover:text-emerald-700 transition-colors"
                 >
@@ -128,7 +128,7 @@ export function Footer() {
                 </Link>
               </li>
               <li>
-                <Link
+                <Link prefetch={false}
                   href="/shop?category=books-academics"
                   className="hover:text-emerald-700 transition-colors"
                 >
@@ -136,7 +136,7 @@ export function Footer() {
                 </Link>
               </li>
               <li>
-                <Link
+                <Link prefetch={false}
                   href="/shop"
                   className="hover:text-emerald-800 transition-colors font-semibold text-emerald-600"
                 >
@@ -153,7 +153,7 @@ export function Footer() {
             </h4>
             <ul className="space-y-2 text-sm">
               <li>
-                <Link
+                <Link prefetch={false}
                   href="/auth/register?role=vendor"
                   className="hover:text-emerald-700 transition-colors"
                 >
@@ -161,7 +161,7 @@ export function Footer() {
                 </Link>
               </li>
               <li>
-                <Link
+                <Link prefetch={false}
                   href="/dashboard"
                   className="hover:text-emerald-700 transition-colors"
                 >
@@ -169,7 +169,7 @@ export function Footer() {
                 </Link>
               </li>
               <li>
-                <Link
+                <Link prefetch={false}
                   href="/vendor-guidelines"
                   className="hover:text-emerald-700 transition-colors"
                 >
@@ -177,7 +177,7 @@ export function Footer() {
                 </Link>
               </li>
               <li>
-                <Link
+                <Link prefetch={false}
                   href="/ambassador"
                   className="hover:text-emerald-700 transition-colors font-medium text-emerald-600"
                 >
@@ -194,7 +194,7 @@ export function Footer() {
             </h4>
             <ul className="space-y-2 text-sm">
               <li>
-                <Link
+                <Link prefetch={false}
                   href="/about"
                   className="hover:text-emerald-700 transition-colors"
                 >
@@ -202,7 +202,7 @@ export function Footer() {
                 </Link>
               </li>
               <li>
-                <Link
+                <Link prefetch={false}
                   href="/help"
                   className="hover:text-emerald-700 transition-colors font-semibold text-neutral-800"
                 >
@@ -221,7 +221,7 @@ export function Footer() {
                 </a>
               </li>
               <li>
-                <Link
+                <Link prefetch={false}
                   href="/safety"
                   className="hover:text-emerald-700 transition-colors"
                 >
@@ -229,7 +229,7 @@ export function Footer() {
                 </Link>
               </li>
               <li>
-                <Link
+                <Link prefetch={false}
                   href="/terms"
                   className="hover:text-emerald-700 transition-colors"
                 >
@@ -237,7 +237,7 @@ export function Footer() {
                 </Link>
               </li>
               <li>
-                <Link
+                <Link prefetch={false}
                   href="/privacy"
                   className="hover:text-emerald-700 transition-colors"
                 >
@@ -246,7 +246,7 @@ export function Footer() {
               </li>
               {customPages.map((p) => (
                 <li key={p.slug}>
-                  <Link
+                  <Link prefetch={false}
                     href={`/${p.slug}`}
                     className="hover:text-emerald-700 transition-colors"
                   >
@@ -267,7 +267,7 @@ export function Footer() {
             </span>
             {cms.footer_safety_text}
           </p>
-          <Link
+          <Link prefetch={false}
             href="/safety"
             className="text-emerald-600 hover:text-emerald-700 hover:underline shrink-0 font-semibold self-start md:self-auto"
           >

@@ -3,6 +3,9 @@
 import { useEffect, useRef } from "react";
 import { usePathname } from "next/navigation";
 
+const CLIENT_BOT_RE =
+  /bot|crawler|spider|headless|slurp|mediapartners|meta-externalagent|gptbot|bytespider|claudebot|reflectionbot|elevenlabscrawler|mj12bot|seranking|lighthouse|pagespeed|pingdom|uptime/i;
+
 export function PageViewTracker() {
   const pathname = usePathname();
   const lastTrackedRef = useRef<string | null>(null);
@@ -10,6 +13,11 @@ export function PageViewTracker() {
   useEffect(() => {
     if (!pathname) return;
     if (pathname.startsWith("/admin")) return;
+    if (typeof navigator !== "undefined") {
+      if (navigator.webdriver || CLIENT_BOT_RE.test(navigator.userAgent || "")) {
+        return;
+      }
+    }
     if (lastTrackedRef.current === pathname) return;
     lastTrackedRef.current = pathname;
 

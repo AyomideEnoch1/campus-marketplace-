@@ -1,8 +1,7 @@
 import { NextResponse } from "next/server";
 import { prisma } from "@/lib/prisma";
 
-export const dynamic = "force-dynamic";
-export const revalidate = 0;
+export const revalidate = 60;
 
 export async function GET() {
   try {
@@ -34,16 +33,23 @@ export async function GET() {
         ? map["enable_flutterwave_checkout"] === "true"
         : process.env.NEXT_PUBLIC_FLUTTERWAVE_LOCKED === "false";
 
-    return NextResponse.json({
-      success: true,
-      enableStandardVendorAccess: map["enable_standard_vendor_access"] !== "false",
-      enableFoundingVendorCoupon: map["enable_founding_vendor_coupon"] !== "false",
-      enableFlutterwaveCheckout: isFlutterwaveUnlocked,
-      isFlutterwaveLocked: !isFlutterwaveUnlocked,
-      requireVendorPayment: map["require_vendor_payment"] !== "false",
-      vendorAccessFee: Number(map["vendor_access_fee"]) || 15000,
-      vendorAccessDurationDays: Number(map["vendor_access_duration_days"]) || 365,
-    });
+    return NextResponse.json(
+      {
+        success: true,
+        enableStandardVendorAccess: map["enable_standard_vendor_access"] !== "false",
+        enableFoundingVendorCoupon: map["enable_founding_vendor_coupon"] !== "false",
+        enableFlutterwaveCheckout: isFlutterwaveUnlocked,
+        isFlutterwaveLocked: !isFlutterwaveUnlocked,
+        requireVendorPayment: map["require_vendor_payment"] !== "false",
+        vendorAccessFee: Number(map["vendor_access_fee"]) || 15000,
+        vendorAccessDurationDays: Number(map["vendor_access_duration_days"]) || 365,
+      },
+      {
+        headers: {
+          "Cache-Control": "public, s-maxage=60, stale-while-revalidate=300",
+        },
+      }
+    );
   } catch (err: any) {
     const fallbackUnlocked = process.env.NEXT_PUBLIC_FLUTTERWAVE_LOCKED === "false";
     return NextResponse.json({

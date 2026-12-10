@@ -121,14 +121,14 @@ export function AdminSidebar({ session }: AdminSidebarProps) {
     <>
       {/* Mobile Top Header */}
       <div className="md:hidden flex items-center justify-between bg-neutral-900 border-b border-neutral-800 px-4 py-3 sticky top-0 z-30 shadow-md">
-        <Link href="/admin" className="flex items-center gap-2.5">
+        <Link prefetch={false} href="/admin" className="flex items-center gap-2.5">
           <SiteLogo size="xs" onDark={isDark} />
           <div>
             <h2 className="font-extrabold text-sm tracking-tight text-white leading-none">
               Admin <span className="text-emerald-400">CMS</span>
             </h2>
             <span className="text-[9px] text-neutral-400 font-semibold uppercase tracking-wider">
-              ọjà HQ
+              á»jÃ  HQ
             </span>
           </div>
         </Link>
@@ -173,7 +173,7 @@ export function AdminSidebar({ session }: AdminSidebarProps) {
             <div className="space-y-5">
               {/* Drawer Header */}
               <div className="flex items-center justify-between pb-3 border-b border-neutral-800">
-                <Link
+                <Link prefetch={false}
                   href="/admin"
                   onClick={() => setMobileOpen(false)}
                   className="flex items-center gap-2.5"
@@ -184,7 +184,7 @@ export function AdminSidebar({ session }: AdminSidebarProps) {
                       Admin <span className="text-emerald-400">CMS</span>
                     </h2>
                     <span className="text-[9px] text-neutral-400 font-semibold uppercase tracking-wider">
-                      ọjà HQ
+                      á»jÃ  HQ
                     </span>
                   </div>
                 </Link>
@@ -209,7 +209,7 @@ export function AdminSidebar({ session }: AdminSidebarProps) {
                       : pathname.startsWith(item.href);
 
                   return (
-                    <Link
+                    <Link prefetch={false}
                       key={item.label}
                       href={item.href}
                       onClick={() => setMobileOpen(false)}
@@ -276,7 +276,7 @@ export function AdminSidebar({ session }: AdminSidebarProps) {
               </div>
 
               <div className="grid grid-cols-2 gap-2 text-xs">
-                <Link
+                <Link prefetch={false}
                   href="/"
                   target="_blank"
                   className="flex items-center justify-center gap-1.5 p-2 rounded-xl bg-neutral-800 hover:bg-neutral-700 text-neutral-300 font-medium transition-colors"
@@ -307,7 +307,7 @@ export function AdminSidebar({ session }: AdminSidebarProps) {
             <div className="flex flex-col items-center gap-2.5 pb-4 border-b border-neutral-800">
               {/* Logo with Popover */}
               <div className="relative group flex justify-center">
-                <Link
+                <Link prefetch={false}
                   href="/admin"
                   className="w-10 h-10 rounded-xl bg-emerald-600 flex items-center justify-center text-white font-extrabold text-sm shadow-md hover:bg-emerald-500 transition-colors"
                 >
@@ -342,14 +342,14 @@ export function AdminSidebar({ session }: AdminSidebarProps) {
             </div>
           ) : (
             <div className="flex items-center justify-between pb-4 border-b border-neutral-800">
-              <Link href="/admin" className="flex items-center gap-2.5">
+              <Link prefetch={false} href="/admin" className="flex items-center gap-2.5">
                 <SiteLogo size="xs" onDark={isDark} />
                 <div>
                   <h2 className="font-extrabold text-base tracking-tight text-white leading-none">
                     Admin <span className="text-emerald-400">CMS</span>
                   </h2>
                   <span className="text-[10px] text-neutral-400 font-semibold uppercase tracking-wider">
-                    ọjà HQ
+                    á»jÃ  HQ
                   </span>
                 </div>
               </Link>
@@ -390,7 +390,7 @@ export function AdminSidebar({ session }: AdminSidebarProps) {
                     key={item.label}
                     className="relative group flex justify-center"
                   >
-                    <Link
+                    <Link prefetch={false}
                       href={item.href}
                       aria-label={item.label}
                       className={`w-10 h-10 rounded-xl flex items-center justify-center transition-all ${
@@ -417,7 +417,7 @@ export function AdminSidebar({ session }: AdminSidebarProps) {
               }
 
               return (
-                <Link
+                <Link prefetch={false}
                   key={item.label}
                   href={item.href}
                   className={`flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-xs font-semibold transition-colors ${
@@ -484,7 +484,7 @@ export function AdminSidebar({ session }: AdminSidebarProps) {
 
               {/* Live Site */}
               <div className="relative group flex justify-center w-full">
-                <Link
+                <Link prefetch={false}
                   href="/"
                   target="_blank"
                   title="Live Site"
@@ -561,7 +561,7 @@ export function AdminSidebar({ session }: AdminSidebarProps) {
               </div>
 
               <div className="grid grid-cols-2 gap-2 text-xs">
-                <Link
+                <Link prefetch={false}
                   href="/"
                   target="_blank"
                   className="flex items-center justify-center gap-1.5 p-2 rounded-xl bg-neutral-800 hover:bg-neutral-700 text-neutral-300 font-medium transition-colors"
