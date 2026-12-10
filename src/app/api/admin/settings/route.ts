@@ -2,7 +2,7 @@ export const dynamic = "force-dynamic";
 export const revalidate = 0;
 
 import { NextResponse } from "next/server";
-import { revalidatePath } from "next/cache";
+import { revalidatePath, revalidateTag } from "next/cache";
 import { prisma } from "@/lib/prisma";
 import { requireAdmin } from "@/lib/auth";
 
@@ -46,6 +46,7 @@ export async function POST(request: Request) {
     });
 
     try {
+      revalidateTag("site-settings");
       revalidatePath("/", "layout");
       revalidatePath("/dashboard/activate");
       revalidatePath("/dashboard");

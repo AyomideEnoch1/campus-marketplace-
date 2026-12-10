@@ -1,6 +1,7 @@
 export const dynamic = "force-dynamic";
 
 import { NextResponse } from "next/server";
+import { revalidatePath, revalidateTag } from "next/cache";
 import { prisma } from "@/lib/prisma";
 import { requireAdmin } from "@/lib/auth";
 
@@ -28,14 +29,29 @@ export async function POST(request: Request) {
       );
     }
 
+    const normalizedSlug = String(slug)
+      .toLowerCase()
+      .trim()
+      .replace(/^\/+/, "")
+      .replace(/[^a-z0-9-]+/g, "-")
+      .replace(/-+/g, "-")
+      .replace(/^-|-$/g, "");
+
+    if (!normalizedSlug) {
+      return NextResponse.json(
+        { error: "Please provide a valid URL slug" },
+        { status: 400 }
+      );
+    }
+
     const created = await prisma.page.create({
       data: {
-        title,
-        slug: slug.toLowerCase().trim().replace(/\s+/g, "-"),
-        content,
+        title: String(title).trim(),
+        slug: normalizedSlug,
+        content: String(content),
         isPublished: isPublished ?? true,
-        metaTitle,
-        metaDescription,
+        metaTitle: metaTitle ? String(metaTitle).trim() : null,
+        metaDescription: metaDescription ? String(metaDescription).trim() : null,
       },
     });
 
@@ -48,6 +64,10 @@ export async function POST(request: Request) {
         metadataJson: JSON.stringify({ title: created.title, slug: created.slug }),
       },
     });
+
+    revalidateTag("cms-pages");
+    revalidatePath("/", "layout");
+    revalidatePath(`/${created.slug}`);
 
     return NextResponse.json({ success: true, page: created });
   } catch (error: any) {

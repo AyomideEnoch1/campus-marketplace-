@@ -2,12 +2,16 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { ShoppingCart, ShieldCheck, Heart } from "lucide-react";
+import { ShieldCheck, Heart, Mail } from "lucide-react";
 import { WhatsAppIcon } from "@/components/icons/WhatsAppIcon";
 import { SiteLogo } from "@/components/common/SiteLogo";
+import { useCustomCmsPages, useSiteCms } from "@/lib/branding-context";
+import { isCmsFlagEnabled } from "@/lib/cms";
 
 export function Footer() {
   const pathname = usePathname();
+  const cms = useSiteCms();
+  const customPages = useCustomCmsPages();
 
   // Hide footer completely on chat / messages pages and admin dashboard
   if (
@@ -21,6 +25,10 @@ export function Footer() {
 
   // Remove footer on mobile screen for vendor dashboard pages (e.g. overview page)
   const isDashboard = pathname?.startsWith("/dashboard");
+  const showCommunityBanner = isCmsFlagEnabled(cms.community_banner_enabled, true);
+  const whatsappInviteUrl =
+    cms.community_whatsapp_url ||
+    "https://chat.whatsapp.com/JayElX9hkHxI0aikwX4aHH";
 
   return (
     <footer
@@ -29,31 +37,33 @@ export function Footer() {
       }`}
     >
       <div className="container mx-auto px-4">
-        {/* Contact / Join ọjà Family Banner */}
-        <div className="mb-12 p-6 sm:p-8 rounded-3xl bg-gradient-to-br from-emerald-950 via-neutral-900 to-emerald-900 text-white shadow-xl flex flex-col md:flex-row items-start md:items-center justify-between gap-6 relative overflow-hidden border border-emerald-800/40">
-          <div className="absolute top-0 right-0 w-80 h-80 bg-emerald-500/10 rounded-full blur-3xl pointer-events-none" />
-          <div className="space-y-1.5 max-w-xl relative z-10">
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-500/20 text-emerald-300 text-xs font-bold border border-emerald-500/30">
-              <WhatsAppIcon className="w-3.5 h-3.5 fill-[#25D366]" />
-              <span>Contact & Community</span>
+        {/* Contact / Join Family Banner */}
+        {showCommunityBanner && (
+          <div className="mb-12 p-6 sm:p-8 rounded-3xl bg-gradient-to-br from-emerald-950 via-neutral-900 to-emerald-900 text-white shadow-xl flex flex-col md:flex-row items-start md:items-center justify-between gap-6 relative overflow-hidden border border-emerald-800/40">
+            <div className="absolute top-0 right-0 w-80 h-80 bg-emerald-500/10 rounded-full blur-3xl pointer-events-none" />
+            <div className="space-y-1.5 max-w-xl relative z-10">
+              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-500/20 text-emerald-300 text-xs font-bold border border-emerald-500/30">
+                <WhatsAppIcon className="w-3.5 h-3.5 fill-[#25D366]" />
+                <span>{cms.community_badge}</span>
+              </div>
+              <h3 className="text-xl sm:text-2xl font-black tracking-tight text-white">
+                {cms.community_title}
+              </h3>
+              <p className="text-xs sm:text-sm text-neutral-300 leading-relaxed">
+                {cms.community_description}
+              </p>
             </div>
-            <h3 className="text-xl sm:text-2xl font-black tracking-tight text-white">
-              Join the ọjà Family
-            </h3>
-            <p className="text-xs sm:text-sm text-neutral-300 leading-relaxed">
-              Connect with fellow student buyers, verified campus sellers, and our support team directly on WhatsApp. Stay in the loop with flash deals, promo codes, and campus giveaways!
-            </p>
+            <a
+              href={whatsappInviteUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center justify-center gap-2.5 px-6 py-3.5 rounded-2xl bg-[#25D366] hover:bg-[#20ba5a] text-white font-bold text-xs sm:text-sm shadow-lg shadow-emerald-950/40 transition-all hover:scale-[1.02] active:scale-[0.98] shrink-0 relative z-10 w-full sm:w-auto"
+            >
+              <WhatsAppIcon className="w-5 h-5 fill-current" />
+              <span>{cms.community_cta_label}</span>
+            </a>
           </div>
-          <a
-            href="https://chat.whatsapp.com/JayElX9hkHxI0aikwX4aHH"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex items-center justify-center gap-2.5 px-6 py-3.5 rounded-2xl bg-[#25D366] hover:bg-[#20ba5a] text-white font-bold text-xs sm:text-sm shadow-lg shadow-emerald-950/40 transition-all hover:scale-[1.02] active:scale-[0.98] shrink-0 relative z-10 w-full sm:w-auto"
-          >
-            <WhatsAppIcon className="w-5 h-5 fill-current" />
-            <span>Join ọjà Family</span>
-          </a>
-        </div>
+        )}
 
         {/* Main Columns */}
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-10 mb-12">
@@ -63,18 +73,27 @@ export function Footer() {
               <SiteLogo size="lg" imgClassName="group-hover:scale-105" />
             </Link>
             <p className="text-sm text-neutral-600 max-w-sm leading-relaxed">
-              The premier student-to-student marketplace across Nigerian universities. Buy and sell textbooks, fashion, tech gadgets, and hostel essentials with zero stress.
+              {cms.footer_brand_description}
             </p>
-            <div className="pt-1">
+            <div className="pt-1 flex flex-wrap items-center gap-2.5">
               <a
-                href="https://chat.whatsapp.com/JayElX9hkHxI0aikwX4aHH"
+                href={whatsappInviteUrl}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-emerald-50 hover:bg-emerald-100 text-emerald-800 border border-emerald-200/80 font-bold text-xs transition-colors"
               >
                 <WhatsAppIcon className="w-4 h-4 fill-[#25D366]" />
-                <span>Join ọjà Family on WhatsApp</span>
+                <span>{cms.community_cta_label} on WhatsApp</span>
               </a>
+              {cms.support_email && (
+                <a
+                  href={`mailto:${cms.support_email}`}
+                  className="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-white hover:bg-neutral-50 text-neutral-700 border border-neutral-200 font-semibold text-xs transition-colors"
+                >
+                  <Mail className="w-3.5 h-3.5 text-emerald-600" />
+                  <span>{cms.support_email}</span>
+                </a>
+              )}
             </div>
           </div>
 
@@ -85,27 +104,42 @@ export function Footer() {
             </h4>
             <ul className="space-y-2 text-sm">
               <li>
-                <Link href="/shop?category=fashion" className="hover:text-emerald-700 transition-colors">
-                  Fashion & Streetwear
+                <Link
+                  href="/shop?category=fashion"
+                  className="hover:text-emerald-700 transition-colors"
+                >
+                  Fashion &amp; Streetwear
                 </Link>
               </li>
               <li>
-                <Link href="/shop?category=electronics" className="hover:text-emerald-700 transition-colors">
-                  Laptops & Gadgets
+                <Link
+                  href="/shop?category=electronics"
+                  className="hover:text-emerald-700 transition-colors"
+                >
+                  Laptops &amp; Gadgets
                 </Link>
               </li>
               <li>
-                <Link href="/shop?category=hostel-essentials" className="hover:text-emerald-700 transition-colors">
+                <Link
+                  href="/shop?category=hostel-essentials"
+                  className="hover:text-emerald-700 transition-colors"
+                >
                   Hostel Living Essentials
                 </Link>
               </li>
               <li>
-                <Link href="/shop?category=books-academics" className="hover:text-emerald-700 transition-colors">
-                  Textbooks & Past Qs
+                <Link
+                  href="/shop?category=books-academics"
+                  className="hover:text-emerald-700 transition-colors"
+                >
+                  Textbooks &amp; Past Qs
                 </Link>
               </li>
               <li>
-                <Link href="/shop" className="hover:text-emerald-800 transition-colors font-semibold text-emerald-600">
+                <Link
+                  href="/shop"
+                  className="hover:text-emerald-800 transition-colors font-semibold text-emerald-600"
+                >
                   View All Products &rarr;
                 </Link>
               </li>
@@ -119,65 +153,99 @@ export function Footer() {
             </h4>
             <ul className="space-y-2 text-sm">
               <li>
-                <Link href="/auth/register?role=vendor" className="hover:text-emerald-700 transition-colors">
+                <Link
+                  href="/auth/register?role=vendor"
+                  className="hover:text-emerald-700 transition-colors"
+                >
                   Register as Student Seller
                 </Link>
               </li>
               <li>
-                <Link href="/dashboard" className="hover:text-emerald-700 transition-colors">
+                <Link
+                  href="/dashboard"
+                  className="hover:text-emerald-700 transition-colors"
+                >
                   Vendor Dashboard
                 </Link>
               </li>
               <li>
-                <Link href="/vendor-guidelines" className="hover:text-emerald-700 transition-colors">
+                <Link
+                  href="/vendor-guidelines"
+                  className="hover:text-emerald-700 transition-colors"
+                >
                   Seller Code of Conduct
                 </Link>
               </li>
               <li>
-                <Link href="/ambassador" className="hover:text-emerald-700 transition-colors font-medium text-emerald-600">
+                <Link
+                  href="/ambassador"
+                  className="hover:text-emerald-700 transition-colors font-medium text-emerald-600"
+                >
                   Campus Ambassador Hub &rarr;
                 </Link>
               </li>
             </ul>
           </div>
 
-          {/* Safety & Legal */}
+          {/* Safety, Legal & Dynamic Custom CMS Pages */}
           <div className="space-y-3">
             <h4 className="text-xs font-bold uppercase tracking-wider text-neutral-900">
-              Trust & Community
+              Trust &amp; Community
             </h4>
             <ul className="space-y-2 text-sm">
               <li>
-                <Link href="/about" className="hover:text-emerald-700 transition-colors">
+                <Link
+                  href="/about"
+                  className="hover:text-emerald-700 transition-colors"
+                >
                   About Platform
                 </Link>
               </li>
               <li>
                 <a
-                  href="https://chat.whatsapp.com/JayElX9hkHxI0aikwX4aHH"
+                  href={whatsappInviteUrl}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="inline-flex items-center gap-1.5 text-emerald-600 hover:text-emerald-700 font-semibold transition-colors"
                 >
                   <WhatsAppIcon className="w-3.5 h-3.5 fill-[#25D366] shrink-0" />
-                  <span>Join ọjà Family</span>
+                  <span>{cms.community_cta_label}</span>
                 </a>
               </li>
               <li>
-                <Link href="/safety" className="hover:text-emerald-700 transition-colors">
+                <Link
+                  href="/safety"
+                  className="hover:text-emerald-700 transition-colors"
+                >
                   Campus Anti-Scam Guide
                 </Link>
               </li>
               <li>
-                <Link href="/terms" className="hover:text-emerald-700 transition-colors">
+                <Link
+                  href="/terms"
+                  className="hover:text-emerald-700 transition-colors"
+                >
                   Terms of Service
                 </Link>
               </li>
               <li>
-                <Link href="/privacy" className="hover:text-emerald-700 transition-colors">
+                <Link
+                  href="/privacy"
+                  className="hover:text-emerald-700 transition-colors"
+                >
                   Privacy Policy
                 </Link>
               </li>
+              {customPages.map((p) => (
+                <li key={p.slug}>
+                  <Link
+                    href={`/${p.slug}`}
+                    className="hover:text-emerald-700 transition-colors"
+                  >
+                    {p.title}
+                  </Link>
+                </li>
+              ))}
             </ul>
           </div>
         </div>
@@ -187,9 +255,9 @@ export function Footer() {
           <p className="leading-relaxed">
             <span className="inline-flex items-center gap-1.5 font-bold text-neutral-900 mr-1.5 align-middle">
               <ShieldCheck className="w-4 h-4 text-emerald-600 shrink-0" />
-              Student Safety First:
+              {cms.footer_safety_title}
             </span>
-            ọjà connects student buyers with student sellers. We strongly recommend meeting in daylight at public campus hubs (Library quad, SUB, faculty foyers) to inspect goods before payment.
+            {cms.footer_safety_text}
           </p>
           <Link
             href="/safety"
@@ -201,9 +269,12 @@ export function Footer() {
 
         {/* Bottom Sub-bar */}
         <div className="pt-6 border-t border-neutral-200/80 flex flex-col md:flex-row items-center justify-between gap-4 text-xs text-neutral-500">
-          <p>&copy; {new Date().getFullYear()} ọjà Technologies Ltd. All rights reserved.</p>
+          <p>
+            &copy; {new Date().getFullYear()} {cms.footer_copyright_text}
+          </p>
           <p className="flex items-center gap-1">
-            Built for Nigerian Students with <Heart className="w-3.5 h-3.5 text-rose-500 fill-rose-500" />
+            {cms.footer_made_with_text} with{" "}
+            <Heart className="w-3.5 h-3.5 text-rose-500 fill-rose-500" />
           </p>
         </div>
       </div>

@@ -2,7 +2,7 @@ import Link from "next/link";
 import { GraduationCap, MapPin, Users, Package, ArrowRight, ShieldCheck } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
-import { getCachedCampusesPageData } from "@/lib/db/queries";
+import { getCachedCampusesPageData, getCachedSiteCms } from "@/lib/db/queries";
 
 export const revalidate = 300;
 
@@ -35,7 +35,10 @@ interface CampusesPageProps {
 export default async function CampusesPage({ searchParams }: CampusesPageProps) {
   const selectedSlug = searchParams.campus;
 
-  const allCampuses = await getCachedCampusesPageData();
+  const [allCampuses, cms] = await Promise.all([
+    getCachedCampusesPageData(),
+    getCachedSiteCms(),
+  ]);
   const campuses =
     selectedSlug && selectedSlug !== "all"
       ? allCampuses.filter((c) => c.slug === selectedSlug)
@@ -47,10 +50,10 @@ export default async function CampusesPage({ searchParams }: CampusesPageProps) 
       <section className="bg-gradient-to-b from-emerald-50/80 via-emerald-50/30 to-white text-neutral-950 py-10 sm:py-14 px-4 border-b border-neutral-100">
         <div className="container mx-auto max-w-4xl text-center space-y-3">
           <h1 className="text-3xl sm:text-5xl font-black tracking-tight text-neutral-950">
-            Find Sellers On Your Campus
+            {cms.campuses_page_title}
           </h1>
           <p className="text-sm sm:text-base text-neutral-600 max-w-2xl mx-auto">
-            Trade with verified students in your university halls, faculty quads, and campus pickup points with zero shipping delays.
+            {cms.campuses_page_subtitle}
           </p>
         </div>
       </section>

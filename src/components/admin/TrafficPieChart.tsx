@@ -151,9 +151,8 @@ export function TrafficPieChart({
                       key={slice.path}
                       d={slice.pathD}
                       fill={slice.color}
-                      stroke="#171717"
                       strokeWidth="2"
-                      className="transition-all duration-150 cursor-pointer"
+                      className="stroke-neutral-900 transition-all duration-150 cursor-pointer"
                       style={{
                         opacity: activeIndex === null || isActive ? 1 : 0.45,
                         transform: isActive ? "scale(1.03)" : "scale(1)",

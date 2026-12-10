@@ -14,10 +14,10 @@ export default async function AdminCmsHomepagePage() {
     <div className="space-y-6">
       <div>
         <h1 className="text-2xl font-black text-white tracking-tight">
-          Homepage CMS, Logo &amp; Hero Editor
+          Site &amp; Page Content Management (CMS)
         </h1>
         <p className="text-xs text-neutral-400 mt-1">
-          Manage your site logo, announcements, dynamic hero text, and promotional banners.
+          Control branding, SEO, announcement bar, homepage hero &amp; section visibility, promotional banners, Shop/Vendors/Campuses/About content, and global footer links from one hub.
         </p>
       </div>
 

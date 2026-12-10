@@ -19,16 +19,42 @@ import { Badge } from "@/components/ui/badge";
 import { ProductCard } from "@/components/marketplace/ProductCard";
 import { MobileHeroSlider } from "@/components/marketplace/MobileHeroSlider";
 import { DesktopHeroSlider } from "@/components/marketplace/DesktopHeroSlider";
+import { FlashSaleCountdown } from "@/components/marketplace/FlashSaleCountdown";
 import { SearchBar } from "@/components/marketplace/SearchBar";
 import { formatNGN } from "@/lib/utils";
 import { getCategoryImage, CATEGORY_IMAGES } from "@/lib/category-images";
 import { getCachedHomepageData } from "@/lib/db/queries";
+import { isCmsFlagEnabled, parseBullets } from "@/lib/cms";
 
 export const revalidate = 60;
 
 export default async function HomePage() {
-  const { categories, newArrivals, vendors, cmsSettings = {} } =
+  const { categories, newArrivals, vendors, cmsSettings } =
     await getCachedHomepageData();
+
+  const showCategories = isCmsFlagEnabled(cmsSettings.home_show_categories, true);
+  const showNewArrivals = isCmsFlagEnabled(cmsSettings.home_show_new_arrivals, true);
+  const showFlashSale = isCmsFlagEnabled(cmsSettings.home_show_flash_sale, true);
+  const showSellerPromo = isCmsFlagEnabled(cmsSettings.home_show_seller_promo, true);
+  const showAmbassadorPromo = isCmsFlagEnabled(
+    cmsSettings.home_show_ambassador_promo,
+    true
+  );
+  const showFeaturedVendors = isCmsFlagEnabled(
+    cmsSettings.home_show_featured_vendors,
+    true
+  );
+
+  const sellerBullets = parseBullets(cmsSettings.seller_promo_bullets, [
+    "Zero upfront listing fees for student sellers",
+    "Choice of 4 custom storefront layouts",
+    "Direct WhatsApp orders with safe Escrow",
+  ]);
+  const ambassadorBullets = parseBullets(cmsSettings.ambassador_promo_bullets, [
+    "Custom QR codes & flyers for campus notice boards",
+    "Direct cash bounties paid into your bank account",
+    "Real-time dashboard tracking signups & earnings",
+  ]);
 
   return (
     <div className="flex flex-col min-h-screen">
@@ -54,7 +80,21 @@ export default async function HomePage() {
 
         {/* 2. Hero Promo Banner Slider (Full Width with Enhanced Height on Tablets) */}
         <div className="w-full -mt-2">
-          <MobileHeroSlider />
+          <MobileHeroSlider
+            customHeroBadge={cmsSettings.hero_badge}
+            customHeroTitle={cmsSettings.hero_title}
+            customHeroSubtitle={cmsSettings.hero_subtitle}
+            customHeroCta={cmsSettings.hero_cta_text}
+            customHeroCtaHref={cmsSettings.hero_cta_href}
+            flashSaleBadge={cmsSettings.flash_sale_badge}
+            flashSaleTitle={cmsSettings.flash_sale_title}
+            flashSaleSubtitle={cmsSettings.flash_sale_subtitle}
+            flashSaleCtaHref={cmsSettings.flash_sale_cta_href}
+            sellerPromoBadge={cmsSettings.seller_promo_badge}
+            sellerPromoTitle={cmsSettings.seller_promo_title}
+            sellerPromoSubtitle={cmsSettings.seller_promo_subtitle}
+            sellerPromoCtaHref={cmsSettings.seller_promo_cta_href}
+          />
         </div>
 
         {/* 3. Category Filter Chips */}
@@ -88,12 +128,15 @@ export default async function HomePage() {
         </div>
 
         {/* 4. Categories Visual Grid with Real Contextual Images */}
+        {showCategories && (
         <div className="px-4 sm:px-6 md:px-8 pt-1 max-w-2xl md:max-w-5xl mx-auto w-full">
           <div className="bg-white rounded-3xl p-4 sm:p-6 md:p-8 border border-neutral-100 shadow-xs">
             <div className="flex items-center justify-between mb-3.5 sm:mb-5 md:mb-6">
               <div className="flex items-center gap-1.5 sm:gap-2">
                 <Layers className="w-4 h-4 sm:w-5 sm:h-5 md:w-6 md:h-6 text-emerald-600" />
-                <h3 className="font-bold text-sm sm:text-base md:text-lg text-neutral-900">Categories</h3>
+                <h3 className="font-bold text-sm sm:text-base md:text-lg text-neutral-900">
+                  {cmsSettings.home_categories_title || "Categories"}
+                </h3>
               </div>
               <Link
                 href="/shop"
@@ -132,13 +175,17 @@ export default async function HomePage() {
             </div>
           </div>
         </div>
+        )}
 
         {/* 6. Recommended / Popular Products */}
+        {showNewArrivals && (
         <div className="px-4 sm:px-6 md:px-8 pt-1 max-w-2xl md:max-w-5xl mx-auto w-full">
           <div className="flex items-center justify-between mb-3 sm:mb-4 md:mb-5">
             <div className="flex items-center gap-1.5 sm:gap-2">
               <ThumbsUp className="w-4 h-4 sm:w-5 sm:h-5 md:w-6 md:h-6 text-emerald-600" />
-              <h3 className="font-bold text-sm sm:text-base md:text-lg text-neutral-900">Recommended For You</h3>
+              <h3 className="font-bold text-sm sm:text-base md:text-lg text-neutral-900">
+                {cmsSettings.home_recommended_title || "Recommended For You"}
+              </h3>
             </div>
             <Link
               href="/shop?sort=newest"
@@ -155,8 +202,10 @@ export default async function HomePage() {
             ))}
           </div>
         </div>
+        )}
 
         {/* 7. Secondary Middle Promo Banner */}
+        {showFlashSale && (
         <div className="px-4 sm:px-6 md:px-8 pt-2 max-w-2xl md:max-w-5xl mx-auto w-full">
           <div className="relative rounded-3xl overflow-hidden bg-gradient-to-r from-amber-500 via-orange-500 to-rose-500 text-white p-4 xs:p-5 sm:p-7 md:p-10 shadow-md">
             <div className="flex items-center justify-between">
@@ -170,9 +219,12 @@ export default async function HomePage() {
                 <p className="text-[10px] sm:text-xs md:text-base text-amber-100 max-w-xl">
                   {cmsSettings.flash_sale_subtitle || "Verified deals from graduating students."}
                 </p>
+                {cmsSettings.flash_sale_end_date && (
+                  <FlashSaleCountdown endDate={cmsSettings.flash_sale_end_date} compact />
+                )}
               </div>
               <Link
-                href="/shop?filter=sale"
+                href={cmsSettings.flash_sale_cta_href || "/shop?filter=sale"}
                 className="w-10 h-10 sm:w-12 sm:h-12 md:w-16 md:h-16 rounded-full bg-white text-neutral-950 flex items-center justify-center font-bold shadow-md hover:scale-105 active:scale-95 transition-transform z-10 shrink-0 cursor-pointer"
               >
                 <ArrowRight className="w-4 h-4 sm:w-5 sm:h-5 md:w-7 md:h-7" />
@@ -180,8 +232,10 @@ export default async function HomePage() {
             </div>
           </div>
         </div>
+        )}
 
         {/* 8. Vendor Spotlight Card (Bright & Clean Swipeable Layout) */}
+        {showFeaturedVendors && (
         <div className="px-4 sm:px-6 md:px-8 pt-1 pb-2 max-w-2xl md:max-w-5xl mx-auto w-full">
           <div className="bg-white rounded-3xl p-4 sm:p-6 md:p-8 border border-neutral-100 shadow-xs space-y-3.5 sm:space-y-4 md:space-y-6">
             <div className="flex items-center justify-between">
@@ -190,8 +244,12 @@ export default async function HomePage() {
                   <ShoppingBag className="w-4 h-4 sm:w-5 sm:h-5 md:w-6 md:h-6" />
                 </div>
                 <div>
-                  <h4 className="text-sm sm:text-base md:text-lg font-bold text-neutral-900 leading-tight">Featured Campus Stores</h4>
-                  <p className="text-[10px] sm:text-xs md:text-sm text-neutral-500">Verified student sellers</p>
+                  <h4 className="text-sm sm:text-base md:text-lg font-bold text-neutral-900 leading-tight">
+                    {cmsSettings.home_featured_vendors_title || "Featured Campus Stores"}
+                  </h4>
+                  <p className="text-[10px] sm:text-xs md:text-sm text-neutral-500">
+                    {cmsSettings.home_featured_vendors_subtitle || "Verified student sellers"}
+                  </p>
                 </div>
               </div>
               <Link
@@ -264,13 +322,15 @@ export default async function HomePage() {
             </div>
           </div>
         </div>
+        )}
 
         {/* 9. Student Seller Community Showcase Banner (Mobile & Tablet) */}
+        {showSellerPromo && (
         <div className="px-4 sm:px-6 md:px-8 pt-2 max-w-2xl md:max-w-5xl mx-auto w-full">
           <div className="relative rounded-3xl overflow-hidden bg-neutral-900 text-white p-6 sm:p-8 md:p-10 flex flex-col justify-between min-h-[360px] sm:min-h-[400px] shadow-xl">
             <div className="relative z-10 space-y-3">
               <Badge className="bg-emerald-500/20 text-emerald-300 border border-emerald-500/30 text-[11px] sm:text-xs font-bold">
-                Student Seller Community
+                {cmsSettings.seller_promo_badge || "Student Seller Community"}
               </Badge>
               <h3 className="text-2xl sm:text-3xl md:text-4xl font-extrabold tracking-tight leading-tight">
                 {cmsSettings.seller_promo_title || "Turn Your Drip or Skills Into Campus Income"}
@@ -280,21 +340,19 @@ export default async function HomePage() {
                   "Launch your storefront in under 3 minutes. Pick your storefront layout, upload items, and receive WhatsApp orders."}
               </p>
               <ul className="text-xs text-neutral-300 space-y-2 pt-1">
-                <li className="flex items-center gap-2">
-                  <CheckCircle className="w-4 h-4 text-emerald-400 shrink-0" />
-                  <span>Zero upfront listing fees for student sellers</span>
-                </li>
-                <li className="flex items-center gap-2">
-                  <CheckCircle className="w-4 h-4 text-emerald-400 shrink-0" />
-                  <span>Choice of 4 custom storefront layouts</span>
-                </li>
+                {sellerBullets.slice(0, 3).map((bullet, idx) => (
+                  <li key={idx} className="flex items-center gap-2">
+                    <CheckCircle className="w-4 h-4 text-emerald-400 shrink-0" />
+                    <span>{bullet}</span>
+                  </li>
+                ))}
               </ul>
             </div>
 
             <div className="relative z-10 pt-6">
-              <Link href="/auth/register?role=vendor">
+              <Link href={cmsSettings.seller_promo_cta_href || "/auth/register?role=vendor"}>
                 <Button className="bg-emerald-500 hover:bg-emerald-600 text-white font-bold px-7 py-3 shadow-md rounded-full text-xs sm:text-sm">
-                  Register Your Store &rarr;
+                  {cmsSettings.seller_promo_cta_text || "Register Your Store"} &rarr;
                 </Button>
               </Link>
             </div>
@@ -310,36 +368,37 @@ export default async function HomePage() {
             </div>
           </div>
         </div>
+        )}
 
         {/* 10. Campus Ambassador Hub Showcase Banner (Mobile & Tablet) */}
+        {showAmbassadorPromo && (
         <div className="px-4 sm:px-6 md:px-8 pt-2 pb-4 max-w-2xl md:max-w-5xl mx-auto w-full">
           <div className="relative rounded-3xl overflow-hidden bg-neutral-900 text-white p-6 sm:p-8 md:p-10 flex flex-col justify-between min-h-[360px] sm:min-h-[400px] shadow-xl">
             <div className="relative z-10 space-y-3">
               <Badge className="bg-emerald-500/20 text-emerald-300 border border-emerald-500/30 text-[11px] sm:text-xs font-bold">
-                Campus Ambassador Hub
+                {cmsSettings.ambassador_promo_badge || "Campus Ambassador Hub"}
               </Badge>
               <h3 className="text-2xl sm:text-3xl md:text-4xl font-extrabold tracking-tight leading-tight">
-                Represent ọjà &amp; Earn On Every Referral
+                {cmsSettings.ambassador_promo_title || "Represent ọjà & Earn On Every Referral"}
               </h3>
               <p className="text-xs sm:text-sm text-neutral-400 max-w-sm">
-                Empower peers in your hostel and faculty to buy and sell safely. Earn direct cash bounties on every vendor and student you onboard.
+                {cmsSettings.ambassador_promo_subtitle ||
+                  "Empower peers in your hostel and faculty to buy and sell safely. Earn direct cash bounties on every vendor and student you onboard."}
               </p>
               <ul className="text-xs text-neutral-300 space-y-2 pt-1">
-                <li className="flex items-center gap-2">
-                  <CheckCircle className="w-4 h-4 text-emerald-400 shrink-0" />
-                  <span>Custom QR codes &amp; flyers for notice boards</span>
-                </li>
-                <li className="flex items-center gap-2">
-                  <CheckCircle className="w-4 h-4 text-emerald-400 shrink-0" />
-                  <span>Direct cash bounties paid into your bank account</span>
-                </li>
+                {ambassadorBullets.slice(0, 3).map((bullet, idx) => (
+                  <li key={idx} className="flex items-center gap-2">
+                    <CheckCircle className="w-4 h-4 text-emerald-400 shrink-0" />
+                    <span>{bullet}</span>
+                  </li>
+                ))}
               </ul>
             </div>
 
             <div className="relative z-10 pt-6">
-              <Link href="/ambassador">
+              <Link href={cmsSettings.ambassador_promo_cta_href || "/ambassador"}>
                 <Button className="bg-emerald-500 hover:bg-emerald-600 text-white font-bold px-7 py-3 shadow-md rounded-full text-xs sm:text-sm">
-                  Join Ambassador Hub &rarr;
+                  {cmsSettings.ambassador_promo_cta_text || "Join Ambassador Hub"} &rarr;
                 </Button>
               </Link>
             </div>
@@ -355,6 +414,7 @@ export default async function HomePage() {
             </div>
           </div>
         </div>
+        )}
       </div>
 
       {/* ========================================================= */}
@@ -367,18 +427,29 @@ export default async function HomePage() {
           customHeroTitle={cmsSettings.hero_title}
           customHeroSubtitle={cmsSettings.hero_subtitle}
           customHeroCta={cmsSettings.hero_cta_text}
+          customHeroCtaHref={cmsSettings.hero_cta_href}
+          customHeroSecondaryCta={cmsSettings.hero_secondary_cta_text}
+          customHeroSecondaryCtaHref={cmsSettings.hero_secondary_cta_href}
+          flashSaleTitle={cmsSettings.flash_sale_title}
+          flashSaleSubtitle={cmsSettings.flash_sale_subtitle}
+          flashSaleCtaHref={cmsSettings.flash_sale_cta_href}
+          sellerPromoTitle={cmsSettings.seller_promo_title}
+          sellerPromoSubtitle={cmsSettings.seller_promo_subtitle}
+          sellerPromoCtaHref={cmsSettings.seller_promo_cta_href}
         />
 
         {/* 2. SHOP BY CATEGORIES (NovaTrend Reference Layout) */}
+        {showCategories && (
         <section className="py-16 bg-white">
           <div className="container mx-auto px-4">
             <div className="flex items-center justify-between mb-8">
               <div>
                 <h2 className="text-2xl sm:text-3xl font-extrabold text-neutral-900 tracking-tight">
-                  Shop by Categories
+                  {cmsSettings.home_categories_title || "Shop by Categories"}
                 </h2>
                 <p className="text-xs sm:text-sm text-neutral-500 mt-1">
-                  Curated departments tailored to campus lifestyles and student budgets
+                  {cmsSettings.home_categories_subtitle ||
+                    "Curated departments tailored to campus lifestyles and student budgets"}
                 </p>
               </div>
               <Link
@@ -429,8 +500,10 @@ export default async function HomePage() {
             </div>
           </div>
         </section>
+        )}
 
         {/* 4. FRESH CAMPUS DROPS / NEW ARRIVALS (Forma/NovaTrend Catalog) */}
+        {showNewArrivals && (
         <section className="py-14 bg-neutral-50/50">
           <div className="container mx-auto px-4">
             <div className="flex items-center justify-between mb-8">
@@ -438,11 +511,11 @@ export default async function HomePage() {
                 <div className="flex items-center gap-2">
                   <span className="w-2.5 h-2.5 rounded-full bg-purple-600 animate-ping"></span>
                   <span className="text-xs uppercase font-extrabold tracking-wider text-purple-700">
-                    Live Campus Catalog
+                    {cmsSettings.home_new_arrivals_badge || "Live Campus Catalog"}
                   </span>
                 </div>
                 <h2 className="text-2xl sm:text-3xl font-extrabold text-neutral-900 tracking-tight mt-1">
-                  New Arrivals
+                  {cmsSettings.home_new_arrivals_title || "New Arrivals"}
                 </h2>
               </div>
               <Link
@@ -461,11 +534,14 @@ export default async function HomePage() {
             </div>
           </div>
         </section>
+        )}
 
         {/* 5. DUAL PROMOTIONAL & COMMUNITY BANNERS (Increased Height & Ambassador Hub) */}
+        {(showFlashSale || showSellerPromo || showAmbassadorPromo) && (
         <section className="py-14 bg-white">
           <div className="container mx-auto px-4 space-y-8">
-            {/* Promo 1: Flash Sale with Countdown (Increased Height) */}
+            {/* Promo 1: Flash Sale with Live Countdown */}
+            {showFlashSale && (
             <div className="relative rounded-3xl overflow-hidden bg-gradient-to-tr from-amber-600 via-orange-500 to-rose-500 text-white p-6 sm:p-8 md:p-10 lg:p-12 flex flex-col md:flex-row md:items-center justify-between min-h-[300px] md:min-h-[340px] shadow-xl shadow-orange-600/15">
               <div className="relative z-10 space-y-3.5 max-w-xl">
                 <Badge variant="dark" className="bg-white/20 backdrop-blur-md text-white border-0 text-xs font-bold">
@@ -479,34 +555,14 @@ export default async function HomePage() {
                     "Limited inventory discounts from student vendors wrapping up their clearance sales."}
                 </p>
 
-                {/* Countdown Timer Block */}
-                <div className="flex items-center gap-1.5 sm:gap-2 pt-2">
-                  <div className="bg-white/20 backdrop-blur-md px-3 py-1.5 rounded-xl text-center min-w-[48px]">
-                    <span className="font-extrabold text-sm sm:text-base">02</span>
-                    <span className="block text-[8px] sm:text-[9px] uppercase tracking-wider text-amber-200">Days</span>
-                  </div>
-                  <span className="font-bold">:</span>
-                  <div className="bg-white/20 backdrop-blur-md px-3 py-1.5 rounded-xl text-center min-w-[48px]">
-                    <span className="font-extrabold text-sm sm:text-base">14</span>
-                    <span className="block text-[8px] sm:text-[9px] uppercase tracking-wider text-amber-200">Hours</span>
-                  </div>
-                  <span className="font-bold">:</span>
-                  <div className="bg-white/20 backdrop-blur-md px-3 py-1.5 rounded-xl text-center min-w-[48px]">
-                    <span className="font-extrabold text-sm sm:text-base">38</span>
-                    <span className="block text-[8px] sm:text-[9px] uppercase tracking-wider text-amber-200">Mins</span>
-                  </div>
-                  <span className="font-bold">:</span>
-                  <div className="bg-white/20 backdrop-blur-md px-3 py-1.5 rounded-xl text-center min-w-[48px]">
-                    <span className="font-extrabold text-sm sm:text-base">45</span>
-                    <span className="block text-[8px] sm:text-[9px] uppercase tracking-wider text-amber-200">Secs</span>
-                  </div>
-                </div>
+                {/* Live Countdown Timer Block */}
+                <FlashSaleCountdown endDate={cmsSettings.flash_sale_end_date} />
               </div>
 
               <div className="relative z-10 pt-6 md:pt-0">
-                <Link href="/shop?filter=sale">
+                <Link href={cmsSettings.flash_sale_cta_href || "/shop?filter=sale"}>
                   <Button className="bg-white text-neutral-950 hover:bg-neutral-100 font-bold px-6 py-3.5 shadow-md text-xs sm:text-sm rounded-full">
-                    Shop Flash Sale Now &rarr;
+                    {cmsSettings.flash_sale_cta_text || "Shop Flash Sale Now"} &rarr;
                   </Button>
                 </Link>
               </div>
@@ -521,14 +577,17 @@ export default async function HomePage() {
                 />
               </div>
             </div>
+            )}
 
-            {/* Dual Community Pillars: Student Seller Banner & Campus Ambassador Hub Banner (Increased Height) */}
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+            {/* Dual Community Pillars: Student Seller Banner & Campus Ambassador Hub Banner */}
+            {(showSellerPromo || showAmbassadorPromo) && (
+            <div className={`grid grid-cols-1 ${showSellerPromo && showAmbassadorPromo ? "md:grid-cols-2" : ""} gap-6`}>
               {/* Promo 2: Student Entrepreneurship / Seller Spotlight */}
+              {showSellerPromo && (
               <div className="relative rounded-3xl overflow-hidden bg-neutral-900 text-white p-6 sm:p-8 md:p-10 lg:p-12 flex flex-col justify-between min-h-[380px] sm:min-h-[420px] md:min-h-[460px] shadow-xl">
                 <div className="relative z-10 space-y-3.5">
                   <Badge className="bg-emerald-500/20 text-emerald-300 border border-emerald-500/30 text-xs font-bold">
-                    Student Seller Community
+                    {cmsSettings.seller_promo_badge || "Student Seller Community"}
                   </Badge>
                   <h3 className="text-2xl sm:text-3xl md:text-4xl font-extrabold tracking-tight leading-tight">
                     {cmsSettings.seller_promo_title || "Turn Your Drip or Skills Into Campus Income"}
@@ -538,25 +597,19 @@ export default async function HomePage() {
                       "Launch your storefront in under 3 minutes. Pick your storefront layout, upload items, and receive WhatsApp orders."}
                   </p>
                   <ul className="text-xs text-neutral-300 space-y-2 pt-1">
-                    <li className="flex items-center gap-2">
-                      <CheckCircle className="w-4 h-4 text-emerald-400 shrink-0" />
-                      <span>Zero upfront listing fees for student sellers</span>
-                    </li>
-                    <li className="flex items-center gap-2">
-                      <CheckCircle className="w-4 h-4 text-emerald-400 shrink-0" />
-                      <span>Choice of 4 custom storefront layouts</span>
-                    </li>
-                    <li className="flex items-center gap-2">
-                      <CheckCircle className="w-4 h-4 text-emerald-400 shrink-0" />
-                      <span>Direct WhatsApp orders with safe Escrow</span>
-                    </li>
+                    {sellerBullets.map((bullet, idx) => (
+                      <li key={idx} className="flex items-center gap-2">
+                        <CheckCircle className="w-4 h-4 text-emerald-400 shrink-0" />
+                        <span>{bullet}</span>
+                      </li>
+                    ))}
                   </ul>
                 </div>
 
                 <div className="relative z-10 pt-6">
-                  <Link href="/auth/register?role=vendor">
+                  <Link href={cmsSettings.seller_promo_cta_href || "/auth/register?role=vendor"}>
                     <Button className="bg-emerald-500 hover:bg-emerald-600 text-white font-bold px-7 py-3 shadow-md rounded-full text-xs sm:text-sm">
-                      Register Your Store &rarr;
+                      {cmsSettings.seller_promo_cta_text || "Register Your Store"} &rarr;
                     </Button>
                   </Link>
                 </div>
@@ -571,39 +624,36 @@ export default async function HomePage() {
                   />
                 </div>
               </div>
+              )}
 
               {/* Promo 3: Campus Ambassador Hub Spotlight */}
+              {showAmbassadorPromo && (
               <div className="relative rounded-3xl overflow-hidden bg-neutral-900 text-white p-6 sm:p-8 md:p-10 lg:p-12 flex flex-col justify-between min-h-[380px] sm:min-h-[420px] md:min-h-[460px] shadow-xl">
                 <div className="relative z-10 space-y-3.5">
                   <Badge className="bg-emerald-500/20 text-emerald-300 border border-emerald-500/30 text-xs font-bold">
-                    Campus Ambassador Hub
+                    {cmsSettings.ambassador_promo_badge || "Campus Ambassador Hub"}
                   </Badge>
                   <h3 className="text-2xl sm:text-3xl md:text-4xl font-extrabold tracking-tight leading-tight">
-                    Represent ọjà &amp; Earn On Every Referral
+                    {cmsSettings.ambassador_promo_title || "Represent ọjà & Earn On Every Referral"}
                   </h3>
                   <p className="text-xs sm:text-sm text-neutral-400 max-w-sm">
-                    Empower peers in your hostel and faculty to buy and sell safely. Earn direct cash bounties on every vendor and student you onboard.
+                    {cmsSettings.ambassador_promo_subtitle ||
+                      "Empower peers in your hostel and faculty to buy and sell safely. Earn direct cash bounties on every vendor and student you onboard."}
                   </p>
                   <ul className="text-xs text-neutral-300 space-y-2 pt-1">
-                    <li className="flex items-center gap-2">
-                      <CheckCircle className="w-4 h-4 text-emerald-400 shrink-0" />
-                      <span>Custom QR codes &amp; flyers for campus notice boards</span>
-                    </li>
-                    <li className="flex items-center gap-2">
-                      <CheckCircle className="w-4 h-4 text-emerald-400 shrink-0" />
-                      <span>Direct cash bounties paid into your bank account</span>
-                    </li>
-                    <li className="flex items-center gap-2">
-                      <CheckCircle className="w-4 h-4 text-emerald-400 shrink-0" />
-                      <span>Real-time dashboard tracking signups &amp; earnings</span>
-                    </li>
+                    {ambassadorBullets.map((bullet, idx) => (
+                      <li key={idx} className="flex items-center gap-2">
+                        <CheckCircle className="w-4 h-4 text-emerald-400 shrink-0" />
+                        <span>{bullet}</span>
+                      </li>
+                    ))}
                   </ul>
                 </div>
 
                 <div className="relative z-10 pt-6">
-                  <Link href="/ambassador">
+                  <Link href={cmsSettings.ambassador_promo_cta_href || "/ambassador"}>
                     <Button className="bg-emerald-500 hover:bg-emerald-600 text-white font-bold px-7 py-3 shadow-md rounded-full text-xs sm:text-sm">
-                      Join Ambassador Hub &rarr;
+                      {cmsSettings.ambassador_promo_cta_text || "Join Ambassador Hub"} &rarr;
                     </Button>
                   </Link>
                 </div>
@@ -618,20 +668,25 @@ export default async function HomePage() {
                   />
                 </div>
               </div>
+              )}
             </div>
+            )}
           </div>
         </section>
+        )}
 
         {/* 6. FEATURED STUDENT VENDORS (UNILAG, UI, OAU) */}
+        {showFeaturedVendors && (
         <section className="py-14 bg-neutral-50/70 border-t border-neutral-100">
           <div className="container mx-auto px-4">
             <div className="flex items-center justify-between mb-8">
               <div>
                 <h2 className="text-2xl sm:text-3xl font-extrabold text-neutral-900 tracking-tight">
-                  Featured Campus Stores
+                  {cmsSettings.home_featured_vendors_title || "Featured Campus Stores"}
                 </h2>
                 <p className="text-xs sm:text-sm text-neutral-500 mt-1">
-                  Top rated student entrepreneurs with active storefronts
+                  {cmsSettings.home_featured_vendors_subtitle ||
+                    "Top rated student entrepreneurs with active storefronts"}
                 </p>
               </div>
               <Link
@@ -711,6 +766,7 @@ export default async function HomePage() {
             </div>
           </div>
         </section>
+        )}
 
       </div>
     </div>

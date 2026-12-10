@@ -3,46 +3,24 @@
 import * as React from "react";
 import Image from "next/image";
 import { SmartBackButton } from "@/components/layout/SmartBackButton";
+import { DEFAULT_SHOP_HERO_SLIDES, type ShopHeroSlide } from "@/lib/cms";
 
-export const SHOP_HERO_SLIDES = [
-  {
-    id: "shop",
-    title: "Shop",
-    subtitle: "Verified Student Marketplace",
-    image: "https://images.unsplash.com/photo-1618221195710-dd6b41faaea6?w=1800&q=85",
-  },
-  {
-    id: "explore",
-    title: "Explore",
-    subtitle: "Hostel Essentials & Campus Tech",
-    image: "https://images.unsplash.com/photo-1522202176988-66273c2fd55f?w=1800&q=85",
-  },
-  {
-    id: "trending",
-    title: "Trending",
-    subtitle: "Fresh Drops From Fellow Students",
-    image: "https://images.unsplash.com/photo-1441986300917-64674bd600d8?w=1800&q=85",
-  },
-  {
-    id: "deals",
-    title: "Deals",
-    subtitle: "Semester Clearance & Student Discounts",
-    image: "https://images.unsplash.com/photo-1513694203232-719a280e022f?w=1800&q=85",
-  },
-];
+export const SHOP_HERO_SLIDES = DEFAULT_SHOP_HERO_SLIDES;
 
-export function ShopHeroBanner() {
+export function ShopHeroBanner({ slides }: { slides?: ShopHeroSlide[] }) {
+  const activeSlides =
+    slides && slides.length > 0 ? slides : SHOP_HERO_SLIDES;
   const [currentSlide, setCurrentSlide] = React.useState<number>(0);
   const [isSliderHovered, setIsSliderHovered] = React.useState<boolean>(false);
 
   // Auto-play slider (5 seconds interval, pauses on hover)
   React.useEffect(() => {
-    if (isSliderHovered) return;
+    if (isSliderHovered || activeSlides.length <= 1) return;
     const interval = setInterval(() => {
-      setCurrentSlide((prev) => (prev + 1) % SHOP_HERO_SLIDES.length);
+      setCurrentSlide((prev) => (prev + 1) % activeSlides.length);
     }, 5000);
     return () => clearInterval(interval);
-  }, [isSliderHovered]);
+  }, [isSliderHovered, activeSlides.length]);
 
   return (
     <div
@@ -59,7 +37,7 @@ export function ShopHeroBanner() {
         />
       </div>
 
-      {SHOP_HERO_SLIDES.map((slide, idx) => {
+      {activeSlides.map((slide, idx) => {
         const isActive = idx === currentSlide;
         return (
           <div
@@ -95,7 +73,7 @@ export function ShopHeroBanner() {
 
       {/* Minimal Bottom Indicators (Matches Home Page Reference Design) */}
       <div className="absolute bottom-3 sm:bottom-4 left-1/2 -translate-x-1/2 z-20 flex items-center gap-2">
-        {SHOP_HERO_SLIDES.map((_, idx) => (
+        {activeSlides.map((_, idx) => (
           <button
             key={idx}
             type="button"

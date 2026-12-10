@@ -74,7 +74,92 @@ const slides: SlideItem[] = [
   },
 ];
 
-export function MobileHeroSlider() {
+export interface MobileHeroSliderProps {
+  customHeroBadge?: string;
+  customHeroTitle?: string;
+  customHeroSubtitle?: string;
+  customHeroCta?: string;
+  customHeroCtaHref?: string;
+  flashSaleBadge?: string;
+  flashSaleTitle?: string;
+  flashSaleSubtitle?: string;
+  flashSaleCtaHref?: string;
+  sellerPromoBadge?: string;
+  sellerPromoTitle?: string;
+  sellerPromoSubtitle?: string;
+  sellerPromoCtaHref?: string;
+}
+
+function splitHeadline(text: string): [string, string] {
+  const words = text.trim().split(/\s+/).filter(Boolean);
+  if (words.length <= 1) return [text.trim(), ""];
+  const splitAt = Math.max(1, Math.ceil(words.length / 2));
+  return [words.slice(0, splitAt).join(" "), words.slice(splitAt).join(" ")];
+}
+
+export function MobileHeroSlider({
+  customHeroBadge,
+  customHeroTitle,
+  customHeroSubtitle,
+  customHeroCta,
+  customHeroCtaHref,
+  flashSaleBadge,
+  flashSaleTitle,
+  flashSaleSubtitle,
+  flashSaleCtaHref,
+  sellerPromoBadge,
+  sellerPromoTitle,
+  sellerPromoSubtitle,
+  sellerPromoCtaHref,
+}: MobileHeroSliderProps = {}) {
+  const activeSlides = React.useMemo(() => {
+    const list = slides.map((s) => ({ ...s, badge: { ...s.badge } }));
+
+    if (customHeroBadge) list[0].badge.text = customHeroBadge;
+    if (customHeroTitle) {
+      const [top, highlight] = splitHeadline(customHeroTitle);
+      list[0].title = top;
+      list[0].highlightText = highlight;
+    }
+    if (customHeroSubtitle) list[0].description = customHeroSubtitle;
+    if (customHeroCta) list[0].buttonText = customHeroCta;
+    if (customHeroCtaHref) list[0].buttonHref = customHeroCtaHref;
+
+    if (flashSaleBadge) list[1].badge.text = flashSaleBadge;
+    if (flashSaleTitle) {
+      const [top, highlight] = splitHeadline(flashSaleTitle);
+      list[1].title = top;
+      list[1].highlightText = highlight;
+    }
+    if (flashSaleSubtitle) list[1].description = flashSaleSubtitle;
+    if (flashSaleCtaHref) list[1].buttonHref = flashSaleCtaHref;
+
+    if (sellerPromoBadge) list[2].badge.text = sellerPromoBadge;
+    if (sellerPromoTitle) {
+      const [top, highlight] = splitHeadline(sellerPromoTitle);
+      list[2].title = top;
+      list[2].highlightText = highlight;
+    }
+    if (sellerPromoSubtitle) list[2].description = sellerPromoSubtitle;
+    if (sellerPromoCtaHref) list[2].buttonHref = sellerPromoCtaHref;
+
+    return list;
+  }, [
+    customHeroBadge,
+    customHeroTitle,
+    customHeroSubtitle,
+    customHeroCta,
+    customHeroCtaHref,
+    flashSaleBadge,
+    flashSaleTitle,
+    flashSaleSubtitle,
+    flashSaleCtaHref,
+    sellerPromoBadge,
+    sellerPromoTitle,
+    sellerPromoSubtitle,
+    sellerPromoCtaHref,
+  ]);
+
   const [current, setCurrent] = React.useState(0);
   const [touchStart, setTouchStart] = React.useState<number | null>(null);
   const [touchEnd, setTouchEnd] = React.useState<number | null>(null);
@@ -85,11 +170,11 @@ export function MobileHeroSlider() {
     if (isPaused) return;
 
     const timer = setInterval(() => {
-      setCurrent((prev) => (prev + 1) % slides.length);
+      setCurrent((prev) => (prev + 1) % activeSlides.length);
     }, 4500);
 
     return () => clearInterval(timer);
-  }, [isPaused]);
+  }, [isPaused, activeSlides.length]);
 
   // Touch handlers for mobile swipe
   const handleTouchStart = (e: React.TouchEvent) => {
@@ -112,10 +197,10 @@ export function MobileHeroSlider() {
 
     if (distance > minSwipeDistance) {
       // Swiped Left -> Next slide
-      setCurrent((prev) => (prev + 1) % slides.length);
+      setCurrent((prev) => (prev + 1) % activeSlides.length);
     } else if (distance < -minSwipeDistance) {
       // Swiped Right -> Prev slide
-      setCurrent((prev) => (prev - 1 + slides.length) % slides.length);
+      setCurrent((prev) => (prev - 1 + activeSlides.length) % activeSlides.length);
     }
 
     setTouchStart(null);
@@ -139,7 +224,7 @@ export function MobileHeroSlider() {
           className="flex transition-transform duration-500 ease-out will-change-transform"
           style={{ transform: `translateX(-${current * 100}%)` }}
         >
-          {slides.map((slide, idx) => {
+          {activeSlides.map((slide, idx) => {
             const BadgeIcon = slide.badge.icon;
             return (
               <div
@@ -196,7 +281,7 @@ export function MobileHeroSlider() {
 
         {/* Overlay Pagination Dots */}
         <div className="absolute bottom-2 sm:bottom-4 md:bottom-5 left-1/2 -translate-x-1/2 z-20 flex items-center justify-center gap-1.5 sm:gap-2.5 pointer-events-none">
-          {slides.map((_, i) => (
+          {activeSlides.map((_, i) => (
             <button
               key={i}
               onClick={() => setCurrent(i)}

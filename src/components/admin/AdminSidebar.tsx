@@ -25,10 +25,13 @@ import {
   Ticket,
   Mail,
   UserPlus,
+  Sun,
+  Moon,
 } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import { SiteLogo } from "@/components/common/SiteLogo";
 import { VendorLogoutButton } from "@/components/vendor/VendorLogoutButton";
+import { useAdminTheme } from "@/components/admin/AdminThemeProvider";
 
 const adminNavItems = [
   { label: "Dashboard", href: "/admin", icon: LayoutDashboard },
@@ -42,8 +45,8 @@ const adminNavItems = [
   { label: "Users & Admins", href: "/admin/users", icon: ShieldCheck },
   { label: "+ Add Admin", href: "/admin/users?action=add", icon: UserPlus },
   { label: "Emails & Logs", href: "/admin/emails", icon: Mail },
-  { label: "CMS Homepage", href: "/admin/cms/homepage", icon: FileText },
-  { label: "Static Pages", href: "/admin/cms/pages", icon: FileText },
+  { label: "Site & Page CMS", href: "/admin/cms/homepage", icon: FileText },
+  { label: "Content Pages", href: "/admin/cms/pages", icon: FileText },
   { label: "Platform Settings", href: "/admin/settings", icon: Sliders },
   { label: "Activity Logs", href: "/admin/activity", icon: Activity },
 ];
@@ -58,6 +61,7 @@ export interface AdminSidebarProps {
 
 export function AdminSidebar({ session }: AdminSidebarProps) {
   const pathname = usePathname();
+  const { isDark, setTheme, toggleTheme } = useAdminTheme();
   const [collapsed, setCollapsed] = React.useState<boolean>(false);
   const [mobileOpen, setMobileOpen] = React.useState<boolean>(false);
 
@@ -118,7 +122,7 @@ export function AdminSidebar({ session }: AdminSidebarProps) {
       {/* Mobile Top Header */}
       <div className="md:hidden flex items-center justify-between bg-neutral-900 border-b border-neutral-800 px-4 py-3 sticky top-0 z-30 shadow-md">
         <Link href="/admin" className="flex items-center gap-2.5">
-          <SiteLogo size="xs" onDark={true} />
+          <SiteLogo size="xs" onDark={isDark} />
           <div>
             <h2 className="font-extrabold text-sm tracking-tight text-white leading-none">
               Admin <span className="text-emerald-400">CMS</span>
@@ -129,14 +133,30 @@ export function AdminSidebar({ session }: AdminSidebarProps) {
           </div>
         </Link>
 
-        <button
-          type="button"
-          onClick={() => setMobileOpen(true)}
-          className="p-2 rounded-xl text-neutral-300 hover:text-white hover:bg-neutral-800 transition-colors"
-          aria-label="Open admin navigation menu"
-        >
-          <Menu className="w-5 h-5" />
-        </button>
+        <div className="flex items-center gap-1.5">
+          <button
+            type="button"
+            onClick={toggleTheme}
+            className="p-2 rounded-xl text-neutral-300 hover:text-white hover:bg-neutral-800 transition-colors cursor-pointer"
+            title={isDark ? "Switch to Light Mode" : "Switch to Dark Mode"}
+            aria-label={isDark ? "Switch to Light Mode" : "Switch to Dark Mode"}
+          >
+            {isDark ? (
+              <Sun className="w-4 h-4 text-amber-400" />
+            ) : (
+              <Moon className="w-4 h-4 text-neutral-700" />
+            )}
+          </button>
+
+          <button
+            type="button"
+            onClick={() => setMobileOpen(true)}
+            className="p-2 rounded-xl text-neutral-300 hover:text-white hover:bg-neutral-800 transition-colors"
+            aria-label="Open admin navigation menu"
+          >
+            <Menu className="w-5 h-5" />
+          </button>
+        </div>
       </div>
 
       {/* Mobile Drawer Overlay */}
@@ -158,7 +178,7 @@ export function AdminSidebar({ session }: AdminSidebarProps) {
                   onClick={() => setMobileOpen(false)}
                   className="flex items-center gap-2.5"
                 >
-                  <SiteLogo size="xs" onDark={true} />
+                  <SiteLogo size="xs" onDark={isDark} />
                   <div>
                     <h2 className="font-extrabold text-sm tracking-tight text-white leading-none">
                       Admin <span className="text-emerald-400">CMS</span>
@@ -213,6 +233,34 @@ export function AdminSidebar({ session }: AdminSidebarProps) {
 
             {/* Mobile Footer */}
             <div className="pt-4 border-t border-neutral-800 space-y-3 mt-6">
+              {/* Theme Mode Switcher (Dark default / Light) */}
+              <div className="grid grid-cols-2 gap-1 p-1 rounded-xl bg-neutral-950 border border-neutral-800 text-[11px] font-bold">
+                <button
+                  type="button"
+                  onClick={() => setTheme("dark")}
+                  className={`flex items-center justify-center gap-1.5 py-1.5 px-2 rounded-lg transition-all cursor-pointer ${
+                    isDark
+                      ? "bg-emerald-600 text-white shadow-sm"
+                      : "text-neutral-400 hover:text-white"
+                  }`}
+                >
+                  <Moon className="w-3.5 h-3.5" />
+                  <span>Dark</span>
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setTheme("light")}
+                  className={`flex items-center justify-center gap-1.5 py-1.5 px-2 rounded-lg transition-all cursor-pointer ${
+                    !isDark
+                      ? "bg-emerald-600 text-white shadow-sm"
+                      : "text-neutral-400 hover:text-white"
+                  }`}
+                >
+                  <Sun className="w-3.5 h-3.5" />
+                  <span>Light</span>
+                </button>
+              </div>
+
               <div className="flex items-center gap-3 px-2">
                 <div className="w-8 h-8 rounded-full bg-neutral-800 border border-neutral-700 text-neutral-200 flex items-center justify-center text-xs font-bold shrink-0">
                   {session.fullName?.[0]?.toUpperCase() || "A"}
@@ -295,7 +343,7 @@ export function AdminSidebar({ session }: AdminSidebarProps) {
           ) : (
             <div className="flex items-center justify-between pb-4 border-b border-neutral-800">
               <Link href="/admin" className="flex items-center gap-2.5">
-                <SiteLogo size="xs" onDark={true} />
+                <SiteLogo size="xs" onDark={isDark} />
                 <div>
                   <h2 className="font-extrabold text-base tracking-tight text-white leading-none">
                     Admin <span className="text-emerald-400">CMS</span>
@@ -410,6 +458,30 @@ export function AdminSidebar({ session }: AdminSidebarProps) {
                 </div>
               </div>
 
+              {/* Theme Toggle (Collapsed) */}
+              <div className="relative group flex justify-center w-full">
+                <button
+                  type="button"
+                  onClick={toggleTheme}
+                  title={isDark ? "Switch to Light Mode" : "Switch to Dark Mode"}
+                  className="w-10 h-10 flex items-center justify-center rounded-xl bg-neutral-800 hover:bg-neutral-700 text-neutral-300 transition-colors cursor-pointer"
+                >
+                  {isDark ? (
+                    <Sun className="w-4 h-4 text-amber-400" />
+                  ) : (
+                    <Moon className="w-4 h-4 text-neutral-700" />
+                  )}
+                  <span className="sr-only">
+                    {isDark ? "Switch to Light Mode" : "Switch to Dark Mode"}
+                  </span>
+                </button>
+                <div className="pointer-events-none absolute left-full ml-3 top-1/2 -translate-y-1/2 z-50 hidden group-hover:flex items-center">
+                  <div className="bg-neutral-800 border border-neutral-700 text-white text-xs font-semibold px-2.5 py-1.5 rounded-lg shadow-xl whitespace-nowrap">
+                    {isDark ? "Light Mode" : "Dark Mode"}
+                  </div>
+                </div>
+              </div>
+
               {/* Live Site */}
               <div className="relative group flex justify-center w-full">
                 <Link
@@ -446,6 +518,34 @@ export function AdminSidebar({ session }: AdminSidebarProps) {
             </div>
           ) : (
             <>
+              {/* Theme Mode Switcher (Dark default / Light) */}
+              <div className="grid grid-cols-2 gap-1 p-1 rounded-xl bg-neutral-950 border border-neutral-800 text-[11px] font-bold">
+                <button
+                  type="button"
+                  onClick={() => setTheme("dark")}
+                  className={`flex items-center justify-center gap-1.5 py-1.5 px-2 rounded-lg transition-all cursor-pointer ${
+                    isDark
+                      ? "bg-emerald-600 text-white shadow-sm"
+                      : "text-neutral-400 hover:text-white"
+                  }`}
+                >
+                  <Moon className="w-3.5 h-3.5" />
+                  <span>Dark</span>
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setTheme("light")}
+                  className={`flex items-center justify-center gap-1.5 py-1.5 px-2 rounded-lg transition-all cursor-pointer ${
+                    !isDark
+                      ? "bg-emerald-600 text-white shadow-sm"
+                      : "text-neutral-400 hover:text-white"
+                  }`}
+                >
+                  <Sun className="w-3.5 h-3.5" />
+                  <span>Light</span>
+                </button>
+              </div>
+
               <div className="flex items-center gap-3 px-2">
                 <div className="w-8 h-8 rounded-full bg-neutral-800 border border-neutral-700 text-neutral-200 flex items-center justify-center text-xs font-bold shrink-0">
                   {session.fullName?.[0]?.toUpperCase() || "A"}

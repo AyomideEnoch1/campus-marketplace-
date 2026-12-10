@@ -9,6 +9,14 @@ import {
   resolveSiteLogoUrl,
 } from "@/lib/branding";
 import {
+  ALL_CMS_SETTING_KEYS,
+  DEFAULT_SITE_CMS,
+  SYSTEM_CMS_SLUGS,
+  mergeSiteCms,
+  type FooterCustomPageLink,
+  type SiteCmsConfig,
+} from "@/lib/cms";
+import {
   DEFAULT_PAGE_SIZE,
   PRODUCT_CARD_SELECT,
   PRODUCT_DETAIL_SELECT,
@@ -76,9 +84,99 @@ async function attachPromotions<T extends { id: string }>(
   }
 }
 
+export const getCachedSiteCms = unstable_cache(
+  async (): Promise<SiteCmsConfig> => {
+    try {
+      const settings = await prisma.siteSetting.findMany({
+        where: {
+          key: { in: ALL_CMS_SETTING_KEYS as string[] },
+        },
+        select: { key: true, value: true },
+      });
+      const raw: Record<string, string> = {};
+      settings.forEach((s) => {
+        raw[s.key] = s.value;
+      });
+      return mergeSiteCms(raw);
+    } catch {
+      return { ...DEFAULT_SITE_CMS };
+    }
+  },
+  ["site-cms-all"],
+  { revalidate: 120, tags: ["site-settings"] }
+);
+
+export const getCachedCmsPageBySlug = unstable_cache(
+  async (slug: string) => {
+    const cleanSlug = slug.toLowerCase().trim();
+    if (!cleanSlug) return null;
+    try {
+      const page = await prisma.page.findUnique({
+        where: { slug: cleanSlug },
+        select: {
+          id: true,
+          title: true,
+          slug: true,
+          content: true,
+          isPublished: true,
+          metaTitle: true,
+          metaDescription: true,
+          updatedAt: true,
+        },
+      });
+      if (!page || !page.isPublished) return null;
+      return {
+        ...page,
+        updatedAt: page.updatedAt.toISOString(),
+      };
+    } catch {
+      return null;
+    }
+  },
+  ["cms-page-by-slug"],
+  { revalidate: 120, tags: ["cms-pages"] }
+);
+
+export const getCachedPublishedCustomPages = unstable_cache(
+  async (): Promise<FooterCustomPageLink[]> => {
+    try {
+      const pages = await prisma.page.findMany({
+        where: { isPublished: true },
+        orderBy: { title: "asc" },
+        select: { title: true, slug: true },
+        take: 20,
+      });
+      return pages.filter((p) => !SYSTEM_CMS_SLUGS.has(p.slug));
+    } catch {
+      return [];
+    }
+  },
+  ["cms-published-custom-pages"],
+  { revalidate: 120, tags: ["cms-pages"] }
+);
+
+export const getCachedSiteLiveStats = unstable_cache(
+  async () => {
+    try {
+      const [campuses, users, vendors, products, orders] = await Promise.all([
+        prisma.campus.count({ where: { isActive: true } }),
+        prisma.user.count(),
+        prisma.vendorProfile.count({ where: { status: "APPROVED" } }),
+        prisma.product.count({ where: { status: "PUBLISHED" } }),
+        prisma.order.count(),
+      ]);
+      return { campuses, users, vendors, products, orders };
+    } catch {
+      return { campuses: 3, users: 200, vendors: 50, products: 500, orders: 1200 };
+    }
+  },
+  ["site-live-stats"],
+  { revalidate: 300, tags: ["campuses", "vendors", "products"] }
+);
+
 export const getCachedAnnouncement = unstable_cache(
   async (): Promise<string> => {
-    const fallback = "Semester Rush Deals: Up to 40% Off";
+    const fallback = DEFAULT_SITE_CMS.announcement_bar;
     try {
       const setting = await prisma.siteSetting.findUnique({
         where: { key: "announcement_bar" },
@@ -247,17 +345,7 @@ export const getCachedHomepageData = unstable_cache(
           prisma.siteSetting.findMany({
             where: {
               key: {
-                in: [
-                  "hero_badge",
-                  "hero_title",
-                  "hero_subtitle",
-                  "hero_cta_text",
-                  "flash_sale_badge",
-                  "flash_sale_title",
-                  "flash_sale_subtitle",
-                  "seller_promo_title",
-                  "seller_promo_subtitle",
-                ],
+                in: ALL_CMS_SETTING_KEYS as string[],
               },
             },
             select: { key: true, value: true },
@@ -282,10 +370,11 @@ export const getCachedHomepageData = unstable_cache(
           };
         });
 
-      const cmsSettings: Record<string, string> = {};
+      const rawSettings: Record<string, string> = {};
       siteSettings.forEach((s) => {
-        cmsSettings[s.key] = s.value;
+        rawSettings[s.key] = s.value;
       });
+      const cmsSettings = mergeSiteCms(rawSettings);
 
       return {
         categories,
@@ -304,7 +393,7 @@ export const getCachedHomepageData = unstable_cache(
         newArrivals: [],
         featuredProducts: [],
         vendors: [],
-        cmsSettings: {},
+        cmsSettings: { ...DEFAULT_SITE_CMS },
         totalProductCount: 0,
       };
     }

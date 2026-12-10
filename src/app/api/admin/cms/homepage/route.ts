@@ -4,25 +4,16 @@ import { NextResponse } from "next/server";
 import { revalidatePath, revalidateTag } from "next/cache";
 import { prisma } from "@/lib/prisma";
 import { requireAdmin } from "@/lib/auth";
+import { ALL_CMS_SETTING_KEYS } from "@/lib/cms";
+
+const ALLOWED_KEYS = new Set<string>(ALL_CMS_SETTING_KEYS as string[]);
 
 export async function GET() {
   try {
     const settings = await prisma.siteSetting.findMany({
       where: {
         key: {
-          in: [
-            "site_logo_url",
-            "hero_badge",
-            "hero_title",
-            "hero_subtitle",
-            "hero_cta_text",
-            "announcement_bar",
-            "flash_sale_badge",
-            "flash_sale_title",
-            "flash_sale_subtitle",
-            "seller_promo_title",
-            "seller_promo_subtitle",
-          ],
+          in: ALL_CMS_SETTING_KEYS as string[],
         },
       },
     });
@@ -43,50 +34,53 @@ export async function POST(request: Request) {
     const admin = await requireAdmin();
     const body = await request.json();
 
-    const allowedKeys = [
-      "site_logo_url",
-      "hero_badge",
-      "hero_title",
-      "hero_subtitle",
-      "hero_cta_text",
-      "announcement_bar",
-      "flash_sale_badge",
-      "flash_sale_title",
-      "flash_sale_subtitle",
-      "seller_promo_title",
-      "seller_promo_subtitle",
-    ];
-
     const updates = Object.entries(body).filter(([key]) =>
-      allowedKeys.includes(key)
+      ALLOWED_KEYS.has(key)
     );
 
-    for (const [key, value] of updates) {
-      await prisma.siteSetting.upsert({
-        where: { key },
-        update: { value: String(value) },
-        create: {
-          key,
-          value: String(value),
-          description: `Homepage CMS setting: ${key}`,
-        },
-      });
+    if (updates.length === 0) {
+      return NextResponse.json(
+        { error: "No valid CMS fields provided" },
+        { status: 400 }
+      );
     }
+
+    await prisma.$transaction(
+      updates.map(([key, value]) =>
+        prisma.siteSetting.upsert({
+          where: { key },
+          update: { value: String(value ?? "") },
+          create: {
+            key,
+            value: String(value ?? ""),
+            description: `Site CMS setting: ${key}`,
+          },
+        })
+      )
+    );
 
     await prisma.activityLog.create({
       data: {
         userId: admin.id,
-        action: "HOMEPAGE_CMS_UPDATED",
+        action: "SITE_CMS_UPDATED",
         entityType: "SiteSetting",
-        metadataJson: JSON.stringify(body),
+        metadataJson: JSON.stringify({
+          updatedKeys: updates.map(([key]) => key),
+        }),
       },
     });
 
-    // Bust cached site settings (logo, announcement, homepage banners) across the entire app
+    // Revalidate all cached CMS data across every public page & layout
     revalidateTag("site-settings");
     revalidatePath("/", "layout");
+    revalidatePath("/");
+    revalidatePath("/shop");
+    revalidatePath("/vendors");
+    revalidatePath("/campuses");
+    revalidatePath("/about");
+    revalidatePath("/safety");
 
-    return NextResponse.json({ success: true });
+    return NextResponse.json({ success: true, updatedCount: updates.length });
   } catch (error: any) {
     return NextResponse.json(
       { error: error.message || "Failed to save CMS settings" },

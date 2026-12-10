@@ -34,9 +34,11 @@ import {
   getCachedCampuses,
   getCachedCategories,
   getCachedShopSidebarVendors,
+  getCachedSiteCms,
   getCachedTrendingProducts,
   queryPaginatedProducts,
 } from "@/lib/db/queries";
+import { isCmsFlagEnabled, parseShopHeroSlides } from "@/lib/cms";
 import { DEFAULT_PAGE_SIZE, clampPage } from "@/lib/db/selects";
 
 export const revalidate = 60;
@@ -77,7 +79,7 @@ export default async function ShopPage({ searchParams }: ShopPageProps) {
 
   const shouldShowTrending = !rawQ && !vendor;
 
-  const [productResult, categories, campuses, vendors, trendingProducts] = await Promise.all([
+  const [productResult, categories, campuses, vendors, trendingProducts, cms] = await Promise.all([
     queryPaginatedProducts({
       campus,
       category,
@@ -97,7 +99,15 @@ export default async function ShopPage({ searchParams }: ShopPageProps) {
     shouldShowTrending
       ? getCachedTrendingProducts(campus, category, 10)
       : Promise.resolve([]),
+    getCachedSiteCms(),
   ]);
+
+  const showShopHero = isCmsFlagEnabled(cms.shop_show_hero, true);
+  const showShopTrending = isCmsFlagEnabled(cms.shop_show_trending, true);
+  const shopHeroSlides = parseShopHeroSlides(cms.shop_hero_slides_json);
+  const shopTrendingTitle = cms.shop_trending_title || "Trending Campus Drops";
+  const shopSearchPlaceholder =
+    cms.shop_search_placeholder || "Search campus drops & goods...";
 
   const { products, total, totalPages, page } = productResult;
 
@@ -153,9 +163,11 @@ export default async function ShopPage({ searchParams }: ShopPageProps) {
   return (
     <div className="bg-white min-h-screen">
       {/* 1. TOP HERO BANNER SLIDER (Matches Home Page Reference Banner on Desktop & Mobile) */}
-      <section className="w-full border-b border-neutral-100">
-        <ShopHeroBanner />
-      </section>
+      {showShopHero && (
+        <section className="w-full border-b border-neutral-100">
+          <ShopHeroBanner slides={shopHeroSlides} />
+        </section>
+      )}
 
       {/* Mobile Top Search Bar with Visible Back Button */}
       <div className="md:hidden px-4 pt-3 pb-1 bg-white flex items-center gap-2">
@@ -167,7 +179,7 @@ export default async function ShopPage({ searchParams }: ShopPageProps) {
         <div className="flex-1 min-w-0">
           <SearchBar
             defaultValue={rawQ}
-            placeholder="Search campus drops & goods..."
+            placeholder={shopSearchPlaceholder}
             size="sm"
             className="w-full shadow-xs"
           />
@@ -765,9 +777,9 @@ export default async function ShopPage({ searchParams }: ShopPageProps) {
             )}
 
             {/* Horizontal Scrollable Row for Trending Campus Drops */}
-            {shouldShowTrending && trendingProducts.length >= 3 && (
+            {showShopTrending && shouldShowTrending && trendingProducts.length >= 3 && (
               <HorizontalProductRow
-                title="⚡ Trending Campus Drops"
+                title={`⚡ ${shopTrendingTitle.replace(/^⚡\s*/, "")}`}
                 subtitle={trendingSubtitle}
                 products={trendingProducts}
               />

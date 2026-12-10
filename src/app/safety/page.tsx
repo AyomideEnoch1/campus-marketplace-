@@ -1,12 +1,36 @@
 import Link from "next/link";
-import { ShieldCheck, AlertTriangle, Eye, CheckCircle, MapPin, ArrowLeft } from "lucide-react";
+import type { Metadata } from "next";
+import {
+  ShieldCheck,
+  AlertTriangle,
+  Eye,
+  MapPin,
+  ArrowLeft,
+} from "lucide-react";
+import { CmsMarkdownRenderer } from "@/components/cms/CmsMarkdownRenderer";
+import { getCachedCmsPageBySlug, getCachedSiteCms } from "@/lib/db/queries";
+import { formatDate } from "@/lib/utils";
 
-export const metadata = {
-  title: "Campus Safety & Anti-Scam Guide | ọjà",
-  description: "Crucial guidelines for safe peer-to-peer product transactions on university campuses.",
-};
+export const revalidate = 120;
 
-export default function SafetyPage() {
+export async function generateMetadata(): Promise<Metadata> {
+  const cmsPage = await getCachedCmsPageBySlug("safety");
+  return {
+    title: cmsPage?.metaTitle || "Campus Safety & Anti-Scam Guide | ọjà",
+    description:
+      cmsPage?.metaDescription ||
+      "Crucial guidelines for safe peer-to-peer product transactions on university campuses.",
+  };
+}
+
+export default async function SafetyPage() {
+  const [cmsPage, cms] = await Promise.all([
+    getCachedCmsPageBySlug("safety"),
+    getCachedSiteCms(),
+  ]);
+
+  const supportEmail = cms.support_email || "support@ojacampusmarketsquare.com";
+
   const safetyRules = [
     {
       title: "1. Always Meet in Daylight at Public Campus Spots",
@@ -41,36 +65,42 @@ export default function SafetyPage() {
             <ArrowLeft className="w-3.5 h-3.5" /> Back to Home
           </Link>
           <h1 className="text-2xl sm:text-4xl font-extrabold text-neutral-950 tracking-tight">
-            Campus Safety & Anti-Scam Guide
+            {cmsPage?.title || "Campus Safety & Anti-Scam Guide"}
           </h1>
           <p className="text-xs sm:text-sm text-neutral-500 mt-1">
-            Essential guidelines to ensure every campus transaction is transparent, safe, and stress-free.
+            {cmsPage
+              ? `Updated ${formatDate(cmsPage.updatedAt)}`
+              : "Essential guidelines to ensure every campus transaction is transparent, safe, and stress-free."}
           </p>
         </div>
 
-        <div className="space-y-4">
-          {safetyRules.map((r, i) => {
-            const Icon = r.icon;
-            return (
-              <div
-                key={i}
-                className="p-5 rounded-2xl bg-neutral-50 border border-neutral-100 flex items-start gap-4"
-              >
-                <div className="w-10 h-10 rounded-xl bg-white border border-neutral-200/80 text-emerald-600 shadow-2xs flex items-center justify-center shrink-0 mt-0.5">
-                  <Icon className="w-5 h-5" />
+        {cmsPage?.content ? (
+          <CmsMarkdownRenderer content={cmsPage.content} />
+        ) : (
+          <div className="space-y-4">
+            {safetyRules.map((r, i) => {
+              const Icon = r.icon;
+              return (
+                <div
+                  key={i}
+                  className="p-5 rounded-2xl bg-neutral-50 border border-neutral-100 flex items-start gap-4"
+                >
+                  <div className="w-10 h-10 rounded-xl bg-white border border-neutral-200/80 text-emerald-600 shadow-2xs flex items-center justify-center shrink-0 mt-0.5">
+                    <Icon className="w-5 h-5" />
+                  </div>
+                  <div className="space-y-1">
+                    <h3 className="font-bold text-sm sm:text-base text-neutral-900">
+                      {r.title}
+                    </h3>
+                    <p className="text-xs sm:text-sm text-neutral-600 leading-relaxed">
+                      {r.desc}
+                    </p>
+                  </div>
                 </div>
-                <div className="space-y-1">
-                  <h3 className="font-bold text-sm sm:text-base text-neutral-900">
-                    {r.title}
-                  </h3>
-                  <p className="text-xs sm:text-sm text-neutral-600 leading-relaxed">
-                    {r.desc}
-                  </p>
-                </div>
-              </div>
-            );
-          })}
-        </div>
+              );
+            })}
+          </div>
+        )}
 
         <div className="p-5 rounded-2xl bg-amber-50 border border-amber-200/70 text-amber-900 text-xs leading-relaxed space-y-2">
           <p className="font-bold flex items-center gap-1.5 text-amber-800">
@@ -78,7 +108,17 @@ export default function SafetyPage() {
             Notice Concerning Platform Facilitation
           </p>
           <p>
-            ọjà serves as an open marketplace connecting student buyers and sellers on campus. Always exercise sound judgment during transactions. Report any suspicious behavior or fraudulent vendors immediately to <a href="mailto:safety@unitrade.ng" className="underline font-bold">safety@unitrade.ng</a>.
+            {cms.site_name || "ọjà"} serves as an open marketplace connecting
+            student buyers and sellers on campus. Always exercise sound judgment
+            during transactions. Report any suspicious behavior or fraudulent
+            vendors immediately to{" "}
+            <a
+              href={`mailto:${supportEmail}`}
+              className="underline font-bold"
+            >
+              {supportEmail}
+            </a>
+            .
           </p>
         </div>
       </div>

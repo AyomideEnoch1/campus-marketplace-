@@ -10,7 +10,7 @@ import {
 } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
-import { getCachedVendorsPageData } from "@/lib/db/queries";
+import { getCachedSiteCms, getCachedVendorsPageData } from "@/lib/db/queries";
 import { clampPage } from "@/lib/db/selects";
 import { buildWhatsAppUrl } from "@/lib/utils";
 import { WhatsAppIcon } from "@/components/icons/WhatsAppIcon";
@@ -34,11 +34,10 @@ export default async function VendorsPage({ searchParams }: VendorsPageProps) {
   const { campus } = searchParams;
   const currentPage = clampPage(searchParams.page);
 
-  const { vendors, totalVendors, totalPages, page } = await getCachedVendorsPageData(
-    campus,
-    currentPage,
-    18
-  );
+  const [{ vendors, totalVendors, totalPages, page }, cms] = await Promise.all([
+    getCachedVendorsPageData(campus, currentPage, 18),
+    getCachedSiteCms(),
+  ]);
 
   return (
     <div className="min-h-screen bg-neutral-50/60 pb-20">
@@ -46,11 +45,10 @@ export default async function VendorsPage({ searchParams }: VendorsPageProps) {
       <section className="bg-gradient-to-b from-emerald-50/80 via-emerald-50/30 to-white text-neutral-950 py-10 sm:py-14 px-4 border-b border-neutral-100">
         <div className="container mx-auto max-w-4xl text-center space-y-3">
           <h1 className="text-3xl sm:text-5xl font-black tracking-tight text-neutral-950">
-            Verified Campus Storefronts
+            {cms.vendors_page_title}
           </h1>
           <p className="text-sm sm:text-base text-neutral-600 max-w-2xl mx-auto">
-            Discover peer-owned campus stores across all universities and
-            campuses. Chat with student sellers directly on WhatsApp.
+            {cms.vendors_page_subtitle}
           </p>
         </div>
       </section>
@@ -65,7 +63,7 @@ export default async function VendorsPage({ searchParams }: VendorsPageProps) {
 
           <Link href="/auth/register?role=vendor">
             <Button size="sm" className="bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold">
-              Become a Seller &rarr;
+              {cms.vendors_page_cta_label} &rarr;
             </Button>
           </Link>
         </div>

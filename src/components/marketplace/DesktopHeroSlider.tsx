@@ -166,30 +166,118 @@ export function DesktopHeroSlider({
   customHeroTitle,
   customHeroSubtitle,
   customHeroCta,
+  customHeroCtaHref,
+  customHeroSecondaryCta,
+  customHeroSecondaryCtaHref,
+  flashSaleTitle,
+  flashSaleSubtitle,
+  flashSaleCtaHref,
+  sellerPromoTitle,
+  sellerPromoSubtitle,
+  sellerPromoCtaHref,
 }: {
   customHeroBadge?: string;
   customHeroTitle?: string;
   customHeroSubtitle?: string;
   customHeroCta?: string;
+  customHeroCtaHref?: string;
+  customHeroSecondaryCta?: string;
+  customHeroSecondaryCtaHref?: string;
+  flashSaleTitle?: string;
+  flashSaleSubtitle?: string;
+  flashSaleCtaHref?: string;
+  sellerPromoTitle?: string;
+  sellerPromoSubtitle?: string;
+  sellerPromoCtaHref?: string;
 } = {}) {
   const slides = React.useMemo(() => {
-    const list = [...desktopSlides];
-    if (customHeroTitle || customHeroSubtitle || customHeroCta) {
-      const words = (customHeroTitle || "").trim().split(" ");
+    const splitTitle = (text: string): [string, string] => {
+      const words = text.trim().split(/\s+/).filter(Boolean);
+      if (words.length <= 1) return [text.trim(), ""];
       const mid = Math.min(2, Math.max(1, Math.floor(words.length / 2)));
+      return [words.slice(0, mid).join(" "), words.slice(mid).join(" ")];
+    };
+
+    const list = desktopSlides.map((s) => ({
+      ...s,
+      primaryCta: { ...s.primaryCta },
+      secondaryCta: { ...s.secondaryCta },
+    }));
+
+    if (
+      customHeroTitle ||
+      customHeroSubtitle ||
+      customHeroCta ||
+      customHeroCtaHref ||
+      customHeroSecondaryCta ||
+      customHeroSecondaryCtaHref
+    ) {
+      const [top, highlight] = customHeroTitle
+        ? splitTitle(customHeroTitle)
+        : [list[0].title, list[0].highlightText];
       list[0] = {
         ...list[0],
-        title: customHeroTitle ? words.slice(0, mid).join(" ") : list[0].title,
-        highlightText: customHeroTitle ? words.slice(mid).join(" ") : list[0].highlightText,
+        title: top,
+        highlightText: highlight,
         description: customHeroSubtitle || list[0].description,
         primaryCta: {
-          ...list[0].primaryCta,
           label: customHeroCta || list[0].primaryCta.label,
+          href: customHeroCtaHref || list[0].primaryCta.href,
+        },
+        secondaryCta: {
+          label: customHeroSecondaryCta || list[0].secondaryCta.label,
+          href: customHeroSecondaryCtaHref || list[0].secondaryCta.href,
         },
       };
     }
+
+    if (flashSaleTitle || flashSaleSubtitle || flashSaleCtaHref) {
+      const [top, highlight] = flashSaleTitle
+        ? splitTitle(flashSaleTitle)
+        : [list[1].title, list[1].highlightText];
+      list[1] = {
+        ...list[1],
+        title: top,
+        highlightText: highlight,
+        description: flashSaleSubtitle || list[1].description,
+        primaryCta: {
+          ...list[1].primaryCta,
+          href: flashSaleCtaHref || list[1].primaryCta.href,
+        },
+      };
+    }
+
+    if (sellerPromoTitle || sellerPromoSubtitle || sellerPromoCtaHref) {
+      const [top, highlight] = sellerPromoTitle
+        ? splitTitle(sellerPromoTitle)
+        : [list[2].title, list[2].highlightText];
+      list[2] = {
+        ...list[2],
+        title: top,
+        highlightText: highlight,
+        description: sellerPromoSubtitle || list[2].description,
+        primaryCta: {
+          ...list[2].primaryCta,
+          href: sellerPromoCtaHref || list[2].primaryCta.href,
+        },
+      };
+    }
+
     return list;
-  }, [customHeroTitle, customHeroSubtitle, customHeroCta]);
+  }, [
+    customHeroTitle,
+    customHeroSubtitle,
+    customHeroCta,
+    customHeroCtaHref,
+    customHeroSecondaryCta,
+    customHeroSecondaryCtaHref,
+    flashSaleTitle,
+    flashSaleSubtitle,
+    flashSaleCtaHref,
+    sellerPromoTitle,
+    sellerPromoSubtitle,
+    sellerPromoCtaHref,
+  ]);
 
   const [current, setCurrent] = React.useState(0);
   const [isPaused, setIsPaused] = React.useState(false);
@@ -405,6 +493,11 @@ export function DesktopHeroSlider({
             >
               {/* Main Headline */}
               <div className="space-y-2 max-w-xl xl:max-w-2xl">
+                {current === 0 && customHeroBadge && (
+                  <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[11px] font-extrabold tracking-wide uppercase bg-emerald-50 text-emerald-700 border border-emerald-200/80 mb-1">
+                    <span>{customHeroBadge}</span>
+                  </div>
+                )}
                 <h1 className="text-3xl sm:text-4xl lg:text-4xl xl:text-5xl 2xl:text-6xl font-black text-neutral-950 tracking-tight leading-[1.08]">
                   {slide.title} <br />
                   <span className="text-emerald-500">{slide.highlightText}</span>
