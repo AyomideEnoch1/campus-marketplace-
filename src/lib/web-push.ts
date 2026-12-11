@@ -1,24 +1,40 @@
-import webpush from "web-push";
+import * as webpushNamespace from "web-push";
 import crypto from "crypto";
 import { prisma } from "@/lib/prisma";
 
-export const VAPID_PUBLIC_KEY =
+const webpush = (
+  (webpushNamespace as any).default?.sendNotification
+    ? (webpushNamespace as any).default
+    : webpushNamespace
+) as typeof webpushNamespace;
+
+export const VAPID_PUBLIC_KEY = (
   process.env.NEXT_PUBLIC_VAPID_PUBLIC_KEY ||
-  "BGUYmBJlFhHTxcRc7PGjlgQ9xsXYEIqvcxhFa7uzLjrvR7jTqxha1TQk0kPqyaXIx6dXorerGKrMZwg-Z8m5q30";
+  "BGUYmBJlFhHTxcRc7PGjlgQ9xsXYEIqvcxhFa7uzLjrvR7jTqxha1TQk0kPqyaXIx6dXorerGKrMZwg-Z8m5q30"
+).trim();
 
-export const VAPID_PRIVATE_KEY =
+export const VAPID_PRIVATE_KEY = (
   process.env.VAPID_PRIVATE_KEY ||
-  "FLDdu7etJ_mmI2kzOqc5UfMMmZpcqJt6RFFVpUYWQrk";
+  "FLDdu7etJ_mmI2kzOqc5UfMMmZpcqJt6RFFVpUYWQrk"
+).trim();
 
-export const VAPID_SUBJECT =
-  process.env.VAPID_SUBJECT || "mailto:ojamarketsquare26@gmail.com";
+export const VAPID_SUBJECT = (
+  process.env.VAPID_SUBJECT || "mailto:ojamarketsquare26@gmail.com"
+).trim();
 
-// Configure web-push with VAPID credentials
-try {
-  webpush.setVapidDetails(VAPID_SUBJECT, VAPID_PUBLIC_KEY, VAPID_PRIVATE_KEY);
-} catch (err) {
-  console.warn("[WebPush Init Warning]:", err);
+let vapidConfigured = false;
+
+function ensureVapidConfigured() {
+  if (vapidConfigured) return;
+  try {
+    webpush.setVapidDetails(VAPID_SUBJECT, VAPID_PUBLIC_KEY, VAPID_PRIVATE_KEY);
+    vapidConfigured = true;
+  } catch (err) {
+    console.warn("[WebPush Init Warning]:", err);
+  }
 }
+
+ensureVapidConfigured();
 
 export interface PushSubscriptionPayload {
   endpoint: string;
@@ -113,6 +129,7 @@ export async function sendPushNotificationToUser(
   payload: SendPushOptions
 ): Promise<{ sent: number; failed: number }> {
   if (!userId) return { sent: 0, failed: 0 };
+  ensureVapidConfigured();
 
   try {
     const prefix = `push_sub:${userId}:`;
@@ -204,6 +221,7 @@ export async function notifyUsersOfNewArrival(
   product: NewArrivalPayload
 ): Promise<{ sent: number; totalUsers: number }> {
   try {
+    ensureVapidConfigured();
     const records = await prisma.siteSetting.findMany({
       where: {
         key: { startsWith: "push_sub:" },
@@ -247,7 +265,7 @@ export async function notifyUsersOfNewArrival(
     const notificationPayload = JSON.stringify({
       title: "✨ New Arrival on Campus!",
       body: `${product.storeName} just listed "${product.title}" for ₦${product.price.toLocaleString()}!`,
-      url: `/products/${product.slug}`,
+      url: `/product/${product.slug}`,
       tag: `new-arrival-${product.id}`,
       icon: "/images/logo.png",
       badge: "/images/logo.png",
@@ -264,7 +282,7 @@ export async function notifyUsersOfNewArrival(
             type: "SYSTEM",
             title: `✨ New Arrival: ${product.title}`,
             message: `${product.storeName} just listed a new item for ₦${product.price.toLocaleString()}`,
-            link: `/products/${product.slug}`,
+            link: `/product/${product.slug}`,
           },
         }).catch(() => null);
 

@@ -79,12 +79,34 @@ async function main() {
   });
   console.log(`Admin account created: ${adminUser.email}`);
 
-  // 3. Seed Campuses (3 Campuses)
+  // 3. Seed Campuses (25 Standardized Nigerian Universities)
   console.log('Seeding campuses...');
   const campusesData = [
-    { name: 'University of Lagos (UNILAG)', slug: 'unilag', city: 'Akoka, Lagos', state: 'Lagos' },
-    { name: 'University of Ibadan (UI)', slug: 'ui', city: 'Ibadan', state: 'Oyo' },
-    { name: 'Obafemi Awolowo University (OAU)', slug: 'oau', city: 'Ile-Ife', state: 'Osun' },
+    { name: 'University of Ibadan', slug: 'university-of-ibadan', city: 'Ibadan', state: 'Oyo' },
+    { name: 'University of Lagos', slug: 'university-of-lagos', city: 'Akoka, Lagos', state: 'Lagos' },
+    { name: 'University of Nigeria, Nsukka', slug: 'university-of-nigeria-nsukka', city: 'Nsukka', state: 'Enugu' },
+    { name: 'Obafemi Awolowo University', slug: 'obafemi-awolowo-university', city: 'Ile-Ife', state: 'Osun' },
+    { name: 'Ahmadu Bello University', slug: 'ahmadu-bello-university', city: 'Zaria', state: 'Kaduna' },
+    { name: 'Bayero University Kano', slug: 'bayero-university-kano', city: 'Kano', state: 'Kano' },
+    { name: 'University of Benin', slug: 'university-of-benin', city: 'Benin City', state: 'Edo' },
+    { name: 'University of Ilorin', slug: 'university-of-ilorin', city: 'Ilorin', state: 'Kwara' },
+    { name: 'University of Port Harcourt', slug: 'university-of-port-harcourt', city: 'Port Harcourt', state: 'Rivers' },
+    { name: 'University of Calabar', slug: 'university-of-calabar', city: 'Calabar', state: 'Cross River' },
+    { name: 'Nnamdi Azikiwe University', slug: 'nnamdi-azikiwe-university', city: 'Awka', state: 'Anambra' },
+    { name: 'Federal University Oye-Ekiti', slug: 'federal-university-oye-ekiti', city: 'Oye-Ekiti', state: 'Ekiti' },
+    { name: 'Federal University Lokoja', slug: 'federal-university-lokoja', city: 'Lokoja', state: 'Kogi' },
+    { name: 'Federal University Dutse', slug: 'federal-university-dutse', city: 'Dutse', state: 'Jigawa' },
+    { name: 'Federal University Lafia', slug: 'federal-university-lafia', city: 'Lafia', state: 'Nasarawa' },
+    { name: 'Lagos State University', slug: 'lagos-state-university', city: 'Ojo, Lagos', state: 'Lagos' },
+    { name: 'Rivers State University', slug: 'rivers-state-university', city: 'Port Harcourt', state: 'Rivers' },
+    { name: 'Delta State University', slug: 'delta-state-university', city: 'Abraka', state: 'Delta' },
+    { name: 'Ekiti State University', slug: 'ekiti-state-university', city: 'Ado-Ekiti', state: 'Ekiti' },
+    { name: 'Kwara State University', slug: 'kwara-state-university', city: 'Malete', state: 'Kwara' },
+    { name: 'Covenant University', slug: 'covenant-university', city: 'Ota', state: 'Ogun' },
+    { name: 'Babcock University', slug: 'babcock-university', city: 'Ilishan-Remo', state: 'Ogun' },
+    { name: 'Afe Babalola University', slug: 'afe-babalola-university', city: 'Ado-Ekiti', state: 'Ekiti' },
+    { name: 'Bowen University', slug: 'bowen-university', city: 'Iwo', state: 'Osun' },
+    { name: 'Nile University of Nigeria', slug: 'nile-university-of-nigeria', city: 'Abuja', state: 'FCT' },
   ];
 
   const campuses = [];
@@ -111,18 +133,18 @@ async function main() {
   // Seed Safe Meetup Points
   console.log('Seeding safe meetup points...');
   const safePointsMap = {
-    unilag: [
+    'university-of-lagos': [
       { name: 'UNILAG Main Library Quad & Foyer', description: 'High-traffic daytime public zone directly in front of Main Library' },
       { name: 'Student Union Building (SUB) Concourse', description: 'Central student hub with security personnel present' },
       { name: 'Campus Main Gate Security Hub', description: 'Designated visitor and off-campus exchange bay at University Road' },
       { name: 'Faculty of Arts Covered Car Park Walkway', description: 'Visible well-lit pedestrian walkway during daytime hours' },
     ],
-    ui: [
+    'university-of-ibadan': [
       { name: 'Kenneth Dike Library Front Steps', description: 'Central open-air meeting plaza in front of the University Library' },
       { name: 'UI SUB Amphitheatre / Food Court', description: 'Bustling student social center with ample seating and daylight visibility' },
       { name: 'UI Main Gate Visitor Security Post', description: 'Designated safe pickup post beside the primary entrance gate' },
     ],
-    oau: [
+    'obafemi-awolowo-university': [
       { name: 'Hezekiah Oluwasanmi Library Steps', description: 'Iconic central campus meeting landmark with high foot traffic' },
       { name: 'Ken Saro-Wiwa (SUB) Building Frontage', description: 'Student Union building forecourt with active campus surveillance' },
       { name: 'OAU Campus Main Gate Pavilion', description: 'Safe transfer area located at the university main access gates' },

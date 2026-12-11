@@ -17,6 +17,7 @@ import {
   Settings,
   AlertTriangle,
   Pencil,
+  RefreshCw,
 } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -55,6 +56,7 @@ export function AdminCampusManager({
 }) {
   const [campuses, setCampuses] = useState(initialCampuses);
   const [isCreating, setIsCreating] = useState(false);
+  const [isSyncing, setIsSyncing] = useState(false);
   const [editingSettingsId, setEditingSettingsId] = useState<string | null>(null);
 
   // Form state
@@ -283,18 +285,53 @@ export function AdminCampusManager({
     }
   };
 
+  const handleSyncReferenceUniversities = async () => {
+    if (
+      !confirm(
+        "Sync all 25 reference Nigerian universities (add missing universities and standardize misspelled names/slugs while preserving existing vendors)?"
+      )
+    ) {
+      return;
+    }
+    setIsSyncing(true);
+    try {
+      const res = await fetch("/api/admin/campuses/sync", { method: "POST" });
+      const data = await res.json();
+      if (!res.ok) throw new Error(data.error || "Sync failed");
+      alert(
+        `Sync complete: ${data.created?.length ?? 0} added, ${data.updated?.length ?? 0} standardized, ${data.cleaned?.length ?? 0} cleaned up (${data.totalCampuses} active campuses total).`
+      );
+      window.location.reload();
+    } catch (err: any) {
+      alert(err.message || "Failed to sync universities");
+    } finally {
+      setIsSyncing(false);
+    }
+  };
+
   return (
     <div className="space-y-6">
-      <div className="flex items-center justify-between">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
         <p className="text-xs text-neutral-400">
           Control campus onboarding, guest seller caps, and campus-wide safe meetup fulfillment rules.
         </p>
-        <Button
-          onClick={() => setIsCreating(true)}
-          className="bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-xs gap-1.5"
-        >
-          <Plus className="w-4 h-4" /> Add Campus
-        </Button>
+        <div className="flex flex-wrap items-center gap-2">
+          <Button
+            variant="outline"
+            onClick={handleSyncReferenceUniversities}
+            disabled={isSyncing}
+            className="border-neutral-800 bg-neutral-900 text-neutral-300 hover:text-white hover:bg-neutral-800 font-semibold text-xs gap-1.5"
+          >
+            <RefreshCw className={`w-3.5 h-3.5 ${isSyncing ? "animate-spin" : ""}`} />
+            {isSyncing ? "Syncing..." : "Sync Reference Universities"}
+          </Button>
+          <Button
+            onClick={() => setIsCreating(true)}
+            className="bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-xs gap-1.5"
+          >
+            <Plus className="w-4 h-4" /> Add Campus
+          </Button>
+        </div>
       </div>
 
       {/* Creation Drawer */}

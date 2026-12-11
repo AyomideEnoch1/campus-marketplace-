@@ -12,6 +12,7 @@ const nextConfig = {
     ],
   },
   experimental: {
+    serverComponentsExternalPackages: ['web-push'],
     outputFileTracingIncludes: {
       '/**': ['./prisma/schema.prisma'],
     },
