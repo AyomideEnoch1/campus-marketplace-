@@ -670,51 +670,104 @@ export default async function AboutPage() {
                 </p>
               </div>
 
-              <div className="lg:col-span-8 grid grid-cols-1 sm:grid-cols-12 gap-8 items-start">
-                {/* Founder Portrait & Bio */}
-                <div className="sm:col-span-7 flex flex-col sm:flex-row items-start gap-4 sm:gap-5">
-                  {cms.about_founder_photo ? (
-                    <img
-                      src={cms.about_founder_photo}
-                      alt={cms.about_founder_name}
-                      className="w-20 h-20 sm:w-24 sm:h-24 object-cover border border-neutral-200 shrink-0"
-                    />
-                  ) : (
-                    <div className="w-16 h-16 sm:w-20 sm:h-20 bg-[#0D1F18] text-white flex items-center justify-center text-lg sm:text-xl font-extrabold tracking-wide shrink-0">
-                      {founderInitials || "ỌJ"}
-                    </div>
-                  )}
+              <div className="lg:col-span-8 space-y-8">
+                {/* Founder & Co-Founder Side-by-Side */}
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-6 sm:gap-8 items-start">
+                  {/* Founder */}
+                  <div className="flex items-start gap-4">
+                    {cms.about_founder_photo ? (
+                      <img
+                        src={cms.about_founder_photo}
+                        alt={cms.about_founder_name}
+                        className="w-16 h-16 sm:w-20 sm:h-20 object-cover border border-neutral-200 shrink-0"
+                      />
+                    ) : (
+                      <div className="w-14 h-14 sm:w-16 sm:h-16 bg-[#0D1F18] text-white flex items-center justify-center text-base sm:text-lg font-extrabold tracking-wide shrink-0">
+                        {founderInitials || "AE"}
+                      </div>
+                    )}
 
-                  <div className="space-y-2">
-                    <div>
-                      <h3 className="text-base sm:text-lg font-bold text-neutral-950">
-                        {cms.about_founder_name}
-                      </h3>
-                      <p className="text-[11px] text-emerald-700 font-bold uppercase tracking-[0.08em] mt-0.5">
-                        {cms.about_founder_role}
+                    <div className="space-y-1.5 min-w-0">
+                      <div>
+                        <h3 className="text-base sm:text-lg font-bold text-neutral-950">
+                          {cms.about_founder_name}
+                        </h3>
+                        <p className="text-[11px] text-emerald-700 font-bold uppercase tracking-[0.08em] mt-0.5">
+                          {cms.about_founder_role}
+                        </p>
+                      </div>
+                      <p className="text-xs sm:text-sm text-neutral-600 leading-relaxed">
+                        {cms.about_founder_bio}
                       </p>
                     </div>
-                    <p className="text-xs sm:text-sm text-neutral-600 leading-relaxed">
-                      {cms.about_founder_bio}
-                    </p>
+                  </div>
+
+                  {/* Co-Founder */}
+                  <div className="flex items-start gap-4 border-t sm:border-t-0 sm:border-l border-neutral-200 pt-6 sm:pt-0 sm:pl-6">
+                    {cms.about_cofounder_photo ? (
+                      <img
+                        src={cms.about_cofounder_photo}
+                        alt={cms.about_cofounder_name}
+                        className="w-16 h-16 sm:w-20 sm:h-20 object-cover border border-neutral-200 shrink-0"
+                      />
+                    ) : (
+                      <div className="w-14 h-14 sm:w-16 sm:h-16 bg-emerald-900 text-white flex items-center justify-center text-base sm:text-lg font-extrabold tracking-wide shrink-0">
+                        {cms.about_cofounder_name
+                          .split(" ")
+                          .map((w) => w[0])
+                          .join("")
+                          .slice(0, 2)
+                          .toUpperCase() || "DJ"}
+                      </div>
+                    )}
+
+                    <div className="space-y-1.5 min-w-0">
+                      <div>
+                        <h3 className="text-base sm:text-lg font-bold text-neutral-950">
+                          {cms.about_cofounder_name}
+                        </h3>
+                        <p className="text-[11px] text-emerald-700 font-bold uppercase tracking-[0.08em] mt-0.5">
+                          {cms.about_cofounder_role}
+                        </p>
+                      </div>
+                      <p className="text-xs sm:text-sm text-neutral-600 leading-relaxed">
+                        {cms.about_cofounder_bio}
+                      </p>
+                    </div>
                   </div>
                 </div>
 
-                {/* Campus Ambassadors & Moderation Team */}
-                <div className="sm:col-span-5 border-t sm:border-t-0 sm:border-l border-neutral-200 pt-6 sm:pt-0 sm:pl-6 space-y-3">
-                  <h3 className="text-sm sm:text-base font-bold text-neutral-950">
-                    Campus Leads &amp; Student Ambassadors
-                  </h3>
-                  <p className="text-xs sm:text-sm text-neutral-600 leading-relaxed">
-                    Across partner Nigerian universities, student ambassadors and campus moderators verify local sellers, champion safe meetup points, and help campus businesses grow.
-                  </p>
-                  <Link
-                    href="/ambassador"
-                    className="inline-flex items-center gap-1 text-xs font-semibold text-neutral-950 hover:text-emerald-700 underline underline-offset-4 decoration-neutral-300"
-                  >
-                    <span>Join as an ambassador</span>
-                    <ArrowUpRight className="w-3.5 h-3.5" />
-                  </Link>
+                {/* QUAD Student Alumni Team & Campus Ambassadors */}
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-6 sm:gap-8 pt-6 border-t border-neutral-200 items-start">
+                  <div className="space-y-2">
+                    <div className="flex items-center gap-2.5">
+                      <span className="inline-flex items-center justify-center px-2 py-0.5 text-[10px] font-extrabold uppercase tracking-[0.12em] bg-[#0D1F18] text-white">
+                        QUAD
+                      </span>
+                      <h3 className="text-sm sm:text-base font-bold text-neutral-950">
+                        {cms.about_alumni_team_name}
+                      </h3>
+                    </div>
+                    <p className="text-xs sm:text-sm text-neutral-600 leading-relaxed">
+                      {cms.about_alumni_team_bio}
+                    </p>
+                  </div>
+
+                  <div className="border-t sm:border-t-0 sm:border-l border-neutral-200 pt-6 sm:pt-0 sm:pl-6 space-y-2.5">
+                    <h3 className="text-sm sm:text-base font-bold text-neutral-950">
+                      Campus Leads &amp; Student Ambassadors
+                    </h3>
+                    <p className="text-xs sm:text-sm text-neutral-600 leading-relaxed">
+                      Across partner Nigerian universities, student ambassadors and campus moderators verify local sellers, champion safe meetup points, and help campus businesses grow.
+                    </p>
+                    <Link
+                      href="/ambassador"
+                      className="inline-flex items-center gap-1 text-xs font-semibold text-neutral-950 hover:text-emerald-700 underline underline-offset-4 decoration-neutral-300"
+                    >
+                      <span>Join as an ambassador</span>
+                      <ArrowUpRight className="w-3.5 h-3.5" />
+                    </Link>
+                  </div>
                 </div>
               </div>
             </div>

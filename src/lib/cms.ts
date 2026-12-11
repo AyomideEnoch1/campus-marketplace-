@@ -148,6 +148,12 @@ export interface SiteCmsConfig {
   about_founder_role: string;
   about_founder_bio: string;
   about_founder_photo: string;
+  about_cofounder_name: string;
+  about_cofounder_role: string;
+  about_cofounder_bio: string;
+  about_cofounder_photo: string;
+  about_alumni_team_name: string;
+  about_alumni_team_bio: string;
   about_cta_title: string;
   about_cta_subtitle: string;
 
@@ -483,6 +489,14 @@ export const DEFAULT_SITE_CMS: SiteCmsConfig = {
   about_founder_bio:
     "Passionate about empowering Nigerian university students through practical technology. Founded Ọjà to give campus entrepreneurs a real storefront and give student buyers a safer, smarter way to shop right on campus.",
   about_founder_photo: "",
+  about_cofounder_name: "Damilola Joshua",
+  about_cofounder_role: "Co-Founder, Ọjà Campus Market Square",
+  about_cofounder_bio:
+    "Co-leading strategy, campus operations, and student ecosystem growth to connect verified university sellers with buyers across Nigerian campuses.",
+  about_cofounder_photo: "",
+  about_alumni_team_name: "QUAD — Student Alumni Team",
+  about_alumni_team_bio:
+    "A dedicated student alumni team supporting Ọjà's product execution, campus onboarding, and trusted peer-to-peer trade standards across Nigerian universities.",
   about_cta_title: "Ready to Trade Smarter on Your Campus?",
   about_cta_subtitle:
     "Explore verified student deals, open your own campus storefront in under 3 minutes, join our WhatsApp community, or represent Ọjà as a Campus Ambassador.",

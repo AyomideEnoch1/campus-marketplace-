@@ -81,6 +81,38 @@ function renderInline(text: string): React.ReactNode[] {
   return nodes;
 }
 
+function normalizeHtmlToMarkdown(raw: string): string {
+  if (!raw || !/<[a-z][\s\S]*>/i.test(raw)) {
+    return raw;
+  }
+
+  return raw
+    .replace(/\r\n/g, "\n")
+    .replace(/<h1[^>]*>([\s\S]*?)<\/h1>/gi, "\n# $1\n")
+    .replace(/<h2[^>]*>([\s\S]*?)<\/h2>/gi, "\n## $1\n")
+    .replace(/<h3[^>]*>([\s\S]*?)<\/h3>/gi, "\n### $1\n")
+    .replace(/<hr\s*\/?>/gi, "\n---\n")
+    .replace(/<br\s*\/?>/gi, "\n")
+    .replace(/<li[^>]*>([\s\S]*?)<\/li>/gi, "\n- $1")
+    .replace(/<\/?(?:ul|ol|div|section|article)[^>]*>/gi, "\n")
+    .replace(/<p[^>]*>([\s\S]*?)<\/p>/gi, "\n$1\n")
+    .replace(/<(?:strong|b)[^>]*>([\s\S]*?)<\/(?:strong|b)>/gi, "**$1**")
+    .replace(/<(?:em|i)[^>]*>([\s\S]*?)<\/(?:em|i)>/gi, "*$1*")
+    .replace(
+      /<a[^>]*href=["']([^"']+)["'][^>]*>([\s\S]*?)<\/a>/gi,
+      "[$2]($1)"
+    )
+    .replace(/<[^>]+>/g, "")
+    .replace(/&nbsp;/gi, " ")
+    .replace(/&amp;/gi, "&")
+    .replace(/&lt;/gi, "<")
+    .replace(/&gt;/gi, ">")
+    .replace(/&quot;/gi, '"')
+    .replace(/&#39;|&rsquo;/gi, "'")
+    .replace(/\n{3,}/g, "\n\n")
+    .trim();
+}
+
 export function CmsMarkdownRenderer({
   content,
   className = "",
@@ -88,7 +120,8 @@ export function CmsMarkdownRenderer({
   content: string;
   className?: string;
 }) {
-  const lines = content.replace(/\r\n/g, "\n").split("\n");
+  const normalized = normalizeHtmlToMarkdown(content);
+  const lines = normalized.replace(/\r\n/g, "\n").split("\n");
   const blocks: React.ReactNode[] = [];
   let i = 0;
   let blockKey = 0;
