@@ -2,6 +2,7 @@ import { NextRequest, NextResponse } from "next/server";
 import { prisma } from "@/lib/prisma";
 import { getSession } from "@/lib/auth";
 import { createPayment } from "@/lib/payments/flutterwave";
+import { resolvePaymentAppUrl } from "@/lib/payments/origin";
 
 export const dynamic = "force-dynamic";
 
@@ -75,7 +76,7 @@ export async function POST(req: NextRequest) {
 
     // Generate fresh txRef for Flutterwave
     const txRef = `ct_${Date.now()}_${Math.random().toString(36).substring(2, 8)}`;
-    const appUrl = process.env.NEXT_PUBLIC_APP_URL || "http://localhost:3000";
+    const appUrl = resolvePaymentAppUrl(req);
     const redirectUrl = `${appUrl}/checkout/confirm?tx_ref=${txRef}`;
 
     // Update order with new tx_ref
@@ -103,7 +104,7 @@ export async function POST(req: NextRequest) {
           order.escrow_mode === "escrow"
             ? "Payment held safely in escrow until you inspect and accept items."
             : "Direct campus checkout: vendor is paid upon payment verification.",
-        logo: `${appUrl}/icons/icon-192x192.png`,
+        logo: `${appUrl}/images/logo.png`,
       },
       meta: {
         order_id: order.id,
