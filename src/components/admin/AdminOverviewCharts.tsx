@@ -154,11 +154,11 @@ export function AdminOverviewCharts({ data }: { data: AdminAnalyticsData }) {
     return { windowTotal: total, deltaPercent: delta };
   }, [series, metric]);
 
-  // SVG Chart geometry
-  const W = 760;
-  const H = 230;
-  const PAD_L = 56;
-  const PAD_R = 16;
+  // SVG Chart geometry (scales cleanly to 100% width on mobile & desktop)
+  const W = 640;
+  const H = 220;
+  const PAD_L = 52;
+  const PAD_R = 14;
   const PAD_T = 18;
   const PAD_B = 30;
   const plotW = W - PAD_L - PAD_R;
@@ -200,7 +200,7 @@ export function AdminOverviewCharts({ data }: { data: AdminAnalyticsData }) {
   }, [points, linePath, plotH]);
 
   const yTicks = [0, 0.25, 0.5, 0.75, 1];
-  const xTickStep = range === 7 ? 1 : range === 14 ? 2 : 5;
+  const xTickStep = range === 7 ? 1 : range === 14 ? 3 : 6;
   const activePoint =
     hoveredIdx !== null && points[hoveredIdx] ? points[hoveredIdx] : null;
 
@@ -361,14 +361,13 @@ export function AdminOverviewCharts({ data }: { data: AdminAnalyticsData }) {
           )}
         </div>
 
-        {/* Responsive SVG Area Chart */}
-        <div className="w-full overflow-x-auto no-scrollbar">
-          <div className="min-w-[520px]">
-            <svg
-              viewBox={`0 0 ${W} ${H}`}
-              className="w-full h-auto block select-none"
-              onMouseLeave={() => setHoveredIdx(null)}
-            >
+        {/* Responsive SVG Area Chart — Always fits full timeline on mobile & desktop */}
+        <div className="w-full">
+          <svg
+            viewBox={`0 0 ${W} ${H}`}
+            className="w-full h-auto block select-none"
+            onMouseLeave={() => setHoveredIdx(null)}
+          >
               <defs>
                 <linearGradient id="adminAreaEmerald" x1="0" y1="0" x2="0" y2="1">
                   <stop offset="0%" stopColor="#10b981" stopOpacity="0.28" />
@@ -472,31 +471,25 @@ export function AdminOverviewCharts({ data }: { data: AdminAnalyticsData }) {
 
               {/* X-Axis Date Labels */}
               {points.map((p, idx) => {
-                const showLabel =
-                  idx === 0 ||
-                  idx === points.length - 1 ||
-                  idx % xTickStep === 0;
-                if (!showLabel) return null;
+                const isFirst = idx === 0;
+                const isLast = idx === points.length - 1;
+                const isRegularTick =
+                  idx % xTickStep === 0 &&
+                  points.length - 1 - idx >= Math.ceil(xTickStep * 0.6);
+                if (!isFirst && !isLast && !isRegularTick) return null;
                 return (
                   <text
                     key={`x-${p.item.date}`}
                     x={p.x}
                     y={H - 8}
-                    textAnchor={
-                      idx === 0
-                        ? "start"
-                        : idx === points.length - 1
-                        ? "end"
-                        : "middle"
-                    }
-                    className="fill-neutral-500 text-[10px] font-medium"
+                    textAnchor={isFirst ? "start" : isLast ? "end" : "middle"}
+                    className="fill-neutral-500 text-[11px] font-medium"
                   >
                     {p.item.label}
                   </text>
                 );
               })}
             </svg>
-          </div>
         </div>
       </div>
 
