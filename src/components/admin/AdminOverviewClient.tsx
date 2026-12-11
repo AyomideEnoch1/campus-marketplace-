@@ -120,7 +120,12 @@ export function AdminOverviewClient() {
     {
       label: "Gross Volume (GMV)",
       value: formatNGN(kpis.totalRevenue),
-      sub: `Avg ${formatNGN(kpis.avgOrderValue)} / order`,
+      sub:
+        kpis.paidOrderCount > 0
+          ? `Avg ${formatNGN(kpis.avgOrderValue)} · ${kpis.paidOrderCount} paid`
+          : kpis.pendingVolume > 0
+          ? `${formatNGN(kpis.pendingVolume)} unpaid pending`
+          : "No settled orders yet",
       icon: Wallet,
       color: "text-emerald-400 bg-emerald-950/60 border-emerald-800/60",
     },

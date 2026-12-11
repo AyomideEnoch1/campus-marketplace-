@@ -106,7 +106,12 @@ async function main() {
     { name: 'Babcock University', slug: 'babcock-university', city: 'Ilishan-Remo', state: 'Ogun' },
     { name: 'Afe Babalola University', slug: 'afe-babalola-university', city: 'Ado-Ekiti', state: 'Ekiti' },
     { name: 'Bowen University', slug: 'bowen-university', city: 'Iwo', state: 'Osun' },
+    { name: "Redeemer's University", slug: 'redeemers-university', city: 'Ede', state: 'Osun' },
     { name: 'Nile University of Nigeria', slug: 'nile-university-of-nigeria', city: 'Abuja', state: 'FCT' },
+    { name: 'Lead City University', slug: 'lead-city-university', city: 'Ibadan', state: 'Oyo' },
+    { name: 'Bells University of Technology', slug: 'bells-university-of-technology', city: 'Ota', state: 'Ogun' },
+    { name: 'Caleb University', slug: 'caleb-university', city: 'Imota, Lagos', state: 'Lagos' },
+    { name: 'Madonna University Nigeria', slug: 'madonna-university-nigeria', city: 'Elele', state: 'Rivers' },
   ];
 
   const campuses = [];

@@ -12,13 +12,25 @@ export const metadata = {
 };
 
 const campusLogosAndImages: Record<string, { image: string; acronym: string }> = {
+  "university-of-lagos": {
+    image: "https://images.unsplash.com/photo-1541339907198-e08756dedf3f?w=800&q=80",
+    acronym: "UNILAG",
+  },
   unilag: {
     image: "https://images.unsplash.com/photo-1541339907198-e08756dedf3f?w=800&q=80",
     acronym: "UNILAG",
   },
+  "university-of-ibadan": {
+    image: "https://images.unsplash.com/photo-1523050854058-8df90110c9f1?w=800&q=80",
+    acronym: "UI",
+  },
   ui: {
     image: "https://images.unsplash.com/photo-1523050854058-8df90110c9f1?w=800&q=80",
     acronym: "UI",
+  },
+  "obafemi-awolowo-university": {
+    image: "https://images.unsplash.com/photo-1562774053-701939374585?w=800&q=80",
+    acronym: "OAU",
   },
   oau: {
     image: "https://images.unsplash.com/photo-1562774053-701939374585?w=800&q=80",
@@ -84,7 +96,7 @@ export default async function CampusesPage({ searchParams }: CampusesPageProps) 
                       : "bg-neutral-100 text-neutral-700 hover:bg-neutral-200/80 hover:text-neutral-900"
                   }`}
                 >
-                  {c.slug.toUpperCase()}
+                  {c.name}
                 </Link>
               );
             })}

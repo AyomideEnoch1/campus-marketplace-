@@ -3,6 +3,7 @@
 import * as React from "react";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
+import { useQuery } from "@tanstack/react-query";
 import {
   ShoppingBag,
   ShoppingCart,
@@ -52,6 +53,28 @@ export function Navbar({ initialUser }: NavbarProps) {
   const [userDropdownOpen, setUserDropdownOpen] = React.useState(false);
   const [selectedCampus, setSelectedCampus] = React.useState<string>("all");
   const [isSigningOut, setIsSigningOut] = React.useState(false);
+
+  const { data: liveCampuses = [] } = useQuery<Array<{ id: string; name: string; slug: string }>>({
+    queryKey: ["navbar", "campuses"],
+    queryFn: async () => {
+      const res = await fetch("/api/campuses");
+      if (!res.ok) return [];
+      const data = await res.json();
+      return Array.isArray(data?.campuses) ? data.campuses : [];
+    },
+    enabled: pathname === "/campuses",
+    staleTime: 5 * 60 * 1000,
+    refetchOnWindowFocus: false,
+  });
+
+  React.useEffect(() => {
+    if (pathname === "/campuses" && typeof window !== "undefined") {
+      const param = new URLSearchParams(window.location.search).get("campus");
+      setSelectedCampus(param || "all");
+    } else {
+      setSelectedCampus("all");
+    }
+  }, [pathname]);
 
   // Determine current page context
   const isVendorDashboard = pathname.startsWith("/dashboard");
@@ -153,19 +176,24 @@ export function Navbar({ initialUser }: NavbarProps) {
                   aria-label="Filter by Campus"
                   value={selectedCampus}
                   onChange={(e) => {
-                    setSelectedCampus(e.target.value);
-                    if (e.target.value === "all") {
+                    const nextSlug = e.target.value;
+                    setSelectedCampus(nextSlug);
+                    if (nextSlug === "all") {
                       router.push("/campuses");
                     } else {
-                      router.push(`/campuses?campus=${e.target.value}`);
+                      router.push(`/campuses?campus=${encodeURIComponent(nextSlug)}`);
                     }
                   }}
-                  className="bg-transparent font-medium text-neutral-700 outline-none cursor-pointer pr-1"
+                  className="bg-transparent font-medium text-neutral-700 outline-none cursor-pointer pr-1 max-w-[200px] truncate"
                 >
-                  <option value="all">All Campuses (3)</option>
-                  <option value="unilag">UNILAG (Lagos)</option>
-                  <option value="ui">UI (Ibadan)</option>
-                  <option value="oau">OAU (Ile-Ife)</option>
+                  <option value="all">
+                    All Campuses{liveCampuses.length > 0 ? ` (${liveCampuses.length})` : ""}
+                  </option>
+                  {liveCampuses.map((c) => (
+                    <option key={c.id} value={c.slug}>
+                      {c.name}
+                    </option>
+                  ))}
                 </select>
               </div>
             </div>

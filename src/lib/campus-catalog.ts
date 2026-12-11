@@ -181,10 +181,41 @@ export const CANONICAL_UNIVERSITIES: CanonicalUniversity[] = [
     state: "Osun",
   },
   {
+    name: "Redeemer's University",
+    slug: "redeemers-university",
+    city: "Ede",
+    state: "Osun",
+    legacySlugs: ["redeemers"],
+  },
+  {
     name: "Nile University of Nigeria",
     slug: "nile-university-of-nigeria",
     city: "Abuja",
     state: "FCT",
+  },
+  {
+    name: "Lead City University",
+    slug: "lead-city-university",
+    city: "Ibadan",
+    state: "Oyo",
+  },
+  {
+    name: "Bells University of Technology",
+    slug: "bells-university-of-technology",
+    city: "Ota",
+    state: "Ogun",
+  },
+  {
+    name: "Caleb University",
+    slug: "caleb-university",
+    city: "Imota, Lagos",
+    state: "Lagos",
+  },
+  {
+    name: "Madonna University Nigeria",
+    slug: "madonna-university-nigeria",
+    city: "Elele",
+    state: "Rivers",
   },
 ];
 
@@ -233,13 +264,6 @@ export const EXISTING_CAMPUS_CLEANUPS: Array<{
     slug: "lasued",
     city: "Oto-Ijanikin",
     state: "Lagos",
-  },
-  {
-    matchSlugs: ["redeemers"],
-    name: "Redeemer's University",
-    slug: "redeemers",
-    city: "Ede",
-    state: "Osun",
   },
   {
     matchSlugs: ["uniosun"],

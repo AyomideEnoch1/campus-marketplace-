@@ -48,6 +48,8 @@ export interface AdminOverviewPayload {
   generatedAt: string;
   kpis: {
     totalRevenue: number;
+    pendingVolume: number;
+    paidOrderCount: number;
     avgOrderValue: number;
     totalVendors: number;
     pendingVendors: number;
@@ -181,6 +183,7 @@ export async function getAdminOverviewData(): Promise<AdminOverviewPayload> {
     recentVendorsRaw,
     recentProductsRaw,
     ordersLast30Days,
+    allOrdersForGmv,
     usersLast30Days,
     orderStatusGroups,
     campusStats,
@@ -212,7 +215,21 @@ export async function getAdminOverviewData(): Promise<AdminOverviewPayload> {
     }),
     prisma.order.findMany({
       where: { createdAt: { gte: startDay } },
-      select: { totalAmount: true, status: true, createdAt: true },
+      select: {
+        totalAmount: true,
+        status: true,
+        escrow_status: true,
+        paid_at: true,
+        createdAt: true,
+      },
+    }),
+    prisma.order.findMany({
+      select: {
+        totalAmount: true,
+        status: true,
+        escrow_status: true,
+        paid_at: true,
+      },
     }),
     prisma.user.findMany({
       where: { createdAt: { gte: startDay } },
@@ -276,11 +293,29 @@ export async function getAdminOverviewData(): Promise<AdminOverviewPayload> {
     });
   }
 
+  const isSettledOrPaidOrder = (order: {
+    status: string;
+    escrow_status: string | null;
+    paid_at: Date | null;
+  }) => {
+    if (order.status === "CANCELLED") return false;
+    const escrow = (order.escrow_status || "").toLowerCase();
+    if (escrow === "refunded") return false;
+    return (
+      Boolean(order.paid_at) ||
+      escrow === "paid" ||
+      escrow === "held" ||
+      escrow === "released" ||
+      order.status === "CONFIRMED" ||
+      order.status === "DELIVERED"
+    );
+  };
+
   for (const order of ordersLast30Days) {
     const bucket = seriesMap.get(toDateKey(order.createdAt));
     if (bucket) {
       bucket.orders += 1;
-      if (order.status !== "CANCELLED") {
+      if (isSettledOrPaidOrder(order)) {
         bucket.revenue += order.totalAmount || 0;
       }
     }
@@ -312,17 +347,18 @@ export async function getAdminOverviewData(): Promise<AdminOverviewPayload> {
   }));
 
   let totalRevenue = 0;
-  let nonCancelledOrderCount = 0;
-  for (const s of orderStatuses) {
-    if (s.status !== "CANCELLED") {
-      totalRevenue += s.revenue;
-      nonCancelledOrderCount += s.count;
+  let pendingVolume = 0;
+  let paidOrderCount = 0;
+  for (const o of allOrdersForGmv) {
+    if (isSettledOrPaidOrder(o)) {
+      totalRevenue += o.totalAmount || 0;
+      paidOrderCount += 1;
+    } else if (o.status === "PENDING") {
+      pendingVolume += o.totalAmount || 0;
     }
   }
   const avgOrderValue =
-    nonCancelledOrderCount > 0
-      ? Math.round(totalRevenue / nonCancelledOrderCount)
-      : 0;
+    paidOrderCount > 0 ? Math.round(totalRevenue / paidOrderCount) : 0;
 
   // Campuses
   const campuses: CampusPerformanceItem[] = campusStats
@@ -403,6 +439,8 @@ export async function getAdminOverviewData(): Promise<AdminOverviewPayload> {
     generatedAt: now.toISOString(),
     kpis: {
       totalRevenue,
+      pendingVolume,
+      paidOrderCount,
       avgOrderValue,
       totalVendors,
       pendingVendors,

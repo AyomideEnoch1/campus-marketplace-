@@ -288,7 +288,7 @@ export function AdminCampusManager({
   const handleSyncReferenceUniversities = async () => {
     if (
       !confirm(
-        "Sync all 25 reference Nigerian universities (add missing universities and standardize misspelled names/slugs while preserving existing vendors)?"
+        "Sync all 30 reference Nigerian universities (add missing universities and standardize misspelled names/slugs while preserving existing vendors)?"
       )
     ) {
       return;
