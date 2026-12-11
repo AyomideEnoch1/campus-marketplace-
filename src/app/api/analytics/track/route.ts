@@ -3,6 +3,7 @@ import { cookies } from "next/headers";
 import crypto from "crypto";
 import { prisma } from "@/lib/prisma";
 import { checkRateLimit, getClientIp } from "@/lib/rate-limit";
+import { ensurePageViewTable } from "@/lib/analytics-db";
 
 export const dynamic = "force-dynamic";
 
@@ -56,6 +57,8 @@ export async function POST(request: Request) {
     if (!visitorId) {
       visitorId = crypto.randomUUID();
     }
+
+    await ensurePageViewTable();
 
     await prisma.pageView.create({
       data: {
