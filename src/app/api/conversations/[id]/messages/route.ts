@@ -2,6 +2,11 @@ import { NextResponse } from "next/server";
 import { prisma } from "@/lib/prisma";
 import { getSession } from "@/lib/auth";
 import { dispatchChatMessageNotification } from "@/lib/notifications";
+import { isMockDataMode } from "@/config/data-mode";
+import {
+  buildMockWriteBlockedPayload,
+  getMockConversationMessages,
+} from "@/lib/mock-data/provider";
 
 export const dynamic = "force-dynamic";
 
@@ -14,6 +19,14 @@ export async function GET(
     const session = await getSession();
     if (!session) {
       return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
+    }
+
+    if (isMockDataMode()) {
+      const mockThread = await getMockConversationMessages(params.id);
+      if (!mockThread) {
+        return NextResponse.json({ error: "Conversation not found" }, { status: 404 });
+      }
+      return NextResponse.json(mockThread);
     }
 
     const conversation = await prisma.conversation.findUnique({
@@ -100,6 +113,13 @@ export async function POST(
     const session = await getSession();
     if (!session) {
       return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
+    }
+
+    if (isMockDataMode()) {
+      return NextResponse.json(
+        buildMockWriteBlockedPayload("Send chat message"),
+        { status: 403 }
+      );
     }
 
     const body = await request.json();

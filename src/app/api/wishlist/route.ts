@@ -1,6 +1,11 @@
 import { NextResponse } from "next/server";
 import { prisma } from "@/lib/prisma";
 import { getSession } from "@/lib/auth";
+import { isMockDataMode } from "@/config/data-mode";
+import {
+  buildMockWriteBlockedPayload,
+  getMockWishlistItems,
+} from "@/lib/mock-data/provider";
 
 export const dynamic = "force-dynamic";
 
@@ -9,6 +14,11 @@ export async function GET() {
     const session = await getSession();
     if (!session) {
       return NextResponse.json({ savedItems: [] });
+    }
+
+    if (isMockDataMode()) {
+      const savedItems = await getMockWishlistItems();
+      return NextResponse.json({ savedItems });
     }
 
     const favorites = await prisma.favorite.findMany({
@@ -78,6 +88,12 @@ export async function GET() {
 
 export async function POST(request: Request) {
   try {
+    if (isMockDataMode()) {
+      return NextResponse.json(
+        buildMockWriteBlockedPayload("Update wishlist"),
+        { status: 403 }
+      );
+    }
     const body = await request.json();
     const { productId } = body;
 

@@ -1,0 +1,136 @@
+[
+  {
+    "id": "cat-electronics",
+    "name": "Electronics & Gadgets",
+    "slug": "electronics",
+    "description": "Laptops, smartphones, earbuds, power banks, and study tech.",
+    "icon": "laptop",
+    "parentId": null,
+    "sortOrder": 1,
+    "isActive": true,
+    "children": [
+      {
+        "id": "cat-laptops",
+        "name": "Laptops & Computers",
+        "slug": "laptops-computers",
+        "parentId": "cat-electronics",
+        "sortOrder": 1,
+        "isActive": true
+      },
+      {
+        "id": "cat-phones",
+        "name": "Phones & Tablets",
+        "slug": "phones-tablets",
+        "parentId": "cat-electronics",
+        "sortOrder": 2,
+        "isActive": true
+      },
+      {
+        "id": "cat-audio",
+        "name": "Audio & Accessories",
+        "slug": "audio-accessories",
+        "parentId": "cat-electronics",
+        "sortOrder": 3,
+        "isActive": true
+      }
+    ]
+  },
+  {
+    "id": "cat-books",
+    "name": "Books & Academics",
+    "slug": "books-academics",
+    "description": "Course textbooks, past questions, lab coats, and calculators.",
+    "icon": "book-open",
+    "parentId": null,
+    "sortOrder": 2,
+    "isActive": true,
+    "children": [
+      {
+        "id": "cat-textbooks",
+        "name": "Course Textbooks",
+        "slug": "course-textbooks",
+        "parentId": "cat-books",
+        "sortOrder": 1,
+        "isActive": true
+      },
+      {
+        "id": "cat-stationery",
+        "name": "Stationery & Calculators",
+        "slug": "stationery",
+        "parentId": "cat-books",
+        "sortOrder": 2,
+        "isActive": true
+      }
+    ]
+  },
+  {
+    "id": "cat-fashion",
+    "name": "Fashion & Apparel",
+    "slug": "fashion",
+    "description": "Campus streetwear, hoodies, sneakers, and tote bags.",
+    "icon": "shirt",
+    "parentId": null,
+    "sortOrder": 3,
+    "isActive": true,
+    "children": [
+      {
+        "id": "cat-mens",
+        "name": "Men's Wear",
+        "slug": "mens-wear",
+        "parentId": "cat-fashion",
+        "sortOrder": 1,
+        "isActive": true
+      },
+      {
+        "id": "cat-shoes",
+        "name": "Shoes & Sneakers",
+        "slug": "shoes-sneakers",
+        "parentId": "cat-fashion",
+        "sortOrder": 2,
+        "isActive": true
+      }
+    ]
+  },
+  {
+    "id": "cat-hostel",
+    "name": "Hostel Essentials",
+    "slug": "hostel-essentials",
+    "description": "Desk lamps, electric kettles, bedding, and dorm organizers.",
+    "icon": "home",
+    "parentId": null,
+    "sortOrder": 4,
+    "isActive": true,
+    "children": [
+      {
+        "id": "cat-appliances",
+        "name": "Hostel Appliances",
+        "slug": "hostel-appliances",
+        "parentId": "cat-hostel",
+        "sortOrder": 1,
+        "isActive": true
+      }
+    ]
+  },
+  {
+    "id": "cat-beauty",
+    "name": "Beauty & Care",
+    "slug": "beauty-care",
+    "description": "Skincare, fragrances, and personal grooming essentials.",
+    "icon": "sparkles",
+    "parentId": null,
+    "sortOrder": 5,
+    "isActive": true,
+    "children": []
+  },
+  {
+    "id": "cat-food",
+    "name": "Food & Groceries",
+    "slug": "food-groceries",
+    "description": "Snacks, pastries, noodles, and hostel pantry staples.",
+    "icon": "utensils",
+    "parentId": null,
+    "sortOrder": 6,
+    "isActive": true,
+    "children": []
+  }
+]

@@ -1,0 +1,79 @@
+[
+  {
+    "id": "mock-user-buyer-1",
+    "email": "tunde.mock@campustrade.local",
+    "role": "BUYER",
+    "fullName": "Tunde Balogun",
+    "phone": "+2348000001001",
+    "avatarUrl": null,
+    "campusId": "campus-unilag",
+    "emailVerified": "2026-10-01T10:00:00.000Z",
+    "createdAt": "2026-10-01T10:00:00.000Z"
+  },
+  {
+    "id": "mock-user-buyer-2",
+    "email": "aisha.mock@campustrade.local",
+    "role": "BUYER",
+    "fullName": "Aisha Bello",
+    "phone": "+2348000001002",
+    "avatarUrl": null,
+    "campusId": "campus-ui",
+    "emailVerified": "2026-10-05T14:20:00.000Z",
+    "createdAt": "2026-10-05T14:20:00.000Z"
+  },
+  {
+    "id": "mock-user-vendor-1",
+    "email": "chidinma.mock@campustrade.local",
+    "role": "VENDOR",
+    "fullName": "Chidinma Eze",
+    "phone": "+2348000002001",
+    "avatarUrl": null,
+    "campusId": "campus-unilag",
+    "emailVerified": "2026-09-15T09:00:00.000Z",
+    "createdAt": "2026-09-15T09:00:00.000Z"
+  },
+  {
+    "id": "mock-user-vendor-2",
+    "email": "ibrahim.mock@campustrade.local",
+    "role": "VENDOR",
+    "fullName": "Ibrahim Danjuma",
+    "phone": "+2348000002002",
+    "avatarUrl": null,
+    "campusId": "campus-unilag",
+    "emailVerified": "2026-09-20T11:30:00.000Z",
+    "createdAt": "2026-09-20T11:30:00.000Z"
+  },
+  {
+    "id": "mock-user-vendor-3",
+    "email": "kemi.mock@campustrade.local",
+    "role": "VENDOR",
+    "fullName": "Kemi Adeyemi",
+    "phone": "+2348000002003",
+    "avatarUrl": null,
+    "campusId": "campus-ui",
+    "emailVerified": "2026-09-25T16:45:00.000Z",
+    "createdAt": "2026-09-25T16:45:00.000Z"
+  },
+  {
+    "id": "mock-user-vendor-4",
+    "email": "seyi.mock@campustrade.local",
+    "role": "VENDOR",
+    "fullName": "Seyi Olatunji",
+    "phone": "+2348000002004",
+    "avatarUrl": null,
+    "campusId": "campus-oau",
+    "emailVerified": "2026-10-10T08:15:00.000Z",
+    "createdAt": "2026-10-10T08:15:00.000Z"
+  },
+  {
+    "id": "mock-user-admin-1",
+    "email": "admin.mock@campustrade.local",
+    "role": "ADMIN",
+    "fullName": "Mock Campus Moderator",
+    "phone": "+2348000009001",
+    "avatarUrl": null,
+    "campusId": "campus-unilag",
+    "emailVerified": "2026-09-01T08:00:00.000Z",
+    "createdAt": "2026-09-01T08:00:00.000Z"
+  }
+]

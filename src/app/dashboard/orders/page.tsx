@@ -4,10 +4,32 @@ import { prisma } from "@/lib/prisma";
 import { getUserCampus } from "@/lib/user-campus";
 import { VendorOrdersClient } from "./VendorOrdersClient";
 import { DeviceNotificationPrompt } from "@/components/notifications/DeviceNotificationPrompt";
+import { isMockDataMode } from "@/config/data-mode";
+import { getMockVendorOrdersList } from "@/lib/mock-data/provider";
 
 export default async function VendorOrdersPage() {
   const session = await getSession();
   if (!session) redirect("/auth/login");
+
+  if (isMockDataMode()) {
+    const mockOrders = await getMockVendorOrdersList();
+    return (
+      <div className="space-y-6">
+        <div className="pb-4 border-b border-neutral-200">
+          <h1 className="text-2xl sm:text-3xl font-extrabold text-neutral-950 tracking-tight">
+            Buyer Order Requests
+          </h1>
+          <p className="text-xs sm:text-sm text-neutral-500 mt-1">
+            Review incoming campus orders, chat with buyers, and mark fulfillment status
+          </p>
+        </div>
+
+        <DeviceNotificationPrompt />
+
+        <VendorOrdersClient initialOrders={mockOrders as any} />
+      </div>
+    );
+  }
 
   const vendor = await prisma.vendorProfile.findUnique({
     where: { userId: session.id },

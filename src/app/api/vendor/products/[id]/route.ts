@@ -5,6 +5,8 @@ import { requireVendor } from "@/lib/auth";
 import { revalidatePath } from "next/cache";
 import { computeVendorEntitlements, isVendorPaymentRestrictionEnabled } from "@/lib/vendor-entitlements";
 import { calculatePromoPrice } from "@/lib/promotions";
+import { isMockDataMode } from "@/config/data-mode";
+import { buildMockWriteBlockedPayload } from "@/lib/mock-data/provider";
 
 export const dynamic = "force-dynamic";
 
@@ -77,6 +79,12 @@ export async function PUT(
 ) {
   try {
     const session = await requireVendor();
+    if (isMockDataMode()) {
+      return NextResponse.json(
+        buildMockWriteBlockedPayload("Update vendor product"),
+        { status: 403 }
+      );
+    }
     const vendor = await prisma.vendorProfile.findUnique({
       where: { userId: session.id },
     });
@@ -287,6 +295,12 @@ export async function DELETE(
 ) {
   try {
     const session = await requireVendor();
+    if (isMockDataMode()) {
+      return NextResponse.json(
+        buildMockWriteBlockedPayload("Delete vendor product"),
+        { status: 403 }
+      );
+    }
     const vendor = await prisma.vendorProfile.findUnique({
       where: { userId: session.id },
     });

@@ -1,5 +1,7 @@
 import { NextResponse } from "next/server";
 import { prisma } from "@/lib/prisma";
+import { isMockDataMode } from "@/config/data-mode";
+import { getMockMeetupPoints } from "@/lib/mock-data/provider";
 
 export const dynamic = "force-dynamic";
 
@@ -8,6 +10,11 @@ export async function GET(request: Request) {
     const { searchParams } = new URL(request.url);
     const vendorId = searchParams.get("vendorId");
     const campusId = searchParams.get("campusId");
+
+    if (isMockDataMode()) {
+      const mockResult = await getMockMeetupPoints(vendorId, campusId);
+      return NextResponse.json(mockResult);
+    }
 
     let targetCampusId = campusId;
     let vendorData: any = null;

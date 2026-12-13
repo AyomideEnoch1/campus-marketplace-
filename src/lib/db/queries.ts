@@ -1,6 +1,27 @@
 import { cache } from "react";
 import { unstable_cache } from "next/cache";
 import { prisma } from "@/lib/prisma";
+import { isMockDataMode } from "@/config/data-mode";
+import {
+  getMockAnnouncement,
+  getMockCampuses,
+  getMockCampusesPageData,
+  getMockCategories,
+  getMockCmsPageBySlug,
+  getMockHomepageData,
+  getMockProductBySlug,
+  getMockPublishedCustomPages,
+  getMockRelatedProducts,
+  getMockShopSidebarVendors,
+  getMockSiteCms,
+  getMockSiteLiveStats,
+  getMockSiteLogo,
+  getMockStorefrontData,
+  getMockTrendingProducts,
+  getMockVendorBySlug,
+  getMockVendorsPageData,
+  queryMockPaginatedProducts,
+} from "@/lib/mock-data/provider";
 import { getEffectiveProductPrice } from "@/lib/promotions";
 import { computeTrendingScore, rankAndDiversifyTrending } from "@/lib/trending";
 import {
@@ -84,7 +105,7 @@ async function attachPromotions<T extends { id: string }>(
   }
 }
 
-export const getCachedSiteCms = unstable_cache(
+const getCachedSiteCmsLive = unstable_cache(
   async (): Promise<SiteCmsConfig> => {
     try {
       const settings = await prisma.siteSetting.findMany({
@@ -106,7 +127,12 @@ export const getCachedSiteCms = unstable_cache(
   { revalidate: 120, tags: ["site-settings"] }
 );
 
-export const getCachedCmsPageBySlug = unstable_cache(
+export async function getCachedSiteCms(): Promise<SiteCmsConfig> {
+  if (isMockDataMode()) return getMockSiteCms();
+  return getCachedSiteCmsLive();
+}
+
+const getCachedCmsPageBySlugLive = unstable_cache(
   async (slug: string) => {
     const cleanSlug = slug.toLowerCase().trim();
     if (!cleanSlug) return null;
@@ -137,7 +163,12 @@ export const getCachedCmsPageBySlug = unstable_cache(
   { revalidate: 120, tags: ["cms-pages"] }
 );
 
-export const getCachedPublishedCustomPages = unstable_cache(
+export async function getCachedCmsPageBySlug(slug: string) {
+  if (isMockDataMode()) return getMockCmsPageBySlug(slug);
+  return getCachedCmsPageBySlugLive(slug);
+}
+
+const getCachedPublishedCustomPagesLive = unstable_cache(
   async (): Promise<FooterCustomPageLink[]> => {
     try {
       const pages = await prisma.page.findMany({
@@ -155,7 +186,12 @@ export const getCachedPublishedCustomPages = unstable_cache(
   { revalidate: 120, tags: ["cms-pages"] }
 );
 
-export const getCachedSiteLiveStats = unstable_cache(
+export async function getCachedPublishedCustomPages(): Promise<FooterCustomPageLink[]> {
+  if (isMockDataMode()) return getMockPublishedCustomPages();
+  return getCachedPublishedCustomPagesLive();
+}
+
+const getCachedSiteLiveStatsLive = unstable_cache(
   async () => {
     try {
       const [campuses, users, vendors, products, orders] = await Promise.all([
@@ -174,7 +210,12 @@ export const getCachedSiteLiveStats = unstable_cache(
   { revalidate: 300, tags: ["campuses", "vendors", "products"] }
 );
 
-export const getCachedAnnouncement = unstable_cache(
+export async function getCachedSiteLiveStats() {
+  if (isMockDataMode()) return getMockSiteLiveStats();
+  return getCachedSiteLiveStatsLive();
+}
+
+const getCachedAnnouncementLive = unstable_cache(
   async (): Promise<string> => {
     const fallback = DEFAULT_SITE_CMS.announcement_bar;
     try {
@@ -191,7 +232,12 @@ export const getCachedAnnouncement = unstable_cache(
   { revalidate: 300, tags: ["site-settings"] }
 );
 
-export const getCachedSiteLogo = unstable_cache(
+export async function getCachedAnnouncement(): Promise<string> {
+  if (isMockDataMode()) return getMockAnnouncement();
+  return getCachedAnnouncementLive();
+}
+
+const getCachedSiteLogoLive = unstable_cache(
   async (): Promise<string> => {
     try {
       const setting = await prisma.siteSetting.findUnique({
@@ -207,7 +253,12 @@ export const getCachedSiteLogo = unstable_cache(
   { revalidate: 300, tags: ["site-settings"] }
 );
 
-export const getCachedCategories = unstable_cache(
+export async function getCachedSiteLogo(): Promise<string> {
+  if (isMockDataMode()) return getMockSiteLogo();
+  return getCachedSiteLogoLive();
+}
+
+const getCachedCategoriesLive = unstable_cache(
   async () => {
     return prisma.category.findMany({
       where: { parentId: null, isActive: true },
@@ -245,7 +296,12 @@ export const getCachedCategories = unstable_cache(
   { revalidate: 300, tags: ["categories", "products"] }
 );
 
-export const getCachedCampuses = unstable_cache(
+export async function getCachedCategories() {
+  if (isMockDataMode()) return getMockCategories();
+  return getCachedCategoriesLive();
+}
+
+const getCachedCampusesLive = unstable_cache(
   async () => {
     return prisma.campus.findMany({
       where: { isActive: true },
@@ -290,7 +346,12 @@ export const getCachedCampuses = unstable_cache(
   { revalidate: 300, tags: ["campuses"] }
 );
 
-export const getCachedHomepageData = unstable_cache(
+export async function getCachedCampuses() {
+  if (isMockDataMode()) return getMockCampuses();
+  return getCachedCampusesLive();
+}
+
+const getCachedHomepageDataLive = unstable_cache(
   async () => {
     try {
       const [categories, campuses, newArrivalsRaw, featuredRaw, vendors, siteSettings, totalProductCount] =
@@ -402,6 +463,11 @@ export const getCachedHomepageData = unstable_cache(
   { revalidate: 60, tags: ["products", "categories", "campuses", "vendors", "site-settings"] }
 );
 
+export async function getCachedHomepageData() {
+  if (isMockDataMode()) return getMockHomepageData();
+  return getCachedHomepageDataLive();
+}
+
 export interface ShopFilterInput {
   q?: string | null;
   category?: string | null;
@@ -418,6 +484,7 @@ export interface ShopFilterInput {
 }
 
 export async function queryPaginatedProducts(input: ShopFilterInput) {
+  if (isMockDataMode()) return queryMockPaginatedProducts(input);
   const limit = clampLimit(input.limit, DEFAULT_PAGE_SIZE);
   const page = clampPage(input.page);
   const skip = input.offset !== undefined ? Math.max(0, input.offset) : (page - 1) * limit;
@@ -535,7 +602,7 @@ export async function queryPaginatedProducts(input: ShopFilterInput) {
  * wishlist saves, and active promotions, scores them with recency decay, and
  * enforces a per-vendor cap (max 2 items/vendor) for feed diversity.
  */
-export const getCachedTrendingProducts = unstable_cache(
+const getCachedTrendingProductsLive = unstable_cache(
   async (campusSlug?: string, categorySlug?: string, limit = 10) => {
     try {
       const safeLimit = clampLimit(limit, 10, 16);
@@ -698,7 +765,18 @@ export const getCachedTrendingProducts = unstable_cache(
   { revalidate: 180, tags: ["products", "orders", "promotions"] }
 );
 
-export const getCachedShopSidebarVendors = unstable_cache(
+export async function getCachedTrendingProducts(
+  campusSlug?: string,
+  categorySlug?: string,
+  limit = 10
+) {
+  if (isMockDataMode()) {
+    return getMockTrendingProducts(campusSlug, categorySlug, limit);
+  }
+  return getCachedTrendingProductsLive(campusSlug, categorySlug, limit);
+}
+
+const getCachedShopSidebarVendorsLive = unstable_cache(
   async () => {
     return prisma.vendorProfile.findMany({
       where: { status: "APPROVED" },
@@ -717,7 +795,12 @@ export const getCachedShopSidebarVendors = unstable_cache(
   { revalidate: 120, tags: ["vendors"] }
 );
 
-export const getCachedVendorsPageData = unstable_cache(
+export async function getCachedShopSidebarVendors() {
+  if (isMockDataMode()) return getMockShopSidebarVendors();
+  return getCachedShopSidebarVendorsLive();
+}
+
+const getCachedVendorsPageDataLive = unstable_cache(
   async (campusSlug?: string, page = 1, limit = 18) => {
     const safeLimit = clampLimit(limit, 18);
     const safePage = clampPage(page);
@@ -754,7 +837,18 @@ export const getCachedVendorsPageData = unstable_cache(
   { revalidate: 120, tags: ["vendors", "campuses"] }
 );
 
-export const getCachedCampusesPageData = unstable_cache(
+export async function getCachedVendorsPageData(
+  campusSlug?: string,
+  page = 1,
+  limit = 18
+) {
+  if (isMockDataMode()) {
+    return getMockVendorsPageData(campusSlug, page, limit);
+  }
+  return getCachedVendorsPageDataLive(campusSlug, page, limit);
+}
+
+const getCachedCampusesPageDataLive = unstable_cache(
   async () => {
     return prisma.campus.findMany({
       where: { isActive: true },
@@ -779,12 +873,18 @@ export const getCachedCampusesPageData = unstable_cache(
   { revalidate: 300, tags: ["campuses", "vendors"] }
 );
 
+export async function getCachedCampusesPageData() {
+  if (isMockDataMode()) return getMockCampusesPageData();
+  return getCachedCampusesPageDataLive();
+}
+
 /**
  * Per-request deduplicated lookup for `/product/[slug]` (`generateMetadata` + page).
  * Matches by canonical `slug` first, falling back to `id` so legacy/email links
  * using `/product/<id>` resolve cleanly instead of 404ing.
  */
 export const getProductBySlug = cache(async (rawSlugOrId: string) => {
+  if (isMockDataMode()) return getMockProductBySlug(rawSlugOrId);
   let slugOrId = rawSlugOrId;
   try {
     slugOrId = decodeURIComponent(rawSlugOrId);
@@ -809,7 +909,7 @@ export const getProductBySlug = cache(async (rawSlugOrId: string) => {
   return withPromos;
 });
 
-export const getCachedRelatedProducts = unstable_cache(
+const getCachedRelatedProductsLive = unstable_cache(
   async (categoryId: string, excludeProductId: string) => {
     const related = await prisma.product.findMany({
       where: {
@@ -827,10 +927,21 @@ export const getCachedRelatedProducts = unstable_cache(
   { revalidate: 120, tags: ["products"] }
 );
 
+export async function getCachedRelatedProducts(
+  categoryId: string,
+  excludeProductId: string
+) {
+  if (isMockDataMode()) {
+    return getMockRelatedProducts(categoryId, excludeProductId);
+  }
+  return getCachedRelatedProductsLive(categoryId, excludeProductId);
+}
+
 /**
  * Per-request deduplicated lookup for `/store/[slug]` (`generateMetadata` + page).
  */
 export const getVendorBySlug = cache(async (slug: string) => {
+  if (isMockDataMode()) return getMockVendorBySlug(slug);
   return prisma.vendorProfile.findUnique({
     where: { slug },
     select: VENDOR_PUBLIC_SELECT,
@@ -838,6 +949,9 @@ export const getVendorBySlug = cache(async (slug: string) => {
 });
 
 export async function getStorefrontData(vendorId: string, includeNonPublished: boolean, page = 1) {
+  if (isMockDataMode()) {
+    return getMockStorefrontData(vendorId, includeNonPublished, page);
+  }
   const limit = clampLimit(16, 16);
   const safePage = clampPage(page);
   const productWhere = {

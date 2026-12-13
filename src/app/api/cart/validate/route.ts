@@ -1,6 +1,8 @@
 import { NextResponse } from "next/server";
 import { z } from "zod";
 import { prisma } from "@/lib/prisma";
+import { isMockDataMode } from "@/config/data-mode";
+import { validateMockCartAction } from "@/lib/mock-data/provider";
 
 export const dynamic = "force-dynamic";
 
@@ -31,6 +33,16 @@ export async function POST(request: Request) {
     }
 
     const { action, productId, quantity = 1, items } = parsed.data;
+
+    if (isMockDataMode()) {
+      const mockResult = validateMockCartAction({
+        action,
+        productId,
+        quantity,
+        items,
+      });
+      return NextResponse.json(mockResult.body, { status: mockResult.status });
+    }
 
     if (action === "remove") {
       return NextResponse.json({ success: true, valid: true });

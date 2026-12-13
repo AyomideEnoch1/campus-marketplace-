@@ -2,6 +2,8 @@ import { NextRequest, NextResponse } from "next/server";
 import { prisma } from "@/lib/prisma";
 import { getSession } from "@/lib/auth";
 import { getUserCampus } from "@/lib/user-campus";
+import { isMockDataMode } from "@/config/data-mode";
+import { buildMockWriteBlockedPayload } from "@/lib/mock-data/provider";
 
 export const dynamic = "force-dynamic";
 
@@ -155,6 +157,13 @@ export async function DELETE(
     const session = await getSession();
     if (!session) {
       return NextResponse.json({ error: "Unauthorized. Please log in." }, { status: 401 });
+    }
+
+    if (isMockDataMode()) {
+      return NextResponse.json(
+        buildMockWriteBlockedPayload("Delete order"),
+        { status: 403 }
+      );
     }
 
     const orderId = params.orderId;

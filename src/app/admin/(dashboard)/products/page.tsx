@@ -1,12 +1,25 @@
 import { prisma } from "@/lib/prisma";
 import { AdminProductTable } from "./AdminProductTable";
 import { Package, ShieldAlert, CheckCircle, EyeOff } from "lucide-react";
+import { isMockDataMode } from "@/config/data-mode";
+import { getMockAdminProductsData } from "@/lib/mock-data/provider";
 
 export const dynamic = "force-dynamic";
 
 export default async function AdminProductsPage() {
   const [products, totalCount, publishedCount, hiddenCount, flaggedCount] =
-    await Promise.all([
+    isMockDataMode()
+      ? await getMockAdminProductsData().then(
+          (d) =>
+            [
+              d.products,
+              d.totalCount,
+              d.publishedCount,
+              d.hiddenCount,
+              d.flaggedCount,
+            ] as const
+        )
+      : await Promise.all([
       prisma.product.findMany({
         orderBy: { createdAt: "desc" },
         take: 50,

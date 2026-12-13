@@ -1,0 +1,110 @@
+[
+  {
+    "id": "mock-order-1",
+    "orderNumber": "OJA-MOCK-1001",
+    "buyerId": "mock-user-buyer-1",
+    "buyerName": "Tunde Balogun",
+    "buyerEmail": "tunde.mock@campustrade.local",
+    "buyerPhone": "+2348000001001",
+    "deliveryAddress": "Main Library Forecourt, UNILAG",
+    "deliveryMethod": "PICKUP",
+    "vendorId": "mock-vendor-1",
+    "meetupPointId": "meetup-unilag-1",
+    "status": "DELIVERED",
+    "escrow_status": "released",
+    "escrow_mode": "escrow",
+    "subtotal": 283500,
+    "commission": 0,
+    "seller_amount": 283500,
+    "totalAmount": 283500,
+    "tx_ref": "mock-tx-1001",
+    "notes": "Please bring charger for testing at meetup.",
+    "paid_at": "2026-12-09T10:05:00.000Z",
+    "delivered_at": "2026-12-09T15:30:00.000Z",
+    "confirmed_at": "2026-12-09T15:32:00.000Z",
+    "dispute_deadline": null,
+    "createdAt": "2026-12-09T10:00:00.000Z",
+    "updatedAt": "2026-12-09T15:32:00.000Z",
+    "items": [
+      {
+        "id": "mock-order-item-1",
+        "productId": "mock-prod-1",
+        "quantity": 1,
+        "unitPrice": 283500,
+        "variantDetails": "Storage: 512GB NVMe SSD"
+      }
+    ]
+  },
+  {
+    "id": "mock-order-2",
+    "orderNumber": "OJA-MOCK-1002",
+    "buyerId": "mock-user-buyer-2",
+    "buyerName": "Aisha Bello",
+    "buyerEmail": "aisha.mock@campustrade.local",
+    "buyerPhone": "+2348000001002",
+    "deliveryAddress": "Student Union Building (SUB) Car Park, UI",
+    "deliveryMethod": "PICKUP",
+    "vendorId": "mock-vendor-3",
+    "meetupPointId": "meetup-ui-1",
+    "status": "CONFIRMED",
+    "escrow_status": "paid_held",
+    "escrow_mode": "escrow",
+    "subtotal": 18000,
+    "commission": 0,
+    "seller_amount": 18000,
+    "totalAmount": 18000,
+    "tx_ref": "mock-tx-1002",
+    "notes": "Size Large preferred.",
+    "paid_at": "2026-12-11T09:15:00.000Z",
+    "delivered_at": null,
+    "confirmed_at": null,
+    "dispute_deadline": null,
+    "createdAt": "2026-12-11T09:10:00.000Z",
+    "updatedAt": "2026-12-11T09:15:00.000Z",
+    "items": [
+      {
+        "id": "mock-order-item-4",
+        "productId": "mock-prod-6",
+        "quantity": 1,
+        "unitPrice": 18000,
+        "variantDetails": "Size: Large"
+      }
+    ]
+  },
+  {
+    "id": "mock-order-3",
+    "orderNumber": "OJA-MOCK-1003",
+    "buyerId": "mock-user-buyer-1",
+    "buyerName": "Tunde Balogun",
+    "buyerEmail": "tunde.mock@campustrade.local",
+    "buyerPhone": "+2348000001001",
+    "deliveryAddress": "New Hall Quadrangle, UNILAG",
+    "deliveryMethod": "PICKUP",
+    "vendorId": "mock-vendor-2",
+    "meetupPointId": "meetup-unilag-2",
+    "status": "PENDING",
+    "escrow_status": "pending",
+    "escrow_mode": "direct",
+    "subtotal": 19500,
+    "commission": 0,
+    "seller_amount": 19500,
+    "totalAmount": 19500,
+    "tx_ref": "mock-tx-1003",
+    "notes": "Pay on meetup after inspecting calculator.",
+    "paid_at": null,
+    "delivered_at": null,
+    "confirmed_at": null,
+    "dispute_deadline": null,
+    "createdAt": "2026-12-12T16:40:00.000Z",
+    "updatedAt": "2026-12-12T16:40:00.000Z",
+    "items": [
+      {
+        "id": "mock-order-item-6",
+        "productId": "mock-prod-5",
+        "quantity": 1,
+        "unitPrice": 19500,
+        "variantDetails": null
+      }
+    ]
+  }
+]

@@ -5,6 +5,8 @@ import { prisma } from "@/lib/prisma";
 import { getSession } from "@/lib/auth";
 import { validateReviewContent } from "@/lib/reviews-anti-abuse";
 import { createNotification } from "@/lib/notifications";
+import { isMockDataMode } from "@/config/data-mode";
+import { buildMockWriteBlockedPayload } from "@/lib/mock-data/provider";
 
 const TWENTY_FOUR_HOURS_MS = 24 * 60 * 60 * 1000;
 
@@ -16,6 +18,13 @@ export async function POST(
     const session = await getSession();
     if (!session) {
       return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
+    }
+
+    if (isMockDataMode()) {
+      return NextResponse.json(
+        buildMockWriteBlockedPayload("Reply to review"),
+        { status: 403 }
+      );
     }
 
     const body = await request.json();

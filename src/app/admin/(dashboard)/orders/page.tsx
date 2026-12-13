@@ -1,12 +1,25 @@
 import { prisma } from "@/lib/prisma";
 import { AdminOrdersTable } from "./AdminOrdersTable";
 import { ShoppingBag, Clock, CheckCircle, Truck, XCircle } from "lucide-react";
+import { isMockDataMode } from "@/config/data-mode";
+import { getMockAdminOrdersData } from "@/lib/mock-data/provider";
 
 export const dynamic = "force-dynamic";
 
 export default async function AdminOrdersPage() {
   const [orders, totalOrders, pendingOrders, deliveredOrders, totalRevenue] =
-    await Promise.all([
+    isMockDataMode()
+      ? await getMockAdminOrdersData().then(
+          (d) =>
+            [
+              d.orders,
+              d.totalOrders,
+              d.pendingOrders,
+              d.deliveredOrders,
+              { _sum: { totalAmount: d.totalRevenue } },
+            ] as const
+        )
+      : await Promise.all([
       prisma.order.findMany({
         orderBy: { createdAt: "desc" },
         take: 50,

@@ -3,6 +3,8 @@ import { prisma } from "@/lib/prisma";
 import { requireVendor } from "@/lib/auth";
 import { notificationService } from "@/lib/email/notification-service";
 import { createNotification } from "@/lib/notifications";
+import { isMockDataMode } from "@/config/data-mode";
+import { buildMockWriteBlockedPayload } from "@/lib/mock-data/provider";
 
 export const dynamic = "force-dynamic";
 
@@ -12,6 +14,12 @@ export async function PATCH(
 ) {
   try {
     const session = await requireVendor();
+    if (isMockDataMode()) {
+      return NextResponse.json(
+        buildMockWriteBlockedPayload("Update vendor order status"),
+        { status: 403 }
+      );
+    }
     const vendor = await prisma.vendorProfile.findUnique({
       where: { userId: session.id },
     });

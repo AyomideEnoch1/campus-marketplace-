@@ -1,0 +1,85 @@
+[
+  {
+    "id": "mock-rev-1",
+    "orderItemId": "mock-order-item-1",
+    "productId": "mock-prod-1",
+    "buyerId": "mock-user-buyer-1",
+    "sellerId": "mock-vendor-1",
+    "rating": 5,
+    "comment": "Met Chidinma at Main Library Forecourt right on time. Laptop battery health checked out at 91% and SSD speed is super snappy.",
+    "tags": "[\"Fast Meetup\",\"Exact Match\",\"Great Value\"]",
+    "photoPaths": "[]",
+    "status": "PUBLISHED",
+    "helpfulCount": 4,
+    "createdAt": "2026-12-10T14:30:00.000Z",
+    "reply": {
+      "id": "mock-reply-1",
+      "body": "Thank you Tunde! Glad the ThinkPad is serving your engineering labs well.",
+      "createdAt": "2026-12-10T16:00:00.000Z"
+    }
+  },
+  {
+    "id": "mock-rev-2",
+    "orderItemId": "mock-order-item-2",
+    "productId": "mock-prod-2",
+    "buyerId": "mock-user-buyer-2",
+    "sellerId": "mock-vendor-1",
+    "rating": 5,
+    "comment": "Noise cancellation blocks out hostel generator noise completely. Sealed box as described.",
+    "tags": "[\"Genuine Product\",\"Smooth Escrow\"]",
+    "photoPaths": "[]",
+    "status": "PUBLISHED",
+    "helpfulCount": 2,
+    "createdAt": "2026-12-09T11:15:00.000Z",
+    "reply": null
+  },
+  {
+    "id": "mock-rev-3",
+    "orderItemId": "mock-order-item-3",
+    "productId": "mock-prod-4",
+    "buyerId": "mock-user-buyer-1",
+    "sellerId": "mock-vendor-2",
+    "rating": 5,
+    "comment": "Pages are spotless and price saved me almost ₦6,000 compared to bookshop prices.",
+    "tags": "[\"Clean Condition\",\"Friendly Seller\"]",
+    "photoPaths": "[]",
+    "status": "PUBLISHED",
+    "helpfulCount": 3,
+    "createdAt": "2026-12-08T09:20:00.000Z",
+    "reply": null
+  },
+  {
+    "id": "mock-rev-4",
+    "orderItemId": "mock-order-item-4",
+    "productId": "mock-prod-6",
+    "buyerId": "mock-user-buyer-2",
+    "sellerId": "mock-vendor-3",
+    "rating": 4,
+    "comment": "Thick fabric and neat stitching. Delivery at SUB car park took 10 minutes longer than planned, otherwise solid.",
+    "tags": "[\"Good Quality\"]",
+    "photoPaths": "[]",
+    "status": "PUBLISHED",
+    "helpfulCount": 1,
+    "createdAt": "2026-12-06T17:45:00.000Z",
+    "reply": {
+      "id": "mock-reply-2",
+      "body": "Appreciate the honest review! We've tightened our meetup dispatch slots at SUB.",
+      "createdAt": "2026-12-06T19:00:00.000Z"
+    }
+  },
+  {
+    "id": "mock-rev-5",
+    "orderItemId": "mock-order-item-5",
+    "productId": "mock-prod-8",
+    "buyerId": "mock-user-buyer-1",
+    "sellerId": "mock-vendor-4",
+    "rating": 5,
+    "comment": "Brightness lasts through two consecutive night reading sessions on one charge.",
+    "tags": "[\"Long Battery\",\"Great Value\"]",
+    "photoPaths": "[]",
+    "status": "PUBLISHED",
+    "helpfulCount": 2,
+    "createdAt": "2026-12-04T20:10:00.000Z",
+    "reply": null
+  }
+]

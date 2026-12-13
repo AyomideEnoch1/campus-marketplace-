@@ -26,8 +26,13 @@ import { Badge } from "@/components/ui/badge";
 import { formatNGN, formatDate } from "@/lib/utils";
 import { computeVendorEntitlements } from "@/lib/vendor-entitlements";
 import { DeviceNotificationPrompt } from "@/components/notifications/DeviceNotificationPrompt";
+import { isMockDataMode } from "@/config/data-mode";
+import { getMockVendorDashboardData } from "@/lib/mock-data/provider";
 
 async function getVendorDashboardData(userId: string) {
+  if (isMockDataMode()) {
+    return getMockVendorDashboardData();
+  }
   const vendor = await prisma.vendorProfile.findUnique({
     where: { userId },
     select: {

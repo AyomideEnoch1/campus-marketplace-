@@ -1,0 +1,20 @@
+[
+  {
+    "id": "mock-conv-1",
+    "buyerId": "mock-user-buyer-1",
+    "vendorId": "mock-vendor-1",
+    "productId": "mock-prod-1",
+    "lastMessage": "Yes, the 512GB unit is available for inspection at Main Library Forecourt at 2pm.",
+    "lastMessageAt": "2026-12-12T14:15:00.000Z",
+    "createdAt": "2026-12-12T13:50:00.000Z"
+  },
+  {
+    "id": "mock-conv-2",
+    "buyerId": "mock-user-buyer-1",
+    "vendorId": "mock-vendor-2",
+    "productId": "mock-prod-5",
+    "lastMessage": "I'll be around New Hall Quadrangle right after my 1pm lecture.",
+    "lastMessageAt": "2026-12-12T16:45:00.000Z",
+    "createdAt": "2026-12-12T16:42:00.000Z"
+  }
+]

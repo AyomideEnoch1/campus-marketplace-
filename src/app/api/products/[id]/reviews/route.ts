@@ -5,6 +5,8 @@ import { prisma } from "@/lib/prisma";
 import { getSession } from "@/lib/auth";
 import { clampLimit, clampPage } from "@/lib/db/selects";
 import { checkRateLimit, getClientIp } from "@/lib/rate-limit";
+import { isMockDataMode } from "@/config/data-mode";
+import { getMockProductReviews } from "@/lib/mock-data/provider";
 
 export async function GET(
   request: Request,
@@ -28,6 +30,17 @@ export async function GET(
     const sort = searchParams.get("sort") || "newest"; // helpful | newest | highest | lowest
     const page = clampPage(searchParams.get("page"));
     const limit = clampLimit(searchParams.get("limit"), 15, 24);
+
+    if (isMockDataMode()) {
+      const mockReviews = await getMockProductReviews(params.id, {
+        rating: ratingFilter,
+        withPhotos,
+        sort,
+        page,
+        limit,
+      });
+      return NextResponse.json(mockReviews);
+    }
 
     // 1. Aggregate rating breakdown in SQL instead of fetching every review row
     const groupedRatings = await prisma.productReview.groupBy({

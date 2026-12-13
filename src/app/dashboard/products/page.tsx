@@ -5,49 +5,81 @@ import { prisma } from "@/lib/prisma";
 import { Button } from "@/components/ui/button";
 import { computeVendorEntitlements } from "@/lib/vendor-entitlements";
 import { VendorProductsTable } from "./VendorProductsTable";
+import { isMockDataMode } from "@/config/data-mode";
+import { getMockVendorInventoryProducts } from "@/lib/mock-data/provider";
 
 export default async function VendorProductsPage() {
   const session = await getSession();
   if (!session) return null;
 
-  const vendor = await prisma.vendorProfile.findUnique({
-    where: { userId: session.id },
-    select: {
-      id: true,
-      status: true,
-      rejectionReason: true,
-      accessState: true,
-      accessExpiresAt: true,
-    },
-  });
+  const isMock = isMockDataMode();
+  const mockInventory = isMock ? await getMockVendorInventoryProducts() : null;
+
+  const vendor = mockInventory
+    ? {
+        id: mockInventory.vendor.id,
+        status: mockInventory.vendor.status as any,
+        rejectionReason: null,
+        accessState: mockInventory.vendor.accessState as any,
+        accessExpiresAt: mockInventory.vendor.accessExpiresAt
+          ? new Date(mockInventory.vendor.accessExpiresAt)
+          : null,
+      }
+    : await prisma.vendorProfile.findUnique({
+        where: { userId: session.id },
+        select: {
+          id: true,
+          status: true,
+          rejectionReason: true,
+          accessState: true,
+          accessExpiresAt: true,
+        },
+      });
 
   if (!vendor) return null;
 
-  const paymentRestrictionSetting = await prisma.siteSetting.findUnique({
-    where: { key: "require_vendor_payment" },
-  });
+  const paymentRestrictionSetting = isMock
+    ? null
+    : await prisma.siteSetting.findUnique({
+        where: { key: "require_vendor_payment" },
+      });
   const paymentRestrictionEnabled = paymentRestrictionSetting?.value !== "false";
   const entitlements = computeVendorEntitlements(vendor, { paymentRestrictionEnabled });
 
-  const products = await prisma.product.findMany({
-    where: { vendorId: vendor.id },
-    orderBy: { createdAt: "desc" },
-    take: 50,
-    select: {
-      id: true,
-      title: true,
-      slug: true,
-      price: true,
-      comparePrice: true,
-      stock: true,
-      status: true,
-      viewsCount: true,
-      createdAt: true,
-      images: { orderBy: { position: "asc" }, take: 1, select: { url: true } },
-      category: { select: { name: true } },
-      _count: { select: { orderItems: true } },
-    },
-  });
+  const products = mockInventory
+    ? mockInventory.products.map((p) => ({
+        id: p.id,
+        title: p.title,
+        slug: p.slug,
+        price: p.price,
+        comparePrice: p.comparePrice,
+        stock: p.stock,
+        status: p.status,
+        viewsCount: p.viewsCount,
+        createdAt: new Date(p.createdAt),
+        images: p.images.map((img) => ({ url: img.url })),
+        category: { name: p.category.name },
+        _count: { orderItems: p._count.orderItems },
+      }))
+    : await prisma.product.findMany({
+        where: { vendorId: vendor.id },
+        orderBy: { createdAt: "desc" },
+        take: 50,
+        select: {
+          id: true,
+          title: true,
+          slug: true,
+          price: true,
+          comparePrice: true,
+          stock: true,
+          status: true,
+          viewsCount: true,
+          createdAt: true,
+          images: { orderBy: { position: "asc" }, take: 1, select: { url: true } },
+          category: { select: { name: true } },
+          _count: { select: { orderItems: true } },
+        },
+      });
 
   return (
     <div className="space-y-6">

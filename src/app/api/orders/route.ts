@@ -5,6 +5,11 @@ import { getSession } from "@/lib/auth";
 import { sendOrderConfirmationEmail, sendVendorOrderNotificationEmail, notificationService } from "@/lib/email";
 import { createNotification } from "@/lib/notifications";
 import { getUserCampus } from "@/lib/user-campus";
+import { isMockDataMode } from "@/config/data-mode";
+import {
+  buildMockWriteBlockedPayload,
+  getMockBuyerOrders,
+} from "@/lib/mock-data/provider";
 
 export const dynamic = "force-dynamic";
 
@@ -13,6 +18,11 @@ export async function GET() {
     const session = await getSession();
     if (!session) {
       return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
+    }
+
+    if (isMockDataMode()) {
+      const mockOrders = await getMockBuyerOrders();
+      return NextResponse.json({ orders: mockOrders });
     }
 
     const orders = await prisma.order.findMany({
@@ -165,6 +175,13 @@ const orderSchema = z.object({
 
 export async function POST(request: Request) {
   try {
+    if (isMockDataMode()) {
+      return NextResponse.json(
+        buildMockWriteBlockedPayload("Create order"),
+        { status: 403 }
+      );
+    }
+
     const body = await request.json();
     const parsed = orderSchema.safeParse(body);
 

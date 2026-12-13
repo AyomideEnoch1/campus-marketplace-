@@ -5,6 +5,8 @@ import { prisma } from "@/lib/prisma";
 import { requireAdmin } from "@/lib/auth";
 import { notificationService } from "@/lib/email/notification-service";
 import { createNotification } from "@/lib/notifications";
+import { isMockDataMode } from "@/config/data-mode";
+import { buildMockWriteBlockedPayload } from "@/lib/mock-data/provider";
 
 export async function PATCH(
   request: Request,
@@ -12,6 +14,12 @@ export async function PATCH(
 ) {
   try {
     const admin = await requireAdmin();
+    if (isMockDataMode()) {
+      return NextResponse.json(
+        buildMockWriteBlockedPayload("Moderate product"),
+        { status: 403 }
+      );
+    }
     const body = await request.json();
     const { status, isFeatured } = body;
 
@@ -79,6 +87,12 @@ export async function DELETE(
 ) {
   try {
     const admin = await requireAdmin();
+    if (isMockDataMode()) {
+      return NextResponse.json(
+        buildMockWriteBlockedPayload("Delete product (Admin)"),
+        { status: 403 }
+      );
+    }
 
     const product = await prisma.product.findUnique({
       where: { id: params.id },
