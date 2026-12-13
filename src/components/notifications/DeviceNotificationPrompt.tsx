@@ -363,7 +363,7 @@ export function DeviceNotificationPrompt({
                 </div>
                 <div>
                   <h3 className="text-lg sm:text-xl font-extrabold text-neutral-900">
-                    Never Miss Deals & Replies 🔔
+                    Never Miss Deals & Replies
                   </h3>
                   <p className="text-xs sm:text-sm text-neutral-600 mt-1 leading-relaxed">
                     Turn on instant drop-down alerts so you know the moment a seller answers your questions or new products arrive on campus.
