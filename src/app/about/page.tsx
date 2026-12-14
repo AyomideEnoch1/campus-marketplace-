@@ -454,17 +454,230 @@ export default async function AboutPage() {
       {/* 6. HOW TO NAVIGATE ỌJÀ (Interactive Tabbed Walkthrough)   */}
       {/* ========================================================= */}
       <section className="py-12 sm:py-16 lg:py-24 bg-[#FAFAF8] border-y border-neutral-200">
-        <div className="container mx-auto max-w-6xl px-4 sm:px-6 space-y-8 sm:space-y-10">
-          <div className="space-y-2.5 sm:space-y-3 max-w-2xl">
-            <p className="text-[11px] sm:text-xs uppercase tracking-[0.14em] font-bold text-neutral-400">
-              03 / How to Navigate Ọjà
-            </p>
-            <h2 className="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-neutral-950 tracking-tight leading-tight">
-              A clear path for buyers, student vendors, and ambassadors.
-            </h2>
+        <div className="container mx-auto max-w-6xl px-4 sm:px-6 space-y-12 sm:space-y-16">
+          {/* Who Can Trade: Student & Non-Student Accounts */}
+          <div className="space-y-6 sm:space-y-8">
+            <div className="space-y-2.5 sm:space-y-3 max-w-2xl">
+              <p className="text-[11px] sm:text-xs uppercase tracking-[0.14em] font-bold text-neutral-400">
+                03 / Who Can Use Ọjà
+              </p>
+              <h2 className="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-neutral-950 tracking-tight leading-tight">
+                Built for students first—open to verified non-student buyers and sellers.
+              </h2>
+            </div>
+
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-px bg-neutral-200 border border-neutral-200">
+              <div className="bg-white p-6 sm:p-7 space-y-3">
+                <div className="flex items-center justify-between">
+                  <span className="text-[11px] font-bold uppercase tracking-[0.12em] text-emerald-700">
+                    Buyers &middot; On-Campus &amp; Community
+                  </span>
+                </div>
+                <h3 className="text-base sm:text-lg font-bold text-neutral-950">
+                  Student &amp; Non-Student Buyers
+                </h3>
+                <p className="text-xs sm:text-sm text-neutral-600 leading-relaxed">
+                  <strong>Student Buyers</strong> browse campus-specific deals around their hostels and faculties with zero interstate delivery stress.{" "}
+                  <strong>Non-Student Buyers</strong>—including alumni, university staff, parents, and local residents—can shop freely across any listed university without a matriculation number, with full WhatsApp seller access and escrow protection.
+                </p>
+              </div>
+
+              <div className="bg-white p-6 sm:p-7 space-y-3">
+                <div className="flex items-center justify-between">
+                  <span className="text-[11px] font-bold uppercase tracking-[0.12em] text-emerald-700">
+                    Sellers &middot; Verified Merchants
+                  </span>
+                </div>
+                <h3 className="text-base sm:text-lg font-bold text-neutral-950">
+                  Student &amp; Non-Student Vendors
+                </h3>
+                <p className="text-xs sm:text-sm text-neutral-600 leading-relaxed">
+                  <strong>Student Vendors</strong> operate verified peer storefronts right inside their university.{" "}
+                  <strong>Non-Student Vendors</strong> (verified off-campus businesses, alumni brands, and local merchants) can also onboard onto partner campuses under quality-controlled guest-seller caps—and graduated students can upgrade their Student Account to a Non-Student Account anytime without losing their history.
+                </p>
+              </div>
+            </div>
+
+            {/* Vendor Activation, Access Codes & Operational Policies */}
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-px bg-neutral-200 border border-neutral-200">
+              <div className="bg-white p-5 sm:p-6 space-y-2">
+                <p className="text-[10px] font-bold uppercase tracking-[0.12em] text-emerald-700">
+                  Activation Code
+                </p>
+                <h4 className="text-sm font-bold text-neutral-950">
+                  Founding Vendor Coupons
+                </h4>
+                <p className="text-xs text-neutral-600 leading-relaxed">
+                  Invited or early-access sellers can redeem an admin-issued Activation Code inside{" "}
+                  <Link href="/dashboard/activate" className="underline underline-offset-2 text-neutral-900 hover:text-emerald-700">
+                    Store Activation
+                  </Link>{" "}
+                  to unlock full publishing and storefront access without paying the standard onboarding fee.
+                </p>
+              </div>
+
+              <div className="bg-white p-5 sm:p-6 space-y-2">
+                <p className="text-[10px] font-bold uppercase tracking-[0.12em] text-emerald-700">
+                  Standard Access
+                </p>
+                <h4 className="text-sm font-bold text-neutral-950">
+                  Annual Vendor Access Pass
+                </h4>
+                <p className="text-xs text-neutral-600 leading-relaxed">
+                  Sellers without an activation code can activate full store entitlements—product publishing, custom storefront layouts, timed promotions, and payout access—via Standard Vendor Access.
+                </p>
+              </div>
+
+              <div className="bg-white p-5 sm:p-6 space-y-2">
+                <p className="text-[10px] font-bold uppercase tracking-[0.12em] text-emerald-700">
+                  Verification Gate
+                </p>
+                <h4 className="text-sm font-bold text-neutral-950">
+                  Admin Approval &amp; Bank Match
+                </h4>
+                <p className="text-xs text-neutral-600 leading-relaxed">
+                  Every Student and Non-Student store passes admin moderation before going public, and vendor bank accounts are name-verified via Flutterwave before escrow payouts are released.
+                </p>
+              </div>
+
+              <div className="bg-white p-5 sm:p-6 space-y-2">
+                <p className="text-[10px] font-bold uppercase tracking-[0.12em] text-emerald-700">
+                  Account Continuity
+                </p>
+                <h4 className="text-sm font-bold text-neutral-950">
+                  Student &rarr; Non-Student Upgrade
+                </h4>
+                <p className="text-xs text-neutral-600 leading-relaxed">
+                  Graduating soon? Students can seamlessly upgrade from a Student Account to a Non-Student Account from Account or Vendor Settings while keeping all orders, reviews, and storefront history.
+                </p>
+              </div>
+            </div>
           </div>
 
-          <AboutHowItWorksTabs />
+          {/* Interactive Role Walkthrough */}
+          <div className="space-y-6 sm:space-y-8 pt-6 border-t border-neutral-200">
+            <div className="space-y-2.5 sm:space-y-3 max-w-2xl">
+              <p className="text-[11px] sm:text-xs uppercase tracking-[0.14em] font-bold text-neutral-400">
+                Role Guides
+              </p>
+              <h2 className="text-2xl sm:text-3xl font-extrabold text-neutral-950 tracking-tight leading-tight">
+                A clear path for student &amp; non-student buyers, vendors, and ambassadors.
+              </h2>
+            </div>
+
+            <AboutHowItWorksTabs />
+          </div>
+        </div>
+      </section>
+
+      {/* ========================================================= */}
+      {/* 6B. END-TO-END BUYER ↔ SELLER TRANSACTION WORKFLOW        */}
+      {/* ========================================================= */}
+      <section className="py-12 sm:py-16 lg:py-24 bg-white border-b border-neutral-200">
+        <div className="container mx-auto max-w-6xl px-4 sm:px-6 space-y-8 sm:space-y-12">
+          <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
+            <div className="space-y-2.5 sm:space-y-3 max-w-2xl">
+              <p className="text-[11px] sm:text-xs uppercase tracking-[0.14em] font-bold text-emerald-700">
+                04 / Transaction Workflow
+              </p>
+              <h2 className="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-neutral-950 tracking-tight leading-tight">
+                Every step of a transaction between buyer and seller.
+              </h2>
+              <p className="text-xs sm:text-sm text-neutral-600 leading-relaxed">
+                From product discovery to verified payout release, every order follows a transparent, auditable lifecycle designed to protect both sides.
+              </p>
+            </div>
+            <Link
+              href="/safety"
+              className="inline-flex items-center gap-1.5 text-xs sm:text-sm font-semibold text-neutral-950 hover:text-emerald-700 underline underline-offset-4 decoration-neutral-300 hover:decoration-emerald-700 shrink-0 self-start md:self-auto"
+            >
+              <span>Read Escrow &amp; Dispute Policy</span>
+              <ArrowUpRight className="w-4 h-4" />
+            </Link>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-px bg-neutral-200 border border-neutral-200">
+            {[
+              {
+                stage: "Stage 01",
+                actor: "Buyer → Seller",
+                title: "Discovery & Direct Inquiry",
+                body: "The buyer (student or non-student) filters listings by campus, category, and seller type, reviews store ratings, and taps Chat Vendor to confirm availability or specs directly on WhatsApp.",
+              },
+              {
+                stage: "Stage 02",
+                actor: "Buyer",
+                title: "Checkout & Meetup Selection",
+                body: "The buyer adds items to cart, selects a designated Safe Campus Meetup Point or agreed delivery address, and completes checkout via Flutterwave or submits an order request.",
+              },
+              {
+                stage: "Stage 03",
+                actor: "Ọjà Escrow",
+                title: "Payment Verification & 6-Digit Code Issued",
+                body: "Online payments are verified directly with Flutterwave and locked in Ọjà Escrow. Immediately upon payment, a private, one-time 6-digit Delivery Confirmation Code is sent exclusively to the buyer (via email and order tracking—never shown to the seller).",
+              },
+              {
+                stage: "Stage 04",
+                actor: "Seller → Buyer",
+                title: "Order Preparation & Safe Handover",
+                body: "The seller receives instant dashboard, email, and push alerts, packs the exact item listed, and meets the buyer in daylight at the designated Safe Campus Meetup Point (or dispatches agreed delivery).",
+              },
+              {
+                stage: "Stage 05",
+                actor: "Buyer → Seller",
+                title: "Inspection, 6-Digit Code & 24h Dispute Window",
+                body: "The buyer inspects the item in person first, then gives their 6-digit Delivery Confirmation Code to the seller to verify handover in the Vendor Dashboard. That marks delivery and activates a 24-hour dispute window for any hidden defects.",
+              },
+              {
+                stage: "Stage 06",
+                actor: "Ọjà → Seller",
+                title: "Settlement, Payout Release & Review",
+                body: "Once the 24-hour inspection window clears with no dispute (or the buyer confirms), Ọjà Escrow automatically releases funds to the seller's verified bank account and unlocks verified store reviews.",
+              },
+            ].map((item) => (
+              <div
+                key={item.stage}
+                className="bg-white p-6 sm:p-7 flex flex-col justify-between gap-4 hover:bg-[#FAFAF8] transition-colors"
+              >
+                <div className="space-y-2.5">
+                  <div className="flex items-center justify-between gap-2">
+                    <span className="text-[11px] font-bold uppercase tracking-[0.14em] text-emerald-700">
+                      {item.stage}
+                    </span>
+                    <span className="text-[10px] font-semibold uppercase tracking-wider px-2 py-0.5 bg-neutral-100 text-neutral-700 border border-neutral-200">
+                      {item.actor}
+                    </span>
+                  </div>
+                  <h3 className="text-base font-bold text-neutral-950 tracking-tight">
+                    {item.title}
+                  </h3>
+                  <p className="text-xs sm:text-sm text-neutral-600 leading-relaxed">
+                    {item.body}
+                  </p>
+                </div>
+              </div>
+            ))}
+          </div>
+
+          {/* 6-Digit Delivery Confirmation Code Callout */}
+          <div className="border border-neutral-200 bg-[#FAFAF8] p-5 sm:p-6 flex flex-col md:flex-row md:items-center justify-between gap-4">
+            <div className="space-y-1.5 max-w-3xl">
+              <p className="text-[11px] font-bold uppercase tracking-[0.12em] text-emerald-800">
+                How the 6-Digit Delivery Confirmation Code Protects You
+              </p>
+              <p className="text-xs sm:text-sm text-neutral-700 leading-relaxed">
+                Every escrow-protected order generates a unique, single-use <strong>6-digit verification code</strong> sent only to the buyer&rsquo;s email and order page (with a Resend option if needed).{" "}
+                <strong>Never share your 6-digit code before physically inspecting your item.</strong> Once you hand the code to the seller and they enter it on their dashboard, handover is cryptographically confirmed and the 24-hour dispute clock begins before seller payout is released.
+              </p>
+            </div>
+            <Link
+              href="/orders"
+              className="inline-flex items-center gap-1.5 text-xs font-semibold text-neutral-950 hover:text-emerald-700 underline underline-offset-4 decoration-neutral-300 shrink-0 self-start md:self-center"
+            >
+              <span>View My Orders</span>
+              <ArrowUpRight className="w-3.5 h-3.5" />
+            </Link>
+          </div>
         </div>
       </section>
 
@@ -478,7 +691,7 @@ export default async function AboutPage() {
             <div className="lg:col-span-5 space-y-5 sm:space-y-6">
               <div className="space-y-2.5 sm:space-y-3">
                 <p className="text-[11px] sm:text-xs uppercase tracking-[0.14em] font-bold text-neutral-400">
-                  04 / Why Choose Ọjà
+                  05 / Why Choose Ọjà
                 </p>
                 <h2 className="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-neutral-950 tracking-tight leading-tight">
                   {cms.about_values_title}
@@ -529,7 +742,7 @@ export default async function AboutPage() {
             <div className="lg:col-span-8 space-y-2.5 sm:space-y-3">
               <p className="text-[11px] sm:text-xs uppercase tracking-[0.14em] text-emerald-400 font-bold flex items-center gap-2">
                 <ShieldCheck className="w-4 h-4" />
-                <span>05 / Trust &amp; Safety</span>
+                <span>06 / Trust &amp; Safety</span>
               </p>
               <h2 className="text-2xl sm:text-3xl lg:text-4xl font-extrabold tracking-tight leading-tight">
                 Trade confidently with campus-grade safeguards.
@@ -625,7 +838,7 @@ export default async function AboutPage() {
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 sm:gap-8 items-start">
             <div className="lg:col-span-4 space-y-2">
               <p className="text-[11px] sm:text-xs uppercase tracking-[0.14em] font-bold text-neutral-400">
-                06 / Community Impact
+                07 / Community Impact
               </p>
               <h2 className="text-2xl sm:text-3xl font-extrabold text-neutral-950 tracking-tight leading-tight">
                 {cms.about_impact_title}
@@ -660,7 +873,7 @@ export default async function AboutPage() {
             <div className="pt-12 sm:pt-16 border-t border-neutral-200 grid grid-cols-1 lg:grid-cols-12 gap-8 sm:gap-10 items-start">
               <div className="lg:col-span-4 space-y-2">
                 <p className="text-[11px] sm:text-xs uppercase tracking-[0.14em] font-bold text-neutral-400">
-                  07 / Leadership &amp; Team
+                  08 / Leadership &amp; Team
                 </p>
                 <h2 className="text-2xl sm:text-3xl font-extrabold text-neutral-950 tracking-tight leading-tight">
                   {cms.about_team_title}

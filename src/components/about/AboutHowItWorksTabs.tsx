@@ -4,7 +4,12 @@ import * as React from "react";
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 
-type RoleTab = "buyers" | "vendors" | "ambassadors";
+type RoleTab =
+  | "student_buyers"
+  | "non_student_buyers"
+  | "student_vendors"
+  | "non_student_vendors"
+  | "ambassadors";
 
 interface StepItem {
   number: string;
@@ -24,10 +29,10 @@ const ROLE_DATA: Record<
     steps: StepItem[];
   }
 > = {
-  buyers: {
-    label: "For Student Buyers",
+  student_buyers: {
+    label: "Student Buyers",
     summary:
-      "Find verified items on your campus, speak directly with student sellers, and trade with escrow protection.",
+      "Find verified items on your campus, speak directly with sellers on WhatsApp, and trade with escrow protection.",
     ctaLabel: "Explore Marketplace",
     ctaHref: "/shop",
     steps: [
@@ -43,30 +48,71 @@ const ROLE_DATA: Record<
         number: "02",
         title: "Inspect & Chat on WhatsApp",
         description:
-          "Review photos, ratings, and seller verification details. Tap Chat Vendor to open WhatsApp with the item details pre-filled.",
+          "Review photos, ratings, and seller verification details. Tap Chat Vendor to open WhatsApp with the product details pre-filled.",
         linkLabel: "View verified stores",
         linkHref: "/vendors",
       },
       {
         number: "03",
-        title: "Checkout Safely",
+        title: "Checkout with Escrow",
         description:
-          "Place your order using protected Escrow checkout or arrange a transparent daylight handover at a designated campus pickup point.",
+          "Pay securely via Flutterwave or confirm your order and choose a daylight Safe Campus Meetup Point for handover.",
         linkLabel: "Read safety guide",
         linkHref: "/safety",
       },
       {
         number: "04",
-        title: "Confirm Within 24 Hours",
+        title: "Verify With 6-Digit Code & 24h Window",
         description:
-          "Track your order live, inspect the product upon delivery, and confirm receipt—backed by a 24-hour dispute window before payout release.",
+          "Inspect the item in person first, then share your private 6-digit Delivery Confirmation Code with the seller to confirm handover—still backed by a 24-hour dispute window before payout release.",
         linkLabel: "Track orders",
         linkHref: "/orders",
       },
     ],
   },
-  vendors: {
-    label: "For Student Vendors",
+  non_student_buyers: {
+    label: "Non-Student Buyers",
+    summary:
+      "Alumni, university staff, parents, and nearby campus-community shoppers can buy safely across any listed university—no matric number required.",
+    ctaLabel: "Shop as a Non-Student",
+    ctaHref: "/shop",
+    steps: [
+      {
+        number: "01",
+        title: "Create a Standard Buyer Account",
+        description:
+          "Sign up in under a minute using your email or Google account—no student ID or university matriculation number is needed to shop.",
+        linkLabel: "Create account",
+        linkHref: "/auth/register",
+      },
+      {
+        number: "02",
+        title: "Browse Across Any Campus",
+        description:
+          "Switch freely between 30+ Nigerian universities to discover affordable gadgets, fashion, books, gifts, and local services.",
+        linkLabel: "View all campuses",
+        linkHref: "/campuses",
+      },
+      {
+        number: "03",
+        title: "Coordinate Pickup or Delivery",
+        description:
+          "Message verified sellers directly on WhatsApp to confirm delivery options or meet at a designated campus main-gate security hub.",
+        linkLabel: "Safety standards",
+        linkHref: "/safety",
+      },
+      {
+        number: "04",
+        title: "Full Escrow & Dispute Protection",
+        description:
+          "Every eligible order enjoys the same Flutterwave escrow protection, live order tracking, and 24-hour dispute resolution window.",
+        linkLabel: "Help & support",
+        linkHref: "/help",
+      },
+    ],
+  },
+  student_vendors: {
+    label: "Student Vendors",
     summary:
       "Turn your thrift brand, textbooks, tech accessories, or campus services into a verified digital storefront in minutes.",
     ctaLabel: "Open a Student Store",
@@ -74,11 +120,11 @@ const ROLE_DATA: Record<
     steps: [
       {
         number: "01",
-        title: "Register & Verify",
+        title: "Register, Activate & Verify",
         description:
-          "Create your vendor account with your university, active WhatsApp line, and student or business verification credentials.",
-        linkLabel: "Register as vendor",
-        linkHref: "/auth/register?role=vendor",
+          "Create your student vendor account with your university and WhatsApp line, redeem an Activation Code (Founding Vendor Coupon) or activate Standard Vendor Access, and complete quick admin approval.",
+        linkLabel: "Store activation",
+        linkHref: "/dashboard/activate",
       },
       {
         number: "02",
@@ -98,16 +144,57 @@ const ROLE_DATA: Record<
       },
       {
         number: "04",
-        title: "Fulfill & Withdraw",
+        title: "Verify Handover Code & Withdraw",
         description:
-          "Receive instant WhatsApp inquiries and orders, hand over at safe campus hubs, and get payouts to your verified bank account.",
+          "Hand over at a safe campus hub, enter the buyer's 6-digit Delivery Confirmation Code in your dashboard to verify delivery, and receive payouts to your verified bank account.",
         linkLabel: "Seller guidelines",
         linkHref: "/vendor-guidelines",
       },
     ],
   },
+  non_student_vendors: {
+    label: "Non-Student Vendors",
+    summary:
+      "Verified off-campus merchants, local businesses, and graduated student sellers can reach active university buyers under transparent campus standards.",
+    ctaLabel: "Register as Non-Student Vendor",
+    ctaHref: "/auth/register?role=vendor&sellerType=guest",
+    steps: [
+      {
+        number: "01",
+        title: "Apply or Upgrade After Graduation",
+        description:
+          "Register directly as a Non-Student Vendor—or seamlessly upgrade an existing Student Account to a Non-Student Account from your settings.",
+        linkLabel: "Account settings",
+        linkHref: "/account",
+      },
+      {
+        number: "02",
+        title: "Activate Store & Pick Campus Hub",
+        description:
+          "Redeem an Activation Code (Founding Vendor Coupon) or complete Standard Vendor Access on your target campus (within quality-controlled guest seller caps) and pass admin verification.",
+        linkLabel: "Store activation",
+        linkHref: "/dashboard/activate",
+      },
+      {
+        number: "03",
+        title: "Publish Transparent Store Listings",
+        description:
+          "Build a full branded storefront clearly badged for buyer trust, list verified inventory, and respond promptly to student WhatsApp inquiries.",
+        linkLabel: "Seller guidelines",
+        linkHref: "/vendor-guidelines",
+      },
+      {
+        number: "04",
+        title: "Deliver Safely & Receive Payouts",
+        description:
+          "Deliver via campus main-gate meetup hubs or verified dispatch. Funds settle automatically to your bank account once buyer receipt is confirmed.",
+        linkLabel: "Vendor dashboard",
+        linkHref: "/dashboard",
+      },
+    ],
+  },
   ambassadors: {
-    label: "For Campus Ambassadors",
+    label: "Campus Ambassadors",
     summary:
       "Represent Ọjà in your hostel and faculty, onboard student buyers and sellers, and earn direct cash bounties.",
     ctaLabel: "Join Ambassador Hub",
@@ -144,7 +231,7 @@ const ROLE_DATA: Record<
 };
 
 export function AboutHowItWorksTabs() {
-  const [activeTab, setActiveTab] = React.useState<RoleTab>("buyers");
+  const [activeTab, setActiveTab] = React.useState<RoleTab>("student_buyers");
   const current = ROLE_DATA[activeTab];
 
   return (
@@ -217,7 +304,7 @@ export function AboutHowItWorksTabs() {
       {/* Focused Single Action */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pt-1">
         <span className="text-xs text-neutral-500">
-          Switch tabs above to explore buyer, vendor, and ambassador flows.
+          Switch tabs above to explore student, non-student, vendor, and ambassador flows.
         </span>
         <Link
           href={current.ctaHref}
