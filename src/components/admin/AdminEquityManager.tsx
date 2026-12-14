@@ -20,6 +20,7 @@ import {
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
+import { AdminEquityCharts } from "@/components/equity/AdminEquityCharts";
 import { formatEquityMoney, formatSharePrice } from "@/lib/equity-math";
 import type {
   CompanyEquitySetup,
@@ -353,6 +354,9 @@ export function AdminEquityManager() {
           </p>
         </div>
       </div>
+
+      {/* Graphical Cap Table Visuals */}
+      <AdminEquityCharts ledger={ledger} summary={summary} />
 
       {/* Navigation Tabs */}
       <div className="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-1 border-b border-neutral-800">

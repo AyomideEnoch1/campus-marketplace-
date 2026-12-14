@@ -14,6 +14,11 @@ import {
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import {
+  EmployeeVestingChart,
+  ExitScenarioComparisonChart,
+  InvestorDilutionChart,
+} from "@/components/equity/StakeholderEquityCharts";
+import {
   formatEquityMoney,
   formatSharePrice,
   simulateHypotheticalExit,
@@ -163,6 +168,13 @@ function WhatIfExitSimulator({
           </p>
         </div>
       </div>
+
+      {/* Visual Exit Multiples Bar Comparison */}
+      <ExitScenarioComparisonChart
+        statement={statement}
+        currentImpliedVal={currentImpliedVal}
+        selectedExitValuation={exitValuation}
+      />
     </section>
   );
 }
@@ -254,6 +266,9 @@ function EmployeeStatementCard({ stmt }: { stmt: EmployeeStatementView }) {
               </p>
             </div>
           </div>
+
+          {/* Graphical Vesting Curve & Share Breakdown */}
+          <EmployeeVestingChart stmt={stmt} />
 
           {/* Vesting Progress & Next Vest Callout */}
           <div className="p-4 sm:p-5 rounded-xl border border-neutral-200 space-y-3">
@@ -420,6 +435,9 @@ function InvestorStatementCard({ stmt }: { stmt: InvestorStatementView }) {
               </p>
             </div>
           </div>
+
+          {/* Graphical Dilution vs Value Growth Chart */}
+          <InvestorDilutionChart stmt={stmt} />
 
           {/* Dilution History Across Rounds */}
           <div className="space-y-3">
