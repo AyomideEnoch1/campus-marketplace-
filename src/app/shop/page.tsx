@@ -31,6 +31,8 @@ import { SearchBar } from "@/components/marketplace/SearchBar";
 import { SmartBackButton } from "@/components/layout/SmartBackButton";
 import { ShopHeroBanner } from "@/components/marketplace/ShopHeroBanner";
 import { DeviceNotificationPrompt } from "@/components/notifications/DeviceNotificationPrompt";
+import { SponsoredAdSlots } from "@/components/ads/SponsoredAdSlots";
+import { getActiveAdsForPlacement } from "@/lib/ads-db";
 import {
   getCachedCampuses,
   getCachedCategories,
@@ -113,7 +115,7 @@ export default async function ShopPage({ searchParams }: ShopPageProps) {
 
   const shouldShowTrending = !rawQ && !vendor;
 
-  const [productResult, categories, campuses, vendors, trendingProducts, cms] = await Promise.all([
+  const [productResult, categories, campuses, vendors, trendingProducts, cms, activeAds] = await Promise.all([
     queryPaginatedProducts({
       campus,
       category,
@@ -134,6 +136,7 @@ export default async function ShopPage({ searchParams }: ShopPageProps) {
       ? getCachedTrendingProducts(campus, category, 10)
       : Promise.resolve([]),
     getCachedSiteCms(),
+    getActiveAdsForPlacement({ campusSlug: campus || "all", limit: 4 }).catch(() => []),
   ]);
 
   const showShopHero = isCmsFlagEnabled(cms.shop_show_hero, true);
@@ -792,6 +795,9 @@ export default async function ShopPage({ searchParams }: ShopPageProps) {
                 </Link>
               </div>
             )}
+
+            {/* Live Sponsored Ads (Flat-Rate, CPC, CPM) */}
+            {activeAds.length > 0 && <SponsoredAdSlots ads={activeAds} />}
 
             {/* Matching Vendors Banner when query matches a store */}
             {matchingVendors.length > 0 && (

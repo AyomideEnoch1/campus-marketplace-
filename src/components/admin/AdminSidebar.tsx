@@ -28,6 +28,7 @@ import {
   Sun,
   Moon,
   PieChart,
+  Megaphone,
 } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import { SiteLogo } from "@/components/common/SiteLogo";
@@ -47,6 +48,7 @@ const adminNavItems = [
   { label: "+ Add Admin", href: "/admin/users?action=add", icon: UserPlus },
   { label: "Emails & Logs", href: "/admin/emails", icon: Mail },
   { label: "Equity Calculator", href: "/admin/equity", icon: PieChart },
+  { label: "Ads & Pricing", href: "/admin/ads", icon: Megaphone },
   { label: "Site & Page CMS", href: "/admin/cms/homepage", icon: FileText },
   { label: "Content Pages", href: "/admin/cms/pages", icon: FileText },
   { label: "Platform Settings", href: "/admin/settings", icon: Sliders },

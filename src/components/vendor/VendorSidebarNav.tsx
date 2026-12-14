@@ -15,6 +15,7 @@ import {
   ShieldCheck,
   Lock,
   Wallet,
+  Megaphone,
 } from "lucide-react";
 
 const navItems = [
@@ -25,6 +26,7 @@ const navItems = [
   { label: "Orders", href: "/dashboard/orders", icon: ShoppingBag },
   { label: "Pricing & Access", href: "/dashboard/activate", icon: ShieldCheck },
   { label: "Promotions", href: "/dashboard/promotions", icon: Timer },
+  { label: "Sponsored Ads", href: "/dashboard/ads", icon: Megaphone },
   { label: "Store Customizer", href: "/dashboard/customize", icon: Palette },
   { label: "Customer Chat", href: "/dashboard/messages", icon: MessageSquare },
   { label: "Store Settings", href: "/dashboard/settings", icon: Settings },
