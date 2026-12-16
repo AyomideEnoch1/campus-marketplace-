@@ -4,6 +4,11 @@ import { prisma } from "@/lib/prisma";
 import { ChatContainer, ConversationListItem } from "@/components/chat/ChatContainer";
 import { ChatMessageItem } from "@/components/chat/ChatRoom";
 import { DeviceNotificationPrompt } from "@/components/notifications/DeviceNotificationPrompt";
+import { isMockDataMode } from "@/config/data-mode";
+import {
+  getMockConversationMessages,
+  getMockConversations,
+} from "@/lib/mock-data/provider";
 
 export const dynamic = "force-dynamic";
 
@@ -15,6 +20,47 @@ export default async function VendorMessagesPage({
   const session = await getSession();
   if (!session) {
     redirect("/auth/login?redirect=/dashboard/messages");
+  }
+
+  if (isMockDataMode()) {
+    const mockConversations = await getMockConversations();
+    const targetConvId =
+      (searchParams?.conversation &&
+        mockConversations.find((c) => c.id === searchParams.conversation)?.id) ||
+      mockConversations[0]?.id ||
+      null;
+    const thread = targetConvId
+      ? await getMockConversationMessages(targetConvId)
+      : null;
+
+    return (
+      <div className="h-full w-full flex flex-col min-h-0 overflow-hidden">
+        <div className="pb-2.5 mb-2 border-b border-neutral-200/80 flex items-center justify-between shrink-0 px-1 gap-2">
+          <div>
+            <h1 className="text-lg sm:text-xl font-black text-neutral-950 tracking-tight flex items-center gap-2">
+              <span>Customer Inquiries &amp; Chat</span>
+              <span className="text-[10px] font-bold bg-emerald-100 text-emerald-800 px-2 py-0.5 rounded-full">
+                Live Inbox
+              </span>
+            </h1>
+            <p className="text-[11px] sm:text-xs text-neutral-500 mt-0.5">
+              Respond directly to student inquiries, bargain on pricing, and coordinate on-campus handoffs
+            </p>
+          </div>
+          <DeviceNotificationPrompt compact />
+        </div>
+
+        <div className="flex-1 min-h-0 w-full overflow-hidden">
+          <ChatContainer
+            initialConversations={mockConversations as ConversationListItem[]}
+            currentUserId={mockConversations[0]?.vendor.userId || session.id}
+            isVendorPortal={true}
+            initialMessages={(thread?.messages || []) as ChatMessageItem[]}
+            initialActiveConversationId={targetConvId}
+          />
+        </div>
+      </div>
+    );
   }
 
   const vendor = await prisma.vendorProfile.findUnique({

@@ -7,6 +7,8 @@ import {
   validateReviewContent,
   recalculateProductRatingAggregates,
 } from "@/lib/reviews-anti-abuse";
+import { isMockDataMode } from "@/config/data-mode";
+import { buildMockWriteBlockedPayload } from "@/lib/mock-data/provider";
 
 const SEVEN_DAYS_MS = 7 * 24 * 60 * 60 * 1000;
 
@@ -18,6 +20,13 @@ export async function PATCH(
     const session = await getSession();
     if (!session) {
       return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
+    }
+
+    if (isMockDataMode()) {
+      return NextResponse.json(
+        buildMockWriteBlockedPayload("Update review"),
+        { status: 403 }
+      );
     }
 
     const review = await prisma.productReview.findUnique({
@@ -102,6 +111,13 @@ export async function DELETE(
     const session = await getSession();
     if (!session) {
       return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
+    }
+
+    if (isMockDataMode()) {
+      return NextResponse.json(
+        buildMockWriteBlockedPayload("Delete review"),
+        { status: 403 }
+      );
     }
 
     const review = await prisma.productReview.findUnique({

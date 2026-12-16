@@ -2,6 +2,11 @@ import { NextResponse } from "next/server";
 import { prisma } from "@/lib/prisma";
 import { getSession } from "@/lib/auth";
 import { dispatchChatMessageNotification } from "@/lib/notifications";
+import { isMockDataMode } from "@/config/data-mode";
+import {
+  buildMockWriteBlockedPayload,
+  getMockConversations,
+} from "@/lib/mock-data/provider";
 
 export const dynamic = "force-dynamic";
 
@@ -11,6 +16,11 @@ export async function GET() {
     const session = await getSession();
     if (!session) {
       return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
+    }
+
+    if (isMockDataMode()) {
+      const conversations = await getMockConversations();
+      return NextResponse.json({ conversations });
     }
 
     // Check if user is a vendor
@@ -109,6 +119,13 @@ export async function POST(request: Request) {
     const session = await getSession();
     if (!session) {
       return NextResponse.json({ error: "Please sign in to message this vendor" }, { status: 401 });
+    }
+
+    if (isMockDataMode()) {
+      return NextResponse.json(
+        buildMockWriteBlockedPayload("Create conversation"),
+        { status: 403 }
+      );
     }
 
     const body = await request.json();

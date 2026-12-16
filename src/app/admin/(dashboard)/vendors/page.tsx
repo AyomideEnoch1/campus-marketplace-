@@ -4,6 +4,8 @@ export const revalidate = 0;
 import { prisma } from "@/lib/prisma";
 import { getCachedCampuses } from "@/lib/db/queries";
 import { AdminVendorTable } from "./AdminVendorTable";
+import { isMockDataMode } from "@/config/data-mode";
+import { getMockAdminVendorsData } from "@/lib/mock-data/provider";
 
 const ADMIN_VENDOR_LIST_SELECT = {
   id: true,
@@ -38,11 +40,13 @@ const ADMIN_VENDOR_LIST_SELECT = {
 
 export default async function AdminVendorsPage() {
   const [vendors, campuses] = await Promise.all([
-    prisma.vendorProfile.findMany({
-      orderBy: { createdAt: "desc" },
-      take: 50,
-      select: ADMIN_VENDOR_LIST_SELECT,
-    }),
+    isMockDataMode()
+      ? getMockAdminVendorsData()
+      : prisma.vendorProfile.findMany({
+          orderBy: { createdAt: "desc" },
+          take: 50,
+          select: ADMIN_VENDOR_LIST_SELECT,
+        }),
     getCachedCampuses(),
   ]);
 

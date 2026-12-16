@@ -1,0 +1,96 @@
+[
+  {
+    "id": "campus-unilag",
+    "name": "University of Lagos (UNILAG)",
+    "slug": "university-of-lagos",
+    "city": "Akoka, Lagos",
+    "state": "Lagos",
+    "isActive": true,
+    "settings": {
+      "id": "campus-setting-unilag",
+      "guestVendorsEnabled": true,
+      "guestVendorCap": 50
+    },
+    "safeMeetupPoints": [
+      {
+        "id": "meetup-unilag-1",
+        "campusId": "campus-unilag",
+        "name": "Main Library Forecourt",
+        "description": "Open daytime student plaza right outside the main library entrance.",
+        "active": true
+      },
+      {
+        "id": "meetup-unilag-2",
+        "campusId": "campus-unilag",
+        "name": "New Hall Quadrangle",
+        "description": "Busy courtyard beside New Hall cafeteria and student kiosks.",
+        "active": true
+      },
+      {
+        "id": "meetup-unilag-3",
+        "campusId": "campus-unilag",
+        "name": "Faculty of Science Lobby",
+        "description": "Ground-floor reception lobby with campus security post nearby.",
+        "active": true
+      }
+    ]
+  },
+  {
+    "id": "campus-ui",
+    "name": "University of Ibadan (UI)",
+    "slug": "university-of-ibadan",
+    "city": "Ibadan",
+    "state": "Oyo",
+    "isActive": true,
+    "settings": {
+      "id": "campus-setting-ui",
+      "guestVendorsEnabled": true,
+      "guestVendorCap": 40
+    },
+    "safeMeetupPoints": [
+      {
+        "id": "meetup-ui-1",
+        "campusId": "campus-ui",
+        "name": "Student Union Building (SUB) Car Park",
+        "description": "Central student meetup hub during daylight hours.",
+        "active": true
+      },
+      {
+        "id": "meetup-ui-2",
+        "campusId": "campus-ui",
+        "name": "Kenneth Dike Library Steps",
+        "description": "Well-lit main library entrance steps.",
+        "active": true
+      }
+    ]
+  },
+  {
+    "id": "campus-oau",
+    "name": "Obafemi Awolowo University (OAU)",
+    "slug": "obafemi-awolowo-university",
+    "city": "Ile-Ife",
+    "state": "Osun",
+    "isActive": true,
+    "settings": {
+      "id": "campus-setting-oau",
+      "guestVendorsEnabled": true,
+      "guestVendorCap": 40
+    },
+    "safeMeetupPoints": [
+      {
+        "id": "meetup-oau-1",
+        "campusId": "campus-oau",
+        "name": "Amphitheatre Steps",
+        "description": "Open central square next to Oduduwa Hall.",
+        "active": true
+      },
+      {
+        "id": "meetup-oau-2",
+        "campusId": "campus-oau",
+        "name": "Hezekiah Oluwasanmi Library",
+        "description": "Main campus library front walkway.",
+        "active": true
+      }
+    ]
+  }
+]

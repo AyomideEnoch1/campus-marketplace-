@@ -1,0 +1,393 @@
+[
+  {
+    "id": "mock-prod-1",
+    "vendorId": "mock-vendor-1",
+    "categoryId": "cat-laptops",
+    "title": "Lenovo ThinkPad T480 (16GB RAM / 512GB SSD)",
+    "slug": "mock-lenovo-thinkpad-t480-16gb-512gb",
+    "description": "Clean UK-used ThinkPad T480 ideal for Computer Science and Engineering coursework. Dual battery holds 6+ hours of lecture use. Includes original Type-C charger and 7-day inspection guarantee at UNILAG Main Library.",
+    "price": 315000,
+    "comparePrice": 350000,
+    "stock": 3,
+    "condition": "USED_LIKE_NEW",
+    "status": "PUBLISHED",
+    "model3dUrl": null,
+    "videoUrl": null,
+    "tags": "laptop,thinkpad,coding,engineering,unilag",
+    "viewsCount": 148,
+    "isFeatured": true,
+    "reviewCount": 2,
+    "avgRating": 5.0,
+    "createdAt": "2026-12-12T10:00:00.000Z",
+    "images": [
+      {
+        "id": "mock-img-1a",
+        "url": "https://images.unsplash.com/photo-1496181133206-80ce9b88a853?auto=format&fit=crop&w=900&q=80",
+        "position": 0,
+        "altText": "Lenovo ThinkPad T480 front view"
+      },
+      {
+        "id": "mock-img-1b",
+        "url": "https://images.unsplash.com/photo-1517336714731-489689fd1ca8?auto=format&fit=crop&w=900&q=80",
+        "position": 1,
+        "altText": "Lenovo ThinkPad keyboard detail"
+      }
+    ],
+    "variants": [
+      {
+        "id": "mock-var-1a",
+        "name": "Storage",
+        "value": "512GB NVMe SSD",
+        "priceAdjustment": 0,
+        "stock": 2,
+        "sku": "TP480-512"
+      },
+      {
+        "id": "mock-var-1b",
+        "name": "Storage",
+        "value": "1TB NVMe SSD",
+        "priceAdjustment": 35000,
+        "stock": 1,
+        "sku": "TP480-1TB"
+      }
+    ],
+    "promotions": [
+      {
+        "id": "mock-promo-1",
+        "productId": "mock-prod-1",
+        "label": "Semester Tech Deal",
+        "discountType": "PERCENTAGE",
+        "discountValue": 10,
+        "promoPrice": 283500,
+        "startAt": "2026-11-01T00:00:00.000Z",
+        "endAt": "2027-06-30T23:59:59.000Z",
+        "status": "ACTIVE"
+      }
+    ]
+  },
+  {
+    "id": "mock-prod-2",
+    "vendorId": "mock-vendor-1",
+    "categoryId": "cat-audio",
+    "title": "Anker Soundcore Space A40 ANC Earbuds",
+    "slug": "mock-anker-soundcore-space-a40",
+    "description": "Active noise-cancelling wireless earbuds perfect for quiet study in crowded reading rooms. Up to 50 hours total battery life with charging case.",
+    "price": 54000,
+    "comparePrice": 62000,
+    "stock": 6,
+    "condition": "NEW",
+    "status": "PUBLISHED",
+    "model3dUrl": null,
+    "videoUrl": null,
+    "tags": "earbuds,anc,audio,study,anker",
+    "viewsCount": 94,
+    "isFeatured": true,
+    "reviewCount": 1,
+    "avgRating": 5.0,
+    "createdAt": "2026-12-11T15:30:00.000Z",
+    "images": [
+      {
+        "id": "mock-img-2a",
+        "url": "https://images.unsplash.com/photo-1505740420928-5e560c06d30e?auto=format&fit=crop&w=900&q=80",
+        "position": 0,
+        "altText": "Wireless audio headphones and earbuds"
+      }
+    ],
+    "variants": [],
+    "promotions": []
+  },
+  {
+    "id": "mock-prod-3",
+    "vendorId": "mock-vendor-1",
+    "categoryId": "cat-phones",
+    "title": "Oraimo 27000mAh Fast-Charge Power Bank",
+    "slug": "mock-oraimo-27000mah-power-bank",
+    "description": "High-capacity 22.5W fast-charging power bank with LED battery indicator. Keeps your phone and tablet charged through full-day classes.",
+    "price": 26500,
+    "comparePrice": 31000,
+    "stock": 9,
+    "condition": "NEW",
+    "status": "PUBLISHED",
+    "model3dUrl": null,
+    "videoUrl": null,
+    "tags": "powerbank,oraimo,charging,hostel",
+    "viewsCount": 122,
+    "isFeatured": false,
+    "reviewCount": 0,
+    "avgRating": 0,
+    "createdAt": "2026-12-10T11:20:00.000Z",
+    "images": [
+      {
+        "id": "mock-img-3a",
+        "url": "https://images.unsplash.com/photo-1592750475338-74b7b21085ab?auto=format&fit=crop&w=900&q=80",
+        "position": 0,
+        "altText": "Smartphone and charging gear"
+      }
+    ],
+    "variants": [],
+    "promotions": [
+      {
+        "id": "mock-promo-2",
+        "productId": "mock-prod-3",
+        "label": "Flash Drop",
+        "discountType": "FIXED",
+        "discountValue": 3000,
+        "promoPrice": 23500,
+        "startAt": "2026-11-01T00:00:00.000Z",
+        "endAt": "2027-06-30T23:59:59.000Z",
+        "status": "ACTIVE"
+      }
+    ]
+  },
+  {
+    "id": "mock-prod-4",
+    "vendorId": "mock-vendor-2",
+    "categoryId": "cat-textbooks",
+    "title": "Engineering Mathematics by K.A. Stroud (8th Edition)",
+    "slug": "mock-engineering-mathematics-stroud-8th",
+    "description": "Neatly used hardcover copy with zero torn pages and clean diagrams. Essential for 100L and 200L Engineering and Physical Sciences students.",
+    "price": 12500,
+    "comparePrice": 18000,
+    "stock": 4,
+    "condition": "USED_GOOD",
+    "status": "PUBLISHED",
+    "model3dUrl": null,
+    "videoUrl": null,
+    "tags": "textbook,mathematics,engineering,stroud",
+    "viewsCount": 86,
+    "isFeatured": true,
+    "reviewCount": 1,
+    "avgRating": 5.0,
+    "createdAt": "2026-12-09T14:00:00.000Z",
+    "images": [
+      {
+        "id": "mock-img-4a",
+        "url": "https://images.unsplash.com/photo-1495446815901-a7297e633e8d?auto=format&fit=crop&w=900&q=80",
+        "position": 0,
+        "altText": "Engineering Mathematics textbook stack"
+      }
+    ],
+    "variants": [],
+    "promotions": []
+  },
+  {
+    "id": "mock-prod-5",
+    "vendorId": "mock-vendor-2",
+    "categoryId": "cat-stationery",
+    "title": "Casio FX-991EX ClassWiz Scientific Calculator",
+    "slug": "mock-casio-fx991ex-classwiz",
+    "description": "Original solar + battery dual-power scientific calculator with natural textbook display. Exam-hall approved.",
+    "price": 19500,
+    "comparePrice": 23000,
+    "stock": 7,
+    "condition": "NEW",
+    "status": "PUBLISHED",
+    "model3dUrl": null,
+    "videoUrl": null,
+    "tags": "calculator,casio,exams,stationery",
+    "viewsCount": 73,
+    "isFeatured": false,
+    "reviewCount": 0,
+    "avgRating": 0,
+    "createdAt": "2026-12-08T09:45:00.000Z",
+    "images": [
+      {
+        "id": "mock-img-5a",
+        "url": "https://images.unsplash.com/photo-1583485088034-697b5bc54ccd?auto=format&fit=crop&w=900&q=80",
+        "position": 0,
+        "altText": "Study stationery and calculator"
+      }
+    ],
+    "variants": [],
+    "promotions": []
+  },
+  {
+    "id": "mock-prod-6",
+    "vendorId": "mock-vendor-3",
+    "categoryId": "cat-mens",
+    "title": "Heavyweight Emerald Campus Pullover Hoodie",
+    "slug": "mock-emerald-campus-hoodie",
+    "description": "380gsm brushed cotton fleece hoodie with minimal chest embroidery. Warm for early-morning 8am lectures and rainy season nights.",
+    "price": 18000,
+    "comparePrice": 22000,
+    "stock": 12,
+    "condition": "NEW",
+    "status": "PUBLISHED",
+    "model3dUrl": null,
+    "videoUrl": null,
+    "tags": "hoodie,fashion,ui,streetwear",
+    "viewsCount": 110,
+    "isFeatured": true,
+    "reviewCount": 1,
+    "avgRating": 4.0,
+    "createdAt": "2026-12-07T18:10:00.000Z",
+    "images": [
+      {
+        "id": "mock-img-6a",
+        "url": "https://images.unsplash.com/photo-1556821840-3a63f95609a7?auto=format&fit=crop&w=900&q=80",
+        "position": 0,
+        "altText": "Heavyweight campus pullover hoodie"
+      }
+    ],
+    "variants": [
+      {
+        "id": "mock-var-6a",
+        "name": "Size",
+        "value": "Medium",
+        "priceAdjustment": 0,
+        "stock": 5,
+        "sku": "HD-EM-M"
+      },
+      {
+        "id": "mock-var-6b",
+        "name": "Size",
+        "value": "Large",
+        "priceAdjustment": 0,
+        "stock": 7,
+        "sku": "HD-EM-L"
+      }
+    ],
+    "promotions": []
+  },
+  {
+    "id": "mock-prod-7",
+    "vendorId": "mock-vendor-3",
+    "categoryId": "cat-shoes",
+    "title": "Classic Low-Top Canvas Campus Sneakers",
+    "slug": "mock-classic-low-top-sneakers",
+    "description": "Lightweight breathable canvas sneakers built for long walks between faculties. Easy to wipe clean.",
+    "price": 24000,
+    "comparePrice": 28500,
+    "stock": 5,
+    "condition": "NEW",
+    "status": "PUBLISHED",
+    "model3dUrl": null,
+    "videoUrl": null,
+    "tags": "sneakers,shoes,fashion,campus",
+    "viewsCount": 64,
+    "isFeatured": false,
+    "reviewCount": 0,
+    "avgRating": 0,
+    "createdAt": "2026-12-06T12:00:00.000Z",
+    "images": [
+      {
+        "id": "mock-img-7a",
+        "url": "https://images.unsplash.com/photo-1542291026-7eec264c27ff?auto=format&fit=crop&w=900&q=80",
+        "position": 0,
+        "altText": "Low-top campus sneakers"
+      }
+    ],
+    "variants": [
+      {
+        "id": "mock-var-7a",
+        "name": "EU Size",
+        "value": "42",
+        "priceAdjustment": 0,
+        "stock": 3,
+        "sku": "SNK-42"
+      },
+      {
+        "id": "mock-var-7b",
+        "name": "EU Size",
+        "value": "44",
+        "priceAdjustment": 0,
+        "stock": 2,
+        "sku": "SNK-44"
+      }
+    ],
+    "promotions": []
+  },
+  {
+    "id": "mock-prod-8",
+    "vendorId": "mock-vendor-4",
+    "categoryId": "cat-appliances",
+    "title": "Rechargeable LED Study Desk Lamp (3 Brightness Modes)",
+    "slug": "mock-rechargeable-led-study-lamp",
+    "description": "Eye-care LED study lamp with flexible neck and built-in 4000mAh battery for uninterrupted night reading during power outages.",
+    "price": 11500,
+    "comparePrice": 14000,
+    "stock": 8,
+    "condition": "NEW",
+    "status": "PUBLISHED",
+    "model3dUrl": null,
+    "videoUrl": null,
+    "tags": "lamp,hostel,study,rechargeable,oau",
+    "viewsCount": 91,
+    "isFeatured": true,
+    "reviewCount": 1,
+    "avgRating": 5.0,
+    "createdAt": "2026-12-05T19:00:00.000Z",
+    "images": [
+      {
+        "id": "mock-img-8a",
+        "url": "https://images.unsplash.com/photo-1583847268964-b28dc8f51f92?auto=format&fit=crop&w=900&q=80",
+        "position": 0,
+        "altText": "Rechargeable hostel desk lamp"
+      }
+    ],
+    "variants": [],
+    "promotions": []
+  },
+  {
+    "id": "mock-prod-9",
+    "vendorId": "mock-vendor-4",
+    "categoryId": "cat-appliances",
+    "title": "2.0L Stainless Steel Electric Kettle (Auto Shut-Off)",
+    "slug": "mock-stainless-electric-kettle-2l",
+    "description": "Fast-boil 1500W stainless steel kettle with boil-dry protection. Compact for hostel lockers and shared rooms.",
+    "price": 14500,
+    "comparePrice": null,
+    "stock": 4,
+    "condition": "NEW",
+    "status": "PUBLISHED",
+    "model3dUrl": null,
+    "videoUrl": null,
+    "tags": "kettle,hostel,appliances,oau",
+    "viewsCount": 52,
+    "isFeatured": false,
+    "reviewCount": 0,
+    "avgRating": 0,
+    "createdAt": "2026-12-04T08:30:00.000Z",
+    "images": [
+      {
+        "id": "mock-img-9a",
+        "url": "https://images.unsplash.com/photo-1556911220-e15b29be8c8f?auto=format&fit=crop&w=900&q=80",
+        "position": 0,
+        "altText": "Hostel stainless steel kettle"
+      }
+    ],
+    "variants": [],
+    "promotions": []
+  },
+  {
+    "id": "mock-prod-10",
+    "vendorId": "mock-vendor-1",
+    "categoryId": "cat-audio",
+    "title": "USB-C Laptop Hub 7-in-1 (Draft Preview Item)",
+    "slug": "mock-usbc-laptop-hub-draft",
+    "description": "Draft listing included for testing vendor inventory and admin moderation views in mock mode. Never visible on public storefront.",
+    "price": 16000,
+    "comparePrice": null,
+    "stock": 5,
+    "condition": "NEW",
+    "status": "DRAFT",
+    "model3dUrl": null,
+    "videoUrl": null,
+    "tags": "usbc,hub,draft",
+    "viewsCount": 0,
+    "isFeatured": false,
+    "reviewCount": 0,
+    "avgRating": 0,
+    "createdAt": "2026-12-03T16:00:00.000Z",
+    "images": [
+      {
+        "id": "mock-img-10a",
+        "url": "/images/hero-shopping-items.png",
+        "position": 0,
+        "altText": "USB-C Hub draft item"
+      }
+    ],
+    "variants": [],
+    "promotions": []
+  }
+]

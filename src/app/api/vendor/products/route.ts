@@ -8,6 +8,11 @@ import { qualifyVendorReferral } from "@/lib/referral";
 import { computeVendorEntitlements, isVendorPaymentRestrictionEnabled } from "@/lib/vendor-entitlements";
 import { calculatePromoPrice } from "@/lib/promotions";
 import { notifyUsersOfNewArrival } from "@/lib/web-push";
+import { isMockDataMode } from "@/config/data-mode";
+import {
+  buildMockWriteBlockedPayload,
+  getMockVendorInventoryProducts,
+} from "@/lib/mock-data/provider";
 
 export const dynamic = "force-dynamic";
 
@@ -50,6 +55,10 @@ const productSchema = z.object({
 export async function GET() {
   try {
     const session = await requireVendor();
+    if (isMockDataMode()) {
+      const mockData = await getMockVendorInventoryProducts();
+      return NextResponse.json({ products: mockData.products });
+    }
     const vendor = await prisma.vendorProfile.findUnique({
       where: { userId: session.id },
       select: { id: true },
@@ -104,6 +113,12 @@ export async function GET() {
 export async function POST(request: Request) {
   try {
     const session = await requireVendor();
+    if (isMockDataMode()) {
+      return NextResponse.json(
+        buildMockWriteBlockedPayload("Create vendor product"),
+        { status: 403 }
+      );
+    }
     const vendor = await prisma.vendorProfile.findUnique({
       where: { userId: session.id },
     });

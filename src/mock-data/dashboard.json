@@ -1,0 +1,69 @@
+{
+  "siteStats": {
+    "campuses": 3,
+    "users": 7,
+    "vendors": 4,
+    "products": 9,
+    "orders": 3
+  },
+  "vendorDashboard": {
+    "vendorId": "mock-vendor-1",
+    "totalViews": 364,
+    "totalOrders": 12
+  },
+  "adminOverview": {
+    "kpis": {
+      "totalRevenue": 301500,
+      "pendingVolume": 19500,
+      "paidOrderCount": 2,
+      "avgOrderValue": 150750,
+      "totalVendors": 5,
+      "pendingVendors": 1,
+      "publishedProducts": 9,
+      "totalProducts": 10,
+      "totalOrders": 3,
+      "totalCampuses": 3
+    },
+    "dailySeries": [
+      { "date": "2026-12-06", "label": "Dec 06", "orders": 1, "revenue": 18000, "users": 2 },
+      { "date": "2026-12-07", "label": "Dec 07", "orders": 0, "revenue": 0, "users": 1 },
+      { "date": "2026-12-08", "label": "Dec 08", "orders": 1, "revenue": 12500, "users": 3 },
+      { "date": "2026-12-09", "label": "Dec 09", "orders": 2, "revenue": 283500, "users": 4 },
+      { "date": "2026-12-10", "label": "Dec 10", "orders": 1, "revenue": 54000, "users": 2 },
+      { "date": "2026-12-11", "label": "Dec 11", "orders": 1, "revenue": 18000, "users": 2 },
+      { "date": "2026-12-12", "label": "Dec 12", "orders": 1, "revenue": 19500, "users": 3 }
+    ],
+    "traffic": {
+      "24h": {
+        "windowLabel": "Last 24 hours",
+        "totalViews": 142,
+        "uniqueVisitors": 58,
+        "topPages": [
+          { "path": "/shop", "views": 62, "uniqueVisitors": 39 },
+          { "path": "/", "views": 48, "uniqueVisitors": 41 },
+          { "path": "/product/mock-lenovo-thinkpad-t480-16gb-512gb", "views": 32, "uniqueVisitors": 21 }
+        ]
+      },
+      "7d": {
+        "windowLabel": "Last 7 days",
+        "totalViews": 845,
+        "uniqueVisitors": 290,
+        "topPages": [
+          { "path": "/shop", "views": 350, "uniqueVisitors": 195 },
+          { "path": "/", "views": 270, "uniqueVisitors": 210 },
+          { "path": "/vendors", "views": 115, "uniqueVisitors": 82 }
+        ]
+      },
+      "30d": {
+        "windowLabel": "Last 30 days",
+        "totalViews": 3120,
+        "uniqueVisitors": 940,
+        "topPages": [
+          { "path": "/shop", "views": 1280, "uniqueVisitors": 620 },
+          { "path": "/", "views": 980, "uniqueVisitors": 710 },
+          { "path": "/campuses", "views": 410, "uniqueVisitors": 290 }
+        ]
+      }
+    }
+  }
+}

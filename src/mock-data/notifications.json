@@ -1,0 +1,32 @@
+[
+  {
+    "id": "mock-notif-1",
+    "userId": "mock-user-buyer-1",
+    "type": "ORDER_CREATED",
+    "title": "Order #OJA-MOCK-1003 Placed",
+    "message": "Your pickup request for Casio FX-991EX ClassWiz has been sent to Lagoon BookHub.",
+    "link": "/orders",
+    "isRead": false,
+    "createdAt": "2026-12-12T16:40:05.000Z"
+  },
+  {
+    "id": "mock-notif-2",
+    "userId": "mock-user-buyer-1",
+    "type": "CHAT_MESSAGE",
+    "title": "Message from Akoka Tech Exchange",
+    "message": "Yes, the 512GB ThinkPad unit is still available for inspection at 2pm.",
+    "link": "/messages",
+    "isRead": false,
+    "createdAt": "2026-12-12T14:15:00.000Z"
+  },
+  {
+    "id": "mock-notif-3",
+    "userId": "mock-user-buyer-1",
+    "type": "ESCROW_RELEASED",
+    "title": "Escrow Completed for #OJA-MOCK-1001",
+    "message": "Delivery code verified and funds released safely to Akoka Tech Exchange.",
+    "link": "/orders",
+    "isRead": true,
+    "createdAt": "2026-12-09T15:33:00.000Z"
+  }
+]

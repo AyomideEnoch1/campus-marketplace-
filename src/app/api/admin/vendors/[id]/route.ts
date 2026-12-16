@@ -7,6 +7,8 @@ import { propagateVoucherStrike } from "@/lib/vouches";
 import { sendVendorStatusEmail } from "@/lib/email";
 import { releaseCouponSlot } from "@/lib/coupons";
 import { createNotification } from "@/lib/notifications";
+import { isMockDataMode } from "@/config/data-mode";
+import { buildMockWriteBlockedPayload } from "@/lib/mock-data/provider";
 
 export async function PATCH(
   request: Request,
@@ -14,6 +16,12 @@ export async function PATCH(
 ) {
   try {
     const admin = await requireAdmin();
+    if (isMockDataMode()) {
+      return NextResponse.json(
+        buildMockWriteBlockedPayload("Update vendor status"),
+        { status: 403 }
+      );
+    }
     const body = await request.json();
     const {
       status,

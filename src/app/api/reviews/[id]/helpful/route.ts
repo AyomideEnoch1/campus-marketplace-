@@ -3,6 +3,8 @@ export const dynamic = "force-dynamic";
 import { NextResponse } from "next/server";
 import { prisma } from "@/lib/prisma";
 import { getSession } from "@/lib/auth";
+import { isMockDataMode } from "@/config/data-mode";
+import { buildMockWriteBlockedPayload } from "@/lib/mock-data/provider";
 
 export async function POST(
   request: Request,
@@ -14,6 +16,13 @@ export async function POST(
       return NextResponse.json(
         { error: "Please sign in to vote." },
         { status: 401 }
+      );
+    }
+
+    if (isMockDataMode()) {
+      return NextResponse.json(
+        buildMockWriteBlockedPayload("Vote review helpful"),
+        { status: 403 }
       );
     }
 

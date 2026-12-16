@@ -3,6 +3,8 @@ import type { Metadata } from "next";
 import { getSession } from "@/lib/auth";
 import { prisma } from "@/lib/prisma";
 import { OrdersClient } from "./OrdersClient";
+import { isMockDataMode } from "@/config/data-mode";
+import { getMockBuyerOrders } from "@/lib/mock-data/provider";
 
 export const dynamic = "force-dynamic";
 
@@ -17,6 +19,11 @@ export default async function OrdersPage() {
 
   if (!session) {
     redirect("/auth/login?redirect=/orders");
+  }
+
+  if (isMockDataMode()) {
+    const mockOrders = await getMockBuyerOrders();
+    return <OrdersClient initialOrders={mockOrders} />;
   }
 
   const orders = await prisma.order.findMany({

@@ -10,6 +10,8 @@ import {
 } from "@/lib/reviews-anti-abuse";
 import { createNotification } from "@/lib/notifications";
 import { notificationService } from "@/lib/email/notification-service";
+import { isMockDataMode } from "@/config/data-mode";
+import { buildMockWriteBlockedPayload } from "@/lib/mock-data/provider";
 
 export async function POST(request: Request) {
   try {
@@ -18,6 +20,13 @@ export async function POST(request: Request) {
       return NextResponse.json(
         { error: "Please sign in to submit a review." },
         { status: 401 }
+      );
+    }
+
+    if (isMockDataMode()) {
+      return NextResponse.json(
+        buildMockWriteBlockedPayload("Submit review"),
+        { status: 403 }
       );
     }
 

@@ -1,6 +1,11 @@
 import { NextResponse } from "next/server";
 import { prisma } from "@/lib/prisma";
 import { getSession } from "@/lib/auth";
+import { isMockDataMode } from "@/config/data-mode";
+import {
+  buildMockWriteBlockedPayload,
+  getMockNotifications,
+} from "@/lib/mock-data/provider";
 
 export const dynamic = "force-dynamic";
 
@@ -10,6 +15,11 @@ export async function GET() {
     const session = await getSession();
     if (!session) {
       return NextResponse.json({ notifications: [], unreadCount: 0 });
+    }
+
+    if (isMockDataMode()) {
+      const mockData = await getMockNotifications();
+      return NextResponse.json(mockData);
     }
 
     const [notifications, unreadCount] = await Promise.all([
@@ -36,6 +46,13 @@ export async function PATCH() {
     const session = await getSession();
     if (!session) {
       return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
+    }
+
+    if (isMockDataMode()) {
+      return NextResponse.json(
+        buildMockWriteBlockedPayload("Mark notifications as read"),
+        { status: 403 }
+      );
     }
 
     await prisma.notification.updateMany({

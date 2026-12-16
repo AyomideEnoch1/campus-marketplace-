@@ -4,6 +4,7 @@ import crypto from "crypto";
 import { prisma } from "@/lib/prisma";
 import { checkRateLimit, getClientIp } from "@/lib/rate-limit";
 import { ensurePageViewTable } from "@/lib/analytics-db";
+import { isMockDataMode } from "@/config/data-mode";
 
 export const dynamic = "force-dynamic";
 
@@ -28,6 +29,10 @@ function normalizePath(raw: unknown): string | null {
 
 export async function POST(request: Request) {
   try {
+    if (isMockDataMode()) {
+      return NextResponse.json({ ok: true, mockMode: true });
+    }
+
     const ua = request.headers.get("user-agent") || "";
     if (!ua || BOT_UA_PATTERN.test(ua)) {
       return NextResponse.json({ ok: true, ignored: true });
