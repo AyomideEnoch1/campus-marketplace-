@@ -372,7 +372,7 @@ export const DEFAULT_SITE_CMS: SiteCmsConfig = {
   announcement_cta_href: "/auth/register?role=vendor",
 
   // Homepage Hero
-  hero_badge: "⚡ VERIFIED STUDENT MERCHANTS ONLY",
+  hero_badge: "VERIFIED STUDENT MERCHANTS ONLY",
   hero_title: "Latest Campus Gear & Essentials",
   hero_subtitle:
     "Buy and sell textbooks, laptops, smartphones, hostel appliances, and thrift streetwear directly from verified student vendors across UNILAG, UI, OAU, FUTA, and 50+ Nigerian universities.",

@@ -97,6 +97,13 @@ function splitHeadline(text: string): [string, string] {
   return [words.slice(0, splitAt).join(" "), words.slice(splitAt).join(" ")];
 }
 
+function cleanBadgeText(text: string): string {
+  // Strip leading emojis/pictographs/symbols so they don't duplicate the Lucide BadgeIcon
+  return text
+    .replace(/^(?:[\uD800-\uDBFF][\uDC00-\uDFFF]|[\u2600-\u27BF\uFE0F]|\s)+/, "")
+    .trim();
+}
+
 export function MobileHeroSlider({
   customHeroBadge,
   customHeroTitle,
@@ -238,10 +245,10 @@ export function MobileHeroSlider({
                   {/* Left Column Text */}
                   <div className="w-[62%] sm:w-[58%] md:w-[54%] space-y-1.5 xs:space-y-2 sm:space-y-3.5 md:space-y-5 pr-1 sm:pr-4 md:pr-6">
                     <span
-                      className={`inline-flex items-center gap-1 sm:gap-1.5 ${slide.badge.pillBg} backdrop-blur-md px-2.5 py-0.5 sm:px-4 sm:py-1 rounded-full text-[10px] sm:text-xs md:text-sm font-bold ${slide.badge.pillText}`}
+                      className={`inline-flex items-center gap-1 sm:gap-1.5 max-w-full ${slide.badge.pillBg} backdrop-blur-md px-2.5 py-1 sm:px-4 sm:py-1 rounded-full text-[9px] xs:text-[10px] sm:text-xs md:text-sm font-bold leading-none tracking-tight ${slide.badge.pillText}`}
                     >
-                      <BadgeIcon className="w-3 h-3 sm:w-4 sm:h-4 md:w-4 md:h-4" />
-                      {slide.badge.text}
+                      <BadgeIcon className="w-3 h-3 sm:w-4 sm:h-4 shrink-0" />
+                      <span className="truncate">{cleanBadgeText(slide.badge.text) || slide.badge.text}</span>
                     </span>
                     <h2 className="text-lg xs:text-xl sm:text-3xl md:text-5xl lg:text-[54px] font-black leading-tight sm:leading-tight md:leading-[1.08] tracking-tight text-white">
                       {slide.title} <br />
