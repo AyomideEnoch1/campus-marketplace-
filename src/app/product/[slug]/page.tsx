@@ -8,6 +8,7 @@ import { ProductCard } from "@/components/marketplace/ProductCard";
 import { TrustBar } from "@/components/marketplace/TrustBar";
 import { getEffectiveProductPrice } from "@/lib/promotions";
 import { getProductBySlug, getCachedRelatedProducts } from "@/lib/db/queries";
+import { getVendorWebsiteUrl } from "@/lib/vendor-website";
 
 export const revalidate = 120;
 
@@ -51,16 +52,23 @@ export default async function ProductDetailPage({ params }: ProductPageProps) {
     redirect(`/product/${encodeURIComponent(product.slug)}`);
   }
 
+  const [relatedRaw, vendorWebsiteUrl] = await Promise.all([
+    getCachedRelatedProducts(product.categoryId, product.id),
+    getVendorWebsiteUrl(product.vendor.id),
+  ]);
+
   const serverNow = new Date();
   const productPriceInfo = getEffectiveProductPrice(product, serverNow);
   const enrichedProduct = {
     ...product,
+    vendor: {
+      ...product.vendor,
+      websiteUrl: vendorWebsiteUrl,
+    },
     effectivePrice: productPriceInfo.effectivePrice,
     promo: productPriceInfo.activePromo,
     activePromo: productPriceInfo.activePromo,
   };
-
-  const relatedRaw = await getCachedRelatedProducts(product.categoryId, product.id);
 
   const relatedProducts = relatedRaw.map((p) => {
     const pPriceInfo = getEffectiveProductPrice(p, serverNow);

@@ -1,6 +1,7 @@
 import { redirect } from "next/navigation";
 import { getSession } from "@/lib/auth";
 import { prisma } from "@/lib/prisma";
+import { getVendorWebsiteUrl } from "@/lib/vendor-website";
 import { StoreCustomizerClient } from "./StoreCustomizerClient";
 
 export default async function CustomizeStorePage() {
@@ -24,6 +25,9 @@ export default async function CustomizeStorePage() {
 
   if (!vendor) redirect("/auth/register?role=vendor");
 
+  const websiteUrl = await getVendorWebsiteUrl(vendor.id);
+  const vendorWithWebsite = { ...vendor, websiteUrl };
+
   return (
     <div className="space-y-6">
       <div className="pb-4 border-b border-neutral-200">
@@ -35,7 +39,7 @@ export default async function CustomizeStorePage() {
         </p>
       </div>
 
-      <StoreCustomizerClient initialVendor={vendor} sampleProducts={vendor.products} />
+      <StoreCustomizerClient initialVendor={vendorWithWebsite} sampleProducts={vendor.products} />
     </div>
   );
 }

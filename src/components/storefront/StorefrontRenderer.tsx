@@ -18,6 +18,8 @@ import {
   GraduationCap,
   Building2,
   ArrowLeft,
+  Globe,
+  ExternalLink,
 } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -25,7 +27,7 @@ import { GridLayout } from "./layouts/GridLayout";
 import { ListLayout } from "./layouts/ListLayout";
 import { ShowcaseLayout } from "./layouts/ShowcaseLayout";
 import { LookbookLayout } from "./layouts/LookbookLayout";
-import { formatDate, buildWhatsAppUrl } from "@/lib/utils";
+import { formatDate, buildWhatsAppUrl, buildSafeWebsiteUrl } from "@/lib/utils";
 import { WhatsAppIcon } from "@/components/icons/WhatsAppIcon";
 
 interface StorefrontRendererProps {
@@ -39,6 +41,7 @@ interface StorefrontRendererProps {
     layout: string;
     brandColor?: string | null;
     whatsapp?: string | null;
+    websiteUrl?: string | null;
     faculty?: string | null;
     department?: string | null;
     sellerType?: string;
@@ -152,7 +155,24 @@ export function StorefrontRenderer({
             </div>
 
             {/* Action CTAs */}
-            <div className="flex items-center gap-2.5 sm:gap-3 w-full sm:w-auto">
+            <div className="flex flex-wrap items-center gap-2 sm:gap-2.5 w-full sm:w-auto">
+              {(() => {
+                const safeWebsiteUrl = buildSafeWebsiteUrl(vendor.websiteUrl);
+                if (!safeWebsiteUrl) return null;
+                return (
+                  <a
+                    href={safeWebsiteUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center justify-center gap-1.5 px-4 py-2.5 sm:py-3 rounded-full text-xs sm:text-sm font-bold text-neutral-800 bg-white border border-neutral-200 hover:border-neutral-300 hover:bg-neutral-50 shadow-xs transition-all hover:scale-[1.02] shrink-0"
+                  >
+                    <Globe className="w-4 h-4 text-emerald-600 shrink-0" />
+                    <span>Visit Website</span>
+                    <ExternalLink className="w-3.5 h-3.5 text-neutral-400 shrink-0" />
+                  </a>
+                );
+              })()}
+
               {(() => {
                 const whatsappUrl = buildWhatsAppUrl(
                   vendor.whatsapp,

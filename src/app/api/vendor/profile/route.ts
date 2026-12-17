@@ -1,7 +1,13 @@
 import { NextResponse } from "next/server";
+import { revalidatePath } from "next/cache";
 import { z } from "zod";
 import { prisma } from "@/lib/prisma";
 import { requireVendor } from "@/lib/auth";
+import {
+  getVendorWebsiteUrl,
+  setVendorWebsiteUrl,
+  validateAndNormalizeWebsiteUrl,
+} from "@/lib/vendor-website";
 
 export const dynamic = "force-dynamic";
 
@@ -9,6 +15,7 @@ const profileSchema = z.object({
   storeName: z.string().trim().min(2, "Store name must be at least 2 characters").max(50, "Store name cannot exceed 50 characters"),
   storeDescription: z.string().optional(),
   whatsapp: z.string().min(8, "WhatsApp number is required"),
+  websiteUrl: z.string().optional().nullable(),
   faculty: z.string().optional().nullable(),
   department: z.string().optional().nullable(),
   studentIdUrl: z.string().optional().nullable(),
@@ -33,7 +40,9 @@ export async function GET() {
       return NextResponse.json({ error: "Vendor profile not found" }, { status: 404 });
     }
 
-    return NextResponse.json({ vendor });
+    const websiteUrl = await getVendorWebsiteUrl(vendor.id);
+
+    return NextResponse.json({ vendor: { ...vendor, websiteUrl } });
   } catch (error: any) {
     return NextResponse.json(
       { error: error.message || "Failed to load vendor profile" },
@@ -55,13 +64,34 @@ export async function PUT(request: Request) {
       );
     }
 
+    const { websiteUrl: rawWebsiteUrl, ...prismaData } = parsed.data;
+    const websiteCheck = validateAndNormalizeWebsiteUrl(rawWebsiteUrl);
+    if (!websiteCheck.valid) {
+      return NextResponse.json({ error: websiteCheck.error }, { status: 400 });
+    }
+
     const updated = await prisma.vendorProfile.update({
       where: { userId: session.id },
-      data: parsed.data,
+      data: prismaData,
       include: { campus: true },
     });
 
-    return NextResponse.json({ success: true, vendor: updated });
+    if (rawWebsiteUrl !== undefined) {
+      await setVendorWebsiteUrl(updated.id, websiteCheck.url);
+    }
+
+    const savedWebsiteUrl =
+      rawWebsiteUrl !== undefined
+        ? websiteCheck.url
+        : await getVendorWebsiteUrl(updated.id);
+
+    revalidatePath(`/store/${updated.slug}`);
+    revalidatePath("/vendors");
+
+    return NextResponse.json({
+      success: true,
+      vendor: { ...updated, websiteUrl: savedWebsiteUrl },
+    });
   } catch (error: any) {
     return NextResponse.json(
       { error: error.message || "Failed to update profile" },

@@ -127,3 +127,41 @@ export function buildWhatsAppUrl(
   const base = `https://wa.me/${digits}`;
   return message ? `${base}?text=${encodeURIComponent(message)}` : base;
 }
+
+/**
+ * Safely normalizes an external website URL to http/https for client links.
+ * Returns null for empty or unsafe URLs.
+ */
+export function buildSafeWebsiteUrl(raw?: string | null): string | null {
+  if (!raw) return null;
+  const trimmed = raw.trim();
+  if (!trimmed || /^(javascript|data|vbscript|file):/i.test(trimmed)) {
+    return null;
+  }
+  const withProtocol = /^https?:\/\//i.test(trimmed)
+    ? trimmed
+    : `https://${trimmed}`;
+  try {
+    const parsed = new URL(withProtocol);
+    if (
+      (parsed.protocol !== "http:" && parsed.protocol !== "https:") ||
+      !parsed.hostname ||
+      !parsed.hostname.includes(".")
+    ) {
+      return null;
+    }
+    return parsed.toString();
+  } catch {
+    return null;
+  }
+}
+
+/**
+ * Formats a full website URL into a clean domain label (e.g. "yourbrand.com").
+ */
+export function formatWebsiteLabel(url: string): string {
+  return url
+    .replace(/^https?:\/\//i, "")
+    .replace(/^www\./i, "")
+    .replace(/\/+$/, "");
+}

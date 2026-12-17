@@ -18,11 +18,12 @@ import {
   RotateCcw,
   Sparkles,
   ExternalLink,
+  Globe,
   X,
   ArrowRight,
   Maximize2,
 } from "lucide-react";
-import { formatNGN, buildWhatsAppUrl } from "@/lib/utils";
+import { formatNGN, buildWhatsAppUrl, buildSafeWebsiteUrl } from "@/lib/utils";
 import { WhatsAppIcon } from "@/components/icons/WhatsAppIcon";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -73,6 +74,7 @@ interface ProductInteractiveViewProps {
       verificationTier?: number;
       brandColor?: string | null;
       whatsapp?: string | null;
+      websiteUrl?: string | null;
       logo?: string | null;
       storeDescription?: string | null;
       campus?: { name: string; city: string; slug: string };
@@ -618,7 +620,28 @@ export function ProductInteractiveView({ product }: ProductInteractiveViewProps)
               </div>
             </div>
 
-            <div className="shrink-0">
+            <div className="flex items-center gap-2 shrink-0">
+              {(() => {
+                const safeWebsiteUrl = buildSafeWebsiteUrl(product.vendor.websiteUrl);
+                if (!safeWebsiteUrl) return null;
+                return (
+                  <a
+                    href={safeWebsiteUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    <Button
+                      variant="outline"
+                      size="sm"
+                      className="text-xs font-semibold rounded-xl whitespace-nowrap shadow-xs hover:bg-emerald-50 hover:text-emerald-700 hover:border-emerald-200 gap-1.5"
+                    >
+                      <Globe className="w-3.5 h-3.5 text-emerald-600" />
+                      <span>Website</span>
+                      <ExternalLink className="w-3 h-3 opacity-60" />
+                    </Button>
+                  </a>
+                );
+              })()}
               <Link href={`/store/${product.vendor.slug}`}>
                 <Button variant="outline" size="sm" className="text-xs font-semibold rounded-xl whitespace-nowrap shadow-xs hover:bg-neutral-100">
                   Storefront

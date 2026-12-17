@@ -12,6 +12,7 @@ import {
   Save,
   Image as ImageIcon,
   ExternalLink,
+  Globe,
   X,
   ArrowLeft,
   HelpCircle,
@@ -40,6 +41,7 @@ export function StoreCustomizerClient({
     initialVendor.storeDescription || ""
   );
   const [whatsapp, setWhatsapp] = React.useState(initialVendor.whatsapp || "");
+  const [websiteUrl, setWebsiteUrl] = React.useState(initialVendor.websiteUrl || "");
   const [brandColor, setBrandColor] = React.useState(
     initialVendor.brandColor || "#059669"
   );
@@ -63,6 +65,7 @@ export function StoreCustomizerClient({
     storeName: initialVendor.storeName || "",
     storeDescription: initialVendor.storeDescription || "",
     whatsapp: initialVendor.whatsapp || "",
+    websiteUrl: initialVendor.websiteUrl || "",
     brandColor: initialVendor.brandColor || "#059669",
     layout: initialVendor.layout || "grid",
     logo: initialVendor.logo || "",
@@ -76,6 +79,7 @@ export function StoreCustomizerClient({
     storeName !== savedState.storeName ||
     storeDescription !== savedState.storeDescription ||
     whatsapp !== savedState.whatsapp ||
+    (websiteUrl || "") !== (savedState.websiteUrl || "") ||
     brandColor.toLowerCase() !== savedState.brandColor.toLowerCase() ||
     layout !== savedState.layout ||
     (logo || "") !== (savedState.logo || "") ||
@@ -137,6 +141,7 @@ export function StoreCustomizerClient({
           storeName,
           storeDescription,
           whatsapp,
+          websiteUrl: websiteUrl.trim() || null,
           brandColor,
           layout,
           logo: logo || undefined,
@@ -152,11 +157,14 @@ export function StoreCustomizerClient({
         throw new Error(data.error || "Failed to update store settings");
       }
 
+      const normalizedSavedWebsite = data?.vendor?.websiteUrl || "";
+      setWebsiteUrl(normalizedSavedWebsite);
       setSavedSuccess(true);
       setSavedState({
         storeName,
         storeDescription,
         whatsapp,
+        websiteUrl: normalizedSavedWebsite,
         brandColor,
         layout,
         logo: logo || "",
@@ -179,6 +187,7 @@ export function StoreCustomizerClient({
     storeName,
     storeDescription,
     whatsapp,
+    websiteUrl: websiteUrl.trim() || null,
     brandColor,
     layout,
     logo,
@@ -460,6 +469,42 @@ export function StoreCustomizerClient({
                   className="text-xs font-bold"
                 />
               </div>
+            </div>
+
+            <div className="space-y-2 pt-2">
+              <div className="flex items-center justify-between gap-2">
+                <label className="text-xs font-bold text-neutral-700 flex items-center gap-1.5">
+                  <Globe className="w-3.5 h-3.5 text-emerald-600" />
+                  <span>Personal Website URL</span>
+                  <span className="text-[10px] font-semibold text-neutral-400">(Optional)</span>
+                </label>
+                {websiteUrl.trim() && (
+                  <a
+                    href={
+                      /^https?:\/\//i.test(websiteUrl.trim())
+                        ? websiteUrl.trim()
+                        : `https://${websiteUrl.trim()}`
+                    }
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-1 text-[11px] font-bold text-emerald-700 hover:underline"
+                  >
+                    <span>Test link</span>
+                    <ExternalLink className="w-3 h-3" />
+                  </a>
+                )}
+              </div>
+              <Input
+                type="url"
+                value={websiteUrl}
+                onChange={(e) => setWebsiteUrl(e.target.value)}
+                placeholder="https://yourbrand.com"
+                maxLength={250}
+                className="text-xs font-medium"
+              />
+              <p className="text-[11px] text-neutral-500">
+                Add your store&apos;s personal website, portfolio, or online catalog. Buyers will see a direct <strong>Visit Website</strong> button on your storefront and product pages.
+              </p>
             </div>
 
             <div className="space-y-2 pt-2">

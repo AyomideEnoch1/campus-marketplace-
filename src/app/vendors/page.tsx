@@ -5,6 +5,8 @@ import {
   Package,
   ShieldCheck,
   ArrowRight,
+  ExternalLink,
+  Globe,
   MessageCircle,
   MessageSquare,
 } from "lucide-react";
@@ -12,7 +14,12 @@ import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { getCachedSiteCms, getCachedVendorsPageData } from "@/lib/db/queries";
 import { clampPage } from "@/lib/db/selects";
-import { buildWhatsAppUrl } from "@/lib/utils";
+import {
+  buildWhatsAppUrl,
+  buildSafeWebsiteUrl,
+  formatWebsiteLabel,
+} from "@/lib/utils";
+import { getVendorWebsiteUrls } from "@/lib/vendor-website";
 import { WhatsAppIcon } from "@/components/icons/WhatsAppIcon";
 
 export const revalidate = 120;
@@ -38,6 +45,8 @@ export default async function VendorsPage({ searchParams }: VendorsPageProps) {
     getCachedVendorsPageData(campus, currentPage, 18),
     getCachedSiteCms(),
   ]);
+
+  const websiteMap = await getVendorWebsiteUrls(vendors.map((v) => v.id));
 
   return (
     <div className="min-h-screen bg-neutral-50/60 pb-20">
@@ -178,8 +187,26 @@ export default async function VendorsPage({ searchParams }: VendorsPageProps) {
                 </div>
               </div>
 
-              {/* View Store Button */}
-              <div className="p-6 pt-0">
+              {/* View Store & Website Buttons */}
+              <div className="p-6 pt-0 space-y-2">
+                {(() => {
+                  const safeWebsiteUrl = buildSafeWebsiteUrl(websiteMap.get(v.id));
+                  if (!safeWebsiteUrl) return null;
+                  return (
+                    <a
+                      href={safeWebsiteUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="flex items-center justify-between gap-2 w-full px-3.5 py-2 rounded-xl bg-neutral-50 border border-neutral-200/80 hover:border-emerald-300 hover:bg-emerald-50/50 text-neutral-700 hover:text-emerald-800 text-[11px] font-bold transition-colors"
+                    >
+                      <span className="inline-flex items-center gap-1.5 min-w-0">
+                        <Globe className="w-3.5 h-3.5 text-emerald-600 shrink-0" />
+                        <span className="truncate">{formatWebsiteLabel(safeWebsiteUrl)}</span>
+                      </span>
+                      <ExternalLink className="w-3 h-3 shrink-0 opacity-70" />
+                    </a>
+                  );
+                })()}
                 <Link href={`/store/${v.slug}`} prefetch={false} className="block">
                   <Button
                     variant="outline"

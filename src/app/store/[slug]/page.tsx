@@ -5,6 +5,7 @@ import { StorefrontRenderer } from "@/components/storefront/StorefrontRenderer";
 import { Button } from "@/components/ui/button";
 import { getVendorBySlug, getStorefrontData } from "@/lib/db/queries";
 import { clampPage } from "@/lib/db/selects";
+import { getVendorWebsiteUrl } from "@/lib/vendor-website";
 
 export const revalidate = 60;
 
@@ -35,8 +36,11 @@ export default async function StorePage({ params, searchParams }: StorePageProps
   if (!vendor) notFound();
 
   const currentPage = clampPage(searchParams?.page);
-  const { products, totalPages, page, completedOrdersCount, recentReviews } =
-    await getStorefrontData(vendor.id, false, currentPage);
+  const [{ products, totalPages, page, completedOrdersCount, recentReviews }, websiteUrl] =
+    await Promise.all([
+      getStorefrontData(vendor.id, false, currentPage),
+      getVendorWebsiteUrl(vendor.id),
+    ]);
 
   const formattedReviews = recentReviews.map((r) => {
     let displayName = "Student Buyer";
@@ -61,6 +65,7 @@ export default async function StorePage({ params, searchParams }: StorePageProps
         vendor={
           {
             ...vendor,
+            websiteUrl,
             completedOrdersCount,
           } as any
         }

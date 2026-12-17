@@ -3,6 +3,7 @@ import { redirect } from "next/navigation";
 import { Wallet, ArrowRight } from "lucide-react";
 import { getSession } from "@/lib/auth";
 import { prisma } from "@/lib/prisma";
+import { getVendorWebsiteUrl } from "@/lib/vendor-website";
 import { Button } from "@/components/ui/button";
 import { StoreCustomizerClient } from "../customize/StoreCustomizerClient";
 import { UpgradeToNonStudentCard } from "@/components/account/UpgradeToNonStudentCard";
@@ -20,6 +21,9 @@ export default async function VendorSettingsPage() {
   });
 
   if (!vendor) redirect("/auth/register?role=vendor");
+
+  const websiteUrl = await getVendorWebsiteUrl(vendor.id);
+  const vendorWithWebsite = { ...vendor, websiteUrl };
 
   return (
     <div className="space-y-6">
@@ -69,7 +73,7 @@ export default async function VendorSettingsPage() {
         }}
       />
 
-      <StoreCustomizerClient initialVendor={vendor} sampleProducts={vendor.products} />
+      <StoreCustomizerClient initialVendor={vendorWithWebsite} sampleProducts={vendor.products} />
     </div>
   );
 }
