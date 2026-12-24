@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useEffect } from "react";
+import { useState, useEffect, useCallback, useRef } from "react";
 import { useSearchParams } from "next/navigation";
 import {
   Search,
@@ -15,6 +15,8 @@ import {
   Users,
   Lock,
   UserPlus,
+  ChevronLeft,
+  ChevronRight,
 } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import { formatDate } from "@/lib/utils";
@@ -38,25 +40,56 @@ interface UserItem {
   };
 }
 
+interface RoleCounts {
+  ALL: number;
+  BUYER: number;
+  VENDOR: number;
+  ADMIN: number;
+  SUPERADMIN: number;
+}
+
 interface AdminUserTableProps {
   initialUsers: UserItem[];
+  initialRoleCounts?: RoleCounts;
+  initialTotal?: number;
+  pageSize?: number;
   currentAdminRole?: string;
   currentAdminId?: string;
 }
 
 export function AdminUserTable({
   initialUsers,
+  initialRoleCounts,
+  initialTotal,
+  pageSize = 50,
   currentAdminRole,
   currentAdminId,
 }: AdminUserTableProps) {
   const [users, setUsers] = useState(initialUsers);
+  const [roleCounts, setRoleCounts] = useState<RoleCounts>(() => {
+    if (initialRoleCounts) return initialRoleCounts;
+    return {
+      ALL: initialUsers.length,
+      BUYER: initialUsers.filter((u) => u.role === "BUYER").length,
+      VENDOR: initialUsers.filter((u) => u.role === "VENDOR").length,
+      ADMIN: initialUsers.filter((u) => u.role === "ADMIN").length,
+      SUPERADMIN: initialUsers.filter((u) => u.role === "SUPERADMIN").length,
+    };
+  });
+  const [page, setPage] = useState(1);
+  const [totalMatching, setTotalMatching] = useState(
+    initialTotal ?? initialRoleCounts?.ALL ?? initialUsers.length
+  );
+  const [fetchingPage, setFetchingPage] = useState(false);
   const [searchTerm, setSearchTerm] = useState("");
+  const [debouncedSearch, setDebouncedSearch] = useState("");
   const [roleFilter, setRoleFilter] = useState("ALL");
   const [loadingId, setLoadingId] = useState<string | null>(null);
   const [deletingId, setDeletingId] = useState<string | null>(null);
   const [feedback, setFeedback] = useState<{ message: string; type: "success" | "error" } | null>(null);
   const [showAddModal, setShowAddModal] = useState(false);
   const searchParams = useSearchParams();
+  const isFirstRender = useRef(true);
 
   useEffect(() => {
     if (searchParams?.get("action") === "add" || searchParams?.get("add") === "true") {
@@ -64,32 +97,69 @@ export function AdminUserTable({
     }
   }, [searchParams]);
 
+  useEffect(() => {
+    const timer = setTimeout(() => {
+      setDebouncedSearch(searchTerm.trim());
+    }, 300);
+    return () => clearTimeout(timer);
+  }, [searchTerm]);
+
+  const fetchUsers = useCallback(
+    async (targetPage: number, q: string, role: string) => {
+      setFetchingPage(true);
+      try {
+        const params = new URLSearchParams({
+          page: String(targetPage),
+          limit: String(pageSize),
+        });
+        if (q) params.set("q", q);
+        if (role && role !== "ALL") params.set("role", role);
+
+        const res = await fetch(`/api/admin/users?${params.toString()}`, {
+          cache: "no-store",
+        });
+        const data = await res.json();
+        if (!res.ok) throw new Error(data.error || "Failed to load users");
+
+        setUsers(data.users || []);
+        if (data.roleCounts) setRoleCounts(data.roleCounts);
+        if (data.pagination) {
+          setTotalMatching(data.pagination.total);
+        }
+      } catch (err: any) {
+        console.error(err);
+        setFeedback({ message: err.message || "Failed to load users", type: "error" });
+      } finally {
+        setFetchingPage(false);
+      }
+    },
+    [pageSize]
+  );
+
+  useEffect(() => {
+    if (isFirstRender.current) {
+      isFirstRender.current = false;
+      return;
+    }
+    fetchUsers(page, debouncedSearch, roleFilter);
+  }, [page, debouncedSearch, roleFilter, fetchUsers]);
+
   const isSuperAdmin = currentAdminRole === "SUPERADMIN";
 
   const handleAdminCreated = (newAdmin: any) => {
-    setUsers((prev) => {
-      const exists = prev.some((u) => u.id === newAdmin.id);
-      if (exists) {
-        return prev.map((u) => (u.id === newAdmin.id ? { ...u, role: newAdmin.role } : u));
-      }
-      return [newAdmin, ...prev];
-    });
     setFeedback({
       message: `${newAdmin.fullName} (${newAdmin.email}) added as ${
         newAdmin.role === "SUPERADMIN" ? "Super Administrator" : "Administrator"
       } successfully.`,
       type: "success",
     });
+    fetchUsers(1, debouncedSearch, roleFilter);
+    setPage(1);
   };
 
-  const filtered = users.filter((u) => {
-    const matchesSearch =
-      u.fullName.toLowerCase().includes(searchTerm.toLowerCase()) ||
-      u.email.toLowerCase().includes(searchTerm.toLowerCase()) ||
-      (u.phone && u.phone.includes(searchTerm));
-    const matchesRole = roleFilter === "ALL" || u.role === roleFilter;
-    return matchesSearch && matchesRole;
-  });
+  const totalPages = Math.max(1, Math.ceil(totalMatching / pageSize));
+  const rangeStart = totalMatching === 0 ? 0 : (page - 1) * pageSize + 1;
+  const rangeEnd = Math.min(page * pageSize, totalMatching);
 
   const handleRoleChange = async (userId: string, newRole: string) => {
     setLoadingId(userId);
@@ -103,10 +173,8 @@ export function AdminUserTable({
       const data = await res.json();
       if (!res.ok) throw new Error(data.error || "Failed to update role");
 
-      setUsers((prev) =>
-        prev.map((u) => (u.id === userId ? { ...u, role: newRole } : u))
-      );
       setFeedback({ message: `Role updated to ${newRole} successfully`, type: "success" });
+      await fetchUsers(page, debouncedSearch, roleFilter);
     } catch (err: any) {
       console.error(err);
       setFeedback({ message: err.message || "Failed to update role", type: "error" });
@@ -146,11 +214,13 @@ export function AdminUserTable({
       const data = await res.json();
       if (!res.ok) throw new Error(data.error || "Failed to delete user");
 
-      setUsers((prev) => prev.filter((u) => u.id !== user.id));
       setFeedback({
         message: data.message || `User ${user.fullName} and all records deleted completely.`,
         type: "success",
       });
+      const nextPage = users.length === 1 && page > 1 ? page - 1 : page;
+      setPage(nextPage);
+      await fetchUsers(nextPage, debouncedSearch, roleFilter);
     } catch (err: any) {
       console.error(err);
       setFeedback({ message: err.message || "Failed to delete user completely", type: "error" });
@@ -194,11 +264,11 @@ export function AdminUserTable({
     }
   };
 
-  const totalUsers = users.length;
-  const buyerCount = users.filter((u) => u.role === "BUYER").length;
-  const vendorCount = users.filter((u) => u.role === "VENDOR").length;
-  const adminCount = users.filter((u) => u.role === "ADMIN").length;
-  const superAdminCount = users.filter((u) => u.role === "SUPERADMIN").length;
+  const totalUsers = roleCounts.ALL;
+  const buyerCount = roleCounts.BUYER;
+  const vendorCount = roleCounts.VENDOR;
+  const adminCount = roleCounts.ADMIN;
+  const superAdminCount = roleCounts.SUPERADMIN;
 
   return (
     <div className="space-y-6">
@@ -327,9 +397,12 @@ export function AdminUserTable({
           <Search className="w-4 h-4 absolute left-3 top-1/2 -translate-y-1/2 text-neutral-500" />
           <input
             type="text"
-            placeholder="Search by name, email, or phone..."
+            placeholder="Search all users by name, email, or phone..."
             value={searchTerm}
-            onChange={(e) => setSearchTerm(e.target.value)}
+            onChange={(e) => {
+              setSearchTerm(e.target.value);
+              setPage(1);
+            }}
             className="w-full pl-9 pr-4 py-2 bg-neutral-900 border border-neutral-800 rounded-xl text-xs text-white placeholder-neutral-500 focus:outline-none focus:border-emerald-500"
           />
         </div>
@@ -344,7 +417,10 @@ export function AdminUserTable({
           ].map(({ label, count }) => (
             <button
               key={label}
-              onClick={() => setRoleFilter(label)}
+              onClick={() => {
+                setRoleFilter(label);
+                setPage(1);
+              }}
               className={`px-3 py-1.5 rounded-lg text-xs font-semibold whitespace-nowrap transition-colors flex items-center gap-1.5 ${
                 roleFilter === label
                   ? "bg-emerald-600 text-white"
@@ -405,14 +481,23 @@ export function AdminUserTable({
               </tr>
             </thead>
             <tbody className="divide-y divide-neutral-800/60">
-              {filtered.length === 0 ? (
+              {fetchingPage ? (
+                <tr>
+                  <td colSpan={6} className="py-12 text-center text-neutral-400">
+                    <span className="inline-flex items-center gap-2">
+                      <Loader2 className="w-4 h-4 animate-spin text-emerald-400" />
+                      Loading users...
+                    </span>
+                  </td>
+                </tr>
+              ) : users.length === 0 ? (
                 <tr>
                   <td colSpan={6} className="py-12 text-center text-neutral-500">
                     No users matching criteria.
                   </td>
                 </tr>
               ) : (
-                filtered.map((u) => {
+                users.map((u) => {
                   const isDeleting = deletingId === u.id;
                   const isChangingRole = loadingId === u.id;
                   const isTargetSuperAdmin = u.role === "SUPERADMIN";
@@ -522,6 +607,45 @@ export function AdminUserTable({
               )}
             </tbody>
           </table>
+        </div>
+
+        {/* Pagination Footer */}
+        <div className="px-4 py-3 border-t border-neutral-800 bg-neutral-950/60 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-neutral-400">
+          <span>
+            Showing{" "}
+            <strong className="text-white tabular-nums">
+              {rangeStart.toLocaleString()}&ndash;{rangeEnd.toLocaleString()}
+            </strong>{" "}
+            of{" "}
+            <strong className="text-white tabular-nums">
+              {totalMatching.toLocaleString()}
+            </strong>{" "}
+            {roleFilter === "ALL" && !debouncedSearch ? "registered users" : "matching users"}
+          </span>
+
+          <div className="flex items-center gap-2">
+            <button
+              type="button"
+              disabled={page <= 1 || fetchingPage}
+              onClick={() => setPage((p) => Math.max(1, p - 1))}
+              className="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg bg-neutral-900 border border-neutral-800 hover:border-neutral-700 text-neutral-200 font-semibold disabled:opacity-40 disabled:cursor-not-allowed transition-colors cursor-pointer"
+            >
+              <ChevronLeft className="w-3.5 h-3.5" />
+              <span>Previous</span>
+            </button>
+            <span className="px-2.5 py-1 rounded-lg bg-neutral-900 border border-neutral-800 text-neutral-300 font-mono text-[11px] tabular-nums">
+              Page {page} / {totalPages}
+            </span>
+            <button
+              type="button"
+              disabled={page >= totalPages || fetchingPage}
+              onClick={() => setPage((p) => Math.min(totalPages, p + 1))}
+              className="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg bg-neutral-900 border border-neutral-800 hover:border-neutral-700 text-neutral-200 font-semibold disabled:opacity-40 disabled:cursor-not-allowed transition-colors cursor-pointer"
+            >
+              <span>Next</span>
+              <ChevronRight className="w-3.5 h-3.5" />
+            </button>
+          </div>
         </div>
       </div>
 

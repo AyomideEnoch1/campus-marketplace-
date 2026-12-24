@@ -6,32 +6,54 @@ export const dynamic = "force-dynamic";
 
 export default async function AdminUsersPage() {
   const session = await getSession();
+  const pageSize = 50;
 
-  const users = await prisma.user.findMany({
-    orderBy: { createdAt: "desc" },
-    take: 50,
-    select: {
-      id: true,
-      fullName: true,
-      email: true,
-      phone: true,
-      role: true,
-      createdAt: true,
-      vendorProfile: {
-        select: {
-          storeName: true,
-          status: true,
-          campus: { select: { name: true } },
+  const [users, roleGroups] = await Promise.all([
+    prisma.user.findMany({
+      orderBy: { createdAt: "desc" },
+      take: pageSize,
+      select: {
+        id: true,
+        fullName: true,
+        email: true,
+        phone: true,
+        role: true,
+        createdAt: true,
+        vendorProfile: {
+          select: {
+            storeName: true,
+            status: true,
+            campus: { select: { name: true } },
+          },
+        },
+        _count: {
+          select: {
+            orders: true,
+            productReviews: true,
+          },
         },
       },
-      _count: {
-        select: {
-          orders: true,
-          productReviews: true,
-        },
-      },
-    },
-  });
+    }),
+    prisma.user.groupBy({
+      by: ["role"],
+      _count: { id: true },
+    }),
+  ]);
+
+  const roleCounts = {
+    ALL: 0,
+    BUYER: 0,
+    VENDOR: 0,
+    ADMIN: 0,
+    SUPERADMIN: 0,
+  };
+  for (const g of roleGroups) {
+    const count = g._count.id;
+    roleCounts.ALL += count;
+    if (g.role in roleCounts) {
+      roleCounts[g.role as keyof typeof roleCounts] = count;
+    }
+  }
 
   return (
     <div className="space-y-6">
@@ -46,6 +68,9 @@ export default async function AdminUsersPage() {
 
       <AdminUserTable
         initialUsers={users as any}
+        initialRoleCounts={roleCounts}
+        initialTotal={roleCounts.ALL}
+        pageSize={pageSize}
         currentAdminRole={session?.role}
         currentAdminId={session?.id}
       />

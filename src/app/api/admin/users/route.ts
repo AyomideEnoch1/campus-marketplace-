@@ -23,9 +23,11 @@ export async function GET(request: Request) {
     await requireAdmin();
 
     const { searchParams } = new URL(request.url);
-    const q = (searchParams.get("q") || "").trim().toLowerCase();
+    const q = (searchParams.get("q") || "").trim();
     const role = (searchParams.get("role") || "").trim().toUpperCase();
-    const limit = Math.min(parseInt(searchParams.get("limit") || "50", 10), 100);
+    const page = Math.max(1, parseInt(searchParams.get("page") || "1", 10) || 1);
+    const limit = Math.min(Math.max(1, parseInt(searchParams.get("limit") || "50", 10) || 50), 100);
+    const skip = (page - 1) * limit;
 
     const where: any = {};
 
@@ -41,36 +43,69 @@ export async function GET(request: Request) {
       where.role = role;
     }
 
-    const users = await prisma.user.findMany({
-      where,
-      take: limit,
-      orderBy: { createdAt: "desc" },
-      select: {
-        id: true,
-        fullName: true,
-        email: true,
-        phone: true,
-        role: true,
-        avatarUrl: true,
-        emailVerified: true,
-        createdAt: true,
-        vendorProfile: {
-          select: {
-            storeName: true,
-            status: true,
-            campus: { select: { name: true } },
+    const [users, total, roleGroups] = await Promise.all([
+      prisma.user.findMany({
+        where,
+        skip,
+        take: limit,
+        orderBy: { createdAt: "desc" },
+        select: {
+          id: true,
+          fullName: true,
+          email: true,
+          phone: true,
+          role: true,
+          avatarUrl: true,
+          emailVerified: true,
+          createdAt: true,
+          vendorProfile: {
+            select: {
+              storeName: true,
+              status: true,
+              campus: { select: { name: true } },
+            },
+          },
+          _count: {
+            select: {
+              orders: true,
+              productReviews: true,
+            },
           },
         },
-        _count: {
-          select: {
-            orders: true,
-            productReviews: true,
-          },
-        },
+      }),
+      prisma.user.count({ where }),
+      prisma.user.groupBy({
+        by: ["role"],
+        _count: { id: true },
+      }),
+    ]);
+
+    const roleCounts = {
+      ALL: 0,
+      BUYER: 0,
+      VENDOR: 0,
+      ADMIN: 0,
+      SUPERADMIN: 0,
+    };
+    for (const g of roleGroups) {
+      const count = g._count.id;
+      roleCounts.ALL += count;
+      if (g.role in roleCounts) {
+        roleCounts[g.role as keyof typeof roleCounts] = count;
+      }
+    }
+
+    return NextResponse.json({
+      success: true,
+      users,
+      roleCounts,
+      pagination: {
+        page,
+        limit,
+        total,
+        totalPages: Math.max(1, Math.ceil(total / limit)),
       },
     });
-
-    return NextResponse.json({ success: true, users });
   } catch (error: any) {
     return NextResponse.json(
       { error: error.message || "Failed to fetch users" },
