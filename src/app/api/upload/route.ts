@@ -1,7 +1,7 @@
 import { NextResponse } from "next/server";
 import { getSession } from "@/lib/auth";
 import { prisma } from "@/lib/prisma";
-import { uploadToSupabase } from "@/lib/supabase";
+import { uploadMediaFile } from "@/lib/storage";
 import { checkRateLimit, getClientIp } from "@/lib/rate-limit";
 import { writeFile, mkdir } from "fs/promises";
 import path from "path";
@@ -115,20 +115,24 @@ export async function POST(request: Request) {
 
       const uniqueName = `${safeFolder}-${Date.now()}-${crypto.randomBytes(6).toString("hex")}${ext}`;
 
-      // A. Try Cloud Upload via Supabase Storage
+      // A. Try Cloud Upload (Cloudflare R2 -> Supabase Storage fallback)
       try {
-        const { url: supabaseUrl, error: sbErr } = await uploadToSupabase(
-          "marketplace",
-          `${safeFolder}/${uniqueName}`,
+        const uploaded = await uploadMediaFile({
+          key: `${safeFolder}/${uniqueName}`,
           buffer,
-          mimeType
-        );
+          contentType: mimeType,
+        });
 
-        if (supabaseUrl && !sbErr) {
-          return NextResponse.json({ url: supabaseUrl, urls: [supabaseUrl], success: true });
+        if (uploaded.url) {
+          return NextResponse.json({
+            url: uploaded.url,
+            urls: [uploaded.url],
+            provider: uploaded.provider,
+            success: true,
+          });
         }
       } catch (cloudErr) {
-        console.warn("Supabase Storage upload warning, falling back to local:", cloudErr);
+        console.warn("Cloud storage upload warning, falling back to local:", cloudErr);
       }
 
       // B. Local filesystem fallback (for offline dev)
@@ -210,20 +214,19 @@ export async function POST(request: Request) {
 
         let uploadedUrl: string | null = null;
 
-        // A. Try Supabase Storage upload
+        // A. Try Cloud Upload (Cloudflare R2 -> Supabase Storage fallback)
         try {
-          const { url: supabaseUrl, error: sbErr } = await uploadToSupabase(
-            "marketplace",
-            `${safeFolder}/${uniqueName}`,
+          const uploaded = await uploadMediaFile({
+            key: `${safeFolder}/${uniqueName}`,
             buffer,
-            mimeType
-          );
+            contentType: mimeType,
+          });
 
-          if (supabaseUrl && !sbErr) {
-            uploadedUrl = supabaseUrl;
+          if (uploaded.url) {
+            uploadedUrl = uploaded.url;
           }
         } catch (cloudErr) {
-          console.warn("Supabase Storage upload warning, falling back to local:", cloudErr);
+          console.warn("Cloud storage upload warning, falling back to local:", cloudErr);
         }
 
         // B. Fallback to local disk

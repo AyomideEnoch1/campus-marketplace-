@@ -1,0 +1,38 @@
+{
+  "$schema": "./node_modules/wrangler/config-schema.json",
+  "name": "oja-campus-marketplace",
+  "main": ".open-next/worker.js",
+  "compatibility_date": "2026-12-26",
+  "compatibility_flags": [
+    "nodejs_compat",
+    "global_fetch_strictly_public"
+  ],
+  "assets": {
+    "directory": ".open-next/assets",
+    "binding": "ASSETS"
+  },
+  "observability": {
+    "enabled": true,
+    "traces": {
+      "enabled": true
+    }
+  },
+  "vars": {
+    "CLOUDFLARE_WORKERS": "true",
+    "NEXT_PUBLIC_APP_URL": "https://www.ojacampusmarketsquare.com"
+  }
+  // Uncomment after creating the Hyperdrive config in Cloudflare:
+  // "hyperdrive": [
+  //   {
+  //     "binding": "HYPERDRIVE",
+  //     "id": "<YOUR_HYPERDRIVE_CONFIG_ID>"
+  //   }
+  // ],
+  // Uncomment after enabling R2 in Cloudflare Dashboard and creating bucket "oja-marketplace-media":
+  // "r2_buckets": [
+  //   {
+  //     "binding": "MEDIA_BUCKET",
+  //     "bucket_name": "oja-marketplace-media"
+  //   }
+  // ]
+}

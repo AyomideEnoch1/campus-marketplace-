@@ -1,6 +1,9 @@
 import fs from "fs";
 import path from "path";
 import { PrismaClient } from "@prisma/client";
+import { PrismaPg } from "@prisma/adapter-pg";
+import { Pool } from "pg";
+import { getCloudflareEnv } from "@/lib/cloudflare-env";
 
 function getDatabaseUrl(): string {
   // Isolate Vercel Preview/Staging deployments from production Supabase if configured.
@@ -122,7 +125,39 @@ const globalForPrisma = globalThis as unknown as {
   prisma: PrismaClient | undefined;
 };
 
-export const prisma: PrismaClient =
-  globalForPrisma.prisma ?? createBasePrismaClient();
+const hyperdriveClients = new WeakMap<object, PrismaClient>();
 
-if (process.env.NODE_ENV !== "production") globalForPrisma.prisma = prisma;
+function getActivePrismaClient(): PrismaClient {
+  const cfEnv = getCloudflareEnv();
+  const hyperdriveUrl = cfEnv?.HYPERDRIVE?.connectionString;
+
+  if (cfEnv && hyperdriveUrl) {
+    let client = hyperdriveClients.get(cfEnv);
+    if (!client) {
+      const pool = new Pool({
+        connectionString: hyperdriveUrl,
+        max: 2,
+      });
+      const adapter = new PrismaPg(pool);
+      client = new PrismaClient({
+        adapter,
+        log: process.env.NODE_ENV === "development" ? ["warn", "error"] : ["error"],
+      });
+      hyperdriveClients.set(cfEnv, client);
+    }
+    return client;
+  }
+
+  if (!globalForPrisma.prisma) {
+    globalForPrisma.prisma = createBasePrismaClient();
+  }
+  return globalForPrisma.prisma;
+}
+
+export const prisma: PrismaClient = new Proxy({} as PrismaClient, {
+  get(_target, prop, receiver) {
+    const client = getActivePrismaClient();
+    const value = Reflect.get(client, prop, receiver);
+    return typeof value === "function" ? value.bind(client) : value;
+  },
+});
