@@ -20,14 +20,13 @@
   "vars": {
     "CLOUDFLARE_WORKERS": "true",
     "NEXT_PUBLIC_APP_URL": "https://www.ojacampusmarketsquare.com"
-  }
-  // Uncomment after creating the Hyperdrive config in Cloudflare:
-  // "hyperdrive": [
-  //   {
-  //     "binding": "HYPERDRIVE",
-  //     "id": "<YOUR_HYPERDRIVE_CONFIG_ID>"
-  //   }
-  // ],
+  },
+  "hyperdrive": [
+    {
+      "binding": "HYPERDRIVE",
+      "id": "872f47cb4aee44e8b4f264ce4de60195"
+    }
+  ]
   // Uncomment after enabling R2 in Cloudflare Dashboard and creating bucket "oja-marketplace-media":
   // "r2_buckets": [
   //   {
