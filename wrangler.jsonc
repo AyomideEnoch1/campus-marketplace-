@@ -19,7 +19,8 @@
   },
   "vars": {
     "CLOUDFLARE_WORKERS": "true",
-    "NEXT_PUBLIC_APP_URL": "https://www.ojacampusmarketsquare.com"
+    "NEXT_PUBLIC_APP_URL": "https://www.ojacampusmarketsquare.com",
+    "R2_PUBLIC_URL": "https://media.ojacampusmarketsquare.com"
   },
   "d1_databases": [
     {
@@ -28,17 +29,10 @@
       "database_id": "9b4e1bd4-dc61-461f-bc62-c23d1eeb1ee9"
     }
   ],
-  "hyperdrive": [
+  "r2_buckets": [
     {
-      "binding": "HYPERDRIVE",
-      "id": "872f47cb4aee44e8b4f264ce4de60195"
+      "binding": "MEDIA_BUCKET",
+      "bucket_name": "oja-marketplace-media"
     }
   ]
-  // Uncomment after enabling R2 in Cloudflare Dashboard and creating bucket "oja-marketplace-media":
-  // "r2_buckets": [
-  //   {
-  //     "binding": "MEDIA_BUCKET",
-  //     "bucket_name": "oja-marketplace-media"
-  //   }
-  // ]
 }
