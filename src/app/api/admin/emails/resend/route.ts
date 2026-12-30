@@ -27,7 +27,7 @@ export async function POST(req: NextRequest) {
       // If resending a verification email from logs, generate a fresh OTP & link with the user's real details
       if (log.templateId === "buyer_email_verification") {
         const targetUser = await prisma.user.findFirst({
-          where: { email: { equals: log.recipient.toLowerCase().trim(), mode: "insensitive" } },
+          where: { email: { equals: log.recipient.toLowerCase().trim() } },
           select: { id: true, email: true, fullName: true },
         });
 

@@ -1,6 +1,11 @@
 import fs from "fs";
 import path from "path";
 import { PrismaClient } from "@prisma/client";
+import { PrismaClient as PrismaWasmClient } from "@prisma/client/wasm";
+import { PrismaD1 } from "@prisma/adapter-d1";
+import { PrismaPg } from "@prisma/adapter-pg";
+import { Pool } from "pg";
+import { getCloudflareRequestContext } from "@/lib/cloudflare-env";
 
 function getDatabaseUrl(): string {
   // Isolate Vercel Preview/Staging deployments from production Supabase if configured.
@@ -122,7 +127,57 @@ const globalForPrisma = globalThis as unknown as {
   prisma: PrismaClient | undefined;
 };
 
-export const prisma: PrismaClient =
-  globalForPrisma.prisma ?? createBasePrismaClient();
+const hyperdriveClients = new WeakMap<object, PrismaClient>();
 
-if (process.env.NODE_ENV !== "production") globalForPrisma.prisma = prisma;
+function getActivePrismaClient(): PrismaClient {
+  const cf = getCloudflareRequestContext();
+  const d1Binding = cf?.env?.DB;
+
+  if (cf && d1Binding) {
+    let client = hyperdriveClients.get(cf.ctx);
+    if (!client) {
+      const adapter = new PrismaD1(d1Binding as any);
+      client = new PrismaWasmClient({
+        adapter,
+        log: process.env.NODE_ENV === "development" ? ["warn", "error"] : ["error"],
+      }) as unknown as PrismaClient;
+      hyperdriveClients.set(cf.ctx, client);
+    }
+    return client;
+  }
+
+  const hyperdriveUrl = cf?.env?.HYPERDRIVE?.connectionString;
+
+  if (cf && hyperdriveUrl) {
+    // Key by per-request ExecutionContext (`cf.ctx`), NEVER by `cf.env`,
+    // because `cf.env` is shared across requests and reusing pg sockets across
+    // Cloudflare Worker requests causes workerd to hang (Error 1101).
+    let client = hyperdriveClients.get(cf.ctx);
+    if (!client) {
+      const pool = new Pool({
+        connectionString: hyperdriveUrl,
+        max: 5,
+      });
+      const adapter = new PrismaPg(pool);
+      client = new PrismaWasmClient({
+        adapter,
+        log: process.env.NODE_ENV === "development" ? ["warn", "error"] : ["error"],
+      }) as unknown as PrismaClient;
+      hyperdriveClients.set(cf.ctx, client);
+    }
+    return client;
+  }
+
+  if (!globalForPrisma.prisma) {
+    globalForPrisma.prisma = createBasePrismaClient();
+  }
+  return globalForPrisma.prisma;
+}
+
+export const prisma: PrismaClient = new Proxy({} as PrismaClient, {
+  get(_target, prop, receiver) {
+    const client = getActivePrismaClient();
+    const value = Reflect.get(client, prop, receiver);
+    return typeof value === "function" ? value.bind(client) : value;
+  },
+});

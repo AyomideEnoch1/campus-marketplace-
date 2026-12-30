@@ -96,7 +96,7 @@ export async function POST(req: NextRequest) {
     // Verify code uniqueness case-insensitively
     const existing = await prisma.coupon.findFirst({
       where: {
-        code: { equals: normalizedCode, mode: "insensitive" },
+        code: { equals: normalizedCode },
       },
     });
 

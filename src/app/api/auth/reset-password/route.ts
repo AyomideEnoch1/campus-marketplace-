@@ -59,7 +59,7 @@ export async function POST(request: Request) {
       // Sync new password across all non-admin roles (e.g. BUYER & VENDOR) sharing this email
       await prisma.user.updateMany({
         where: {
-          email: { equals: user.email, mode: "insensitive" },
+          email: { equals: user.email },
           role: { notIn: ["ADMIN", "SUPERADMIN"] },
         },
         data: { passwordHash: newPasswordHash },

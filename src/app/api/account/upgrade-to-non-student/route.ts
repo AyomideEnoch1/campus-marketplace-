@@ -226,7 +226,7 @@ export async function POST(request: Request) {
     // =========================================================================
     const existingVendorAccount = await prisma.user.findFirst({
       where: {
-        email: { equals: user.email, mode: "insensitive" },
+        email: { equals: user.email },
         role: "VENDOR",
         id: { not: user.id },
       },

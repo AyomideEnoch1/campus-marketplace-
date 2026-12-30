@@ -21,6 +21,10 @@ let ensurePromise: Promise<void> | null = null;
  * so production works immediately without a manual migration step.
  */
 export async function ensureAdCampaignTable(): Promise<void> {
+  if (process.env.CLOUDFLARE_WORKERS === "true") {
+    adTableReady = true;
+    return;
+  }
   if (adTableReady) return;
   if (ensurePromise) return ensurePromise;
 
@@ -182,24 +186,27 @@ export async function listAdCampaigns(filter?: {
   vendorId?: string;
 }): Promise<AdCampaignRecord[]> {
   await ensureAdCampaignTable();
+  const nowIso = new Date().toISOString();
 
   // Auto-expire any FLAT_RATE or time-bounded campaigns whose endsAt has passed
   await prisma
     .$executeRawUnsafe(
-      `UPDATE "AdCampaign" SET "status" = 'EXPIRED', "updatedAt" = NOW() WHERE "status" = 'ACTIVE' AND "endsAt" IS NOT NULL AND "endsAt" < NOW();`
+      `UPDATE "AdCampaign" SET "status" = 'EXPIRED', "updatedAt" = ? WHERE "status" = 'ACTIVE' AND "endsAt" IS NOT NULL AND "endsAt" < ?`,
+      nowIso,
+      nowIso
     )
     .catch(() => null);
 
   if (filter?.vendorId) {
     const rows = await prisma.$queryRawUnsafe<any[]>(
-      `SELECT * FROM "AdCampaign" WHERE "vendorId" = $1 ORDER BY "createdAt" DESC LIMIT 100;`,
+      `SELECT * FROM "AdCampaign" WHERE "vendorId" = ? ORDER BY "createdAt" DESC LIMIT 100`,
       filter.vendorId
     );
     return rows.map(mapRow);
   }
 
   const rows = await prisma.$queryRawUnsafe<any[]>(
-    `SELECT * FROM "AdCampaign" ORDER BY "createdAt" DESC LIMIT 200;`
+    `SELECT * FROM "AdCampaign" ORDER BY "createdAt" DESC LIMIT 200`
   );
   return rows.map(mapRow);
 }
@@ -238,6 +245,9 @@ export async function createAdCampaign(input: {
       ? input.budget
       : 0;
 
+  const nowIso = now.toISOString();
+  const endsAtIso = endsAt ? endsAt.toISOString() : null;
+
   await prisma.$executeRawUnsafe(
     `INSERT INTO "AdCampaign" (
       "id", "title", "subtitle", "imageUrl", "targetUrl", "placement", "pricingModel",
@@ -245,11 +255,11 @@ export async function createAdCampaign(input: {
       "budget", "spent", "unitRate", "durationDays", "impressions", "clicks",
       "startsAt", "endsAt", "createdByEmail", "createdAt", "updatedAt"
     ) VALUES (
-      $1, $2, $3, $4, $5, $6, $7,
-      $8, $9, $10, $11, $12, $13,
-      $14, $15, $16, $17, 0, 0,
-      $18, $19, $20, NOW(), NOW()
-    );`,
+      ?, ?, ?, ?, ?, ?, ?,
+      ?, ?, ?, ?, ?, ?,
+      ?, ?, ?, ?, 0, 0,
+      ?, ?, ?, ?, ?
+    )`,
     id,
     input.title.trim(),
     input.subtitle?.trim() || null,
@@ -267,13 +277,15 @@ export async function createAdCampaign(input: {
     initialSpent,
     Number(input.unitRate) || 0,
     durationDays,
-    now,
-    endsAt,
-    input.createdByEmail || null
+    nowIso,
+    endsAtIso,
+    input.createdByEmail || null,
+    nowIso,
+    nowIso
   );
 
   const rows = await prisma.$queryRawUnsafe<any[]>(
-    `SELECT * FROM "AdCampaign" WHERE "id" = $1 LIMIT 1;`,
+    `SELECT * FROM "AdCampaign" WHERE "id" = ? LIMIT 1`,
     id
   );
   return mapRow(rows[0]);
@@ -288,17 +300,18 @@ export async function updateAdCampaignStatus(
 
   const existingRows = vendorIdScope
     ? await prisma.$queryRawUnsafe<any[]>(
-        `SELECT * FROM "AdCampaign" WHERE "id" = $1 AND "vendorId" = $2 LIMIT 1;`,
+        `SELECT * FROM "AdCampaign" WHERE "id" = ? AND "vendorId" = ? LIMIT 1`,
         id,
         vendorIdScope
       )
     : await prisma.$queryRawUnsafe<any[]>(
-        `SELECT * FROM "AdCampaign" WHERE "id" = $1 LIMIT 1;`,
+        `SELECT * FROM "AdCampaign" WHERE "id" = ? LIMIT 1`,
         id
       );
 
   if (!existingRows.length) return null;
   const existing = mapRow(existingRows[0]);
+  const nowIso = new Date().toISOString();
 
   // If approving a FLAT_RATE campaign for the first time, recognize its fixed fee and reset start/end window
   if (
@@ -307,26 +320,28 @@ export async function updateAdCampaignStatus(
     existing.status === "PENDING_APPROVAL"
   ) {
     const now = new Date();
-    const endsAt = new Date(
+    const endsAtIso = new Date(
       now.getTime() + existing.durationDays * 24 * 60 * 60 * 1000
-    );
+    ).toISOString();
     await prisma.$executeRawUnsafe(
-      `UPDATE "AdCampaign" SET "status" = $1, "spent" = "budget", "startsAt" = $2, "endsAt" = $3, "updatedAt" = NOW() WHERE "id" = $4;`,
+      `UPDATE "AdCampaign" SET "status" = ?, "spent" = "budget", "startsAt" = ?, "endsAt" = ?, "updatedAt" = ? WHERE "id" = ?`,
       status,
-      now,
-      endsAt,
+      nowIso,
+      endsAtIso,
+      nowIso,
       id
     );
   } else {
     await prisma.$executeRawUnsafe(
-      `UPDATE "AdCampaign" SET "status" = $1, "updatedAt" = NOW() WHERE "id" = $2;`,
+      `UPDATE "AdCampaign" SET "status" = ?, "updatedAt" = ? WHERE "id" = ?`,
       status,
+      nowIso,
       id
     );
   }
 
   const updatedRows = await prisma.$queryRawUnsafe<any[]>(
-    `SELECT * FROM "AdCampaign" WHERE "id" = $1 LIMIT 1;`,
+    `SELECT * FROM "AdCampaign" WHERE "id" = ? LIMIT 1`,
     id
   );
   return updatedRows.length ? mapRow(updatedRows[0]) : null;
@@ -335,7 +350,7 @@ export async function updateAdCampaignStatus(
 export async function deleteAdCampaign(id: string): Promise<boolean> {
   await ensureAdCampaignTable();
   const count = await prisma.$executeRawUnsafe(
-    `DELETE FROM "AdCampaign" WHERE "id" = $1;`,
+    `DELETE FROM "AdCampaign" WHERE "id" = ?`,
     id
   );
   return Number(count) > 0;
@@ -355,29 +370,32 @@ export async function getActiveAdsForPlacement(params: {
   await ensureAdCampaignTable();
   const limit = Math.max(1, Math.min(12, params.limit || 4));
   const campus = (params.campusSlug || "all").trim().toLowerCase();
+  const nowIso = new Date().toISOString();
 
   const rows = params.placement
     ? await prisma.$queryRawUnsafe<any[]>(
         `SELECT * FROM "AdCampaign"
          WHERE "status" = 'ACTIVE'
-           AND "placement" = $1
-           AND ("endsAt" IS NULL OR "endsAt" > NOW())
+           AND "placement" = ?
+           AND ("endsAt" IS NULL OR "endsAt" > ?)
            AND ("pricingModel" = 'FLAT_RATE' OR "spent" < "budget")
-           AND ("campusSlug" = 'all' OR "campusSlug" = $2)
+           AND ("campusSlug" = 'all' OR "campusSlug" = ?)
          ORDER BY "unitRate" DESC, "createdAt" DESC
-         LIMIT $3;`,
+         LIMIT ?`,
         params.placement,
+        nowIso,
         campus,
         limit
       )
     : await prisma.$queryRawUnsafe<any[]>(
         `SELECT * FROM "AdCampaign"
          WHERE "status" = 'ACTIVE'
-           AND ("endsAt" IS NULL OR "endsAt" > NOW())
+           AND ("endsAt" IS NULL OR "endsAt" > ?)
            AND ("pricingModel" = 'FLAT_RATE' OR "spent" < "budget")
-           AND ("campusSlug" = 'all' OR "campusSlug" = $1)
+           AND ("campusSlug" = 'all' OR "campusSlug" = ?)
          ORDER BY "unitRate" DESC, "createdAt" DESC
-         LIMIT $2;`,
+         LIMIT ?`,
+        nowIso,
         campus,
         limit
       );
@@ -395,15 +413,17 @@ export async function recordAdEvent(
   await ensureAdCampaignTable();
 
   const rows = await prisma.$queryRawUnsafe<any[]>(
-    `SELECT * FROM "AdCampaign" WHERE "id" = $1 AND "status" = 'ACTIVE' LIMIT 1;`,
+    `SELECT * FROM "AdCampaign" WHERE "id" = ? AND "status" = 'ACTIVE' LIMIT 1`,
     campaignId
   );
   if (!rows.length) return { recorded: false };
 
   const ad = mapRow(rows[0]);
+  const nowIso = new Date().toISOString();
   if (ad.endsAt && new Date(ad.endsAt).getTime() < Date.now()) {
     await prisma.$executeRawUnsafe(
-      `UPDATE "AdCampaign" SET "status" = 'EXPIRED', "updatedAt" = NOW() WHERE "id" = $1;`,
+      `UPDATE "AdCampaign" SET "status" = 'EXPIRED', "updatedAt" = ? WHERE "id" = ?`,
+      nowIso,
       campaignId
     );
     return { recorded: false };
@@ -421,29 +441,34 @@ export async function recordAdEvent(
     ad.pricingModel !== "FLAT_RATE" &&
     ad.budget > 0 &&
     nextSpent >= ad.budget;
+  const nextStatus = shouldExhaust ? "EXHAUSTED" : ad.status;
+  const clampedSpent =
+    ad.budget > 0 ? Math.min(ad.budget, nextSpent) : nextSpent;
 
   if (eventType === "IMPRESSION") {
     await prisma.$executeRawUnsafe(
       `UPDATE "AdCampaign"
        SET "impressions" = "impressions" + 1,
-           "spent" = LEAST("budget", "spent" + $1),
-           "status" = CASE WHEN $2 THEN 'EXHAUSTED' ELSE "status" END,
-           "updatedAt" = NOW()
-       WHERE "id" = $3 AND "status" = 'ACTIVE';`,
-      costDelta,
-      shouldExhaust,
+           "spent" = ?,
+           "status" = ?,
+           "updatedAt" = ?
+       WHERE "id" = ? AND "status" = 'ACTIVE'`,
+      clampedSpent,
+      nextStatus,
+      nowIso,
       campaignId
     );
   } else {
     await prisma.$executeRawUnsafe(
       `UPDATE "AdCampaign"
        SET "clicks" = "clicks" + 1,
-           "spent" = LEAST("budget", "spent" + $1),
-           "status" = CASE WHEN $2 THEN 'EXHAUSTED' ELSE "status" END,
-           "updatedAt" = NOW()
-       WHERE "id" = $3 AND "status" = 'ACTIVE';`,
-      costDelta,
-      shouldExhaust,
+           "spent" = ?,
+           "status" = ?,
+           "updatedAt" = ?
+       WHERE "id" = ? AND "status" = 'ACTIVE'`,
+      clampedSpent,
+      nextStatus,
+      nowIso,
       campaignId
     );
   }

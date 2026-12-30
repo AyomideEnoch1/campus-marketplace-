@@ -17,9 +17,9 @@ export async function GET(req: NextRequest) {
     const where: any = {};
     if (search) {
       where.OR = [
-        { recipient: { contains: search, mode: "insensitive" } },
-        { subject: { contains: search, mode: "insensitive" } },
-        { templateId: { contains: search, mode: "insensitive" } },
+        { recipient: { contains: search } },
+        { subject: { contains: search } },
+        { templateId: { contains: search } },
       ];
     }
     if (status && status !== "ALL") {

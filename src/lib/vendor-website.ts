@@ -7,6 +7,8 @@ let ensureColumnPromise: Promise<void> | null = null;
  * without requiring a manual `prisma db push` during Vercel builds.
  */
 export async function ensureVendorWebsiteColumn(): Promise<void> {
+  // In Cloudflare D1, `websiteUrl` is part of the schema DDL (`prisma/schema.d1.prisma`).
+  if (process.env.CLOUDFLARE_WORKERS === "true") return;
   if (!ensureColumnPromise) {
     ensureColumnPromise = prisma
       .$executeRawUnsafe(
@@ -98,13 +100,13 @@ export async function getVendorWebsiteUrls(
 
   try {
     await ensureVendorWebsiteColumn();
-    const rows = await prisma.$queryRaw<
+    const placeholders = vendorIds.map(() => "?").join(", ");
+    const rows = await prisma.$queryRawUnsafe<
       Array<{ id: string; websiteUrl: string | null }>
-    >`
-      SELECT "id", "websiteUrl"
-      FROM "VendorProfile"
-      WHERE "id" = ANY(${vendorIds})
-    `;
+    >(
+      `SELECT "id", "websiteUrl" FROM "VendorProfile" WHERE "id" IN (${placeholders})`,
+      ...vendorIds
+    );
     for (const row of rows) {
       map.set(row.id, row.websiteUrl || null);
     }
@@ -119,9 +121,10 @@ export async function setVendorWebsiteUrl(
   websiteUrl: string | null
 ): Promise<void> {
   await ensureVendorWebsiteColumn();
+  const nowIso = new Date().toISOString();
   await prisma.$executeRaw`
     UPDATE "VendorProfile"
-    SET "websiteUrl" = ${websiteUrl}, "updatedAt" = NOW()
+    SET "websiteUrl" = ${websiteUrl}, "updatedAt" = ${nowIso}
     WHERE "id" = ${vendorId}
   `;
 }

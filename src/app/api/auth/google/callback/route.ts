@@ -106,7 +106,6 @@ export async function GET(request: Request) {
       where: {
         email: {
           equals: normalizedEmail,
-          mode: "insensitive",
         },
       },
       include: {

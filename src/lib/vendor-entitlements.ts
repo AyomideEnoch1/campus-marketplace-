@@ -1,5 +1,18 @@
 import { prisma } from "@/lib/prisma";
-import { VendorAccessState, VendorStatus } from "@prisma/client";
+
+export type VendorAccessState =
+  | "UNPAID"
+  | "ACTIVE_PAID"
+  | "ACTIVE_COUPON"
+  | "EXPIRED"
+  | "RELEASED"
+  | (string & {});
+export type VendorStatus =
+  | "PENDING"
+  | "APPROVED"
+  | "REJECTED"
+  | "SUSPENDED"
+  | (string & {});
 
 export const DEFAULT_VENDOR_MAX_LISTINGS = 50;
 export const STANDARD_COMMISSION_PERCENT = 2.0;
