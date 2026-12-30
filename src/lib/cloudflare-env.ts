@@ -35,3 +35,24 @@ export function getCloudflareEnv(): CloudflareWorkerBindings | null {
     return null;
   }
 }
+
+/**
+ * Returns both `env` and the per-request `ctx` (ExecutionContext) when running
+ * inside Cloudflare Workers. Keying request-scoped I/O (like Hyperdrive pools)
+ * by `ctx` ensures connections are NEVER shared across different HTTP requests.
+ */
+export function getCloudflareRequestContext(): {
+  env: CloudflareWorkerBindings;
+  ctx: object;
+} | null {
+  try {
+    const cf = getCloudflareContext();
+    if (!cf?.env || !cf?.ctx) return null;
+    return {
+      env: cf.env as CloudflareWorkerBindings,
+      ctx: cf.ctx as object,
+    };
+  } catch {
+    return null;
+  }
+}

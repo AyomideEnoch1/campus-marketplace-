@@ -4,7 +4,7 @@ import { PrismaClient } from "@prisma/client";
 import { PrismaClient as PrismaWasmClient } from "@prisma/client/wasm";
 import { PrismaPg } from "@prisma/adapter-pg";
 import { Pool } from "pg";
-import { getCloudflareEnv } from "@/lib/cloudflare-env";
+import { getCloudflareRequestContext } from "@/lib/cloudflare-env";
 
 function getDatabaseUrl(): string {
   // Isolate Vercel Preview/Staging deployments from production Supabase if configured.
@@ -129,22 +129,25 @@ const globalForPrisma = globalThis as unknown as {
 const hyperdriveClients = new WeakMap<object, PrismaClient>();
 
 function getActivePrismaClient(): PrismaClient {
-  const cfEnv = getCloudflareEnv();
-  const hyperdriveUrl = cfEnv?.HYPERDRIVE?.connectionString;
+  const cf = getCloudflareRequestContext();
+  const hyperdriveUrl = cf?.env?.HYPERDRIVE?.connectionString;
 
-  if (cfEnv && hyperdriveUrl) {
-    let client = hyperdriveClients.get(cfEnv);
+  if (cf && hyperdriveUrl) {
+    // Key by per-request ExecutionContext (`cf.ctx`), NEVER by `cf.env`,
+    // because `cf.env` is shared across requests and reusing pg sockets across
+    // Cloudflare Worker requests causes workerd to hang (Error 1101).
+    let client = hyperdriveClients.get(cf.ctx);
     if (!client) {
       const pool = new Pool({
         connectionString: hyperdriveUrl,
-        max: 2,
+        max: 5,
       });
       const adapter = new PrismaPg(pool);
       client = new PrismaWasmClient({
         adapter,
         log: process.env.NODE_ENV === "development" ? ["warn", "error"] : ["error"],
       }) as unknown as PrismaClient;
-      hyperdriveClients.set(cfEnv, client);
+      hyperdriveClients.set(cf.ctx, client);
     }
     return client;
   }
