@@ -73,6 +73,10 @@ let ensureTablePromise: Promise<void> | null = null;
  * immediately even if `prisma db push` has not been run manually.
  */
 export async function ensurePageViewTable(): Promise<void> {
+  if (process.env.CLOUDFLARE_WORKERS === "true") {
+    pageViewTableReady = true;
+    return;
+  }
   if (pageViewTableReady) return;
   if (ensureTablePromise) return ensureTablePromise;
 

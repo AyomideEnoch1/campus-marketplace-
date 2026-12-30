@@ -286,7 +286,7 @@ export async function syncCanonicalUniversities(adminUserId?: string) {
       where: {
         OR: [
           { slug: { in: candidateSlugs } },
-          { name: { equals: uni.name, mode: "insensitive" } },
+          { name: { equals: uni.name } },
         ],
       },
     });

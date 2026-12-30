@@ -19,7 +19,7 @@ export async function POST(request: Request) {
 
     const normalizedEmail = rawEmail.toLowerCase();
     const users = await prisma.user.findMany({
-      where: { email: { equals: normalizedEmail, mode: "insensitive" } },
+      where: { email: { equals: normalizedEmail } },
       select: { id: true, email: true, fullName: true, emailVerified: true, role: true },
       orderBy: { createdAt: "desc" },
     });

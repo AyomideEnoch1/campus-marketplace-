@@ -197,7 +197,7 @@ export async function PATCH(
       if (normalized !== currentCoupon.code) {
         const existing = await prisma.coupon.findFirst({
           where: {
-            code: { equals: normalized, mode: "insensitive" },
+            code: { equals: normalized },
             id: { not: currentCoupon.id },
           },
         });

@@ -122,7 +122,7 @@ export async function verifyEmailAddress({
 
       // Ensure all accounts associated with this email address are marked verified
       await prisma.user.updateMany({
-        where: { email: { equals: normEmail, mode: "insensitive" } },
+        where: { email: { equals: normEmail } },
         data: { emailVerified: new Date() },
       });
 
@@ -183,7 +183,7 @@ export async function verifyEmailAddress({
 
       // Mark all accounts with this email as verified
       await prisma.user.updateMany({
-        where: { email: { equals: normalizedEmail, mode: "insensitive" } },
+        where: { email: { equals: normalizedEmail } },
         data: { emailVerified: new Date() },
       });
 

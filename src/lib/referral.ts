@@ -213,7 +213,6 @@ export async function recordReferralClick(code: string) {
       where: {
         referralCode: {
           equals: cleanCode,
-          mode: "insensitive",
         },
         status: "ACTIVE",
       },
@@ -258,7 +257,6 @@ export async function attributeReferral({
       where: {
         referralCode: {
           equals: codeToUse,
-          mode: "insensitive",
         },
         status: "ACTIVE",
       },

@@ -2,6 +2,7 @@ import fs from "fs";
 import path from "path";
 import { PrismaClient } from "@prisma/client";
 import { PrismaClient as PrismaWasmClient } from "@prisma/client/wasm";
+import { PrismaD1 } from "@prisma/adapter-d1";
 import { PrismaPg } from "@prisma/adapter-pg";
 import { Pool } from "pg";
 import { getCloudflareRequestContext } from "@/lib/cloudflare-env";
@@ -130,6 +131,21 @@ const hyperdriveClients = new WeakMap<object, PrismaClient>();
 
 function getActivePrismaClient(): PrismaClient {
   const cf = getCloudflareRequestContext();
+  const d1Binding = cf?.env?.DB;
+
+  if (cf && d1Binding) {
+    let client = hyperdriveClients.get(cf.ctx);
+    if (!client) {
+      const adapter = new PrismaD1(d1Binding as any);
+      client = new PrismaWasmClient({
+        adapter,
+        log: process.env.NODE_ENV === "development" ? ["warn", "error"] : ["error"],
+      }) as unknown as PrismaClient;
+      hyperdriveClients.set(cf.ctx, client);
+    }
+    return client;
+  }
+
   const hyperdriveUrl = cf?.env?.HYPERDRIVE?.connectionString;
 
   if (cf && hyperdriveUrl) {

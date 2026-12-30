@@ -1,6 +1,7 @@
 import { getCloudflareContext } from "@opennextjs/cloudflare";
 
 export interface CloudflareWorkerBindings {
+  DB?: unknown;
   HYPERDRIVE?: {
     connectionString: string;
   };

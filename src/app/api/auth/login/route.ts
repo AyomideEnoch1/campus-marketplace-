@@ -40,7 +40,7 @@ export async function POST(request: Request) {
     const digitsOnly = rawIdentifier.replace(/[^0-9]/g, "");
 
     const possibleQueries: any[] = [
-      { email: { equals: lowerIdentifier, mode: "insensitive" } },
+      { email: { equals: lowerIdentifier } },
     ];
 
     if (digitsOnly.length >= 7) {
@@ -52,7 +52,7 @@ export async function POST(request: Request) {
         const cleanedDigits = cleanedPhone.replace(/\D/g, "");
         if (cleanedDigits) {
           possibleQueries.push({
-            email: { equals: `${cleanedDigits}@guest.campustrade.ng`, mode: "insensitive" },
+            email: { equals: `${cleanedDigits}@guest.campustrade.ng` },
           });
         }
       }
@@ -75,7 +75,7 @@ export async function POST(request: Request) {
         possibleQueries.push({ phone: phoneVal });
       }
       possibleQueries.push({
-        email: { equals: `${digitsOnly}@guest.campustrade.ng`, mode: "insensitive" },
+        email: { equals: `${digitsOnly}@guest.campustrade.ng` },
       });
     }
 

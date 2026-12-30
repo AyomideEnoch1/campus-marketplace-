@@ -21,6 +21,13 @@
     "CLOUDFLARE_WORKERS": "true",
     "NEXT_PUBLIC_APP_URL": "https://www.ojacampusmarketsquare.com"
   },
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "oja-campus-db",
+      "database_id": "9b4e1bd4-dc61-461f-bc62-c23d1eeb1ee9"
+    }
+  ],
   "hyperdrive": [
     {
       "binding": "HYPERDRIVE",

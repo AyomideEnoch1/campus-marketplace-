@@ -1,5 +1,4 @@
 import { NextResponse } from "next/server";
-import { Pool } from "pg";
 import { getCloudflareRequestContext } from "@/lib/cloudflare-env";
 import { prisma } from "@/lib/prisma";
 
@@ -8,43 +7,31 @@ export const dynamic = "force-dynamic";
 export async function GET() {
   const startedAt = Date.now();
   const cf = getCloudflareRequestContext();
+  const hasD1 = Boolean(cf?.env?.DB);
   const hasHyperdrive = Boolean(cf?.env?.HYPERDRIVE?.connectionString);
 
-  let pgOk = false;
-  let pgError: string | null = null;
-  let prismaCampuses: number | null = null;
+  let counts: { campuses: number; users: number; vendors: number; products: number } | null = null;
   let prismaError: string | null = null;
 
-  if (hasHyperdrive && cf?.env?.HYPERDRIVE?.connectionString) {
-    const pool = new Pool({
-      connectionString: cf.env.HYPERDRIVE.connectionString,
-      max: 1,
-    });
-    try {
-      const res = await pool.query("SELECT 1 AS ok");
-      pgOk = res.rows?.[0]?.ok === 1;
-    } catch (err: any) {
-      pgError = err?.message || String(err);
-    } finally {
-      try {
-        await pool.end();
-      } catch {}
-    }
-  }
-
   try {
-    prismaCampuses = await prisma.campus.count();
+    const [campuses, users, vendors, products] = await Promise.all([
+      prisma.campus.count(),
+      prisma.user.count(),
+      prisma.vendorProfile.count(),
+      prisma.product.count(),
+    ]);
+    counts = { campuses, users, vendors, products };
   } catch (err: any) {
     prismaError = err?.message || String(err);
   }
 
   return NextResponse.json({
-    ok: pgOk && prismaCampuses !== null,
+    ok: counts !== null,
+    provider: hasD1 ? "cloudflare-d1" : hasHyperdrive ? "hyperdrive-pg" : "node-default",
     hasCloudflareContext: Boolean(cf),
+    hasD1,
     hasHyperdrive,
-    pgOk,
-    pgError,
-    prismaCampuses,
+    counts,
     prismaError,
     durationMs: Date.now() - startedAt,
   });

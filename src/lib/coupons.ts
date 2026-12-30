@@ -1,5 +1,18 @@
 import { prisma } from "@/lib/prisma";
-import { CouponRedemptionStatus, CouponReleaseReason, VendorAccessState } from "@prisma/client";
+
+export type CouponRedemptionStatus = "ACTIVE" | "EXPIRED" | "RELEASED" | "REVOKED";
+export type CouponReleaseReason =
+  | "ADMIN_REJECTED"
+  | "INACTIVITY"
+  | "REVOKED"
+  | "EXPIRED"
+  | "PAID_UPGRADE";
+export type VendorAccessState =
+  | "UNPAID"
+  | "ACTIVE_PAID"
+  | "ACTIVE_COUPON"
+  | "EXPIRED"
+  | "RELEASED";
 
 // In-memory rate limiting map for coupon attempts: key -> [timestamps]
 const rateLimitMap = new Map<string, number[]>();
@@ -130,15 +143,9 @@ export async function redeemCouponAtomic({
       }
 
       // 3. Find coupon
-      // In PostgreSQL, row-lock the coupon row to serialize concurrent claims on the final slot
-      const coupons = await tx.$queryRaw<any[]>`
-        SELECT * FROM "Coupon" 
-        WHERE "code" = ${normalizedCode}
-        LIMIT 1
-        FOR UPDATE
-      `;
-
-      const coupon = coupons?.[0];
+      const coupon = await tx.coupon.findUnique({
+        where: { code: normalizedCode },
+      });
       if (!coupon) {
         return { success: false, error: GENERIC_ERROR };
       }

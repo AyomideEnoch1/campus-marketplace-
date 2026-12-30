@@ -544,13 +544,13 @@ export async function queryPaginatedProducts(input: ShopFilterInput) {
   const rawQ = input.q?.trim() || "";
   if (rawQ) {
     where.OR = [
-      { title: { contains: rawQ, mode: "insensitive" } },
-      { description: { contains: rawQ, mode: "insensitive" } },
-      { tags: { contains: rawQ, mode: "insensitive" } },
-      { category: { name: { contains: rawQ, mode: "insensitive" } } },
-      { vendor: { storeName: { contains: rawQ, mode: "insensitive" } } },
-      { vendor: { slug: { contains: rawQ, mode: "insensitive" } } },
-      { vendor: { user: { fullName: { contains: rawQ, mode: "insensitive" } } } },
+      { title: { contains: rawQ } },
+      { description: { contains: rawQ } },
+      { tags: { contains: rawQ } },
+      { category: { name: { contains: rawQ } } },
+      { vendor: { storeName: { contains: rawQ } } },
+      { vendor: { slug: { contains: rawQ } } },
+      { vendor: { user: { fullName: { contains: rawQ } } } },
     ];
   }
 

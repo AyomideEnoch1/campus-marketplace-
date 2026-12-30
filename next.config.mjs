@@ -21,12 +21,14 @@ const nextConfig = {
       'web-push',
       '@prisma/client',
       '@prisma/client/wasm',
+      '@prisma/adapter-d1',
       '@prisma/adapter-pg',
       'pg',
     ],
     outputFileTracingIncludes: {
       '/**': [
         './prisma/schema.prisma',
+        './prisma/schema.d1.prisma',
         './node_modules/.prisma/client/wasm.js',
         './node_modules/.prisma/client/wasm-worker-loader.mjs',
         './node_modules/.prisma/client/query_engine_bg.js',
