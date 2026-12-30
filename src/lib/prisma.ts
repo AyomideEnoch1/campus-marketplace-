@@ -1,6 +1,7 @@
 import fs from "fs";
 import path from "path";
 import { PrismaClient } from "@prisma/client";
+import { PrismaClient as PrismaWasmClient } from "@prisma/client/wasm";
 import { PrismaPg } from "@prisma/adapter-pg";
 import { Pool } from "pg";
 import { getCloudflareEnv } from "@/lib/cloudflare-env";
@@ -139,10 +140,10 @@ function getActivePrismaClient(): PrismaClient {
         max: 2,
       });
       const adapter = new PrismaPg(pool);
-      client = new PrismaClient({
+      client = new PrismaWasmClient({
         adapter,
         log: process.env.NODE_ENV === "development" ? ["warn", "error"] : ["error"],
-      });
+      }) as unknown as PrismaClient;
       hyperdriveClients.set(cfEnv, client);
     }
     return client;

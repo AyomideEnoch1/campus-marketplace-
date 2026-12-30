@@ -17,9 +17,21 @@ const nextConfig = {
     ],
   },
   experimental: {
-    serverComponentsExternalPackages: ['web-push'],
+    serverComponentsExternalPackages: [
+      'web-push',
+      '@prisma/client',
+      '@prisma/client/wasm',
+      '@prisma/adapter-pg',
+      'pg',
+    ],
     outputFileTracingIncludes: {
-      '/**': ['./prisma/schema.prisma'],
+      '/**': [
+        './prisma/schema.prisma',
+        './node_modules/.prisma/client/wasm.js',
+        './node_modules/.prisma/client/wasm-worker-loader.mjs',
+        './node_modules/.prisma/client/query_engine_bg.js',
+        './node_modules/.prisma/client/query_engine_bg.wasm',
+      ],
     },
     serverActions: {
       allowedOrigins: ['localhost:3000'],
