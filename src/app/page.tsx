@@ -17,13 +17,15 @@ import {
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { ProductCard } from "@/components/marketplace/ProductCard";
+import { MobileVendorCard } from "@/components/marketplace/MobileVendorCard";
 import { MobileHeroSlider } from "@/components/marketplace/MobileHeroSlider";
 import { DesktopHeroSlider } from "@/components/marketplace/DesktopHeroSlider";
 import { FlashSaleCountdown } from "@/components/marketplace/FlashSaleCountdown";
 import { SearchBar } from "@/components/marketplace/SearchBar";
-import { formatNGN } from "@/lib/utils";
+import { formatNGN, buildWhatsAppUrl, buildSafeWebsiteUrl } from "@/lib/utils";
 import { getCategoryImage, CATEGORY_IMAGES } from "@/lib/category-images";
 import { getCachedHomepageData } from "@/lib/db/queries";
+import { getVendorWebsiteUrls } from "@/lib/vendor-website";
 import { isCmsFlagEnabled, parseBullets } from "@/lib/cms";
 
 export const revalidate = 60;
@@ -31,6 +33,7 @@ export const revalidate = 60;
 export default async function HomePage() {
   const { categories, newArrivals, vendors, cmsSettings } =
     await getCachedHomepageData();
+  const vendorWebsiteMap = await getVendorWebsiteUrls(vendors.map((v) => v.id));
 
   const showCategories = isCmsFlagEnabled(cmsSettings.home_show_categories, true);
   const showNewArrivals = isCmsFlagEnabled(cmsSettings.home_show_new_arrivals, true);
@@ -261,8 +264,36 @@ export default async function HomePage() {
               </Link>
             </div>
 
-            {/* Horizontal Scroll of Campus Stores */}
-            <div className="flex items-stretch gap-2.5 sm:gap-4 overflow-x-auto no-scrollbar -mx-4 sm:-mx-6 md:-mx-8 px-4 sm:px-6 md:px-8 pb-1 pt-0.5">
+            {/* Mobile: Scroll-Triggered Emerald Animated Vendor Cards */}
+            <div className="flex sm:hidden items-stretch gap-4 overflow-x-auto no-scrollbar snap-x snap-mandatory -mx-4 px-4 pb-6 pt-1">
+              {vendors.map((v) => {
+                const whatsappUrl = buildWhatsAppUrl(
+                  v.whatsapp,
+                  `Hi ${v.storeName}, I found your storefront on ọjà and would like to make an enquiry.`
+                );
+                const safeWebsiteUrl = buildSafeWebsiteUrl(vendorWebsiteMap.get(v.id));
+                return (
+                  <div key={v.id} className="w-[270px] shrink-0 snap-center">
+                    <MobileVendorCard
+                      slug={v.slug}
+                      storeName={v.storeName}
+                      storeDescription={v.storeDescription}
+                      logo={v.logo}
+                      banner={v.banner}
+                      brandColor={v.brandColor}
+                      campusName={v.campus?.name}
+                      faculty={v.faculty}
+                      productCount={v._count.products}
+                      whatsappUrl={whatsappUrl}
+                      websiteUrl={safeWebsiteUrl}
+                    />
+                  </div>
+                );
+              })}
+            </div>
+
+            {/* Tablet: Horizontal Scroll of Campus Stores */}
+            <div className="hidden sm:flex items-stretch gap-2.5 sm:gap-4 overflow-x-auto no-scrollbar -mx-4 sm:-mx-6 md:-mx-8 px-4 sm:px-6 md:px-8 pb-1 pt-0.5">
               {vendors.map((v) => (
                 <Link
                   key={v.id}
