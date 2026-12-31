@@ -1,0 +1,269 @@
+/*
+ * From Uiverse.io by Smit-Prajapati - https://uiverse.io/Smit-Prajapati/stupid-bullfrog-39
+ * MIT License, Copyright (c) Smit-Prajapati (Smit Prajapati)
+ */
+
+.card {
+  width: 100%;
+  max-width: 320px;
+  height: 280px;
+  margin-left: auto;
+  margin-right: auto;
+  background: #ffffff;
+  border-radius: 32px;
+  padding: 3px;
+  position: relative;
+  box-shadow: #604b4a30 0px 70px 30px -50px;
+  transition: all 0.5s ease-in-out;
+  cursor: pointer;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.mail {
+  position: absolute;
+  right: 2rem;
+  top: 1.4rem;
+  background: transparent;
+  border: none;
+  z-index: 2;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  cursor: pointer;
+  color: #fbb9b6;
+  transition: color 0.2s ease, transform 0.2s ease;
+}
+
+.mail svg {
+  width: 24px;
+  height: 24px;
+}
+
+.mail:hover,
+.mail:active {
+  color: #f55d56;
+  transform: scale(1.1);
+}
+
+.profilePic {
+  position: absolute;
+  width: calc(100% - 6px);
+  height: calc(100% - 6px);
+  top: 3px;
+  left: 3px;
+  border-radius: 29px;
+  z-index: 1;
+  border: 0px solid #fbb9b6;
+  overflow: hidden;
+  transition: all 0.5s ease-in-out 0.2s, z-index 0.5s ease-in-out 0.2s;
+  background: #fff8f6;
+}
+
+.profilePic img {
+  -o-object-fit: cover;
+  object-fit: cover;
+  width: 100%;
+  height: 100%;
+  -o-object-position: center center;
+  object-position: center center;
+  transition: all 0.5s ease-in-out 0s;
+}
+
+.profileFallback {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #ffffff;
+  font-weight: 800;
+  font-size: 3rem;
+  transition: all 0.5s ease-in-out 0s;
+}
+
+.bottom {
+  position: absolute;
+  bottom: 3px;
+  left: 3px;
+  right: 3px;
+  background: #fbb9b6;
+  top: 80%;
+  border-radius: 29px;
+  z-index: 2;
+  box-shadow: rgba(96, 75, 74, 0.1882352941) 0px 5px 5px 0px inset;
+  overflow: hidden;
+  transition: all 0.5s cubic-bezier(0.645, 0.045, 0.355, 1) 0s;
+}
+
+.content {
+  position: absolute;
+  bottom: 0;
+  left: 1.5rem;
+  right: 1.5rem;
+  height: 162px;
+  pointer-events: none;
+}
+
+.nameRow {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+  min-width: 0;
+}
+
+.name {
+  display: block;
+  font-size: 1.1rem;
+  line-height: 1.25;
+  color: #ffffff;
+  font-weight: 700;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.verifiedIcon {
+  width: 16px;
+  height: 16px;
+  color: #ffffff;
+  flex-shrink: 0;
+}
+
+.campusLine {
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+  font-size: 0.72rem;
+  color: rgba(255, 255, 255, 0.92);
+  font-weight: 600;
+  margin-top: 0.3rem;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.aboutMe {
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  font-size: 0.8rem;
+  line-height: 1.35;
+  color: #ffffff;
+  margin-top: 0.45rem;
+}
+
+.bottomBottom {
+  position: absolute;
+  bottom: 1rem;
+  left: 1.5rem;
+  right: 1.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+.socialLinksContainer {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  min-width: 0;
+}
+
+.socialLink {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: #ffffff;
+  transition: transform 0.2s ease, color 0.2s ease;
+}
+
+.socialLink svg {
+  width: 18px;
+  height: 18px;
+  filter: drop-shadow(0 5px 5px rgba(165, 132, 130, 0.1333333333));
+}
+
+.socialLink:hover,
+.socialLink:active {
+  color: #f55d56;
+  transform: scale(1.2);
+}
+
+.productCount {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  font-size: 0.7rem;
+  font-weight: 700;
+  color: #ffffff;
+  white-space: nowrap;
+}
+
+.button {
+  background: #ffffff;
+  color: #f55d56;
+  border: none;
+  border-radius: 20px;
+  font-size: 0.7rem;
+  font-weight: 700;
+  padding: 0.45rem 0.85rem;
+  box-shadow: rgba(165, 132, 130, 0.1333333333) 0px 5px 5px 0px;
+  text-decoration: none;
+  white-space: nowrap;
+  flex-shrink: 0;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.button:hover,
+.button:active {
+  background: #f55d56;
+  color: #ffffff;
+}
+
+/* Hover & Tap-Expanded States */
+.card:hover,
+.card[data-expanded="true"] {
+  border-top-left-radius: 55px;
+}
+
+.card:hover .bottom,
+.card[data-expanded="true"] .bottom {
+  top: 20%;
+  border-radius: 80px 29px 29px 29px;
+  transition: all 0.5s cubic-bezier(0.645, 0.045, 0.355, 1) 0.2s;
+}
+
+.card:hover .profilePic,
+.card[data-expanded="true"] .profilePic {
+  width: 100px;
+  height: 100px;
+  aspect-ratio: 1;
+  top: 10px;
+  left: 10px;
+  border-radius: 50%;
+  z-index: 3;
+  border: 7px solid #fbb9b6;
+  box-shadow: rgba(96, 75, 74, 0.1882352941) 0px 5px 5px 0px;
+  transition: all 0.5s ease-in-out, z-index 0.5s ease-in-out 0.1s;
+}
+
+.card:hover .profilePic:hover,
+.card[data-expanded="true"] .profilePic:active {
+  transform: scale(1.15);
+  border-radius: 16px;
+}
+
+.card:hover .profilePic img,
+.card[data-expanded="true"] .profilePic img {
+  transform: scale(1.2);
+  transition: all 0.5s ease-in-out 0.5s;
+}
+
+.card:hover .profileFallback,
+.card[data-expanded="true"] .profileFallback {
+  font-size: 2rem;
+}

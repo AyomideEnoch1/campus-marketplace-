@@ -21,6 +21,7 @@ import {
 } from "@/lib/utils";
 import { getVendorWebsiteUrls } from "@/lib/vendor-website";
 import { WhatsAppIcon } from "@/components/icons/WhatsAppIcon";
+import { MobileVendorCard } from "@/components/marketplace/MobileVendorCard";
 
 export const revalidate = 120;
 
@@ -80,7 +81,35 @@ export default async function VendorsPage({ searchParams }: VendorsPageProps) {
 
       {/* Vendors Grid */}
       <div className="container mx-auto px-4 py-10">
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+        {/* Mobile Uiverse Vendor Cards */}
+        <div className="grid grid-cols-1 gap-7 sm:hidden">
+          {vendors.map((v) => {
+            const whatsappUrl = buildWhatsAppUrl(
+              v.whatsapp,
+              `Hi ${v.storeName}, I found your storefront on ọjà and would like to make an enquiry.`
+            );
+            const safeWebsiteUrl = buildSafeWebsiteUrl(websiteMap.get(v.id));
+            return (
+              <MobileVendorCard
+                key={v.id}
+                slug={v.slug}
+                storeName={v.storeName}
+                storeDescription={v.storeDescription}
+                logo={v.logo}
+                banner={v.banner}
+                brandColor={v.brandColor}
+                campusName={v.campus?.name}
+                faculty={v.faculty}
+                productCount={v._count.products}
+                whatsappUrl={whatsappUrl}
+                websiteUrl={safeWebsiteUrl}
+              />
+            );
+          })}
+        </div>
+
+        {/* Tablet & Desktop Vendor Cards */}
+        <div className="hidden sm:grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
           {vendors.map((v) => (
             <div
               key={v.id}
