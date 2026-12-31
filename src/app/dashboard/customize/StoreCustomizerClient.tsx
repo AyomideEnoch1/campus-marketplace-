@@ -129,6 +129,13 @@ export function StoreCustomizerClient({
   ];
 
   const handleSave = async () => {
+    if (initialVendor.sellerType !== "guest" && !studentIdUrl.trim()) {
+      setError(
+        "Student ID verification photo is mandatory for student vendors and cannot be removed."
+      );
+      return;
+    }
+
     setSaving(true);
     setError("");
     setSavedSuccess(false);
@@ -146,7 +153,10 @@ export function StoreCustomizerClient({
           layout,
           logo: logo || undefined,
           banner: banner || undefined,
-          studentIdUrl: studentIdUrl || undefined,
+          studentIdUrl:
+            initialVendor.sellerType !== "guest"
+              ? studentIdUrl.trim()
+              : studentIdUrl || undefined,
           faculty: faculty || undefined,
           department: department || undefined,
         }),

@@ -233,10 +233,15 @@ function RegisterContent() {
 
   // Step 1 Validation
   const isCampusSelected = Boolean(campusId && campusId.trim().length > 0);
+  const isStudentAffiliation = affiliation === "student";
+  const isStudentIdUploaded = Boolean(studentIdUrl && studentIdUrl.trim().length > 0);
   const isStep1Valid =
     role === "VENDOR" && sellerType === "guest"
       ? isNameValid && isEmailValid && (isPhoneValid || isWhatsappValid)
-      : isNameValid && isEmailValid && isCampusSelected;
+      : isNameValid &&
+        isEmailValid &&
+        isCampusSelected &&
+        (!isStudentAffiliation || isStudentIdUploaded);
 
   // Step 2 Validation (Google users bypass password)
   const isPasswordValid = password.length >= 6;
@@ -411,6 +416,14 @@ function RegisterContent() {
       return;
     }
 
+    if (affiliation === "student" && !studentIdUrl.trim()) {
+      setError(
+        "Student ID verification photo is mandatory and cannot be bypassed. Please upload a clear photo of your student ID card.",
+      );
+      goToStep(1, "backward");
+      return;
+    }
+
     if (!isStep1Valid) {
       setError("Please complete all required personal information fields.");
       goToStep(1, "backward");
@@ -489,7 +502,7 @@ function RegisterContent() {
         }
       }
 
-      if (studentIdUrl.trim() && sellerType === "student") {
+      if (affiliation === "student" && studentIdUrl.trim()) {
         payload.studentIdUrl = studentIdUrl.trim();
       }
 
@@ -873,26 +886,25 @@ function RegisterContent() {
                         <span className="flex items-center gap-1.5">
                           <Camera className="w-4 h-4 text-emerald-600" />
                           Student ID Card Photo
-                          {role === "VENDOR" ? (
-                            <span className="text-rose-500">* (Required)</span>
-                          ) : (
-                            <span className="text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded text-[11px] font-bold border border-emerald-200">
-                              Verification Badge
-                            </span>
-                          )}
+                          <span className="text-rose-500">* (Required)</span>
                         </span>
                       </label>
                       <SingleImageUpload
                         value={studentIdUrl}
                         onChange={setStudentIdUrl}
                         folder="stores"
-                        label="Upload Student ID Card Photo"
+                        label="Upload Student ID Card Photo *"
                         hint="Upload a clear photo or scan of your university student ID card (PNG, JPG, or WEBP)"
                       />
+                      {!studentIdUrl.trim() && (
+                        <p className="text-[11px] font-semibold text-rose-500">
+                          * Uploading your Student ID card photo is mandatory to continue.
+                        </p>
+                      )}
                       <p className="text-[11px] text-neutral-500 leading-relaxed">
                         {role === "VENDOR"
                           ? "Upload a photo holding your student ID card or a clear photo of your student ID card."
-                          : "Upload your student ID card image to unlock verified student buyer perks, hostel delivery, and discounts."}
+                          : "Your student ID card is required to verify your student status and unlock campus perks, hostel delivery, and student discounts."}
                       </p>
                     </div>
                   </div>

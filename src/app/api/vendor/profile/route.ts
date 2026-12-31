@@ -11,6 +11,18 @@ import {
 
 export const dynamic = "force-dynamic";
 
+function isValidStudentIdImageUrl(url?: string | null): boolean {
+  if (!url) return false;
+  const trimmed = url.trim();
+  if (!trimmed) return false;
+  return (
+    trimmed.startsWith("https://") ||
+    trimmed.startsWith("http://") ||
+    trimmed.startsWith("/uploads/") ||
+    trimmed.startsWith("data:image/")
+  );
+}
+
 const profileSchema = z.object({
   storeName: z.string().trim().min(2, "Store name must be at least 2 characters").max(50, "Store name cannot exceed 50 characters"),
   storeDescription: z.string().optional(),
@@ -64,10 +76,40 @@ export async function PUT(request: Request) {
       );
     }
 
+    const existingVendor = await prisma.vendorProfile.findUnique({
+      where: { userId: session.id },
+      select: { id: true, sellerType: true, studentIdUrl: true },
+    });
+
+    if (!existingVendor) {
+      return NextResponse.json({ error: "Vendor profile not found" }, { status: 404 });
+    }
+
     const { websiteUrl: rawWebsiteUrl, ...prismaData } = parsed.data;
     const websiteCheck = validateAndNormalizeWebsiteUrl(rawWebsiteUrl);
     if (!websiteCheck.valid) {
       return NextResponse.json({ error: websiteCheck.error }, { status: 400 });
+    }
+
+    if (existingVendor.sellerType === "student") {
+      const nextStudentIdUrl =
+        prismaData.studentIdUrl !== undefined
+          ? prismaData.studentIdUrl
+          : existingVendor.studentIdUrl;
+
+      if (!isValidStudentIdImageUrl(nextStudentIdUrl)) {
+        return NextResponse.json(
+          {
+            error:
+              "Student ID verification photo is mandatory for student vendors and cannot be removed or bypassed.",
+          },
+          { status: 400 }
+        );
+      }
+
+      if (prismaData.studentIdUrl !== undefined && nextStudentIdUrl) {
+        prismaData.studentIdUrl = nextStudentIdUrl.trim();
+      }
     }
 
     const updated = await prisma.vendorProfile.update({

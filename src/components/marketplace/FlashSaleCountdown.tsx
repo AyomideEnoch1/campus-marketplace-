@@ -6,6 +6,7 @@ interface FlashSaleCountdownProps {
   /** ISO date/time string from CMS (`flash_sale_end_date`). If omitted or invalid, shows a live rolling 48h countdown. */
   endDate?: string | null;
   compact?: boolean;
+  variant?: "default" | "minimal";
 }
 
 function getTimeParts(targetMs: number) {
@@ -26,6 +27,7 @@ function getTimeParts(targetMs: number) {
 export function FlashSaleCountdown({
   endDate,
   compact = false,
+  variant = "default",
 }: FlashSaleCountdownProps) {
   const parsedEnd = React.useMemo(() => {
     if (!endDate || !endDate.trim()) return null;
@@ -57,6 +59,39 @@ export function FlashSaleCountdown({
 
   if (parsedEnd && parts.expired) {
     return null;
+  }
+
+  if (variant === "minimal") {
+    return (
+      <div
+        suppressHydrationWarning
+        className="flex items-center gap-2 sm:gap-3 pt-1"
+      >
+        {[
+          { value: parts.days, label: "DAYS" },
+          { value: parts.hours, label: "HRS" },
+          { value: parts.mins, label: "MINS" },
+          { value: parts.secs, label: "SECS" },
+        ].map((item, idx) => (
+          <React.Fragment key={item.label}>
+            <div className="text-center min-w-[34px]">
+              <span
+                suppressHydrationWarning
+                className="block text-sm sm:text-base font-extrabold text-neutral-900 tabular-nums leading-none"
+              >
+                {item.value}
+              </span>
+              <span className="block text-[9px] font-bold tracking-wider text-neutral-400 mt-1">
+                {item.label}
+              </span>
+            </div>
+            {idx < 3 && (
+              <span className="text-neutral-300 font-bold text-xs -mt-3">:</span>
+            )}
+          </React.Fragment>
+        ))}
+      </div>
+    );
   }
 
   const boxClass = compact

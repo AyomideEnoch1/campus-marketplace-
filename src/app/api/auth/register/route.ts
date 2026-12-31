@@ -11,6 +11,18 @@ import { createAndSendVerificationEmail } from "@/lib/email-service";
 import { notificationService } from "@/lib/email/notification-service";
 import { notifySuperAdminsOfNewVendor } from "@/lib/notifications";
 
+function isValidStudentIdImageUrl(url?: string | null): boolean {
+  if (!url) return false;
+  const trimmed = url.trim();
+  if (!trimmed) return false;
+  return (
+    trimmed.startsWith("https://") ||
+    trimmed.startsWith("http://") ||
+    trimmed.startsWith("/uploads/") ||
+    trimmed.startsWith("data:image/")
+  );
+}
+
 const registerSchema = z.object({
   fullName: z.string().min(2, "Full name must be at least 2 characters"),
   email: z.string().email("Please provide a valid email address").optional().or(z.literal("")),
@@ -63,6 +75,7 @@ export async function POST(request: Request) {
       password,
       phone,
       role,
+      buyerType,
       sellerType,
       storeName,
       campusId,
@@ -108,17 +121,20 @@ export async function POST(request: Request) {
       );
     }
 
-    // In Student flow, mandatory student ID photo verification holding ID next to face
-    if (role === "VENDOR" && sellerType === "student") {
-      if (!studentIdUrl || !studentIdUrl.trim()) {
-        return NextResponse.json(
-          {
-            error:
-              "Student ID verification photo is mandatory. Please upload a clear photo of yourself holding your student ID card next to your face.",
-          },
-          { status: 400 }
-        );
-      }
+    // Mandatory Student ID photo verification for all student accounts (both Buyers and Vendors)
+    const isStudentAccount =
+      role === "VENDOR"
+        ? sellerType === "student"
+        : (buyerType ?? "student") === "student";
+
+    if (isStudentAccount && !isValidStudentIdImageUrl(studentIdUrl)) {
+      return NextResponse.json(
+        {
+          error:
+            "Student ID verification photo is mandatory and cannot be bypassed. Please upload a valid photo of your student ID card.",
+        },
+        { status: 400 }
+      );
     }
 
     // In Non-Student Vendor (guest) flow, WhatsApp phone is required, email is required
