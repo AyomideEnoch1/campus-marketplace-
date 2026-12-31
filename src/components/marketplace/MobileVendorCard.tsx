@@ -22,6 +22,7 @@ export interface MobileVendorCardProps {
   productCount: number;
   whatsappUrl?: string | null;
   websiteUrl?: string | null;
+  alwaysExpanded?: boolean;
 }
 
 export function MobileVendorCard({
@@ -36,11 +37,16 @@ export function MobileVendorCard({
   productCount,
   whatsappUrl,
   websiteUrl,
+  alwaysExpanded = false,
 }: MobileVendorCardProps) {
-  const [expanded, setExpanded] = React.useState(false);
+  const [expanded, setExpanded] = React.useState(alwaysExpanded);
   const cardRef = React.useRef<HTMLDivElement | null>(null);
 
   React.useEffect(() => {
+    if (alwaysExpanded) {
+      setExpanded(true);
+      return;
+    }
     const el = cardRef.current;
     if (!el || typeof IntersectionObserver === "undefined") return;
 
@@ -58,7 +64,7 @@ export function MobileVendorCard({
 
     observer.observe(el);
     return () => observer.disconnect();
-  }, []);
+  }, [alwaysExpanded]);
 
   const imageSrc = logo || banner || null;
 
@@ -66,17 +72,22 @@ export function MobileVendorCard({
     <div
       ref={cardRef}
       className={styles.card}
-      data-expanded={expanded ? "true" : "false"}
-      onClick={() => setExpanded((prev) => !prev)}
-      role="button"
-      tabIndex={0}
-      aria-expanded={expanded}
-      onKeyDown={(e) => {
-        if (e.key === "Enter" || e.key === " ") {
-          e.preventDefault();
-          setExpanded((prev) => !prev);
-        }
-      }}
+      data-expanded={alwaysExpanded || expanded ? "true" : "false"}
+      data-static={alwaysExpanded ? "true" : "false"}
+      onClick={alwaysExpanded ? undefined : () => setExpanded((prev) => !prev)}
+      role={alwaysExpanded ? undefined : "button"}
+      tabIndex={alwaysExpanded ? undefined : 0}
+      aria-expanded={alwaysExpanded ? undefined : expanded}
+      onKeyDown={
+        alwaysExpanded
+          ? undefined
+          : (e) => {
+              if (e.key === "Enter" || e.key === " ") {
+                e.preventDefault();
+                setExpanded((prev) => !prev);
+              }
+            }
+      }
     >
       {/* Top-right Quick Contact / Store Action */}
       {whatsappUrl ? (

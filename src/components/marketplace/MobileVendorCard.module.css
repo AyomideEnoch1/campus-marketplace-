@@ -267,3 +267,26 @@
 .card[data-expanded="true"] .profileFallback {
   font-size: 2rem;
 }
+
+/* Static Expanded Mode (no animation, always displays expanded) */
+.card[data-static="true"] {
+  cursor: default;
+  transition: none;
+}
+
+.card[data-static="true"] .bottom,
+.card[data-static="true"] .profilePic,
+.card[data-static="true"] .profilePic img,
+.card[data-static="true"] .profileFallback {
+  transition: none;
+}
+
+.card[data-static="true"] .profilePic:hover,
+.card[data-static="true"] .profilePic:active {
+  transform: none;
+  border-radius: 50%;
+}
+
+.card[data-static="true"] .profilePic img {
+  transform: none;
+}

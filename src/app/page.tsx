@@ -241,26 +241,26 @@ export default async function HomePage() {
         {showFeaturedVendors && (
         <div className="px-4 sm:px-6 md:px-8 pt-1 pb-2 max-w-2xl md:max-w-5xl mx-auto w-full">
           <div className="bg-white rounded-3xl p-4 sm:p-6 md:p-8 border border-neutral-100 shadow-xs space-y-3.5 sm:space-y-4 md:space-y-6">
-            <div className="flex items-center justify-between">
-              <div className="flex items-center gap-2 sm:gap-3">
-                <div className="w-8 h-8 sm:w-10 sm:h-10 md:w-11 md:h-11 rounded-xl bg-emerald-50 text-emerald-600 flex items-center justify-center shrink-0 border border-emerald-100">
+            <div className="flex items-center justify-between gap-3">
+              <div className="flex items-center gap-2.5 sm:gap-3 min-w-0 flex-1">
+                <div className="w-9 h-9 sm:w-10 sm:h-10 md:w-11 md:h-11 rounded-xl bg-emerald-50 text-emerald-600 flex items-center justify-center shrink-0 border border-emerald-100/80 shadow-2xs">
                   <ShoppingBag className="w-4 h-4 sm:w-5 sm:h-5 md:w-6 md:h-6" />
                 </div>
-                <div>
-                  <h4 className="text-sm sm:text-base md:text-lg font-bold text-neutral-900 leading-tight">
+                <div className="min-w-0">
+                  <h4 className="text-[15px] sm:text-base md:text-lg font-extrabold tracking-tight text-neutral-950 leading-snug truncate">
                     {cmsSettings.home_featured_vendors_title || "Featured Campus Stores"}
                   </h4>
-                  <p className="text-[10px] sm:text-xs md:text-sm text-neutral-500">
+                  <p className="text-[11px] sm:text-xs md:text-sm text-neutral-500 leading-snug line-clamp-1 sm:line-clamp-2 mt-0.5">
                     {cmsSettings.home_featured_vendors_subtitle || "Verified student sellers"}
                   </p>
                 </div>
               </div>
               <Link prefetch={false}
                 href="/vendors"
-                className="text-xs sm:text-sm md:text-base text-emerald-600 hover:text-emerald-700 font-bold flex items-center gap-1 group"
+                className="shrink-0 whitespace-nowrap inline-flex items-center gap-1 px-3 py-1.5 rounded-full bg-emerald-50 hover:bg-emerald-100 text-emerald-700 text-[11px] sm:text-xs font-bold border border-emerald-200/70 transition-colors group"
               >
                 <span>View All</span>
-                <ArrowRight className="w-3.5 h-3.5 sm:w-4 sm:h-4 group-hover:translate-x-0.5 transition-transform" />
+                <ArrowRight className="w-3 h-3 sm:w-3.5 sm:h-3.5 group-hover:translate-x-0.5 transition-transform" />
               </Link>
             </div>
 
@@ -286,6 +286,7 @@ export default async function HomePage() {
                       productCount={v._count.products}
                       whatsappUrl={whatsappUrl}
                       websiteUrl={safeWebsiteUrl}
+                      alwaysExpanded
                     />
                   </div>
                 );
