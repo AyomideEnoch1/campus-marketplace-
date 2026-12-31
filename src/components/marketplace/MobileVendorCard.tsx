@@ -38,11 +38,33 @@ export function MobileVendorCard({
   websiteUrl,
 }: MobileVendorCardProps) {
   const [expanded, setExpanded] = React.useState(false);
+  const cardRef = React.useRef<HTMLDivElement | null>(null);
+
+  React.useEffect(() => {
+    const el = cardRef.current;
+    if (!el || typeof IntersectionObserver === "undefined") return;
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        const entry = entries[0];
+        if (!entry) return;
+        setExpanded(entry.isIntersecting);
+      },
+      {
+        rootMargin: "0px",
+        threshold: 0.05,
+      }
+    );
+
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, []);
 
   const imageSrc = logo || banner || null;
 
   return (
     <div
+      ref={cardRef}
       className={styles.card}
       data-expanded={expanded ? "true" : "false"}
       onClick={() => setExpanded((prev) => !prev)}
