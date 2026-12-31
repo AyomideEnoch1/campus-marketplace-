@@ -2,45 +2,31 @@ import Link from "next/link";
 import Image from "next/image";
 import {
   ArrowRight,
-  Award,
-  CheckCircle,
-  Headphones,
+  Sparkles,
+  Flame,
+  GraduationCap,
   MapPin,
-  RotateCcw,
-  ShieldCheck,
+  Clock,
+  CheckCircle,
+  Search,
   SlidersHorizontal,
-  Tag,
-  Truck,
+  Layers,
+  ThumbsUp,
+  ShoppingBag,
 } from "lucide-react";
+import { Button } from "@/components/ui/button";
+import { Badge } from "@/components/ui/badge";
 import { ProductCard } from "@/components/marketplace/ProductCard";
+import { MobileHeroSlider } from "@/components/marketplace/MobileHeroSlider";
+import { DesktopHeroSlider } from "@/components/marketplace/DesktopHeroSlider";
 import { FlashSaleCountdown } from "@/components/marketplace/FlashSaleCountdown";
 import { SearchBar } from "@/components/marketplace/SearchBar";
-import { HomeNewsletterBar } from "@/components/marketplace/HomeNewsletterBar";
 import { formatNGN } from "@/lib/utils";
-import { getCategoryImage } from "@/lib/category-images";
+import { getCategoryImage, CATEGORY_IMAGES } from "@/lib/category-images";
 import { getCachedHomepageData } from "@/lib/db/queries";
 import { isCmsFlagEnabled, parseBullets } from "@/lib/cms";
 
 export const revalidate = 60;
-
-function cleanHeroBadge(text?: string | null): string {
-  const cleaned = (text || "")
-    .replace(/^(?:[\uD800-\uDBFF][\uDC00-\uDFFF]|[\u2600-\u27BF\uFE0F]|\s)+/, "")
-    .trim();
-  return cleaned || "LIMITED TIME ONLY";
-}
-
-function splitHeroTitle(title?: string | null): [string, string] {
-  const raw = (title || "Shop Smart, Save More on Campus").trim();
-  const commaIdx = raw.indexOf(",");
-  if (commaIdx > 0 && commaIdx < raw.length - 1) {
-    return [raw.slice(0, commaIdx + 1).trim(), raw.slice(commaIdx + 1).trim()];
-  }
-  const words = raw.split(/\s+/).filter(Boolean);
-  if (words.length <= 2) return [raw, ""];
-  const cut = Math.ceil(words.length / 2);
-  return [words.slice(0, cut).join(" "), words.slice(cut).join(" ")];
-}
 
 export default async function HomePage() {
   const { categories, newArrivals, vendors, cmsSettings } =
@@ -70,599 +56,719 @@ export default async function HomePage() {
     "Real-time dashboard tracking signups & earnings",
   ]);
 
-  const [heroLine1, heroLine2] = splitHeroTitle(cmsSettings.hero_title);
-  const heroBadge = cleanHeroBadge(cmsSettings.hero_badge);
-
-  // Pick the best live product for the "Deal of the Day" card (discounted/promo first, else newest)
-  const dealProduct: any =
-    newArrivals.find(
-      (p: any) =>
-        p.activePromo ||
-        (p.comparePrice && Number(p.comparePrice) > Number(p.effectivePrice ?? p.price))
-    ) || newArrivals[0] || null;
-
-  const dealEffectivePrice = dealProduct
-    ? Number(dealProduct.effectivePrice ?? dealProduct.price ?? 0)
-    : 0;
-  const dealComparePrice = dealProduct
-    ? Number(
-        dealProduct.comparePrice && Number(dealProduct.comparePrice) > dealEffectivePrice
-          ? dealProduct.comparePrice
-          : dealProduct.activePromo && Number(dealProduct.price) > dealEffectivePrice
-          ? dealProduct.price
-          : 0
-      )
-    : 0;
-  const dealStock = dealProduct ? Math.max(1, Number(dealProduct.stock ?? 1)) : 0;
-  const dealStockPercent = Math.min(92, Math.max(18, Math.round((dealStock / 25) * 100)));
-  const dealImage =
-    dealProduct?.images?.[0]?.url || "/images/hero-shopping-cart.png";
-
-  // Pick a crisp hero showcase image from live catalog or fallback
-  const heroShowcaseProduct: any = newArrivals[1] || newArrivals[0] || null;
-  const heroImageUrl =
-    heroShowcaseProduct?.images?.[0]?.url || "/images/hero-shopping-cart.png";
-
   return (
-    <div className="flex flex-col min-h-screen bg-white">
-      {/* Mobile Quick Search Bar (< lg) */}
-      <div className="lg:hidden px-4 pt-3 pb-1">
-        <div className="flex items-center gap-2 max-w-2xl mx-auto">
-          <div className="flex-1">
-            <SearchBar placeholder="Search textbooks, gadgets, fashion..." />
+    <div className="flex flex-col min-h-screen">
+      {/* ========================================================= */}
+      {/* MOBILE & TABLET SCREENS LAYOUT (Responsive < 1024px)       */}
+      {/* ========================================================= */}
+      <div className="lg:hidden bg-neutral-50/50 pb-10 md:pb-12 space-y-4 sm:space-y-6">
+        {/* 1. Mobile & Tablet Search Bar & Filter */}
+        <div className="px-4 sm:px-6 md:px-8 pt-3 sm:pt-4 md:pt-6">
+          <div className="flex items-center gap-2.5 max-w-2xl md:max-w-4xl mx-auto">
+            <div className="flex-1">
+              <SearchBar placeholder="What are you looking for?" />
+            </div>
+            <Link prefetch={false}
+              href="/shop?openFilters=true"
+              className="w-10 h-10 sm:w-11 sm:h-11 md:w-12 md:h-12 rounded-2xl bg-white border border-neutral-200/80 flex items-center justify-center text-neutral-700 shadow-xs hover:border-emerald-500 transition-colors shrink-0"
+              title="Filters"
+            >
+              <SlidersHorizontal className="w-4 h-4 md:w-5 md:h-5 text-neutral-700" />
+            </Link>
           </div>
-          <Link
-            prefetch={false}
-            href="/shop?openFilters=true"
-            className="w-10 h-10 rounded-xl bg-white border border-neutral-200 flex items-center justify-center text-neutral-700 hover:border-[#0D261C] transition-colors shrink-0"
-            title="Filters"
-          >
-            <SlidersHorizontal className="w-4 h-4" />
-          </Link>
         </div>
-      </div>
 
-      {/* ========================================================= */}
-      {/* 1. HERO BANNER (Deep Forest Green Split Editorial Card)    */}
-      {/* ========================================================= */}
-      <section className="pt-3 sm:pt-5 pb-4">
-        <div className="container mx-auto px-4">
-          <div className="relative overflow-hidden rounded-3xl bg-[#0D261C] text-white shadow-lg">
-            {/* Subtle ambient forest depth */}
-            <div className="pointer-events-none absolute -top-24 -right-24 w-96 h-96 rounded-full bg-emerald-500/10 blur-3xl" />
-            <div className="pointer-events-none absolute -bottom-24 left-1/3 w-72 h-72 rounded-full bg-[#EA580C]/10 blur-3xl" />
+        {/* 2. Hero Promo Banner Slider (Full Width with Enhanced Height on Tablets) */}
+        <div className="w-full -mt-2">
+          <MobileHeroSlider
+            customHeroBadge={cmsSettings.hero_badge}
+            customHeroTitle={cmsSettings.hero_title}
+            customHeroSubtitle={cmsSettings.hero_subtitle}
+            customHeroCta={cmsSettings.hero_cta_text}
+            customHeroCtaHref={cmsSettings.hero_cta_href}
+            flashSaleBadge={cmsSettings.flash_sale_badge}
+            flashSaleTitle={cmsSettings.flash_sale_title}
+            flashSaleSubtitle={cmsSettings.flash_sale_subtitle}
+            flashSaleCtaHref={cmsSettings.flash_sale_cta_href}
+            sellerPromoBadge={cmsSettings.seller_promo_badge}
+            sellerPromoTitle={cmsSettings.seller_promo_title}
+            sellerPromoSubtitle={cmsSettings.seller_promo_subtitle}
+            sellerPromoCtaHref={cmsSettings.seller_promo_cta_href}
+          />
+        </div>
 
-            <div className="grid grid-cols-1 lg:grid-cols-12 items-center gap-8 px-6 py-8 sm:px-10 sm:py-11 lg:px-14 lg:py-14 relative z-10">
-              {/* Left Column: Copy, 3 Trust Icons & Primary CTA */}
-              <div className="lg:col-span-7 space-y-5 sm:space-y-6">
-                <div className="inline-flex items-center px-3 py-1 rounded-md bg-white/10 border border-white/15 text-[10px] sm:text-[11px] font-extrabold uppercase tracking-widest text-emerald-100">
-                  {heroBadge}
+        {/* 3. Category Filter Chips */}
+        <div className="px-4 sm:px-6 md:px-8 max-w-2xl md:max-w-5xl mx-auto w-full">
+          <div className="flex items-center gap-2 sm:gap-2.5 overflow-x-auto no-scrollbar py-1">
+            <Link prefetch={false}
+              href="/shop"
+              className="px-4 py-1.5 sm:px-5 sm:py-2 rounded-full text-xs sm:text-sm font-bold bg-emerald-500 text-white shadow-xs shrink-0"
+            >
+              All
+            </Link>
+            {categories.slice(0, 6).map((cat: any) => (
+              <Link prefetch={false}
+                key={cat.id}
+                href={`/shop?category=${cat.slug}`}
+                className="inline-flex items-center gap-1.5 pl-1.5 pr-3.5 py-1 sm:py-1.5 rounded-full text-xs sm:text-sm font-semibold bg-white border border-neutral-200/80 text-neutral-700 hover:border-emerald-500 hover:text-emerald-700 transition-colors shrink-0 shadow-2xs"
+              >
+                <div className="w-5 h-5 sm:w-6 sm:h-6 rounded-full overflow-hidden relative shrink-0 border border-neutral-200/80 flex items-center justify-center">
+                  <Image
+                    src={getCategoryImage(cat.slug)}
+                    alt={cat.name}
+                    fill
+                    sizes="24px"
+                    className="object-cover object-center"
+                  />
                 </div>
+                <span>{cat.name}</span>
+              </Link>
+            ))}
+          </div>
+        </div>
 
-                <h1 className="text-3xl sm:text-5xl lg:text-[54px] font-black tracking-tight leading-[1.06]">
-                  <span className="block text-white">{heroLine1}</span>
-                  {heroLine2 && (
-                    <span className="block text-[#F05A28] mt-1">{heroLine2}</span>
-                  )}
-                </h1>
+        {/* 4. Categories Visual Grid with Real Contextual Images */}
+        {showCategories && (
+        <div className="px-4 sm:px-6 md:px-8 pt-1 max-w-2xl md:max-w-5xl mx-auto w-full">
+          <div className="bg-white rounded-3xl p-4 sm:p-6 md:p-8 border border-neutral-100 shadow-xs">
+            <div className="flex items-center justify-between mb-3.5 sm:mb-5 md:mb-6">
+              <div className="flex items-center gap-1.5 sm:gap-2">
+                <Layers className="w-4 h-4 sm:w-5 sm:h-5 md:w-6 md:h-6 text-emerald-600" />
+                <h3 className="font-bold text-sm sm:text-base md:text-lg text-neutral-900">
+                  {cmsSettings.home_categories_title || "Categories"}
+                </h3>
+              </div>
+              <Link prefetch={false}
+                href="/shop"
+                className="text-xs sm:text-sm md:text-base font-semibold text-emerald-600 hover:text-emerald-700 flex items-center gap-0.5"
+              >
+                <span>See All</span>
+                <ArrowRight className="w-3.5 h-3.5 sm:w-4 sm:h-4" />
+              </Link>
+            </div>
 
-                <p className="text-xs sm:text-sm md:text-base text-emerald-100/80 max-w-lg leading-relaxed">
-                  {cmsSettings.hero_subtitle ||
-                    "Discover verified deals on textbooks, laptops, fashion, and hostel essentials across Nigerian university campuses."}
+            <div className="grid grid-cols-4 sm:grid-cols-4 md:grid-cols-8 gap-y-4 sm:gap-y-6 gap-x-2 sm:gap-x-4">
+              {categories.slice(0, 8).map((cat: any) => {
+                const img = getCategoryImage(cat.slug);
+                return (
+                  <Link prefetch={false}
+                    key={cat.id}
+                    href={`/shop?category=${cat.slug}`}
+                    className="flex flex-col items-center justify-center group text-center"
+                  >
+                    <div className="relative w-14 h-14 sm:w-16 sm:h-16 md:w-20 md:h-20 mx-auto rounded-2xl overflow-hidden bg-neutral-100 shadow-2xs border border-neutral-200/80 group-hover:border-emerald-500 group-hover:scale-105 transition-all duration-300 flex items-center justify-center">
+                      <Image
+                        src={img}
+                        alt={cat.name}
+                        fill
+                        sizes="(max-width: 768px) 64px, 80px"
+                        className="object-cover object-center group-hover:scale-110 transition-transform duration-500"
+                      />
+                      <div className="absolute inset-0 bg-neutral-950/5 group-hover:bg-transparent transition-colors" />
+                    </div>
+                    <span className="text-[11px] sm:text-xs md:text-sm font-semibold text-neutral-800 group-hover:text-emerald-700 mt-1.5 sm:mt-2 leading-tight text-center line-clamp-1 w-full px-1">
+                      {cat.name.split(" ")[0]}
+                    </span>
+                  </Link>
+                );
+              })}
+            </div>
+          </div>
+        </div>
+        )}
+
+        {/* 6. Recommended / Popular Products */}
+        {showNewArrivals && (
+        <div className="px-4 sm:px-6 md:px-8 pt-1 max-w-2xl md:max-w-5xl mx-auto w-full">
+          <div className="flex items-center justify-between mb-3 sm:mb-4 md:mb-5">
+            <div className="flex items-center gap-1.5 sm:gap-2">
+              <ThumbsUp className="w-4 h-4 sm:w-5 sm:h-5 md:w-6 md:h-6 text-emerald-600" />
+              <h3 className="font-bold text-sm sm:text-base md:text-lg text-neutral-900">
+                {cmsSettings.home_recommended_title || "Recommended For You"}
+              </h3>
+            </div>
+            <Link prefetch={false}
+              href="/shop?sort=newest"
+              className="text-xs sm:text-sm md:text-base font-semibold text-emerald-600 hover:text-emerald-700 flex items-center gap-0.5"
+            >
+              <span>See more</span>
+              <ArrowRight className="w-3.5 h-3.5 sm:w-4 sm:h-4" />
+            </Link>
+          </div>
+
+          <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-3 sm:gap-4 md:gap-6">
+            {newArrivals.slice(0, 8).map((product) => (
+              <ProductCard key={product.id} product={product as any} />
+            ))}
+          </div>
+        </div>
+        )}
+
+        {/* 7. Secondary Middle Promo Banner */}
+        {showFlashSale && (
+        <div className="px-4 sm:px-6 md:px-8 pt-2 max-w-2xl md:max-w-5xl mx-auto w-full">
+          <div className="relative rounded-3xl overflow-hidden bg-gradient-to-r from-amber-500 via-orange-500 to-rose-500 text-white p-4 xs:p-5 sm:p-7 md:p-10 shadow-md">
+            <div className="flex items-center justify-between">
+              <div className="space-y-1 sm:space-y-2 md:space-y-3 z-10 max-w-[75%]">
+                <span className="text-[10px] sm:text-xs md:text-sm uppercase font-extrabold tracking-wider text-amber-200">
+                  {cmsSettings.flash_sale_badge || "Semester Rush Clearance"}
+                </span>
+                <h4 className="text-base sm:text-2xl md:text-3xl lg:text-4xl font-black leading-snug">
+                  {cmsSettings.flash_sale_title || "Up To 50% Off Campus Essentials"}
+                </h4>
+                <p className="text-[10px] sm:text-xs md:text-base text-amber-100 max-w-xl">
+                  {cmsSettings.flash_sale_subtitle || "Verified deals from graduating students."}
                 </p>
-
-                {/* 3 Circular Trust Icons Strip */}
-                <div className="grid grid-cols-3 gap-3 sm:gap-5 max-w-lg pt-1">
-                  <div className="flex items-center gap-2 sm:gap-2.5">
-                    <div className="w-8 h-8 sm:w-9 sm:h-9 rounded-full bg-white text-[#0D261C] flex items-center justify-center shrink-0 shadow-xs">
-                      <Tag className="w-4 h-4" />
-                    </div>
-                    <div className="leading-tight min-w-0">
-                      <p className="text-[11px] sm:text-xs font-bold text-white truncate">
-                        Best Prices
-                      </p>
-                      <p className="text-[10px] text-emerald-200/70 truncate">
-                        Campus-friendly
-                      </p>
-                    </div>
-                  </div>
-
-                  <div className="flex items-center gap-2 sm:gap-2.5">
-                    <div className="w-8 h-8 sm:w-9 sm:h-9 rounded-full bg-white text-[#0D261C] flex items-center justify-center shrink-0 shadow-xs">
-                      <ShieldCheck className="w-4 h-4" />
-                    </div>
-                    <div className="leading-tight min-w-0">
-                      <p className="text-[11px] sm:text-xs font-bold text-white truncate">
-                        Secure Escrow
-                      </p>
-                      <p className="text-[10px] text-emerald-200/70 truncate">
-                        Protected pay
-                      </p>
-                    </div>
-                  </div>
-
-                  <div className="flex items-center gap-2 sm:gap-2.5">
-                    <div className="w-8 h-8 sm:w-9 sm:h-9 rounded-full bg-white text-[#0D261C] flex items-center justify-center shrink-0 shadow-xs">
-                      <Truck className="w-4 h-4" />
-                    </div>
-                    <div className="leading-tight min-w-0">
-                      <p className="text-[11px] sm:text-xs font-bold text-white truncate">
-                        Fast Pickup
-                      </p>
-                      <p className="text-[10px] text-emerald-200/70 truncate">
-                        On-campus
-                      </p>
-                    </div>
-                  </div>
-                </div>
-
-                {/* Primary CTA */}
-                <div className="flex flex-wrap items-center gap-3 pt-1">
-                  <Link
-                    prefetch={false}
-                    href={cmsSettings.hero_cta_href || "/shop"}
-                    className="inline-flex items-center gap-2 px-6 py-3.5 rounded-lg bg-[#EA580C] hover:bg-[#D94A08] text-white font-extrabold text-xs uppercase tracking-wider shadow-lg shadow-orange-950/30 transition-all active:scale-95"
-                  >
-                    <span>{cmsSettings.hero_cta_text || "Explore Collection"}</span>
-                    <ArrowRight className="w-4 h-4" />
-                  </Link>
-                  <Link
-                    prefetch={false}
-                    href={cmsSettings.seller_promo_cta_href || "/auth/register?role=vendor"}
-                    className="inline-flex items-center gap-1.5 px-5 py-3.5 rounded-lg bg-white/10 hover:bg-white/15 border border-white/20 text-white font-bold text-xs uppercase tracking-wider transition-colors"
-                  >
-                    <span>Start Selling</span>
-                  </Link>
-                </div>
+                {cmsSettings.flash_sale_end_date && (
+                  <FlashSaleCountdown endDate={cmsSettings.flash_sale_end_date} compact />
+                )}
               </div>
-
-              {/* Right Column: Editorial Product Showcase + Floating Discount Badge */}
-              <div className="lg:col-span-5 flex items-center justify-center relative">
-                <div className="relative w-full max-w-[360px] aspect-[4/3] sm:aspect-square rounded-2xl bg-[#EAE0D5]/10 border border-white/10 overflow-hidden flex items-center justify-center p-4">
-                  {/* Soft warm pedestal backdrop */}
-                  <div className="absolute bottom-0 inset-x-6 h-20 rounded-t-3xl bg-[#E7DCD0]/90" />
-                  <div className="relative w-full h-full rounded-xl overflow-hidden shadow-2xl z-10 bg-white/95">
-                    <Image
-                      src={heroImageUrl}
-                      alt={heroShowcaseProduct?.title || "Campus marketplace featured collection"}
-                      fill
-                      priority
-                      sizes="(max-width: 1024px) 90vw, 380px"
-                      className="object-cover"
-                    />
-                  </div>
-
-                  {/* Floating Coral-Orange Circular Discount Badge */}
-                  <div className="absolute top-3 right-3 z-20 w-20 h-20 sm:w-24 sm:h-24 rounded-full bg-[#EA580C] text-white flex flex-col items-center justify-center text-center shadow-xl border-2 border-[#0D261C]/20">
-                    <span className="text-[9px] sm:text-[10px] font-bold uppercase tracking-wider leading-none opacity-95">
-                      Up To
-                    </span>
-                    <span className="text-xl sm:text-2xl font-black leading-none my-0.5 tabular-nums">
-                      50%
-                    </span>
-                    <span className="text-[9px] sm:text-[10px] font-bold uppercase tracking-wider leading-none opacity-95">
-                      Off
-                    </span>
-                  </div>
-                </div>
-              </div>
+              <Link prefetch={false}
+                href={cmsSettings.flash_sale_cta_href || "/shop?filter=sale"}
+                className="w-10 h-10 sm:w-12 sm:h-12 md:w-16 md:h-16 rounded-full bg-white text-neutral-950 flex items-center justify-center font-bold shadow-md hover:scale-105 active:scale-95 transition-transform z-10 shrink-0 cursor-pointer"
+              >
+                <ArrowRight className="w-4 h-4 sm:w-5 sm:h-5 md:w-7 md:h-7" />
+              </Link>
             </div>
           </div>
         </div>
-      </section>
+        )}
 
-      {/* ========================================================= */}
-      {/* 2. 4-COLUMN WARM CREAM FEATURE TRUST STRIP                */}
-      {/* ========================================================= */}
-      <section className="py-3">
-        <div className="container mx-auto px-4">
-          <div className="rounded-2xl bg-[#FBF5F0] border border-[#F2E6DC] px-5 py-4 sm:px-8 sm:py-5">
-            <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6">
-              <div className="flex items-center gap-3">
-                <Truck className="w-6 h-6 text-[#0D261C] shrink-0 stroke-[1.75]" />
-                <div className="min-w-0">
-                  <p className="text-xs sm:text-sm font-bold text-neutral-900 truncate">
-                    Campus Pickup
-                  </p>
-                  <p className="text-[11px] text-neutral-500 truncate">
-                    Free safe meetup points
+        {/* 8. Vendor Spotlight Card (Bright & Clean Swipeable Layout) */}
+        {showFeaturedVendors && (
+        <div className="px-4 sm:px-6 md:px-8 pt-1 pb-2 max-w-2xl md:max-w-5xl mx-auto w-full">
+          <div className="bg-white rounded-3xl p-4 sm:p-6 md:p-8 border border-neutral-100 shadow-xs space-y-3.5 sm:space-y-4 md:space-y-6">
+            <div className="flex items-center justify-between">
+              <div className="flex items-center gap-2 sm:gap-3">
+                <div className="w-8 h-8 sm:w-10 sm:h-10 md:w-11 md:h-11 rounded-xl bg-emerald-50 text-emerald-600 flex items-center justify-center shrink-0 border border-emerald-100">
+                  <ShoppingBag className="w-4 h-4 sm:w-5 sm:h-5 md:w-6 md:h-6" />
+                </div>
+                <div>
+                  <h4 className="text-sm sm:text-base md:text-lg font-bold text-neutral-900 leading-tight">
+                    {cmsSettings.home_featured_vendors_title || "Featured Campus Stores"}
+                  </h4>
+                  <p className="text-[10px] sm:text-xs md:text-sm text-neutral-500">
+                    {cmsSettings.home_featured_vendors_subtitle || "Verified student sellers"}
                   </p>
                 </div>
               </div>
-
-              <div className="flex items-center gap-3">
-                <RotateCcw className="w-6 h-6 text-[#0D261C] shrink-0 stroke-[1.75]" />
-                <div className="min-w-0">
-                  <p className="text-xs sm:text-sm font-bold text-neutral-900 truncate">
-                    Escrow Guarantee
-                  </p>
-                  <p className="text-[11px] text-neutral-500 truncate">
-                    Inspect before release
-                  </p>
-                </div>
-              </div>
-
-              <div className="flex items-center gap-3">
-                <Award className="w-6 h-6 text-[#0D261C] shrink-0 stroke-[1.75]" />
-                <div className="min-w-0">
-                  <p className="text-xs sm:text-sm font-bold text-neutral-900 truncate">
-                    Verified Sellers
-                  </p>
-                  <p className="text-[11px] text-neutral-500 truncate">
-                    ID-screened merchants
-                  </p>
-                </div>
-              </div>
-
-              <div className="flex items-center gap-3">
-                <Headphones className="w-6 h-6 text-[#0D261C] shrink-0 stroke-[1.75]" />
-                <div className="min-w-0">
-                  <p className="text-xs sm:text-sm font-bold text-neutral-900 truncate">
-                    24/7 Support
-                  </p>
-                  <p className="text-[11px] text-neutral-500 truncate">
-                    We&apos;re here to help
-                  </p>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* ========================================================= */}
-      {/* 3. SHOP BY CATEGORY (Centered Heading + 5 Framed Cards)   */}
-      {/* ========================================================= */}
-      {showCategories && categories.length > 0 && (
-        <section className="py-8 sm:py-10">
-          <div className="container mx-auto px-4">
-            <div className="text-center mb-6 sm:mb-8">
-              <h2 className="text-xl sm:text-2xl font-extrabold text-neutral-950 tracking-tight">
-                {cmsSettings.home_categories_title || "Shop By Category"}
-              </h2>
+              <Link prefetch={false}
+                href="/vendors"
+                className="text-xs sm:text-sm md:text-base text-emerald-600 hover:text-emerald-700 font-bold flex items-center gap-1 group"
+              >
+                <span>View All</span>
+                <ArrowRight className="w-3.5 h-3.5 sm:w-4 sm:h-4 group-hover:translate-x-0.5 transition-transform" />
+              </Link>
             </div>
 
-            <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3.5 sm:gap-4">
-              {categories.slice(0, 5).map((cat: any) => (
+            {/* Horizontal Scroll of Campus Stores */}
+            <div className="flex items-stretch gap-2.5 sm:gap-4 overflow-x-auto no-scrollbar -mx-4 sm:-mx-6 md:-mx-8 px-4 sm:px-6 md:px-8 pb-1 pt-0.5">
+              {vendors.map((v) => (
                 <Link
+                  key={v.id}
+                  href={`/store/${v.slug}`}
                   prefetch={false}
-                  key={cat.id}
-                  href={`/shop?category=${cat.slug}`}
-                  className="group rounded-2xl bg-white border border-neutral-200/80 overflow-hidden shadow-2xs hover:shadow-md hover:border-neutral-300 transition-all flex flex-col"
+                  className="w-[185px] sm:w-[220px] md:w-[240px] shrink-0 bg-neutral-50/70 hover:bg-emerald-50/30 rounded-2xl p-3 sm:p-4 border border-neutral-200/70 hover:border-emerald-300 transition-all flex flex-col justify-between group active:scale-[0.98] shadow-2xs"
                 >
-                  <div className="relative aspect-[4/3] sm:aspect-square w-full bg-[#F5EFEA] overflow-hidden">
-                    <Image
-                      src={getCategoryImage(cat.slug)}
-                      alt={cat.name}
-                      fill
-                      sizes="(max-width: 640px) 50vw, (max-width: 1024px) 33vw, 20vw"
-                      className="object-cover object-center group-hover:scale-105 transition-transform duration-500"
-                    />
+                  <div className="space-y-2.5 sm:space-y-3">
+                    {/* Header: Store Avatar + Verified Badge */}
+                    <div className="flex items-center justify-between">
+                      <div className="w-10 h-10 sm:w-12 sm:h-12 rounded-xl bg-white border border-neutral-200/80 overflow-hidden shadow-2xs flex items-center justify-center font-bold text-emerald-700 text-sm sm:text-base shrink-0">
+                        {v.logo ? (
+                          <Image
+                            src={v.logo}
+                            alt={v.storeName}
+                            width={48}
+                            height={48}
+                            sizes="48px"
+                            loading="lazy"
+                            className="w-full h-full object-cover"
+                          />
+                        ) : (
+                          <span className="bg-gradient-to-br from-emerald-500 to-teal-700 text-white w-full h-full flex items-center justify-center text-xs sm:text-sm font-bold">
+                            {v.storeName[0]}
+                          </span>
+                        )}
+                      </div>
+                      <span className="inline-flex items-center gap-0.5 text-[9px] sm:text-[10px] font-semibold text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded-full border border-emerald-100">
+                        <CheckCircle className="w-2.5 h-2.5 sm:w-3 sm:h-3 text-emerald-600" />
+                        Verified
+                      </span>
+                    </div>
+
+                    {/* Store Name & Campus */}
+                    <div>
+                      <p className="text-xs sm:text-sm font-bold text-neutral-900 group-hover:text-emerald-700 transition-colors line-clamp-1">
+                        {v.storeName}
+                      </p>
+                      <p className="text-[10px] sm:text-xs text-neutral-500 flex items-center gap-0.5 line-clamp-1 mt-0.5">
+                        <MapPin className="w-2.5 h-2.5 sm:w-3 sm:h-3 text-neutral-400 shrink-0" />
+                        {v.campus.name}
+                      </p>
+                    </div>
                   </div>
-                  <div className="py-3.5 px-3 text-center bg-white">
-                    <h3 className="text-xs sm:text-sm font-bold text-neutral-900 line-clamp-1">
-                      {cat.name}
-                    </h3>
-                    <span className="inline-flex items-center gap-1 text-[11px] font-semibold text-neutral-500 group-hover:text-[#EA580C] mt-0.5 transition-colors">
-                      <span>Shop Now</span>
-                      <ArrowRight className="w-3 h-3 group-hover:translate-x-0.5 transition-transform" />
+
+                  {/* Footer: Listings Count Pill */}
+                  <div className="pt-2.5 sm:pt-3 mt-2 border-t border-neutral-200/60 flex items-center justify-between text-[10px] sm:text-xs">
+                    <span className="font-semibold text-emerald-700">
+                      {v._count.products} {v._count.products === 1 ? "Listing" : "Listings"}
+                    </span>
+                    <span className="text-neutral-400 group-hover:text-emerald-600 transition-colors font-bold">
+                      &rarr;
                     </span>
                   </div>
                 </Link>
               ))}
             </div>
-
-            {categories.length > 5 && (
-              <div className="text-center mt-5">
-                <Link
-                  prefetch={false}
-                  href="/shop"
-                  className="inline-flex items-center gap-1.5 text-xs font-bold text-neutral-600 hover:text-[#EA580C] transition-colors"
-                >
-                  <span>Browse all {categories.length} campus categories</span>
-                  <ArrowRight className="w-3.5 h-3.5" />
-                </Link>
-              </div>
-            )}
           </div>
-        </section>
-      )}
+        </div>
+        )}
 
-      {/* ========================================================= */}
-      {/* 4. DEAL OF THE DAY (Warm Cream Split + White Product Card)*/}
-      {/* ========================================================= */}
-      {showFlashSale && (
-        <section className="py-4 sm:py-6">
-          <div className="container mx-auto px-4">
-            <div className="rounded-3xl bg-[#FBF5F0] border border-[#F2E6DC] p-5 sm:p-8 lg:p-10">
-              <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-center">
-                {/* Left Copy */}
-                <div className="lg:col-span-5 space-y-3 sm:space-y-4">
-                  <span className="block text-[11px] font-extrabold uppercase tracking-widest text-[#EA580C]">
-                    {cmsSettings.flash_sale_badge || "Deal of the Day"}
-                  </span>
-                  <h2 className="text-2xl sm:text-3xl lg:text-4xl font-black text-neutral-950 tracking-tight leading-[1.1]">
-                    {cmsSettings.flash_sale_title || "Grab It Before It's Gone!"}
-                  </h2>
-                  <p className="text-xs sm:text-sm text-neutral-600 max-w-sm leading-relaxed">
-                    {cmsSettings.flash_sale_subtitle ||
-                      "Hurry! Limited campus stock available from verified student sellers."}
-                  </p>
-                  <div className="pt-1">
-                    <Link
-                      prefetch={false}
-                      href={
-                        dealProduct
-                          ? `/product/${dealProduct.slug}`
-                          : cmsSettings.flash_sale_cta_href || "/shop?filter=sale"
-                      }
-                      className="inline-flex items-center gap-2 px-6 py-3 rounded-lg bg-[#EA580C] hover:bg-[#D94A08] text-white font-extrabold text-xs uppercase tracking-wider shadow-sm transition-colors"
-                    >
-                      <span>{cmsSettings.flash_sale_cta_text || "Shop The Deal"}</span>
-                      <ArrowRight className="w-3.5 h-3.5" />
-                    </Link>
-                  </div>
-                </div>
-
-                {/* Right White Product Deal Card */}
-                {dealProduct && (
-                  <div className="lg:col-span-7">
-                    <Link
-                      prefetch={false}
-                      href={`/product/${dealProduct.slug}`}
-                      className="group block rounded-2xl bg-white border border-neutral-200/80 p-4 sm:p-6 shadow-xs hover:shadow-md transition-all"
-                    >
-                      <div className="grid grid-cols-1 sm:grid-cols-12 gap-5 items-center">
-                        <div className="sm:col-span-5">
-                          <div className="relative aspect-square w-full max-w-[210px] mx-auto rounded-xl bg-neutral-50 overflow-hidden">
-                            <Image
-                              src={dealImage}
-                              alt={dealProduct.title}
-                              fill
-                              sizes="(max-width: 640px) 210px, 220px"
-                              className="object-cover group-hover:scale-105 transition-transform duration-500"
-                            />
-                          </div>
-                        </div>
-
-                        <div className="sm:col-span-7 space-y-2.5">
-                          <div>
-                            <h3 className="text-base sm:text-lg font-extrabold text-neutral-950 group-hover:text-[#0D261C] line-clamp-1">
-                              {dealProduct.title}
-                            </h3>
-                            <p className="text-xs text-neutral-500 line-clamp-1 mt-0.5">
-                              {dealProduct.vendor?.storeName
-                                ? `${dealProduct.vendor.storeName} • ${dealProduct.category?.name || "Campus Deal"}`
-                                : dealProduct.category?.name || "Verified Campus Listing"}
-                            </p>
-                          </div>
-
-                          <div className="flex items-baseline gap-2.5">
-                            <span className="text-xl sm:text-2xl font-black text-[#EA580C] tabular-nums">
-                              {formatNGN(dealEffectivePrice)}
-                            </span>
-                            {dealComparePrice > dealEffectivePrice && (
-                              <span className="text-xs sm:text-sm font-semibold text-neutral-400 line-through tabular-nums">
-                                {formatNGN(dealComparePrice)}
-                              </span>
-                            )}
-                          </div>
-
-                          {/* Stock scarcity bar */}
-                          <div className="space-y-1.5 pt-0.5">
-                            <p className="text-[11px] font-bold text-neutral-700">
-                              Only {dealStock} {dealStock === 1 ? "item" : "items"} left!
-                            </p>
-                            <div className="h-1.5 w-full rounded-full bg-neutral-100 overflow-hidden">
-                              <div
-                                className="h-full rounded-full bg-[#EA580C]"
-                                style={{ width: `${dealStockPercent}%` }}
-                              />
-                            </div>
-                          </div>
-
-                          {/* Minimal Countdown */}
-                          <FlashSaleCountdown
-                            endDate={cmsSettings.flash_sale_end_date}
-                            variant="minimal"
-                          />
-                        </div>
-                      </div>
-                    </Link>
-                  </div>
-                )}
-              </div>
+        {/* 9. Student Seller Community Showcase Banner (Mobile & Tablet) */}
+        {showSellerPromo && (
+        <div className="px-4 sm:px-6 md:px-8 pt-2 max-w-2xl md:max-w-5xl mx-auto w-full">
+          <div className="relative rounded-3xl overflow-hidden bg-neutral-900 text-white p-6 sm:p-8 md:p-10 flex flex-col justify-between min-h-[360px] sm:min-h-[400px] shadow-xl">
+            <div className="relative z-10 space-y-3">
+              <Badge className="bg-emerald-500/20 text-emerald-300 border border-emerald-500/30 text-[11px] sm:text-xs font-bold">
+                {cmsSettings.seller_promo_badge || "Student Seller Community"}
+              </Badge>
+              <h3 className="text-2xl sm:text-3xl md:text-4xl font-extrabold tracking-tight leading-tight">
+                {cmsSettings.seller_promo_title || "Turn Your Drip or Skills Into Campus Income"}
+              </h3>
+              <p className="text-xs sm:text-sm text-neutral-400 max-w-sm">
+                {cmsSettings.seller_promo_subtitle ||
+                  "Launch your storefront in under 3 minutes. Pick your storefront layout, upload items, and receive WhatsApp orders."}
+              </p>
+              <ul className="text-xs text-neutral-300 space-y-2 pt-1">
+                {sellerBullets.slice(0, 3).map((bullet, idx) => (
+                  <li key={idx} className="flex items-center gap-2">
+                    <CheckCircle className="w-4 h-4 text-emerald-400 shrink-0" />
+                    <span>{bullet}</span>
+                  </li>
+                ))}
+              </ul>
             </div>
-          </div>
-        </section>
-      )}
 
-      {/* ========================================================= */}
-      {/* 5. NEW ARRIVALS (4-Column Clean Product Grid)             */}
-      {/* ========================================================= */}
-      {showNewArrivals && (
-        <section className="py-8 sm:py-10">
-          <div className="container mx-auto px-4">
-            <div className="flex items-center justify-between mb-5 sm:mb-6">
-              <h2 className="text-xl sm:text-2xl font-extrabold text-neutral-950 tracking-tight">
-                {cmsSettings.home_new_arrivals_title || "New Arrivals"}
-              </h2>
-              <Link
-                prefetch={false}
-                href="/shop?sort=newest"
-                className="inline-flex items-center gap-1 text-xs sm:text-sm font-bold text-[#EA580C] hover:text-[#D94A08] transition-colors group"
-              >
-                <span>View All</span>
-                <ArrowRight className="w-4 h-4 group-hover:translate-x-0.5 transition-transform" />
+            <div className="relative z-10 pt-6">
+              <Link prefetch={false} href={cmsSettings.seller_promo_cta_href || "/auth/register?role=vendor"}>
+                <Button className="bg-emerald-500 hover:bg-emerald-600 text-white font-bold px-7 py-3 shadow-md rounded-full text-xs sm:text-sm">
+                  {cmsSettings.seller_promo_cta_text || "Register Your Store"} &rarr;
+                </Button>
               </Link>
             </div>
 
-            <div className="grid grid-cols-2 lg:grid-cols-4 gap-3.5 sm:gap-5">
-              {newArrivals.slice(0, 8).map((product) => (
+            {/* Decorative Background */}
+            <div className="absolute inset-0 opacity-20 pointer-events-none">
+              <Image
+                src="https://images.unsplash.com/photo-1519389950473-47ba0277781c?w=600&q=80"
+                alt="Student seller working"
+                fill
+                className="object-cover"
+              />
+            </div>
+          </div>
+        </div>
+        )}
+
+        {/* 10. Campus Ambassador Hub Showcase Banner (Mobile & Tablet) */}
+        {showAmbassadorPromo && (
+        <div className="px-4 sm:px-6 md:px-8 pt-2 pb-4 max-w-2xl md:max-w-5xl mx-auto w-full">
+          <div className="relative rounded-3xl overflow-hidden bg-neutral-900 text-white p-6 sm:p-8 md:p-10 flex flex-col justify-between min-h-[360px] sm:min-h-[400px] shadow-xl">
+            <div className="relative z-10 space-y-3">
+              <Badge className="bg-emerald-500/20 text-emerald-300 border border-emerald-500/30 text-[11px] sm:text-xs font-bold">
+                {cmsSettings.ambassador_promo_badge || "Campus Ambassador Hub"}
+              </Badge>
+              <h3 className="text-2xl sm:text-3xl md:text-4xl font-extrabold tracking-tight leading-tight">
+                {cmsSettings.ambassador_promo_title || "Represent á»jÃ  & Earn On Every Referral"}
+              </h3>
+              <p className="text-xs sm:text-sm text-neutral-400 max-w-sm">
+                {cmsSettings.ambassador_promo_subtitle ||
+                  "Empower peers in your hostel and faculty to buy and sell safely. Earn direct cash bounties on every vendor and student you onboard."}
+              </p>
+              <ul className="text-xs text-neutral-300 space-y-2 pt-1">
+                {ambassadorBullets.slice(0, 3).map((bullet, idx) => (
+                  <li key={idx} className="flex items-center gap-2">
+                    <CheckCircle className="w-4 h-4 text-emerald-400 shrink-0" />
+                    <span>{bullet}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+
+            <div className="relative z-10 pt-6">
+              <Link prefetch={false} href={cmsSettings.ambassador_promo_cta_href || "/ambassador"}>
+                <Button className="bg-emerald-500 hover:bg-emerald-600 text-white font-bold px-7 py-3 shadow-md rounded-full text-xs sm:text-sm">
+                  {cmsSettings.ambassador_promo_cta_text || "Join Ambassador Hub"} &rarr;
+                </Button>
+              </Link>
+            </div>
+
+            {/* Decorative Background */}
+            <div className="absolute inset-0 opacity-20 pointer-events-none">
+              <Image
+                src="https://images.unsplash.com/photo-1523240795612-9a054b0db644?w=800&q=80"
+                alt="Campus students collaborating"
+                fill
+                className="object-cover"
+              />
+            </div>
+          </div>
+        </div>
+        )}
+      </div>
+
+      {/* ========================================================= */}
+      {/* DESKTOP / LARGE SCREENS LAYOUT (Preserved Desktop View)    */}
+      {/* ========================================================= */}
+      <div className="hidden lg:block">
+        {/* 1. HERO SECTION (Interactive Desktop Hero Slider) */}
+        <DesktopHeroSlider
+          customHeroBadge={cmsSettings.hero_badge}
+          customHeroTitle={cmsSettings.hero_title}
+          customHeroSubtitle={cmsSettings.hero_subtitle}
+          customHeroCta={cmsSettings.hero_cta_text}
+          customHeroCtaHref={cmsSettings.hero_cta_href}
+          customHeroSecondaryCta={cmsSettings.hero_secondary_cta_text}
+          customHeroSecondaryCtaHref={cmsSettings.hero_secondary_cta_href}
+          flashSaleTitle={cmsSettings.flash_sale_title}
+          flashSaleSubtitle={cmsSettings.flash_sale_subtitle}
+          flashSaleCtaHref={cmsSettings.flash_sale_cta_href}
+          sellerPromoTitle={cmsSettings.seller_promo_title}
+          sellerPromoSubtitle={cmsSettings.seller_promo_subtitle}
+          sellerPromoCtaHref={cmsSettings.seller_promo_cta_href}
+        />
+
+        {/* 2. SHOP BY CATEGORIES (NovaTrend Reference Layout) */}
+        {showCategories && (
+        <section className="py-16 bg-white">
+          <div className="container mx-auto px-4">
+            <div className="flex items-center justify-between mb-8">
+              <div>
+                <h2 className="text-2xl sm:text-3xl font-extrabold text-neutral-900 tracking-tight">
+                  {cmsSettings.home_categories_title || "Shop by Categories"}
+                </h2>
+                <p className="text-xs sm:text-sm text-neutral-500 mt-1">
+                  {cmsSettings.home_categories_subtitle ||
+                    "Curated departments tailored to campus lifestyles and student budgets"}
+                </p>
+              </div>
+              <Link prefetch={false}
+                href="/shop"
+                className="text-xs sm:text-sm font-semibold text-emerald-600 hover:text-emerald-700 flex items-center gap-1 group"
+              >
+                <span>View All</span>
+                <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
+              </Link>
+            </div>
+
+            <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-8 gap-3.5">
+              {categories.map((cat: any) => {
+                const totalProducts =
+                  (cat._count?.products || 0) +
+                  (cat.children?.reduce((acc: number, c: any) => acc + (c._count?.products || 0), 0) || 0);
+
+                return (
+                  <Link prefetch={false}
+                    key={cat.id}
+                    href={`/shop?category=${cat.slug}`}
+                    className="group relative rounded-2xl overflow-hidden bg-neutral-100 border border-neutral-100 hover:shadow-lg transition-all duration-300"
+                  >
+                    <div className="aspect-[4/5] relative w-full overflow-hidden">
+                      <Image
+                        src={getCategoryImage(cat.slug)}
+                        alt={cat.name}
+                        fill
+                        sizes="(max-width: 640px) 50vw, (max-width: 1024px) 25vw, 12vw"
+                        className="object-cover object-center group-hover:scale-108 transition-transform duration-500"
+                      />
+                      <div className="absolute inset-0 bg-gradient-to-t from-neutral-950/85 via-neutral-950/30 to-transparent"></div>
+                      <div className="absolute bottom-2.5 left-2.5 right-2.5 text-white">
+                        <h3 className="font-bold text-xs sm:text-sm leading-snug line-clamp-1">
+                          {cat.name}
+                        </h3>
+                        <p className="text-[10px] text-neutral-300 flex items-center justify-between mt-0.5">
+                          <span>{totalProducts} Items</span>
+                          <span className="text-emerald-400 group-hover:text-emerald-300 group-hover:translate-x-0.5 transition-all">
+                            &rarr;
+                          </span>
+                        </p>
+                      </div>
+                    </div>
+                  </Link>
+                );
+              })}
+            </div>
+          </div>
+        </section>
+        )}
+
+        {/* 4. FRESH CAMPUS DROPS / NEW ARRIVALS (Forma/NovaTrend Catalog) */}
+        {showNewArrivals && (
+        <section className="py-14 bg-neutral-50/50">
+          <div className="container mx-auto px-4">
+            <div className="flex items-center justify-between mb-8">
+              <div>
+                <div className="flex items-center gap-2">
+                  <span className="w-2.5 h-2.5 rounded-full bg-purple-600 animate-ping"></span>
+                  <span className="text-xs uppercase font-extrabold tracking-wider text-purple-700">
+                    {cmsSettings.home_new_arrivals_badge || "Live Campus Catalog"}
+                  </span>
+                </div>
+                <h2 className="text-2xl sm:text-3xl font-extrabold text-neutral-900 tracking-tight mt-1">
+                  {cmsSettings.home_new_arrivals_title || "New Arrivals"}
+                </h2>
+              </div>
+              <Link prefetch={false}
+                href="/shop?sort=newest"
+                className="text-xs sm:text-sm font-semibold text-purple-600 hover:text-purple-700 flex items-center gap-1 group"
+              >
+                <span>View All New Drops</span>
+                <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
+              </Link>
+            </div>
+
+            <div className="grid grid-cols-2 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4 sm:gap-6">
+              {newArrivals.map((product) => (
                 <ProductCard key={product.id} product={product as any} />
               ))}
             </div>
           </div>
         </section>
-      )}
+        )}
 
-      {/* ========================================================= */}
-      {/* 6. FEATURED CAMPUS STORES (Clean Compact Strip)           */}
-      {/* ========================================================= */}
-      {showFeaturedVendors && vendors.length > 0 && (
-        <section className="py-6 sm:py-8">
+        {/* 5. DUAL PROMOTIONAL & COMMUNITY BANNERS (Increased Height & Ambassador Hub) */}
+        {(showFlashSale || showSellerPromo || showAmbassadorPromo) && (
+        <section className="py-14 bg-white">
+          <div className="container mx-auto px-4 space-y-8">
+            {/* Promo 1: Flash Sale with Live Countdown */}
+            {showFlashSale && (
+            <div className="relative rounded-3xl overflow-hidden bg-gradient-to-tr from-amber-600 via-orange-500 to-rose-500 text-white p-6 sm:p-8 md:p-10 lg:p-12 flex flex-col md:flex-row md:items-center justify-between min-h-[300px] md:min-h-[340px] shadow-xl shadow-orange-600/15">
+              <div className="relative z-10 space-y-3.5 max-w-xl">
+                <Badge variant="dark" className="bg-white/20 backdrop-blur-md text-white border-0 text-xs font-bold">
+                  {cmsSettings.flash_sale_badge || "Semester Rush Deals"}
+                </Badge>
+                <h3 className="text-2xl sm:text-3xl md:text-4xl font-extrabold tracking-tight leading-tight">
+                  {cmsSettings.flash_sale_title || "Up To 50% Off Campus Essentials"}
+                </h3>
+                <p className="text-xs sm:text-sm text-amber-100 max-w-md">
+                  {cmsSettings.flash_sale_subtitle ||
+                    "Limited inventory discounts from student vendors wrapping up their clearance sales."}
+                </p>
+
+                {/* Live Countdown Timer Block */}
+                <FlashSaleCountdown endDate={cmsSettings.flash_sale_end_date} />
+              </div>
+
+              <div className="relative z-10 pt-6 md:pt-0">
+                <Link prefetch={false} href={cmsSettings.flash_sale_cta_href || "/shop?filter=sale"}>
+                  <Button className="bg-white text-neutral-950 hover:bg-neutral-100 font-bold px-6 py-3.5 shadow-md text-xs sm:text-sm rounded-full">
+                    {cmsSettings.flash_sale_cta_text || "Shop Flash Sale Now"} &rarr;
+                  </Button>
+                </Link>
+              </div>
+
+              {/* Decorative Sneaker / Cutout */}
+              <div className="absolute -bottom-6 -right-6 w-64 h-64 opacity-25 lg:opacity-40 pointer-events-none">
+                <Image
+                  src="https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=400&q=80"
+                  alt="Sneaker flash sale"
+                  fill
+                  className="object-contain"
+                />
+              </div>
+            </div>
+            )}
+
+            {/* Dual Community Pillars: Student Seller Banner & Campus Ambassador Hub Banner */}
+            {(showSellerPromo || showAmbassadorPromo) && (
+            <div className={`grid grid-cols-1 ${showSellerPromo && showAmbassadorPromo ? "md:grid-cols-2" : ""} gap-6`}>
+              {/* Promo 2: Student Entrepreneurship / Seller Spotlight */}
+              {showSellerPromo && (
+              <div className="relative rounded-3xl overflow-hidden bg-neutral-900 text-white p-6 sm:p-8 md:p-10 lg:p-12 flex flex-col justify-between min-h-[380px] sm:min-h-[420px] md:min-h-[460px] shadow-xl">
+                <div className="relative z-10 space-y-3.5">
+                  <Badge className="bg-emerald-500/20 text-emerald-300 border border-emerald-500/30 text-xs font-bold">
+                    {cmsSettings.seller_promo_badge || "Student Seller Community"}
+                  </Badge>
+                  <h3 className="text-2xl sm:text-3xl md:text-4xl font-extrabold tracking-tight leading-tight">
+                    {cmsSettings.seller_promo_title || "Turn Your Drip or Skills Into Campus Income"}
+                  </h3>
+                  <p className="text-xs sm:text-sm text-neutral-400 max-w-sm">
+                    {cmsSettings.seller_promo_subtitle ||
+                      "Launch your storefront in under 3 minutes. Pick your storefront layout, upload items, and receive WhatsApp orders."}
+                  </p>
+                  <ul className="text-xs text-neutral-300 space-y-2 pt-1">
+                    {sellerBullets.map((bullet, idx) => (
+                      <li key={idx} className="flex items-center gap-2">
+                        <CheckCircle className="w-4 h-4 text-emerald-400 shrink-0" />
+                        <span>{bullet}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+
+                <div className="relative z-10 pt-6">
+                  <Link prefetch={false} href={cmsSettings.seller_promo_cta_href || "/auth/register?role=vendor"}>
+                    <Button className="bg-emerald-500 hover:bg-emerald-600 text-white font-bold px-7 py-3 shadow-md rounded-full text-xs sm:text-sm">
+                      {cmsSettings.seller_promo_cta_text || "Register Your Store"} &rarr;
+                    </Button>
+                  </Link>
+                </div>
+
+                {/* Decorative Background */}
+                <div className="absolute inset-0 opacity-20 pointer-events-none">
+                  <Image
+                    src="https://images.unsplash.com/photo-1519389950473-47ba0277781c?w=600&q=80"
+                    alt="Student seller working"
+                    fill
+                    className="object-cover"
+                  />
+                </div>
+              </div>
+              )}
+
+              {/* Promo 3: Campus Ambassador Hub Spotlight */}
+              {showAmbassadorPromo && (
+              <div className="relative rounded-3xl overflow-hidden bg-neutral-900 text-white p-6 sm:p-8 md:p-10 lg:p-12 flex flex-col justify-between min-h-[380px] sm:min-h-[420px] md:min-h-[460px] shadow-xl">
+                <div className="relative z-10 space-y-3.5">
+                  <Badge className="bg-emerald-500/20 text-emerald-300 border border-emerald-500/30 text-xs font-bold">
+                    {cmsSettings.ambassador_promo_badge || "Campus Ambassador Hub"}
+                  </Badge>
+                  <h3 className="text-2xl sm:text-3xl md:text-4xl font-extrabold tracking-tight leading-tight">
+                    {cmsSettings.ambassador_promo_title || "Represent á»jÃ  & Earn On Every Referral"}
+                  </h3>
+                  <p className="text-xs sm:text-sm text-neutral-400 max-w-sm">
+                    {cmsSettings.ambassador_promo_subtitle ||
+                      "Empower peers in your hostel and faculty to buy and sell safely. Earn direct cash bounties on every vendor and student you onboard."}
+                  </p>
+                  <ul className="text-xs text-neutral-300 space-y-2 pt-1">
+                    {ambassadorBullets.map((bullet, idx) => (
+                      <li key={idx} className="flex items-center gap-2">
+                        <CheckCircle className="w-4 h-4 text-emerald-400 shrink-0" />
+                        <span>{bullet}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+
+                <div className="relative z-10 pt-6">
+                  <Link prefetch={false} href={cmsSettings.ambassador_promo_cta_href || "/ambassador"}>
+                    <Button className="bg-emerald-500 hover:bg-emerald-600 text-white font-bold px-7 py-3 shadow-md rounded-full text-xs sm:text-sm">
+                      {cmsSettings.ambassador_promo_cta_text || "Join Ambassador Hub"} &rarr;
+                    </Button>
+                  </Link>
+                </div>
+
+                {/* Decorative Background */}
+                <div className="absolute inset-0 opacity-20 pointer-events-none">
+                  <Image
+                    src="https://images.unsplash.com/photo-1523240795612-9a054b0db644?w=800&q=80"
+                    alt="Campus students collaborating"
+                    fill
+                    className="object-cover"
+                  />
+                </div>
+              </div>
+              )}
+            </div>
+            )}
+          </div>
+        </section>
+        )}
+
+        {/* 6. FEATURED STUDENT VENDORS (UNILAG, UI, OAU) */}
+        {showFeaturedVendors && (
+        <section className="py-14 bg-neutral-50/70 border-t border-neutral-100">
           <div className="container mx-auto px-4">
-            <div className="flex items-center justify-between mb-5">
+            <div className="flex items-center justify-between mb-8">
               <div>
-                <h2 className="text-lg sm:text-xl font-extrabold text-neutral-950 tracking-tight">
+                <h2 className="text-2xl sm:text-3xl font-extrabold text-neutral-900 tracking-tight">
                   {cmsSettings.home_featured_vendors_title || "Featured Campus Stores"}
                 </h2>
-                <p className="text-xs text-neutral-500 mt-0.5">
+                <p className="text-xs sm:text-sm text-neutral-500 mt-1">
                   {cmsSettings.home_featured_vendors_subtitle ||
-                    "Verified student and campus merchants"}
+                    "Top rated student entrepreneurs with active storefronts"}
                 </p>
               </div>
-              <Link
-                prefetch={false}
+              <Link prefetch={false}
                 href="/vendors"
-                className="inline-flex items-center gap-1 text-xs sm:text-sm font-bold text-[#0D261C] hover:text-[#EA580C] transition-colors group"
+                className="text-xs sm:text-sm font-semibold text-emerald-600 hover:text-emerald-700 flex items-center gap-1 group"
               >
-                <span>All Stores</span>
-                <ArrowRight className="w-4 h-4 group-hover:translate-x-0.5 transition-transform" />
+                <span>Explore All Vendors</span>
+                <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
               </Link>
             </div>
 
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-              {vendors.slice(0, 4).map((v) => (
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+              {vendors.map((v) => (
                 <Link
                   key={v.id}
                   href={`/store/${v.slug}`}
                   prefetch={false}
-                  className="group rounded-2xl bg-white border border-neutral-200/80 p-4 hover:border-neutral-300 hover:shadow-md transition-all flex items-center gap-3.5"
+                  className="group rounded-2xl bg-white border border-neutral-100 overflow-hidden shadow-xs hover:shadow-md hover:border-neutral-200 transition-all flex flex-col"
                 >
-                  <div className="w-12 h-12 rounded-xl border border-neutral-200 overflow-hidden bg-neutral-50 shrink-0 flex items-center justify-center">
-                    {v.logo ? (
+                  {/* Banner */}
+                  <div className="h-24 w-full relative bg-neutral-200 overflow-hidden">
+                    {v.banner ? (
                       <Image
-                        src={v.logo}
+                        src={v.banner}
                         alt={v.storeName}
-                        width={48}
-                        height={48}
-                        sizes="48px"
-                        loading="lazy"
-                        className="w-full h-full object-cover"
+                        fill
+                        className="object-cover group-hover:scale-105 transition-transform duration-500"
                       />
                     ) : (
-                      <span className="w-full h-full bg-[#0D261C] text-white flex items-center justify-center font-bold text-base">
-                        {v.storeName[0]}
-                      </span>
+                      <div className="w-full h-full bg-gradient-to-r from-emerald-500 via-teal-600 to-emerald-700"></div>
                     )}
                   </div>
-                  <div className="min-w-0 flex-1">
-                    <div className="flex items-center gap-1.5">
-                      <h3 className="font-bold text-sm text-neutral-950 group-hover:text-[#EA580C] truncate transition-colors">
+
+                  {/* Body with Logo Avatar */}
+                  <div className="p-4 pt-0 relative flex-grow flex flex-col justify-between">
+                    <div>
+                      <div className="-mt-7 mb-2 relative">
+                        <div className="w-14 h-14 rounded-2xl border-2 border-white overflow-hidden shadow-md bg-white">
+                          {v.logo ? (
+                            <Image
+                              src={v.logo}
+                              alt={v.storeName}
+                              width={56}
+                              height={56}
+                              sizes="56px"
+                              loading="lazy"
+                              className="w-full h-full object-cover"
+                            />
+                          ) : (
+                            <div className="w-full h-full bg-emerald-100 text-emerald-800 flex items-center justify-center font-bold text-lg">
+                              {v.storeName[0]}
+                            </div>
+                          )}
+                        </div>
+                      </div>
+
+                      <h3 className="font-bold text-neutral-900 text-sm group-hover:text-emerald-600 transition-colors">
                         {v.storeName}
                       </h3>
-                      <CheckCircle className="w-3.5 h-3.5 text-emerald-600 shrink-0" />
+                      <p className="text-xs text-neutral-500 line-clamp-2 mt-1">
+                        {v.storeDescription || "Verified campus student storefront."}
+                      </p>
                     </div>
-                    <p className="text-[11px] text-neutral-500 flex items-center gap-1 truncate mt-0.5">
-                      <MapPin className="w-3 h-3 text-neutral-400 shrink-0" />
-                      <span className="truncate">{v.campus.name}</span>
-                    </p>
-                    <p className="text-[11px] font-semibold text-neutral-600 mt-1">
-                      {v._count.products}{" "}
-                      {v._count.products === 1 ? "Listing" : "Listings"}
-                    </p>
+
+                    <div className="pt-3 mt-3 border-t border-neutral-100 flex items-center justify-between text-xs text-neutral-500">
+                      <span className="flex items-center gap-1 font-medium text-emerald-700">
+                        <MapPin className="w-3.5 h-3.5 text-emerald-600" />
+                        {v.campus.name.split(" ")[0]}
+                      </span>
+                      <span className="text-[11px] font-semibold bg-neutral-100 px-2 py-0.5 rounded-full">
+                        {v._count.products} Listings
+                      </span>
+                    </div>
                   </div>
                 </Link>
               ))}
             </div>
           </div>
         </section>
-      )}
+        )}
 
-      {/* ========================================================= */}
-      {/* 7. SELLER & AMBASSADOR COMMUNITY CARDS (Matched Palette)  */}
-      {/* ========================================================= */}
-      {(showSellerPromo || showAmbassadorPromo) && (
-        <section className="py-4 sm:py-6">
-          <div className="container mx-auto px-4">
-            <div
-              className={`grid grid-cols-1 ${
-                showSellerPromo && showAmbassadorPromo ? "md:grid-cols-2" : ""
-              } gap-4 sm:gap-5`}
-            >
-              {showSellerPromo && (
-                <div className="rounded-2xl bg-[#FBF5F0] border border-[#F2E6DC] p-6 sm:p-7 flex flex-col justify-between gap-5">
-                  <div className="space-y-2.5">
-                    <span className="inline-block text-[10px] font-extrabold uppercase tracking-widest text-[#EA580C]">
-                      {cmsSettings.seller_promo_badge || "Student Seller Community"}
-                    </span>
-                    <h3 className="text-xl sm:text-2xl font-extrabold text-neutral-950 tracking-tight leading-snug">
-                      {cmsSettings.seller_promo_title ||
-                        "Turn Your Drip or Skills Into Campus Income"}
-                    </h3>
-                    <ul className="space-y-1.5 pt-1 text-xs text-neutral-600">
-                      {sellerBullets.slice(0, 3).map((b, i) => (
-                        <li key={i} className="flex items-center gap-2">
-                          <CheckCircle className="w-3.5 h-3.5 text-emerald-700 shrink-0" />
-                          <span>{b}</span>
-                        </li>
-                      ))}
-                    </ul>
-                  </div>
-                  <div>
-                    <Link
-                      prefetch={false}
-                      href={cmsSettings.seller_promo_cta_href || "/auth/register?role=vendor"}
-                      className="inline-flex items-center gap-2 px-5 py-2.5 rounded-lg bg-[#0D261C] hover:bg-[#143829] text-white font-bold text-xs uppercase tracking-wider transition-colors"
-                    >
-                      <span>{cmsSettings.seller_promo_cta_text || "Register Your Store"}</span>
-                      <ArrowRight className="w-3.5 h-3.5" />
-                    </Link>
-                  </div>
-                </div>
-              )}
-
-              {showAmbassadorPromo && (
-                <div className="rounded-2xl bg-[#FBF5F0] border border-[#F2E6DC] p-6 sm:p-7 flex flex-col justify-between gap-5">
-                  <div className="space-y-2.5">
-                    <span className="inline-block text-[10px] font-extrabold uppercase tracking-widest text-[#EA580C]">
-                      {cmsSettings.ambassador_promo_badge || "Campus Ambassador Hub"}
-                    </span>
-                    <h3 className="text-xl sm:text-2xl font-extrabold text-neutral-950 tracking-tight leading-snug">
-                      {cmsSettings.ambassador_promo_title ||
-                        "Represent Ọjà & Earn On Every Referral"}
-                    </h3>
-                    <ul className="space-y-1.5 pt-1 text-xs text-neutral-600">
-                      {ambassadorBullets.slice(0, 3).map((b, i) => (
-                        <li key={i} className="flex items-center gap-2">
-                          <CheckCircle className="w-3.5 h-3.5 text-emerald-700 shrink-0" />
-                          <span>{b}</span>
-                        </li>
-                      ))}
-                    </ul>
-                  </div>
-                  <div>
-                    <Link
-                      prefetch={false}
-                      href={cmsSettings.ambassador_promo_cta_href || "/ambassador"}
-                      className="inline-flex items-center gap-2 px-5 py-2.5 rounded-lg bg-[#0D261C] hover:bg-[#143829] text-white font-bold text-xs uppercase tracking-wider transition-colors"
-                    >
-                      <span>{cmsSettings.ambassador_promo_cta_text || "Join Ambassador Hub"}</span>
-                      <ArrowRight className="w-3.5 h-3.5" />
-                    </Link>
-                  </div>
-                </div>
-              )}
-            </div>
-          </div>
-        </section>
-      )}
-
-      {/* ========================================================= */}
-      {/* 8. DARK FOREST GREEN NEWSLETTER / EXCLUSIVE OFFERS BAR    */}
-      {/* ========================================================= */}
-      <HomeNewsletterBar />
+      </div>
     </div>
   );
 }
