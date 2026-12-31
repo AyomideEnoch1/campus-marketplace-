@@ -13,7 +13,7 @@
   border-radius: 32px;
   padding: 3px;
   position: relative;
-  box-shadow: #604b4a30 0px 70px 30px -50px;
+  box-shadow: rgba(6, 78, 59, 0.2) 0px 70px 30px -50px;
   transition: all 0.5s ease-in-out;
   cursor: pointer;
   user-select: none;
@@ -32,7 +32,7 @@
   justify-content: center;
   padding: 0;
   cursor: pointer;
-  color: #fbb9b6;
+  color: #059669;
   transition: color 0.2s ease, transform 0.2s ease;
 }
 
@@ -43,7 +43,7 @@
 
 .mail:hover,
 .mail:active {
-  color: #f55d56;
+  color: #047857;
   transform: scale(1.1);
 }
 
@@ -55,10 +55,10 @@
   left: 3px;
   border-radius: 29px;
   z-index: 1;
-  border: 0px solid #fbb9b6;
+  border: 0px solid #059669;
   overflow: hidden;
   transition: all 0.5s ease-in-out 0.2s, z-index 0.5s ease-in-out 0.2s;
-  background: #fff8f6;
+  background: #ecfdf5;
 }
 
 .profilePic img {
@@ -88,11 +88,11 @@
   bottom: 3px;
   left: 3px;
   right: 3px;
-  background: #fbb9b6;
+  background: #059669;
   top: 80%;
   border-radius: 29px;
   z-index: 2;
-  box-shadow: rgba(96, 75, 74, 0.1882352941) 0px 5px 5px 0px inset;
+  box-shadow: rgba(6, 78, 59, 0.2) 0px 5px 5px 0px inset;
   overflow: hidden;
   transition: all 0.5s cubic-bezier(0.645, 0.045, 0.355, 1) 0s;
 }
@@ -184,12 +184,12 @@
 .socialLink svg {
   width: 18px;
   height: 18px;
-  filter: drop-shadow(0 5px 5px rgba(165, 132, 130, 0.1333333333));
+  filter: drop-shadow(0 5px 5px rgba(6, 78, 59, 0.18));
 }
 
 .socialLink:hover,
 .socialLink:active {
-  color: #f55d56;
+  color: #a7f3d0;
   transform: scale(1.2);
 }
 
@@ -205,13 +205,13 @@
 
 .button {
   background: #ffffff;
-  color: #f55d56;
+  color: #059669;
   border: none;
   border-radius: 20px;
   font-size: 0.7rem;
   font-weight: 700;
   padding: 0.45rem 0.85rem;
-  box-shadow: rgba(165, 132, 130, 0.1333333333) 0px 5px 5px 0px;
+  box-shadow: rgba(6, 78, 59, 0.18) 0px 5px 5px 0px;
   text-decoration: none;
   white-space: nowrap;
   flex-shrink: 0;
@@ -220,7 +220,7 @@
 
 .button:hover,
 .button:active {
-  background: #f55d56;
+  background: #064e3b;
   color: #ffffff;
 }
 
@@ -246,8 +246,8 @@
   left: 10px;
   border-radius: 50%;
   z-index: 3;
-  border: 7px solid #fbb9b6;
-  box-shadow: rgba(96, 75, 74, 0.1882352941) 0px 5px 5px 0px;
+  border: 7px solid #059669;
+  box-shadow: rgba(6, 78, 59, 0.2) 0px 5px 5px 0px;
   transition: all 0.5s ease-in-out, z-index 0.5s ease-in-out 0.1s;
 }
 
